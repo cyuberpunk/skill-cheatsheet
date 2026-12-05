@@ -17,10 +17,17 @@ export const HERO_WORDS: { text: string; lang: string; font: WordFont }[] = [
   { text: "हिन्दी", lang: "hi", font: "hi" },
   { text: "ไทย", lang: "th", font: "th" },
 ];
-// The first word's font is preloaded so the first paint does not swap fonts (no layout shift).
+// Inclusive Sans (latin, main weight file) is preloaded on every page. The first hero word's script font is preloaded on the home routes only, so the first paint does not swap fonts.
+export const SITE_FONT_PRELOAD = {
+  rel: "preload",
+  href: "/fonts/inclusive-sans-latin.woff2",
+  as: "font",
+  type: "font/woff2",
+  crossOrigin: "anonymous",
+} as const;
 export const HERO_FONT_PRELOAD = {
   rel: "preload",
-  href: "/fonts/instrument-serif-italic.woff2",
+  href: "/fonts/mrs-saint-delafield.woff2",
   as: "font",
   type: "font/woff2",
   crossOrigin: "anonymous",

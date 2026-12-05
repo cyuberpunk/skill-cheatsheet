@@ -16,7 +16,7 @@ export function Hero() {
           <span className="sr-only">{t.hero.titleFull}</span>
           <span aria-hidden="true">
             <Rich text={t.hero.title} />
-            <span className="block whitespace-nowrap">
+            <span className="rw-line block whitespace-nowrap">
               {t.hero.titleIn} <RotatingWord />
             </span>
           </span>

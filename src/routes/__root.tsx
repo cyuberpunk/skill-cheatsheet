@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { NotFound } from "@/components/site/NotFound";
 import { localeOfPath } from "@/i18n";
+import { SITE_FONT_PRELOAD } from "@/data";
 import { THEME_BOOTSTRAP } from "@/lib/theme";
 
 // Judul dan deskripsi tiap halaman ditulis di route-nya lewat pageHead (src/i18n/index.ts).
@@ -20,6 +21,7 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      SITE_FONT_PRELOAD,
     ],
   }),
   shellComponent: RootDocument,

@@ -23,7 +23,7 @@
   --color-rose: #f8cbdc;
   --color-lilac: #dcd1f6;
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-sans: "Inclusive Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --radius-xs: 4px;
@@ -240,15 +240,22 @@ html.dark {
   text-decoration-color: #0d0d0d;
 }
 
-/* ---- Hero rotating language word: self-hosted subsets (OFL), one small file per script, font-display swap ---- */
-@font-face { font-family: "RW Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/instrument-serif-italic.woff2") format("woff2"); }
-@font-face { font-family: "RW Playfair"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/playfair-italic-cyr.woff2") format("woff2"); }
-@font-face { font-family: "RW Noto Serif JP"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-jp.woff2") format("woff2"); }
-@font-face { font-family: "RW Noto Serif KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-kr.woff2") format("woff2"); }
-@font-face { font-family: "RW Noto Serif SC"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-sc.woff2") format("woff2"); }
-@font-face { font-family: "RW Tiro Devanagari"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/tiro-devanagari-italic.woff2") format("woff2"); }
-@font-face { font-family: "RW Noto Serif Thai"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-thai.woff2") format("woff2"); }
+/* Site typeface: Inclusive Sans (Olivia King, OFL), variable weight 300-700, latin + latin-ext. */
+@font-face { font-family: "Inclusive Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/inclusive-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inclusive Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/inclusive-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inclusive Sans"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/fonts/inclusive-sans-latin-ext-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inclusive Sans"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/fonts/inclusive-sans-latin-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* ---- Hero rotating language word: self-hosted subsets (OFL), one small file per script, font-display swap ---- */
+@font-face { font-family: "RW Mrs Saint Delafield"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/mrs-saint-delafield.woff2") format("woff2"); }
+@font-face { font-family: "RW Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/great-vibes-cyr.woff2") format("woff2"); }
+@font-face { font-family: "RW Yuji Syuku"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/yuji-syuku.woff2") format("woff2"); }
+@font-face { font-family: "RW Nanum Brush"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/nanum-brush.woff2") format("woff2"); }
+@font-face { font-family: "RW Zhi Mang Xing"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/zhi-mang-xing.woff2") format("woff2"); }
+@font-face { font-family: "RW Kalam"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/kalam.woff2") format("woff2"); }
+@font-face { font-family: "RW Srisakdi"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/srisakdi.woff2") format("woff2"); }
+
+.rw-line { padding-top: 0.92em; padding-bottom: 0.4em; }
 .rw {
   position: relative;
   display: inline-grid;
@@ -256,29 +263,31 @@ html.dark {
   justify-items: start;
   vertical-align: baseline;
   white-space: nowrap;
-  /* words have line-height 0 so no script can change the h1 line height; the clip window is sized in em instead */
-  clip-path: inset(-0.8em -0.3em -0.5em -0.1em);
+  /* words have line-height 0 so no script can change the h1 line height; the clip window is sized in em for swashes */
+  clip-path: inset(-0.95em -0.55em -0.75em -0.35em);
   transition: width 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .rw-wrap { position: relative; display: inline-block; vertical-align: baseline; white-space: nowrap; }
-.rw-dot { position: absolute; left: 0; margin-left: -0.09em; transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rw-dot { position: absolute; left: 0; margin-left: -0.04em; transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .rw > .rw-word { grid-area: 1 / 1; }
-.rw-ruler {
+ .rw-ruler {
   position: absolute;
   left: 0;
   top: 0;
+  width: 100%;
   height: 0;
   overflow: hidden;
   visibility: hidden;
   pointer-events: none;
   white-space: nowrap;
 }
-.rw-ruler > .rw-word { display: inline-block; }
-.rw-word { display: inline-block; padding-right: 0.1em; font-weight: 400; letter-spacing: 0; line-height: 0; }
-.rw-latin { font-family: "RW Instrument Serif", "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.1em; }
-.rw-cyr { font-family: "RW Playfair", Georgia, "Times New Roman", serif; font-style: italic; font-size: 0.96em; }
-.rw-ja { font-family: "RW Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-style: oblique 8deg; font-size: 0.92em; }
-.rw-ko { font-family: "RW Noto Serif KR", "AppleMyungjo", "Noto Serif CJK KR", serif; font-style: oblique 8deg; font-size: 0.92em; }
-.rw-zh { font-family: "RW Noto Serif SC", "Songti SC", "Noto Serif CJK SC", serif; font-style: oblique 8deg; font-size: 0.92em; }
-.rw-hi { font-family: "RW Tiro Devanagari", "Kohinoor Devanagari", "Noto Serif Devanagari", serif; font-style: italic; font-size: 1.02em; }
-.rw-th { font-family: "RW Noto Serif Thai", "Thonburi", "Noto Serif Thai", serif; font-style: oblique 8deg; font-size: 0.92em; }
+.rw-ruler > .rw-word { position: absolute; left: 0; top: 0; }
+.rw-word { display: inline-block; padding-right: 0.18em; font-weight: 400; letter-spacing: 0; line-height: 0; }
+.rw-latin { font-family: "RW Mrs Saint Delafield", "Segoe Script", cursive; font-style: normal; font-size: 1.34em; }
+@media (min-width: 768px) { .rw-latin { font-size: 1.85em; } }
+.rw-cyr { font-family: "RW Great Vibes", "Segoe Script", cursive; font-style: normal; font-size: 1.62em; }
+.rw-ja { font-family: "RW Yuji Syuku", "Yu Mincho", serif; font-style: normal; font-size: 1.32em; }
+.rw-ko { font-family: "RW Nanum Brush", "Apple SD Gothic Neo", sans-serif; font-style: normal; font-size: 1.52em; }
+.rw-zh { font-family: "RW Zhi Mang Xing", "Songti SC", serif; font-style: normal; font-size: 1.58em; }
+.rw-hi { font-family: "RW Kalam", "Kohinoor Devanagari", sans-serif; font-style: normal; font-size: 1.38em; }
+.rw-th { font-family: "RW Srisakdi", "Thonburi", sans-serif; font-style: normal; font-size: 1.28em; }
