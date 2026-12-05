@@ -38,7 +38,7 @@ function Diagram({ nodes, label }: { nodes: FlowNode[]; label: string }) {
               className={`flex min-h-24 flex-1 flex-col items-start justify-between gap-2 rounded-md border-[1.5px] border-ink-2 p-4 text-left outline-none transition-shadow hover:shadow-card aria-pressed:shadow-card aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-ink-2 ${TONE_BG[n.tone]}`}
             >
               <span className="text-[18px] leading-[1.35] font-medium">{t.how.flow[n.id].label}</span>
-              <code className="bg-paper">{n.code || t.how.manualEdit}</code>
+              <span className="text-[14px] leading-[1.45]">{t.how.flow[n.id].brief}</span>
             </button>
             {i < nodes.length - 1 ? <Arrow /> : null}
           </div>

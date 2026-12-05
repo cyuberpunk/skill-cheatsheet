@@ -21,16 +21,16 @@ export function Install() {
           {INSTALL_KEYS.map((k) => (
             <TabsContent key={k} value={k} className="grid gap-4 pt-2">
               {INSTALL_CMDS[k].map((cmd, i) => (
-                <CopyCmd key={cmd} cmd={cmd} label={t.install.methods[k].steps[i]} />
+                <CopyCmd key={cmd} cmd={cmd} label={t.install.methods[k].steps[i]} iconOnly outlined />
               ))}
               <p className="text-steel">{t.install.methods[k].note}</p>
             </TabsContent>
           ))}
         </Tabs>
 
-        <div className="grid content-start gap-4 rounded-md bg-surface p-5 md:p-6 [&_code]:bg-paper">
+        <div className="grid content-start gap-4 rounded-xl border-[1.5px] border-ink-2 bg-surface p-5 md:p-6 [&_code]:bg-paper">
           <h3 className="text-[18px] leading-[1.35] font-medium">{t.install.askTitle}</h3>
-          <CopyCmd cmd={t.install.prompt.replace("{url}", PROMPT_REPO)} onSurface />
+          <CopyCmd cmd={t.install.prompt.replace("{url}", PROMPT_REPO)} onSurface iconOnly />
           <p>
             <Rich text={t.install.askText} />
           </p>

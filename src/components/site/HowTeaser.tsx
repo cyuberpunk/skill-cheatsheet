@@ -13,7 +13,7 @@ export function HowTeaser() {
           <li key={n.id} className={`flex flex-col gap-2 rounded-md border-[1.5px] border-ink-2 p-5 ${TONE_BG[n.tone]}`}>
             <span className="text-steel">{i + 1}</span>
             <b className="text-[18px] leading-[1.35] font-medium">{t.how.flow[n.id].label}</b>
-            <code className="w-fit bg-paper">{n.code}</code>
+            <p className="text-[14px] leading-[1.45]">{t.how.flow[n.id].brief}</p>
           </li>
         ))}
       </ol>

@@ -20,7 +20,19 @@ async function writeClipboard(text: string) {
   }
 }
 
-export function CopyCmd({ cmd, label, onSurface = false }: { cmd: string; label?: string; onSurface?: boolean }) {
+export function CopyCmd({
+  cmd,
+  label,
+  onSurface = false,
+  iconOnly = false,
+  outlined = false,
+}: {
+  cmd: string;
+  label?: string;
+  onSurface?: boolean;
+  iconOnly?: boolean;
+  outlined?: boolean;
+}) {
   const { t } = useT();
   const [done, setDone] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -33,18 +45,26 @@ export function CopyCmd({ cmd, label, onSurface = false }: { cmd: string; label?
   }
 
   return (
-    <div className="grid gap-2">
+    <div className={outlined ? "grid gap-2 rounded-xl border-[1.5px] border-ink-2 p-4" : "grid gap-2"}>
       {label ? <span className="text-steel">{label}</span> : null}
-      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-stretch">
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
         <pre
           data-cmd
           className={`m-0 w-full min-w-0 flex-1 overflow-x-auto rounded-md ${onSurface ? "bg-paper" : "bg-surface"} px-4 py-3 text-[15px] leading-6 whitespace-pre-wrap break-words`}
         >
           {cmd}
         </pre>
-        <Button type="button" variant="outline" size="sm" data-copy onClick={copy} className="min-h-12 rounded-md sm:self-stretch">
+        <Button
+          type="button"
+          variant="outline"
+          size={iconOnly ? "icon" : "sm"}
+          data-copy
+          onClick={copy}
+          aria-label={done ? t.ui.copied : t.ui.copy}
+          className={iconOnly ? "size-11 min-h-11 rounded-full" : "min-h-12 rounded-md sm:self-stretch"}
+        >
           {done ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-          <span>{done ? t.ui.copied : t.ui.copy}</span>
+          {iconOnly ? null : <span>{done ? t.ui.copied : t.ui.copy}</span>}
         </Button>
       </div>
       <span className="sr-only" role="status">

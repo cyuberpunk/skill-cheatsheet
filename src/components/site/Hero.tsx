@@ -1,4 +1,5 @@
 import { CopyCmd } from "@/components/site/CopyCmd";
+import { DotBuddy } from "@/components/site/DotBuddy";
 import { RepoButton } from "@/components/site/GitHub";
 import { buttonVariants } from "@/components/ui/button";
 import { NPX_CMD, STATS } from "@/data";
@@ -11,32 +12,39 @@ export function Hero() {
   return (
     <section id="top" className="pt-10 md:pt-16">
       <div className="mx-auto max-w-[1120px] px-5 md:px-8">
-        <h1 className="max-w-[20ch] text-[32px] leading-[1.15] font-light tracking-[-0.02em] md:text-[44px]">
-          <span className="sr-only">{t.hero.titleFull}</span>
-          <span aria-hidden="true">
-            <Rich text={t.hero.title} />
-            <span className="rw-line block whitespace-nowrap">
-              {t.hero.titleIn} <RotatingWord />
-            </span>
-          </span>
-        </h1>
-        <p className="mt-5 max-w-[65ch] text-[18px] leading-[1.45] text-steel">
-          <Rich text={t.hero.lead} />
-        </p>
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <h1 className="max-w-[20ch] text-[32px] leading-[1.15] font-light tracking-[-0.02em] md:text-[44px]">
+              <span className="sr-only">{t.hero.titleFull}</span>
+              <span aria-hidden="true">
+                <Rich text={t.hero.title} />
+                <span className="rw-line block whitespace-nowrap">
+                  {t.hero.titleIn} <RotatingWord />
+                </span>
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[65ch] text-[18px] leading-[1.45] text-steel">
+              <Rich text={t.hero.lead} />
+            </p>
 
-        <div className="mt-7 max-w-[640px]">
-          <div className="flex flex-wrap items-center gap-3" data-hero-cta>
-            <a href="#install" data-cta="install" className={buttonVariants({ variant: "default" })}>
-              {t.hero.install}
-            </a>
-            <RepoButton variant="outline" />
+            <div className="mt-7 max-w-[640px]">
+              <div className="flex flex-wrap items-center gap-3" data-hero-cta>
+                <a href="#install" data-cta="install" className={buttonVariants({ variant: "default" })}>
+                  {t.hero.install}
+                </a>
+                <RepoButton variant="outline" />
+              </div>
+              <div className="mt-6">
+                <CopyCmd cmd={NPX_CMD} label={t.hero.installLabel} />
+              </div>
+            </div>
+            <p className="mt-3 text-[14px] leading-[1.45] text-steel md:whitespace-nowrap">
+              <Rich text={t.hero.note} />
+            </p>
           </div>
-          <div className="mt-6">
-            <CopyCmd cmd={NPX_CMD} label={t.hero.installLabel} />
+          <div className="hidden justify-self-end md:block">
+            <DotBuddy size="hero" />
           </div>
-          <p className="mt-4 text-steel">
-            <Rich text={t.hero.note} />
-          </p>
         </div>
       </div>
 

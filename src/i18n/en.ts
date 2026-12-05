@@ -1,5 +1,5 @@
 import type { CatalogSlug } from "@/catalog";
-import type { FlowId, GateId, InsideId, InstallKey, NavKey, PaletteId } from "@/data";
+import type { FlowId, GateId, InsideId, InstallKey, NavKey } from "@/data";
 
 // Kamus bahasa Inggris (bahasa default). Kamus Indonesia di id.ts memakai tipe yang sama,
 // jadi kunci yang kurang atau berlebih gagal saat typecheck.
@@ -81,50 +81,59 @@ export const en = {
     flow: {
       census: {
         label: "Census",
+        brief: "Lists every skill, command, agent, and hook.",
         text: "Scans the repo: lists every SKILL.md, its frontmatter, commands, agents, hooks, manifests, and the install lines in the README. The card count comes from the folders, not from what the README claims.",
         out: "census.json",
       },
       draft: {
         label: "Draft data",
+        brief: "Fills what the census found and marks the rest for the agent.",
         text: "Fills in data from the census: name, description quote, counts, version, commit, date (WIB), license, and a proposed mix of the five colors. Everything else gets a TODO-TEXT marker for the agent to write, in the language you chose, after reading each SKILL.md.",
         out: "draft data + TODO-TEXT markers",
       },
       build: {
         label: "Build",
+        brief: "Joins the template and data into one offline page.",
         text: "Joins the template parts and the data into one index.html that works offline.",
         out: "index.html",
       },
       verify: {
         label: "Verify",
+        brief: "Opens the page in Chrome and runs every quality gate.",
         text: "Opens the page in system Chrome at 1280x800 and 390x844 and runs every quality gate. After it passes, the viewport screenshots get checked by eye.",
         out: "PASS or FAIL with numbers",
       },
       census2: {
         label: "New census",
+        brief: "Rescans the repo and keeps the old census as a baseline.",
         text: "Rescans the repo into a new census. The old census stays as the baseline.",
         out: "new census.json",
       },
       diff: {
         label: "Diff",
+        brief: "Compares the old and new census and lists what changed.",
         text: "Compares the old and new census. Exit code: 0 no change, 1 changes found, 2 error.",
         out: "list of skills added, removed, renamed, or changed",
       },
       edit: {
         label: "Patch data",
+        brief: "Patches only the cards and facts the diff named.",
         text: "Patches only what the diff names: cards, cheat rows, scenario references, counts, install lines, version, commit, and date.",
         out: "updated draft data",
       },
       build2: {
         label: "Build",
+        brief: "Rebuilds the page from the updated data.",
         text: "Rebuilds index.html from the updated data.",
         out: "index.html",
       },
       verify2: {
         label: "Verify",
+        brief: "Runs the same gates again with the new card count.",
         text: "Runs again with the new card count. The quality gates are the same as for the first build.",
         out: "PASS or FAIL with numbers",
       },
-    } satisfies Record<FlowId, { label: string; text: string; out: string }>,
+    } satisfies Record<FlowId, { label: string; brief: string; text: string; out: string }>,
   },
   inside: {
     eyebrow: "What's inside",
@@ -166,28 +175,15 @@ export const en = {
     title: "A page is done when <u>every gate passes</u>",
     lead: "verify.py exits with 0 on pass and 1 on fail. It never edits the page.",
     gates: {
-      js: { k: "0", t: "JavaScript errors", d: "Zero errors at 1280x800 and 390x844, including after every interaction is tested." },
-      overflow: { k: "0", t: "Horizontal overflow", d: "overflowX equals 0, also after the page is scrolled." },
-      colors: { k: "10", t: "Allowed colors", d: "Only the 5 pastels and 5 neutrals. Any other hex fails the check." },
-      cards: { k: "=", t: "Cards equal skills", d: "The number of cards on the page must equal the skill count from the census." },
-      scroll: { k: "18.5", t: "ms median scroll limit", d: "The median frame time while scrolling must stay under this limit. The target is about 16.7 ms." },
-      interactions: { k: "10+", t: "Interactions tested", d: "Diagram detail, search, chips, open cards, expand and collapse all, task picker, scenario stepper, copy button, cheat rows, and arrow keys in the install tabs." },
-      banned: { k: "3", t: "Banned patterns", d: "No scroll into view, backdrop filter, or content-visibility on sections. The hook also warns about em and en dashes." },
-      todo: { k: "0", t: "Leftover TODO-TEXT", d: "Verify fails while any TODO-TEXT marker or draft placeholder remains." },
+      js: { k: "0", t: "JavaScript errors", d: "Zero errors at 1280 and 390, including after every interaction." },
+      overflow: { k: "0", t: "Horizontal overflow", d: "overflowX stays at 0, also after the page is scrolled." },
+      colors: { k: "10", t: "Allowed colors", d: "Only the five pastels and five neutrals. Any other hex fails." },
+      cards: { k: "=", t: "Cards equal skills", d: "Card count must match the skill count from the census." },
+      scroll: { k: "18.5", t: "ms median scroll limit", d: "Median frame time while scrolling must stay under 18.5 ms." },
+      interactions: { k: "10+", t: "Interactions tested", d: "Diagrams, search, chips, cards, tasks, scenarios, copy, and install tabs." },
+      banned: { k: "3", t: "Banned patterns", d: "No scroll into view, backdrop filter, or content-visibility on sections." },
+      todo: { k: "0", t: "Leftover TODO-TEXT", d: "Fails while any TODO-TEXT marker or draft placeholder remains." },
     } satisfies Record<GateId, { k: string; t: string; d: string }>,
-    paletteTitle: "Ten colors, no more",
-    palette: {
-      yellow: "Yellow pastel",
-      blue: "Blue pastel",
-      green: "Green pastel",
-      pink: "Pink pastel",
-      purple: "Purple pastel",
-      white: "White",
-      gray: "Light gray",
-      text: "Primary text",
-      dark: "Dark text and lines",
-      muted: "Secondary text",
-    } satisfies Record<PaletteId, string>,
   },
   install: {
     eyebrow: "Install",
