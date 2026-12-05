@@ -253,9 +253,10 @@ html.dark {
 @font-face { font-family: "RW Nanum Brush"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/nanum-brush.woff2") format("woff2"); }
 @font-face { font-family: "RW Zhi Mang Xing"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/zhi-mang-xing.woff2") format("woff2"); }
 @font-face { font-family: "RW Kalam"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/kalam.woff2") format("woff2"); }
+@font-face { font-family: "RW Kalam"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/kalam-700.woff2") format("woff2"); }
 @font-face { font-family: "RW Srisakdi"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/srisakdi.woff2") format("woff2"); }
 
-.rw-line { padding-top: 0.92em; padding-bottom: 0.4em; }
+.rw-line { padding-top: 1.55em; padding-bottom: 0.95em; }
 .rw {
   position: relative;
   display: inline-grid;
@@ -263,14 +264,20 @@ html.dark {
   justify-items: start;
   vertical-align: baseline;
   white-space: nowrap;
-  /* words have line-height 0 so no script can change the h1 line height; the clip window is sized in em for swashes */
-  clip-path: inset(-0.95em -0.55em -0.75em -0.35em);
+  overflow: visible;
+  /* no clip-path: the box is 0-height (line-height 0) and the old inset only reached 0.95em of the h1, which cut the B and I swashes */
   transition: width 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rw-wrap { position: relative; display: inline-block; vertical-align: baseline; white-space: nowrap; }
+.rw-wrap {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  overflow: visible;
+}
 .rw-dot { position: absolute; left: 0; margin-left: -0.04em; transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .rw > .rw-word { grid-area: 1 / 1; }
- .rw-ruler {
+.rw-ruler {
   position: absolute;
   left: 0;
   top: 0;
@@ -282,12 +289,21 @@ html.dark {
   white-space: nowrap;
 }
 .rw-ruler > .rw-word { position: absolute; left: 0; top: 0; }
-.rw-word { display: inline-block; padding-right: 0.18em; font-weight: 400; letter-spacing: 0; line-height: 0; }
+.rw-word {
+  display: inline-block;
+  padding-right: 0.18em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0;
+  overflow: visible;
+  -webkit-text-stroke: 0.022em currentColor;
+  paint-order: stroke fill;
+}
 .rw-latin { font-family: "RW Mrs Saint Delafield", "Segoe Script", cursive; font-style: normal; font-size: 1.34em; }
 @media (min-width: 768px) { .rw-latin { font-size: 1.85em; } }
 .rw-cyr { font-family: "RW Great Vibes", "Segoe Script", cursive; font-style: normal; font-size: 1.62em; }
 .rw-ja { font-family: "RW Yuji Syuku", "Yu Mincho", serif; font-style: normal; font-size: 1.32em; }
 .rw-ko { font-family: "RW Nanum Brush", "Apple SD Gothic Neo", sans-serif; font-style: normal; font-size: 1.52em; }
 .rw-zh { font-family: "RW Zhi Mang Xing", "Songti SC", serif; font-style: normal; font-size: 1.58em; }
-.rw-hi { font-family: "RW Kalam", "Kohinoor Devanagari", sans-serif; font-style: normal; font-size: 1.38em; }
+.rw-hi { font-family: "RW Kalam", "Kohinoor Devanagari", sans-serif; font-style: normal; font-size: 1.38em; font-weight: 700; -webkit-text-stroke: 0.01em currentColor; }
 .rw-th { font-family: "RW Srisakdi", "Thonburi", sans-serif; font-style: normal; font-size: 1.28em; }
