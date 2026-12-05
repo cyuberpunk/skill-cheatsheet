@@ -1,0 +1,16 @@
+{
+  "name": "skill-cheatsheet",
+  "description": "Marketplace for the skill-cheatsheet plugin.",
+  "owner": {
+    "name": "yara"
+  },
+  "plugins": [
+    {
+      "name": "skill-cheatsheet",
+      "source": "./",
+      "description": "Build an interactive Bahasa Indonesia HTML cheatsheet for any agent-skill repo: repo census, starter template, build, and a verification gate.",
+      "homepage": "https://cheatsheet.cyuber.work",
+      "repository": "https://github.com/cyuberpunk/skill-cheatsheet"
+    }
+  ]
+}

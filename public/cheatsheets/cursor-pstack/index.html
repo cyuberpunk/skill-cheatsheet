@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet pstack: cara pakai 59 skill</title>
+<meta name="description" content="Cheatsheet interaktif Bahasa Indonesia untuk pstack: cara memanggil skill, penjelajah 59 skill, pemilih skill per tugas, skenario nyata, dan tabel ringkas.">
+<style>
+/* 5 pastel: satu per kategori skill. Netral = token Asana (rationale merapikan YAML:
+   surface dan border #f3f3f3, teks tubuh #0d0d0d, aksen #0d0e10, primary #646f79).
+   Radius: tombol/chip/pill = 64px; kartu dan diagram = 8px; panel besar = 20px; kode/tag kecil = 4px. */
+:root{
+  --p-mulai:#FFE8A3;   /* kuning mentega: Mulai & setup */
+  --p-paham:#BCDCF7;   /* biru langit: Desain & paham kode */
+  --p-kerja:#C3EBD2;   /* mint: Kerja & verifikasi */
+  --p-tulis:#F8CBDC;   /* mawar: Tulisan & kebiasaan */
+  --p-prinsip:#DCD1F6; /* lavender: Prinsip */
+
+  --paper:#ffffff;
+  --surface:#f3f3f3;
+  --line:#f3f3f3;
+  --ink:#0d0d0d;
+  --accent:#0d0e10;
+  --primary:#646f79;
+  --on-primary:#ffffff;
+  --ink-2:#0d0e10;
+  --ink-3:#646f79;
+  --line-2:#646f79;
+
+  --r-xs:4px; --r-md:8px; --r-lg:20px; --r-pill:64px;
+  --shadow-card:rgba(0, 0, 0, 0.15) 0px 2px 8px 0px;
+  --t1:100ms ease-in-out; --t2:200ms ease-in-out; --t3:300ms ease-in-out;
+  --font:"TWK Lausanne","Helvetica Neue",Helvetica,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:300;line-height:1.1;letter-spacing:-1.08px;padding-bottom:4px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:400;line-height:1.2}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{margin:0}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* penekanan: highlight, tebal, garis bawah */
+mark{background:var(--p-mulai);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-paham)} mark.m3{background:var(--p-kerja)} mark.m4{background:var(--p-tulis)} mark.m5{background:var(--p-prinsip)}
+b,strong{font-weight:600}
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--ink)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-flex;gap:2px}
+.brand i s{display:block;width:6px;height:16px;border-radius:2px;border:1px solid var(--ink)}
+.navl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navl::-webkit-scrollbar{display:none}
+.navl a{white-space:nowrap;text-decoration:none;font-size:16px;padding:8px 12px;border-radius:var(--r-pill);color:var(--ink);transition:background var(--t1)}
+.navl a:hover{background:var(--surface)}
+.navl a[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+
+section{padding:64px 0 0}
+.eyebrow{font:400 16px/1.5 var(--font);color:var(--primary);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink);max-width:65ch;margin-top:16px}
+.sec-head{margin-bottom:32px}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--paper);border-radius:var(--r-pill);padding:12px 24px;min-height:48px;font-size:16px;font-weight:400;text-decoration:none;transition:background var(--t1),box-shadow var(--t2),color var(--t1),border-color var(--t1)}
+.btn:hover{background:var(--surface)}
+.btn.pri{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.pri:hover{background:var(--accent);border-color:var(--accent)}
+.btn.sm{padding:8px 16px;min-height:48px;font-size:16px}
+.copy{border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1)}
+.copy:hover{background:var(--surface)}
+.copy[data-done="1"]{background:var(--p-kerja);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.hero h1 mark{padding:0 8px}
+.hero .lead{font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.fact b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-1.08px}
+.fact span{font-size:16px;color:var(--primary)}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow-card);overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);font:400 16px/1.5 var(--font);color:var(--primary)}
+.panel-b{padding:20px;display:grid;gap:16px}
+.cmd{display:grid;gap:8px}
+.cmd .lab{font-size:16px;color:var(--primary)}
+.cmd .row{display:flex;gap:8px;align-items:flex-start}
+.cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.cmd .row .copy{flex:none;margin-top:4px}
+
+/* cara memanggil */
+.ways{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;transition:background var(--t2),box-shadow var(--t2),border-color var(--t2)}
+.tab:hover{box-shadow:var(--shadow-card)}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--surface)}
+.tab .k{font:600 12px/1 var(--mono);display:flex;gap:8px;align-items:center}
+.tab .k s{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;text-decoration:none;font-size:11px}
+.tab[aria-selected="true"] .k s{background:var(--ink);color:var(--paper)}
+.tab .t{font-weight:600}
+.tab .d{font-size:16px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;position:relative}
+.node{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r-md);padding:12px 8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:background var(--t2),opacity var(--t2),box-shadow var(--t2);margin-right:24px}
+.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:24px;height:0;border-top:1.5px solid var(--ink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;z-index:1;transform:translateX(0)}
+.node small{font:400 12px/1.2 var(--mono);color:var(--primary)}
+.node.on{background:var(--p-mulai);box-shadow:var(--shadow-card)}
+.node.done{background:var(--surface)}
+.node.dim{opacity:.55}
+.step-box{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;min-height:176px;display:grid;gap:12px;align-content:start}
+.step-box h4{font-size:24px;font-weight:500}
+.step-box p{color:var(--ink)}
+.stepper-ctl{display:flex;gap:8px;align-items:center;margin-top:16px}
+.stepper-ctl .cnt{margin-left:auto;font:400 16px/1.5 var(--font);color:var(--primary)}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;font-size:16px;color:var(--ink);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* anatomi prompt */
+.anat{margin-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.anat li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}
+.anat li:last-child{border-bottom:0}
+.anat li i{font:600 12px/1 var(--mono);font-style:normal;color:var(--ink-3)}
+.anat li span{color:var(--ink-2)}
+.ex-prompt{margin-top:16px}
+
+/* diagram routing */
+.diagram{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--paper);overflow-x:auto}
+.diagram svg{display:block;min-width:720px;width:100%;height:auto}
+.diagram .hint{display:none;font-size:16px;color:var(--primary);margin-top:8px}
+.svg-node rect,.svg-node path{transition:stroke-width var(--t1),fill var(--t2)}
+.svg-node{cursor:pointer}
+.svg-node:hover rect,.svg-node:focus-visible rect{stroke-width:2.5}
+.svg-node.sel rect{fill:var(--p-mulai);stroke-width:2.5}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke-width:3;stroke-dasharray:0}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .sub{font-size:11.5px;fill:var(--ink-3)}
+svg .ttl{font-size:13.5px;font-weight:600}
+svg .edge{fill:none;stroke:var(--ink);stroke-width:1.25}
+svg .edge.soft{stroke:var(--line-2)}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:4px;background:var(--surface)}
+.detail b{font-size:16px}
+
+/* explorer */
+.toolbar{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:16px 24px;align-items:center;position:sticky;top:64px;z-index:10;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 48px;border:1px solid var(--primary);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);transition:border-color var(--t2),box-shadow var(--t2);min-height:48px}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;border:1px solid var(--line-2);border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-3);background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1),border-color var(--t1),color var(--t1)}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+.chip .n{font:400 16px/1 var(--font);color:var(--primary)}
+.chip:hover{background:var(--surface)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.chip[aria-pressed="true"] .n,.chip[aria-selected="true"] .n{color:var(--paper)}
+.chip[aria-pressed="true"] i,.chip[aria-selected="true"] i{border-color:var(--paper)}
+.c-m{background:var(--p-mulai)!important} .c-p{background:var(--p-paham)!important} .c-k{background:var(--p-kerja)!important} .c-t{background:var(--p-tulis)!important} .c-r{background:var(--p-prinsip)!important}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0;font-size:16px;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);overflow:hidden;transition:box-shadow var(--t2),border-color var(--t2)}
+.card:hover{box-shadow:var(--shadow-card)}
+.card.open{border-color:var(--ink);grid-column:1/-1}
+.card-btn{width:100%;text-align:left;background:none;border:0;padding:16px 16px 16px 20px;display:grid;gap:8px;position:relative}
+.card-btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-right:1px solid var(--ink)}
+.card[data-c="m"] .card-btn::before{background:var(--p-mulai)} .card[data-c="p"] .card-btn::before{background:var(--p-paham)} .card[data-c="k"] .card-btn::before{background:var(--p-kerja)} .card[data-c="t"] .card-btn::before{background:var(--p-tulis)} .card[data-c="r"] .card-btn::before{background:var(--p-prinsip)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font:600 16px/1.2 var(--mono);word-break:break-word}
+.tag{font-size:16px;font-weight:400;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
+.card .d{font-size:16px;color:var(--ink)}
+.card .tr{font-size:16px;color:var(--primary);display:flex;gap:8px;align-items:baseline}
+.card .tr b{font:500 16px/1.5 var(--font);color:var(--primary)}
+.chev{width:20px;height:20px;flex:none;transition:transform var(--t2)}
+.card.open .chev{transform:rotate(180deg)}
+.chev path{stroke:var(--ink);stroke-width:2;fill:none}
+.card-body{display:none;border-top:1px solid var(--line);background:var(--surface);padding:20px;gap:20px;grid-template-columns:1fr 1fr}
+.card.open .card-body{display:grid}
+.blk h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk h4 em{font-style:normal;border:1px solid var(--primary);border-radius:var(--r-pill);padding:2px 8px;font:400 16px/1.5 var(--font);color:var(--ink);letter-spacing:0}
+.codebox{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.card-body .x{grid-column:1/-1;font-size:16px;color:var(--ink);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-body .x a{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r-pill);padding:2px 10px;font:500 12px/1.6 var(--mono);text-decoration:none;cursor:pointer}
+.card-body .x a:hover{background:var(--surface)}
+.empty{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:32px;text-align:center;color:var(--ink-3)}
+
+/* pemilih tugas */
+.helper{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
+.tasks{display:grid;gap:8px;border:0;margin:0;padding:0}
+.tasks legend{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:12px;padding:0}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px;transition:background var(--t1),border-color var(--t1)}
+.task label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;transition:background var(--t1)}
+.task label:hover{background:var(--surface)}
+.task input:checked+label{border-color:var(--accent);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.rec{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px;position:sticky;top:112px;background:var(--paper);box-shadow:var(--shadow-card)}
+.rec h3{font-size:24px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.seq li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.seq li:last-child{padding-bottom:0}
+.seq li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.seq li:last-child::before{display:none}
+.seq .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1}
+.seq .sk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font:600 13px/1.6 var(--mono);background:var(--paper);cursor:pointer;text-decoration:none}
+.seq .sk.plain{cursor:default;background:var(--surface);border-style:dashed}
+.seq .sk:not(.plain):hover{box-shadow:var(--shadow-card)}
+.seq p{font-size:16px;color:var(--ink);margin-top:4px}
+
+/* skenario */
+.scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.scn-tabs .chip{padding:8px 16px}
+.scn{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.chain{display:grid;gap:0}
+.cnode{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;border:0;background:none;padding:0 0 16px;position:relative}
+.cnode:last-child{padding-bottom:0}
+.cnode::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.cnode:last-child::before{display:none}
+.cnode .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1;transition:background var(--t2)}
+.cnode .bx{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;display:grid;gap:2px;transition:background var(--t2),border-color var(--t2),box-shadow var(--t2)}
+.cnode .bx b{font:600 16px/1.3 var(--mono)}
+.cnode .bx span{font-size:16px;color:var(--primary)}
+.cnode:hover .bx{box-shadow:var(--shadow-card)}
+.cnode[aria-current="step"] .bx{border-color:var(--ink);background:var(--surface)}
+.cnode[aria-current="step"] .num{background:var(--ink);color:var(--paper)}
+.cnode.past .num{background:var(--p-kerja)}
+.scn-detail{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.scn-detail>div:first-child>h4{font-size:24px}
+.out-sketch{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.out-sketch .panel-h{border-radius:0}
+.out-sketch pre{margin:0;padding:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* setup */
+.setup{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding-bottom:32px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:1.5px solid var(--ink)}
+.tl li:last-child::before{display:none}
+.tl .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 16px/1 var(--mono);background:var(--p-mulai)}
+.tl li.opt .num{background:var(--paper);border-style:dashed}
+.tl h3{margin-bottom:4px}
+.tl p{color:var(--ink);font-size:16px}
+.tl .cmd{margin-top:12px}
+.pit{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.pit h3{margin-bottom:16px}
+.pit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pit li{font-size:16px;color:var(--ink);display:grid;grid-template-columns:20px 1fr;gap:8px}
+.pit li::before{content:"";width:8px;height:8px;margin-top:8px;border:1.5px solid var(--ink);border-radius:2px}
+
+/* tabel cheat */
+.tablewrap{border:1px solid var(--ink);border-radius:var(--r-md);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:640px}
+th,td{padding:8px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent);color:var(--on-primary);font:500 16px/1.5 var(--font);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:500;width:34%}
+td code{white-space:normal;word-break:break-word}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:16px;color:var(--ink)}
+
+footer{padding:64px 0 112px;color:var(--primary);font-size:16px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--accent);color:var(--on-primary);padding:8px 16px;border-radius:var(--r-pill);font-size:16px;opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .hero-grid,.ways,.anat,.helper,.scn,.setup{grid-template-columns:1fr;gap:32px}
+  .rec{position:static}
+  .toolbar{grid-template-columns:1fr;position:static}
+  .facts{grid-template-columns:repeat(2,1fr);gap:24px 48px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding-top:48px}
+  .hero{padding-top:48px}
+  .hero .lead{font-size:17px}
+  .grid{grid-template-columns:1fr}
+  .card-body{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:0}
+  .node{margin-right:0;margin-bottom:24px;min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px}
+  .node:last-child{margin-bottom:0}
+  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:0;height:24px;border-top:0;border-left:1.5px solid var(--ink)}
+  .node:not(:last-child)::before{right:auto;left:calc(50% - 4px);top:auto;bottom:-24px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .anat li{grid-template-columns:24px 1fr}
+  .anat li span{grid-column:2}
+  .diagram{padding:16px}
+  .diagram .hint{display:block}
+  .brand span{display:none}
+  .search kbd{display:none}
+  .fact b{font-size:32px}
+  .card.open{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px}
+  .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
+  #cheat{padding:0}
+  .tablewrap{border-radius:0;overflow:visible}
+  table{min-width:0;font-size:10.5px}
+  thead th{position:static}
+  tr{break-inside:avoid}
+  h2{font-size:22px}
+  footer{padding:12px 0 0}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#isi">Lewati ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#atas" aria-label="pstack cheatsheet, ke atas"><i aria-hidden="true"><s style="background:var(--p-mulai)"></s><s style="background:var(--p-paham)"></s><s style="background:var(--p-kerja)"></s><s style="background:var(--p-tulis)"></s><s style="background:var(--p-prinsip)"></s></i><span>pstack cheatsheet</span></a>
+    <nav class="navl" aria-label="Bagian halaman">
+      <a href="#panggil">Cara memanggil</a>
+      <a href="#peta">Alur poteto-mode</a>
+      <a href="#skill">59 skill</a>
+      <a href="#pilih">Pilih skill</a>
+      <a href="#skenario">Skenario</a>
+      <a href="#setup">Setup</a>
+      <a href="#cheat">Tabel cheat</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">
+<!-- ============ HERO ============ -->
+<section class="hero" id="atas">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Pakai pstack tanpa menghafal <mark>59 skill</mark>.</h1>
+      <p class="lead">pstack adalah <b>kumpulan skill</b>, yaitu file instruksi <code>SKILL.md</code> yang dibaca bot saat kamu memanggilnya, supaya kode yang ditulis <u>lebih sedikit tapi lebih bagus</u>. Cukup mulai dengan <mark class="m3">/poteto-mode</mark> ditambah tujuan dan cara cek selesai; skill lain dipanggil sesuai langkah tugasmu.</p>
+      <div class="cta">
+        <a class="btn pri" href="#panggil">Cara memanggil</a>
+        <a class="btn" href="#skill">Jelajahi skill</a>
+      </div>
+    </div>
+    <aside class="panel" aria-label="Contoh perintah">
+      <div class="panel-h"><span>ketik di chat bot</span><span>klik Salin</span></div>
+      <div class="panel-b">
+        <div class="cmd"><div class="lab">1. Tugas apa pun yang butuh ketelitian</div><div class="row"><pre data-copy-src>/poteto-mode ekspor CSV kehilangan baris terakhir sejak deploy kemarin. repro dulu, lalu perbaiki. selesai berarti fixture 60 ribu baris terekspor semua.</pre><button class="copy" type="button">Salin</button></div></div>
+        <div class="cmd"><div class="lab">2. Bingung pakai skill yang mana</div><div class="row"><pre data-copy-src>/poteto-help skill apa untuk review branch ini?</pre><button class="copy" type="button">Salin</button></div></div>
+        <div class="cmd"><div class="lab">3. Satu skill langsung</div><div class="row"><pre data-copy-src>/interrogate seluruh branch, tapi skeptis. jangan ubah apa pun dulu.</pre><button class="copy" type="button">Salin</button></div></div>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <dl class="facts" aria-label="Ringkasan isi pstack">
+      <div class="fact"><b id="f-skill">59</b><span>skill</span></div>
+      <div class="fact"><b>22</b><span>playbook di poteto-mode</span></div>
+      <div class="fact"><b id="f-pr">24</b><span>prinsip</span></div>
+      <div class="fact"><b>5</b><span>kategori</span></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ CARA MEMANGGIL ============ -->
+<section id="panggil">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>3 cara memanggil skill</h2>
+      <p class="lead"><mark class="m2">/</mark> <b>bukan perintah bawaan aplikasi</b>. Itu hanya cara menyebut nama skill supaya bot <u>membaca file skill-nya</u>. Klik tiap jalur, lalu telusuri alurnya langkah demi langkah.</p>
+    </div>
+    <div class="ways">
+      <div class="tabs" role="tablist" aria-label="Tiga jalur pemanggilan" aria-orientation="vertical" id="wayTabs"></div>
+      <div>
+        <div class="flow" id="wayFlow" aria-label="Alur dari pesan sampai hasil"></div>
+        <div class="step-box" id="wayBox" aria-live="polite"></div>
+        <div class="stepper-ctl">
+          <button class="btn sm" type="button" id="wayPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="wayNext">Berikutnya</button>
+          <span class="cnt" id="wayCnt"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="anat">
+      <div>
+        <h3>Prompt yang baik membawa <u>lima hal</u></h3>
+        <p class="lead" style="font-size:16px">Satu kalimat per hal sudah cukup. <mark class="m3">Sebut tujuan, bukan caranya</mark>: daftar skill di prompt justru mengacaukan urutan yang sudah diatur playbook.</p>
+      </div>
+      <div>
+        <ol>
+          <li><i>1</i><b>Tujuan</b><span>Apa yang salah atau kamu mau. “ekspor CSV kehilangan baris terakhir.”</span></li>
+          <li><i>2</i><b>Cek selesai</b><span>Harus bisa lulus atau gagal. “fixture 60 ribu baris terekspor semua.” Bukan “bikin lebih bagus”.</span></li>
+          <li><i>3</i><b>Bukti</b><span>Output perintah nyata, video alur, nilai tersimpan, angka sebelum dan sesudah.</span></li>
+          <li><i>4</i><b>Yang sudah kamu tahu</b><span>Gejala, langkah repro, baris log, tautan. Teori penyebab sebaiknya <u>belakangan</u>.</span></li>
+          <li><i>5</i><b>Batasan nyata</b><span>“repro dulu”, “jangan ubah kode dulu”, “nol perubahan perilaku”.</span></li>
+        </ol>
+        <div class="cmd ex-prompt"><div class="lab">Satu prompt dengan kelimanya (contoh dari panduan pstack, diterjemahkan)</div><div class="row"><pre data-copy-src>/poteto-mode ekspor csv kehilangan baris terakhir sejak deploy kemarin. job gagal: 4812. repro dulu, lalu perbaiki. selesai berarti fixture 60 ribu baris terekspor semua. tunjukkan jumlah baris sebelum dan sesudah.</pre><button class="copy" type="button">Salin</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PETA POTETO-MODE ============ -->
+<section id="peta">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Apa yang terjadi pada prompt-mu di <mark>/poteto-mode</mark></h2>
+      <p class="lead">poteto-mode membaca indeks prinsip, <b>mencocokkan tugas ke satu playbook</b>, menyalin langkahnya ke todo list, lalu memanggil skill lain saat langkahnya butuh. Klik node untuk melihat detailnya.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 880 404" role="group" aria-label="Diagram: prompt masuk ke poteto-mode, dicocokkan ke playbook, lalu bukti dan laporan" id="mapSvg">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+      </svg>
+      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+    </div>
+    <div class="detail" id="mapDetail" aria-live="polite"></div>
+    <p class="note" style="margin-top:16px">Selain lima playbook dan jalur figure-it-out di atas, ada 17 playbook lain: hillclimb, runtime forensics, trace forensics, prototype, visual parity, authoring a skill, eval, babysit, shipping, autonomous run, autopilot-full, autopilot-stack, session pickup, pause safely, multi-phase plan, worktree cleanup, dan opening a PR. Totalnya <b>22</b>.</p>
+  </div>
+</section>
+
+<!-- ============ EXPLORER ============ -->
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Semua <mark id="h-count">59</mark> skill, dikelompokkan lima warna</h2>
+      <p class="lead">Cari nama, kata kunci, atau masalahmu. Klik kartu untuk melihat <b>contoh input</b> dan <b>output yang diharapkan</b>. Output di sini adalah <u>contoh ilustrasi</u> yang dibuat manual, bukan hasil tangkapan layar nyata.</p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label class="sr" for="q">Cari skill</label>
+        <input id="q" type="search" placeholder="Cari: review, bug, tulisan, benchmark..." autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+    </div>
+    <div class="meta-row"><span id="resCount" role="status" aria-live="polite"></span><button class="btn sm" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ PEMILIH ============ -->
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skill mana untuk <mark class="m2">tugas apa</mark>?</h2>
+      <p class="lead">Pilih situasimu. Kamu mendapat <b>urutan skill</b>, alasan tiap langkah, dan prompt yang bisa disalin. Klik nama skill untuk membuka kartunya.</p>
+    </div>
+    <div class="helper">
+      <fieldset class="tasks" id="tasks"><legend>Aku sedang ...</legend></fieldset>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKENARIO ============ -->
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Empat skenario dari awal sampai akhir</h2>
+      <p class="lead">Tiap skenario punya <b>alur bertahap</b>, prompt yang bisa disalin, dan sketsa output. Klik langkah atau pakai tombol untuk maju. Semua output adalah <u>contoh ilustrasi</u>.</p>
+    </div>
+    <div class="scn-tabs" role="tablist" aria-label="Pilih skenario" id="scnTabs"></div>
+    <div class="scn">
+      <div class="chain" id="scnChain" role="list" aria-label="Langkah skenario"></div>
+      <div>
+        <div class="scn-detail" id="scnDetail" aria-live="polite"></div>
+        <div class="stepper-ctl">
+          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <span class="cnt" id="scnCnt"></span>
+        </div>
+      </div>
+    </div>
+    <div id="scnExtra"></div>
+    <div class="out-sketch" id="scnOut"></div>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Mulai dalam empat langkah, plus satu opsional</h2>
+      <p class="lead">Dua langkah wajib, dua langkah situasional. Setelah <mark>/setup-pstack</mark>, <b>mulai chat baru</b> karena rule model baru berlaku di sesi baru.</p>
+    </div>
+    <div class="setup">
+      <ol class="tl">
+        <li><span class="num">1</span><div><h3>Pasang plugin</h3><p>Di chat: <code>/add-plugin pstack</code>. Di Claude Code, nama perintah diberi awalan, misalnya <code>/pstack:poteto-mode</code>.</p></div></li>
+        <li><span class="num">2</span><div><h3><mark>/setup-pstack</mark> <small style="font:500 12px var(--mono)">sekali saja</small></h3><p>Mendeteksi model yang kamu punya, menanyakan <b>budget reasoning</b>, lalu menulis rule yang selalu aktif (<code>~/.cursor/rules/pstack-models.mdc</code>) berisi model per peran. Peran yang tidak kamu ubah memakai default skill. Jalankan ulang bila default pstack berganti.</p><div class="cmd"><div class="row"><pre data-copy-src>/setup-pstack</pre><button class="copy" type="button">Salin</button></div></div></div></li>
+        <li><span class="num">3</span><div><h3><mark>/poteto-mode</mark> untuk tugas yang butuh ketelitian</h3><p>Pilih dari menu <code>/</code> sebelum mengetik tugas. Tekan <b>Option+Enter</b> (Mac) atau <b>Alt+Enter</b> (Windows) alih-alih Enter agar jadi <u>custom mode</u> yang tetap aktif tiap giliran; Enter biasa hanya menempel ke satu pesan. Tidak perlu untuk edit kecil yang jelas.</p><div class="cmd"><div class="row"><pre data-copy-src>/poteto-mode tambahkan flag --json ke perintah ini. output teks harus identik byte demi byte. verifikasi keduanya.</pre><button class="copy" type="button">Salin</button></div></div></div></li>
+        <li><span class="num">4</span><div><h3><mark>/poteto-help</mark> kalau ragu</h3><p>Menjawab pertanyaanmu, memberi prompt yang tinggal kamu kirim, dan menautkan sumbernya. <b>Tidak memulai kerja</b>, karena run pstack memakai token sungguhan, dan hanya jalan saat kamu mengetiknya.</p><div class="cmd"><div class="row"><pre data-copy-src>/poteto-help bagaimana supaya poteto-mode tetap aktif tiap giliran?</pre><button class="copy" type="button">Salin</button></div></div></div></li>
+        <li class="opt"><span class="num">+</span><div><h3><mark class="m3">/create-verification-skill</mark> <small style="font:500 12px var(--mono)">hanya jika ada repo nyata</small></h3><p>Menulis <code>.cursor/skills/verify-&lt;app&gt;/</code>, skill lokal proyek yang mengajari agen menjalankan aplikasimu seperti pengguna, dan membuktikannya bekerja sekali sebelum diserahkan. <u>Lewati jika tidak ada proyek</u>: skill ini bergantung pada repo dan aplikasi yang bisa dijalankan. <code>/setup-pstack</code> juga menawarkannya sekali di akhir.</p></div></li>
+      </ol>
+      <div class="pit">
+        <h3>Jebakan yang sering terjadi</h3>
+        <ul>
+          <li><span><b>Mendaftar skill di prompt.</b> “pakai /architect lalu /arena lalu /interrogate” mengacak urutan playbook. Sebut tujuan dan batasan.</span></li>
+          <li><span><b>Cek selesai kabur.</b> “bikin lebih baik” tidak bisa lulus atau gagal. Beri perintah atau artefak yang bisa dicek.</span></li>
+          <li><span><b>Melaporkan sukses dari build hijau.</b> Build hanya membuktikan kode terkompilasi. Minta output nyata.</span></li>
+          <li><span><b>Memulai dengan teori penyebab.</b> Agen mencari ke arah yang kamu tunjuk. Minta ia menyatakan ulang masalahnya dulu.</span></li>
+          <li><span><b>Agen paralel di satu worktree.</b> Saling menimpa. Beri tiap percobaan worktree sendiri, atau jalankan sebagai cloud agent (worker <code>/swarm</code> berjalan di cloud secara default).</span></li>
+          <li><span><b>Biaya.</b> pstack memakai token ekstra untuk subagent dan panel review. Pilih budget lebih kecil lewat <code>/setup-pstack</code>, dan simpan <code>/poteto-mode</code> untuk kerja yang perlu ketelitian.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TABEL CHEAT ============ -->
+<section id="cheat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ringkasan satu halaman</h2>
+      <p class="lead">Kebutuhan, perintah, dan hasilnya. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Ketik</th><th scope="col">Hasil</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sumber: README, panduan, dan SKILL.md pstack 0.15.50 (MIT, Lauren Tan). Contoh input dan output adalah ilustrasi.</span>
+    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ===== Data kategori ===== */
+var CATS=[
+  {id:"m",name:"Mulai & setup",var:"--p-mulai",mk:"1"},
+  {id:"p",name:"Desain & paham kode",var:"--p-paham",mk:"2"},
+  {id:"k",name:"Kerja & verifikasi",var:"--p-kerja",mk:"3"},
+  {id:"t",name:"Tulisan & kebiasaan",var:"--p-tulis",mk:"4"},
+  {id:"r",name:"Prinsip",var:"--p-prinsip",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* ===== Data skill: n=nama folder, c=kategori, d=penjelasan, t=trigger, i=contoh input, o=contoh output (ilustrasi), s=lihat juga, x=catatan ===== */
+var SK=[
+/* ---------- MULAI ---------- */
+{n:"poteto-mode",c:"m",d:"Pintu depan untuk tugas non-trivial. Mencocokkan tugasmu ke satu dari **22 playbook**, menyalin langkahnya ke todo list, lalu memanggil skill lain saat langkahnya butuh.",
+ t:"/poteto-mode, atau sebut “poteto”",
+ i:"/poteto-mode pengguna dapat dua notifikasi setelah retry. repro dulu, lalu perbaiki dan verifikasi.",
+ o:["Tujuan: hentikan notifikasi ganda setelah retry, dengan bukti.","Playbook cocok: Bug fix","Todo (langkah playbook disalin ke daftar):","  [ ] reproduksi cacat","  [ ] telusuri ke akar masalah","  [ ] perbaiki dan verifikasi dengan bukti runtime","Prinsip yang dipakai: fix-root-causes","  keputusan yang berubah: perbaikan di titik pertama sistem salah, bukan guard di hilir."],
+ s:["poteto-help","setup-pstack","figure-it-out"],
+ x:"Pilih dari menu / lalu tekan Option+Enter (Mac) atau Alt+Enter (Windows) agar jadi custom mode yang tetap aktif. Enter biasa hanya menempel ke satu pesan."},
+{n:"poteto-help",c:"m",d:"Memandu setup dan memilihkan skill, playbook, atau prinsip. Menjawab, memberi prompt untuk kamu kirim, dan **tidak memulai kerja**.",
+ t:"/poteto-help <pertanyaan> (hanya jalan saat diketik)",
+ i:"/poteto-help skill apa untuk review branch ini?",
+ o:["Jawaban: untuk review skeptis, pakai /interrogate.","Prompt untuk kamu kirim:","  /interrogate seluruh branch, tapi skeptis. jangan ubah apa pun dulu.","Sumber: docs/guide/04-design.md","(Tidak ada kerja yang dimulai sampai kamu mengirim prompt itu.)"],
+ s:["interrogate","poteto-mode"]},
+{n:"setup-pstack",c:"m",d:"Memilih model per peran dan budget reasoning, lalu menulis rule yang selalu aktif. **Jalankan sekali**; ulangi bila default pstack berganti.",
+ t:"/setup-pstack, “configure pstack models”, “pstack budget”",
+ i:"/setup-pstack",
+ o:["Model terdeteksi: <model A>, <model B>, <model C>","Budget? small / medium / large   (default: large)","Peran (code, judgment & prose, panel review, swarm workers): pilih atau terima default","Rule ditulis ke ~/.cursor/rules/pstack-models.mdc","Tawaran sekali: /create-verification-skill (jika belum ada skill verify-*)","Mulai chat baru agar rule berlaku."],
+ s:["create-verification-skill","poteto-mode"],
+ x:"Satu-satunya skill pstack yang tidak bertanda disable-model-invocation, sehingga frasa pemicunya boleh dipakai di kalimat biasa."},
+/* ---------- PAHAM ---------- */
+{n:"how",c:"p",d:"Menjelaskan **cara kerja** satu subsistem: alur runtime, tipe kunci, bagian yang tidak jelas, setingkat onboarding senior.",
+ t:"/how · “how does X work”, “where should this live”, “which package owns this”",
+ i:"/how bagaimana kita membatalkan run? apakah ada n+1 saat mencari tiap run yang dibatalkan?",
+ o:["Alur: permintaan cancel → CancelService → loop per run → RunStore.get(id)","Tipe kunci: RunId, CancelRequest","Temuan: ya, ada n+1. Satu query per run di loop (cancel_service.ts:48).","Bagian tidak jelas: apa yang terjadi bila run sudah selesai saat cancel tiba.","(nama file dan baris fiktif)"],
+ s:["why","teach"]},
+{n:"why",c:"p",d:"Menjawab **alasan** sesuatu dibuat begitu, dari catatan (commit dan diskusi PR), bukan dari kodenya. Menandai inferensinya sendiri.",
+ t:"/why · “why does X work this way”, “why we picked Y”, “postmortem”",
+ i:"/why kenapa batas retry diset lima? apakah alasannya masih berlaku?",
+ o:["Dari PR #… : penulis menulis “lima cukup untuk gangguan jaringan singkat”.","Perubahan berikutnya: batas dinaikkan untuk satu integrasi (kutipan commit).","Inferensi saya (bukan dari catatan): angka lima tidak pernah diukur ulang.","Tidak terjawab oleh catatan: apakah ada data yang mendukung angka itu."],
+ s:["how","teach"]},
+{n:"teach",c:"p",d:"Menjelaskan sampai kamu **benar-benar paham**: menjalankan how dan why, lalu merangkainya jadi satu penjelasan bertahap, diagram demi diagram.",
+ t:"/teach · “teach me this”, “help me really understand X”",
+ i:"/teach saya soal perubahan retry di PR ini. yakinkan saya bahwa ini memperbaiki penyebab, bukan gejala.",
+ o:["1. Masalah awal (diagram alur retry)","2. Mengapa gejalanya muncul","3. Apa yang diubah PR ini","4. Bukti bahwa penyebabnya hilang, bukan tertutup","5. Yang masih belum pasti"],
+ s:["how","why"],x:"Kerangka “yakinkan saya” mengubah penjelasan jadi argumen yang bisa kamu uji, bukan sekadar tur."},
+{n:"architect",c:"p",d:"Menyusun **tipe, signature, dan struktur modul** sebelum kode, lalu tetap mengawal saat implementasi mengisinya.",
+ t:"/architect · “architect this”, “design this”",
+ i:"/architect desain pipeline impor sebelum menulis kode. saya paling peduli cara pemanggil memakainya.",
+ o:["Sistem yang tersentuh: parser, validator, writer, antrean job","Bentuk A: satu fungsi import(source) dengan hasil Result","Bentuk B: pipeline berkomponen (Reader → Parser → Sink)","Dipilih: A. Tiap state punya satu pemilik, pemanggil cukup tahu satu fungsi.","Tipe dan signature:  importSource(src: Source): Promise<ImportReport>"],
+ s:["arena","blast-radius","interrogate"],
+ x:"Untuk desain besar atau diperdebatkan, architect menjalankan arena alih-alih membuat sketsa sendiri."},
+{n:"ketchup",c:"p",d:"Merangkum **apa yang berubah** di chat sejak pesan terakhirmu, plus semua hal yang menunggu keputusanmu.",
+ t:"/ketchup",
+ i:"/ketchup",
+ o:["Sejak pesan terakhirmu: 3 PR dibuka, 1 gagal CI karena fixture lama.","Menunggu keputusanmu:","  1. Merge PR #2? Pilihan saya: merge. Bukti: tes hijau. Risiko: rendah.","  2. Hapus API lama sekarang atau minggu depan?","(Hanya membaca, tidak mengubah apa pun.)"],
+ s:["ketchup-video","recall"]},
+{n:"ketchup-video",c:"p",d:"Seperti ketchup, tetapi berupa **video slide** bersubjudul singkat; keputusan yang menunggu ditulis sebagai teks di bawahnya.",
+ t:"/ketchup-video",
+ i:"/ketchup-video",
+ o:["Video pendek: tiap slide satu hal yang terjadi, dengan subjudul.","Di bawah video, sebagai teks: daftar keputusan yang menunggu kamu."],
+ s:["ketchup"]},
+{n:"in-your-own-words",c:"p",d:"Bot **menyatakan ulang** tujuan dan masalahmu dengan kata-katanya sendiri, supaya salah paham ketahuan sebelum ada kode.",
+ t:"/in-your-own-words",
+ i:"/in-your-own-words baca utas ini.",
+ o:["Tujuan yang saya tangkap: pengguna ingin laporan tidak berubah setelah impor ulang.","Masalah yang saya tangkap: impor kedua menimpa kolom hasil edit manual.","Kalau salah, koreksi sekarang. Belum ada kode yang diubah."],
+ s:["poteto-mode","sharpen"]},
+{n:"reframe",c:"p",d:"Kamu belum bisa menamai apa yang dibangun? Mengajarkan **istilah ahli**, meminjam istilah dari bidang tetangga, lalu menulis ulang deskripsimu.",
+ t:"/reframe",
+ i:"/reframe aplikasi saya menyimpan perubahan lokal lalu menggabungkannya ke server nanti.",
+ o:["Masalah yang mungkin: (a) sinkronisasi offline (b) resolusi konflik. Tanda pembeda: …","8 sampai 12 istilah, urut dari yang paling mengubah desain, tiap istilah dengan tautan proyek nyata","2 sampai 3 bidang tetangga yang memecahkan bentuk masalah sama, dan di mana analoginya patah","Deskripsimu ditulis ulang dengan istilah baru"],
+ s:["sharpen"]},
+{n:"sharpen",c:"p",d:"Membuat tugas **lebih dalam, bukan lebih besar**, lalu menulis ulang promptmu. Tidak mengerjakan tugasnya.",
+ t:"/sharpen",
+ i:"/sharpen tulis dokumen onboarding untuk layanan billing baru.",
+ o:["Yang akan dilakukan profesional top: wawancara tim support, baca tiket 3 bulan terakhir","Bahan mentah: log insiden dan tiket asli, bukan ringkasan","Metode dan alat: …","Pemeriksa luar: seseorang yang baru bergabung mengikuti dokumennya","Prompt hasil tulis ulang:  (disodorkan untuk kamu kirim)"],
+ s:["in-your-own-words","reframe"]},
+{n:"bro",c:"p",d:"Menyatakan ulang pesan terakhir dalam **bahasa manusia biasa**, tanpa jargon, lebih ringkas.",
+ t:"/bro",
+ i:"/bro",
+ o:["Singkatnya: kodenya jalan, tapi satu langkah bisa jalan dua kali kalau koneksi putus. Saya sudah menutup celah itu dan mengujinya."],
+ s:["unslop"]},
+/* ---------- KERJA ---------- */
+{n:"arena",c:"k",d:"Menjalankan **N percobaan paralel** pada tugas yang sama, memilih satu basis, lalu mencangkokkan bagian terbaik dari yang kalah.",
+ t:"/arena · “arena this”, “throw it in the arena”",
+ i:"/arena ini, 5 kandidat. format cache key mahal diubah belakangan.",
+ o:["Rubrik (3 sampai 6 kriteria) diturunkan dari tugas","5 kandidat dikerjakan paralel, masing-masing di worktree sendiri","Juri lintas vendor menilai tiap kandidat terhadap rubrik","Basis dipilih: kandidat 3. Dicangkokkan: penamaan kunci dari 1, tes dari 5","Hasil gabungan diverifikasi"],
+ s:["architect","swarm"],
+ x:"arena mengulang satu brief desain atau kode. Untuk cakupan banyak irisan pakai swarm."},
+{n:"swarm",c:"k",d:"Menyebar **N worker paralel** ke irisan atau balapan, menunggu semuanya, lalu mengembalikan **satu laporan**.",
+ t:"/swarm · “swarm this”",
+ i:"/swarm cek tiap paket di packages/ terhadap check.sh. satu worker per paket. satu laporan.",
+ o:["Paket   Hasil     Catatan","auth     PASS","billing  ISSUES   check.sh gagal di langkah 3 (perintah dan output terlampir)","search   PASS","export   BLOCKED  butuh kredensial staging","Kesenjangan: tidak ada. Dropout: tidak ada."],
+ s:["arena","figure-it-out"],
+ x:"Tiap worker melapor PASS, ISSUES, atau BLOCKED dengan bukti. Worker berjalan di cloud secara default."},
+{n:"interrogate",c:"k",d:"Penelaah **adversarial**: beberapa model mencoba mematahkan perubahanmu; hanya temuan yang **terbukti lewat run** yang bertahan. Tidak menerapkan perbaikan.",
+ t:"/interrogate · “adversarial review”, “stress test this code”, “tear this apart”",
+ i:"/interrogate seluruh branch, tapi skeptis. jangan ubah apa pun dulu. tanpa nitpick kecuali bug atau regresi perilaku.",
+ o:["Maksud: ekspor CSV harus memuat semua baris, tanpa mengubah format lain.","Temuan terverifikasi (1):","  Baris dengan koma di dalam tanda kutip terpotong","  perintah: node scripts/repro.js   output: 41 baris (seharusnya 42)","  ditemukan oleh: penelaah A, C","Dibuang: A 2, B 4, C 1 (tak terbukti ketika dijalankan ulang)"],
+ s:["blast-radius","arena"],
+ x:"Baca juga daftar Dibuang. Kamu boleh membatalkan vonisnya."},
+{n:"blast-radius",c:"k",d:"Mencari **apa yang bisa rusak di tempat lain** sebelum perubahan rilis, dan membuktikan satu fakta penyebab ia aman dengan menjalankan kode sungguhan.",
+ t:"/blast-radius · “blast radius of X”, “what could this break”",
+ i:"/blast-radius perubahan di normalizeSku() di PR ini",
+ o:["Apa yang berubah: …","Satu fakta yang membuatnya aman: fungsi hanya dipanggil dengan nilai yang sudah di-trim. Tingkat bukti: 4 (dijalankan). Skrip terlampir.","Risiko: pembaca di layanan lain mengharapkan huruf besar (file:line, peluang, dampak)","Sudah dicek dan aman: …","Sebelum merge: jalankan skrip repro yang terlampir"],
+ s:["interrogate","how"]},
+{n:"figure-it-out",c:"k",d:"Merancang **playbook yang bisa diaudit** saat tidak ada yang cocok: migrasi besar, perubahan multi-bagian, atau kerja yang kamu tinjau setelah pergi.",
+ t:"/figure-it-out · “figure it out”",
+ i:"/figure-it-out migrasikan semua caller ke parser baru. hapus API lama.",
+ o:["Definisi selesai (bisa lulus atau gagal): nol caller lama, semua fixture parser lulus, API lama dihapus","Skala: 214 caller, 3 pemblokir ditemukan saat grounding","Fase: pemetaan → satu caller percontohan → alat migrasi → sapuan → hapus API lama","Jejak keputusan: show-me-your-work"],
+ s:["show-me-your-work","swarm","poteto-mode"],
+ x:"poteto-mode mengarahkan kerja besar atau tanpa pengawasan ke skill ini."},
+{n:"show-me-your-work",c:"k",d:"Menyimpan **jejak keputusan** yang bisa ditinjau untuk kerja panjang atau tanpa pengawasan: TSV, satu baris per keputusan.",
+ t:"/show-me-your-work",
+ i:"/show-me-your-work ceritakan apa yang kamu lakukan semalam",
+ o:["Ringkasan 12 keputusan, 9 diterima, 3 dibuang.","Perhatian (baca ini dulu):","  baris 7: fixture diubah agar lulus, periksa maksudnya","  baris 11: percobaan ke-4 tanpa kemajuan, tujuan tidak dilonggarkan","decisions.tsv: waktu, fase, keputusan, alasan, bukti, hasil"],
+ s:["figure-it-out","ketchup"],
+ x:"Lokal secara default; commit bila peninjau butuh jejaknya. Sebelum merangkum, ia menjalankan peninjau dari keluarga model lain."},
+{n:"tdd",c:"k",d:"Memperbaiki bug lewat **tes yang gagal dulu**, tetapi hanya bila jalur tesnya murah. Bila tidak, memakai pemeriksaan eksekusi terdekat.",
+ t:"/tdd (hanya bila diminta atau jalur tes jelas dan murah)",
+ i:"/poteto-mode repro duplikasi tulisan dulu. kalau ada jalur tes yang murah, /tdd. lalu perbaiki dan jalankan ulang.",
+ o:["Tes baru: retry_does_not_duplicate_write","Sebelum perbaikan: GAGAL (2 baris tertulis, harapan 1)","Perbaikan minimal di write_once()","Sesudah perbaikan: LULUS. Tes tetangga: lulus"],
+ s:["principle-fix-root-causes","principle-test-behavior-not-implementation"],
+ x:"Lebih baik tanpa tes daripada tes buruk yang sebagian besar menguji mock."},
+{n:"correct",c:"k",d:"Mencari **kesalahan yang diulang agen** di repo, lalu membuat tiap kesalahan mustahil: arsitektur dulu, lalu tipe, lint, tes, dokumen terakhir.",
+ t:"/correct",
+ i:"/correct agen terus menambah flag konfigurasi baru tanpa mendaftarkannya di skema",
+ o:["Kelas kesalahan: flag baru tanpa entri skema","Ditegakkan oleh: tipe yang diturunkan dari skema, sehingga flag tak terdaftar gagal dikompilasi","Terbukti: kegagalan muncul pada commit lama yang membuat kesalahan itu","Tabel: aturan ↔ penegaknya"],
+ s:["principle-encode-lessons-in-structure"]},
+{n:"create-verification-skill",c:"k",d:"Membuat **skill verifikasi lokal proyek** yang menjalankan aplikasimu seperti pengguna, bahasa dan platform apa pun.",
+ t:"/create-verification-skill, “make a control skill for this repo”",
+ i:"/create-verification-skill",
+ o:["Menulis .cursor/skills/verify-<app>/ dengan peta fitur","Membuktikan skill bekerja satu kali sebelum diserahkan","Berikutnya agen bisa menjalankan /verify-<app> untuk membuktikan perilaku"],
+ s:["maintain-verification-skill","setup-pstack"],
+ x:"Hanya berguna bila ada repo nyata dan aplikasi yang bisa dijalankan."},
+{n:"maintain-verification-skill",c:"k",d:"Pemeriksaan berkala agar skill verifikasi dan peta fiturnya **tetap jujur**: pembaca sumber paralel, satu sesi hidup, paling banyak satu PR koreksi terbukti.",
+ t:"/maintain-verification-skill, “audit the verify skill”",
+ i:"/maintain-verification-skill",
+ o:["Pembaca sumber per fitur menandai 3 fitur melenceng dari peta","Satu sesi hidup menjalankan semua fitur","PR tunggal berisi koreksi yang terbukti saja"],
+ s:["create-verification-skill"]},
+{n:"benchmark-checklist",c:"k",d:"Memeriksa **angka performa** (pembatas, penyetelan, batas, error, ulangan, relevansi, apakah kerjanya terjadi) sebelum kamu melaporkannya.",
+ t:"/benchmark-checklist, saat menjalankan benchmark atau melaporkan speedup",
+ i:"/benchmark-checklist periksa speedup 40% ini sebelum masuk deskripsi PR",
+ o:["Vonis: tidak ada perbedaan terukur","Median 7 run per sisi, rentang tumpang tindih","Pembatas: parsing JSON pada satu core","Pertanyaan 4 dan 7: error nol, kerja benar-benar terjadi","Satu angka utama untuk PR; bukti di berkas catatan"],
+ s:["principle-explain-the-number"]},
+{n:"create-formal-verification-skill",c:"k",d:"Membuat skill proyek yang **memverifikasi formal** bagian yang paling mahal bila salah dan paling jarang dijangkau tes.",
+ t:"/create-formal-verification-skill, “model-check this race”, “prove this invariant”",
+ i:"/create-formal-verification-skill antrean retry. pesan tidak boleh terkirim dua kali.",
+ o:["Satu properti diperiksa pada semua kasus dalam lingkup yang dinyatakan","Bila kode sudah melanggar: contoh tandingan dalam istilah kodemu","Skill proyek yang dijalankan agen berikutnya pada tiap perubahan kode itu"],
+ s:["maintain-formal-verification-skill","statechart"],
+ x:"Berguna untuk konkurensi, retry, mesin status, parser, dan kode unsafe."},
+{n:"maintain-formal-verification-skill",c:"k",d:"Menyelaraskan verifikasi formal dengan kode setelah kode berubah, dan menyebut tiap kegagalan sebagai **drift verifikasi atau bug kode**.",
+ t:"/maintain-formal-verification-skill, “is the model still true to the code”",
+ i:"/maintain-formal-verification-skill setelah merge kemarin",
+ o:["Commit yang menyentuh kode terverifikasi: 4","Model diperbarui agar menggambarkan kode sekarang, dijalankan ulang","Kegagalan 1: drift verifikasi. Kegagalan 2: bug di kode."],
+ s:["create-formal-verification-skill"]},
+{n:"statechart",c:"k",d:"Memeriksa model **TLA+** atau bukti **Lean 4** dan menggambarnya sebagai Mermaid, dengan jalur terpendek ke tiap pelanggaran aturan.",
+ t:"/statechart",
+ i:"/statechart periksa model antrean retry",
+ o:["Diagram Mermaid dari model","Aturan yang dilanggar ditandai, dengan jalur terpendek menuju tiap pelanggaran","Untuk Lean 4: graf lemma, celah yang belum terbukti"],
+ s:["create-formal-verification-skill"]},
+/* ---------- TULISAN & KEBIASAAN ---------- */
+{n:"unslop",c:"t",d:"Membuang **ciri khas tulisan AI** dari teks apa pun, dengan makna dan nada tetap.",
+ t:"/unslop · “unslop that”",
+ i:"/unslop perubahan README, tanpa em dash",
+ o:["Sebelum: “Additionally, this crucial update serves as a pivotal step, ensuring a seamless experience.”","Sesudah: “This update adds retry limits. Failed jobs now stop after five attempts.”","Aturan yang dipakai: kosakata AI, “serves as” → “is”, frasa -ing kosong, kalimat generik"],
+ s:["technical-writing","bro"],
+ x:"Daftar aturannya berbasis pola bahasa Inggris."},
+{n:"technical-writing",c:"t",d:"Standar dokumentasi berlapis: **Diátaxis**, gaya Google developer, aturan STE, dan sintaks Global English.",
+ t:"/technical-writing · saat menulis atau menelaah dokumen, RFC, README, deskripsi PR, pesan commit",
+ i:"/technical-writing tulis tutorial memakai paket config baru, untuk pengguna yang belum pernah melihatnya",
+ o:["Dokumen tetap satu jenis: tutorial, bukan campuran referensi dan penjelasan","Langkah bernomor, satu tindakan per langkah","Kalimat pendek dan aktif; istilah konsisten"],
+ s:["unslop"]},
+{n:"no-comments",c:"t",d:"Menyerahkan komentar ke **peninjau segar** (Comment Sicko), memperbaiki temuan yang diterima, dan menawarkan penyandian klaim kendala.",
+ t:"/no-comments",
+ i:"/no-comments diff ini",
+ o:["Komentar dihapus: 23. Dipertahankan (daftar singkat): header lisensi, doc comment API publik","Tanda refactor yang diterima: 4, diperbaiki pada akar masalahnya","Komentar “jangan hapus”: ditawarkan jadi tipe, tes, atau lint"],
+ s:["unslop"]},
+{n:"typescript-best-practices",c:"t",d:"Aturan TypeScript konkret: union terdiskriminasi, `unknown` di batas, tipe bermerek, pengecekan exhaustive, tipe turunan dari skema.",
+ t:"/typescript-best-practices · saat menyentuh file .ts atau .tsx",
+ i:"/typescript-best-practices rapikan modul parse konfigurasi ini",
+ o:["Varian dimodelkan dengan diskriminan kind, tanpa kantong field opsional","Data eksternal bertipe unknown, diparse sekali di batas","`as` diganti `satisfies` atau type guard yang memverifikasi","Default switch memakai const _exhaustive: never"],
+ s:["principle-type-system-discipline"],
+ x:"Panduan pstack menyatakan skill ini tidak termuat sendiri: ketik /typescript-best-practices saat tugas menyentuh file .ts atau .tsx."},
+{n:"automate-me",c:"t",d:"Menambang transkripmu lalu menulis skill **<namamu>-mode** dari cara kerjamu sebenarnya, dengan pstack tetap sebagai dasar.",
+ t:"/automate-me · “automate me”, “turn my preferences into a skill”",
+ i:"/automate-me",
+ o:["Menambang transkrip terbaru untuk pola kerjamu","Draf skill <namamu>-mode yang mengarahkan ke pstack di bawahnya","Kamu menyimpan poteto-mode dan mode milikmu berdampingan"],
+ s:["reflect","poteto-mode"]},
+{n:"reflect",c:"t",d:"Menambang transkrip aktif untuk **pelajaran yang awet**, lalu mengarahkan tiap pelajaran ke suntingan konkret pada skill yang sudah ada.",
+ t:"/reflect · “reflect”",
+ i:"/reflect",
+ o:["Pelajaran 1: urutan repro sebelum perbaikan sering terlewat → sunting skill X, bagian Y","Pelajaran 2: … → sunting skill Z","Tiap pelajaran menunjuk satu suntingan konkret"],
+ s:["automate-me","correct"],
+ x:"Berguna setelah tugas panjang selesai dan kamu ingin resepnya tertangkap."},
+{n:"recall",c:"t",d:"Menyusun ulang **konteks kerjamu** dari riwayat chat, kondisi hidup, dan catatan bersama, lalu menyerahkan ringkasan keadaan terkini.",
+ t:"/recall · “recall my work on X”, “catch me up”, “where did I leave off”",
+ i:"/recall bantu saya ingat kerja ekspor minggu lalu",
+ o:["Keadaan terkini: ekspor CSV, perbaikan baris terakhir sudah merge, uji staging tertunda","Isu terkait dan perbaikan sebelumnya","Langkah berikutnya yang disarankan"],
+ s:["ketchup","teach"]},
+{n:"make-bot-ui",c:"t",d:"Resep membuat **halaman UI kustom** yang tombolnya membangunkan Grok Bot lewat webhook; sender key tetap di server.",
+ t:"/make-bot-ui · saat membangun dashboard yang memicu bot",
+ i:"/make-bot-ui buat dashboard dengan tombol “jalankan laporan harian”",
+ o:["Membuat routine webhook","Kamu menyalin URL webhook; sender key hanya diserahkan lewat kartu rahasia, tidak lewat chat","Server lokal mengirim POST JSON; halaman bisa dibuka lewat Tailscale"],
+ s:[]}
+];
+
+/* ---------- PRINSIP (24) ---------- */
+var PR=[
+["attack-the-premise","Inti","Dua perbaikan yang berbagi satu premis gagal di gerbang yang sama? Tulis premisnya dan **uji langsung** sebelum perbaikan berikutnya.","perbaikan ketiga juga gagal di CI. apply attack the premise: tulis premisnya dulu, uji, baru lanjut.","Premis: “kegagalan hanya terjadi di runner lambat”. Uji: distribusi kegagalan per runner. Keputusan yang berubah: perbaikan ke-4 tidak ditulis sebelum premis diuji."],
+["boundary-discipline","Arsitektur","Validasi dan penanganan error **di batas sistem** (CLI, config, jaringan); di dalam, percaya tipe dan simpan logika bisnis di fungsi murni.","apply boundary discipline ke handler ini. hapus validasi berulang di dalam.","Data diparse menjadi tipe domain di handler. Tiga cek null di dalam dihapus. Logika dipindah ke fungsi murni. Keputusan yang berubah: guard tersisa hanya di tempat data masuk."],
+["build-the-lever","Inti","Untuk kerja non-trivial, **bangun alatnya** (codemod, skrip, generator) alih-alih mengerjakan manual. Alatnya artefak yang bisa dijalankan ulang peninjau.","apply build the lever. jangan edit 80 file satu per satu.","Satu unit dikerjakan manual, lalu dibuat codemod dan dibuktikan dengan menjalankannya ulang pada unit itu. Diff memuat skripnya."],
+["encode-lessons-in-structure","Meta","Menulis instruksi yang sama dua kali? **Sandikan jadi lint**, flag metadata, pemeriksaan runtime, atau skrip, bukan lebih banyak teks.","ini koreksi kedua soal nama event. apply encode lessons in structure.","Aturan diubah jadi lint yang pesan errornya menyebut perbaikannya. Keputusan yang berubah: tidak menambah paragraf instruksi."],
+["exhaust-the-design-space","Inti","Keputusan UI atau arsitektur tanpa preseden? **Bangun 2 sampai 3 prototipe** bersaing dan bandingkan berdampingan.","apply exhaust the design space untuk menu dropdown baru. bandingkan prototipenya.","Tiga prototipe di balik satu pengalih, tiap satu dijalankan dan difoto. Pilihan berdasarkan hasil yang terlihat."],
+["experience-first","Inti","Saat kemudahan implementasi bertabrakan dengan kenyamanan pengguna, **pilih pengguna**. Lebih sedikit fitur yang rapi daripada banyak yang kasar.","apply experience first. fitur ini terlalu banyak opsi.","Dua opsi dibuang, default dibuat benar. Keputusan yang berubah: dampak dijelaskan dari sudut pengguna, termasuk rekan yang mengimpor API-nya."],
+["explain-the-number","Verifikasi","Sebelum mempercayai angka terukur: **temukan pembatasnya** dan singkirkan kemungkinan yang diukur bukan kerja yang kamu kira.","apply explain the number. kenapa ini cuma 12% lebih cepat?","Pembatas: satu core JSON parsing. Cek: apakah kerja benar-benar terjadi di dalam bagian yang diukur. Keputusan yang berubah: angka tidak dilaporkan sebelum dijelaskan."],
+["fix-root-causes","Verifikasi","Saat debugging, telusuri tiap gejala ke **tempat pertama sistem salah** dan perbaiki di sana. Guard hanya perbaikan bila keadaannya sah.","apply fix root causes. jangan tambal di hilir.","Gejala di renderer ditelusuri ke parser yang menerima input tak sah. Perbaikan di parser; guard di renderer tidak ditambah."],
+["foundational-thinking","Inti","Sebelum menulis logika, **pilih tipe inti dan struktur data**, urutan scaffold lawan fitur, dan apa yang dibagi aktor konkuren.","apply foundational thinking sebelum menulis logika sinkronisasi.","Bentuk data dinamai dulu (satu entitas Change dengan versi). Logika turun jadi jelas karena struktur datanya benar."],
+["guard-the-context-window","Delegasi","Konteks mulai penuh? **Serahkan bulk ke subagent** dan simpan ringkasan, bukan muatan mentah, di utas utama.","apply guard the context window. jangan tempel log 5.000 baris di sini.","Pembacaan log didelegasikan ke subagent; utas utama hanya menerima ringkasan dan penunjuk berkas."],
+["laziness-protocol","Inti","Condong ke **penghapusan** dan perubahan terkecil yang menyelesaikan masalah, bukan abstraksi atau lapisan baru.","apply laziness protocol. diff ini terlalu besar.","Wrapper satu pemanggil dihapus, tiga file tidak jadi diubah. Keputusan yang berubah: diff menyusut tanpa kehilangan perilaku."],
+["make-operations-idempotent","Arsitektur","Perintah dan langkah yang jalan di tengah crash dan retry harus **menuju keadaan akhir yang sama** apa pun runnya.","apply make operations idempotent ke langkah migrasi ini.","Langkah diubah agar menjalankan ulang setelah crash tengah jalan menghasilkan keadaan akhir sama. Diuji dengan menghentikan di tengah."],
+["migrate-callers-then-delete-legacy-apis","Arsitektur","Memperkenalkan API internal baru sementara caller lama ada? **Migrasikan caller dan hapus API lama dalam satu gelombang**.","apply migrate callers then delete legacy APIs. jangan simpan lapisan kompatibilitas.","Semua caller dimigrasikan, API lama dihapus di gelombang yang sama. Tidak ada shim kompatibilitas yang ditinggalkan."],
+["minimize-reader-load","Inti","Hitung **lapisan** antara pertanyaan dan jawaban serta keadaan tersembunyi di kepala pembaca; ciutkan wrapper satu pemanggil.","apply minimize reader load. kode ini susah diikuti.","Empat lapisan jadi dua, variabel mutable dipersempit lingkupnya. Pembaca melacak alur dalam satu berkas."],
+["model-the-domain","Arsitektur","Logika stateful atau banyak cabang? Sandikan domain dalam **satu struktur** (mesin status, tabel, reducer), bukan kondisional tersebar.","apply model the domain. ada if status bertebaran di enam file.","Status dimodelkan sebagai mesin status tunggal; kondisional tersebar diganti satu tabel transisi."],
+["never-block-on-the-human","Delegasi","Untuk kerja yang bisa dibalik, **jangan tanya “boleh X?”**. Lanjut, tunjukkan hasil, biarkan manusia mengoreksi. Konfirmasi hanya untuk yang tak bisa dibalik.","apply never block on the human. jangan tanya lagi, lanjutkan.","Agen melanjutkan kerja yang bisa dibalik dan menyajikan hasil. Hanya aksi tak terbalikkan (misalnya force-push) yang berhenti menunggu."],
+["outcome-oriented-execution","Inti","Pada penulisan ulang dan migrasi berfase, **menuju arsitektur target**; jangan memelihara kode kompatibilitas sementara yang akan dibuang.","apply outcome-oriented execution untuk migrasi ini.","Fase menuju desain akhir langsung; tidak ada adaptor sementara yang ditulis hanya untuk dihapus."],
+["prove-it-works","Verifikasi","Setelah selesai, sebelum menyatakan beres: **verifikasi artefak sungguhan** (jalankan fiturnya, baca nilainya), bukan proksi atau “sudah dikompilasi”.","apply prove it works. jalankan alur impor sungguhan dan tunjukkan record yang tertulis.","Alur impor dijalankan, 42 record dibaca dari database dan ditampilkan. Keputusan yang berubah: laporan memuat output nyata, bukan log build."],
+["redesign-from-first-principles","Inti","Memadukan kebutuhan baru ke desain lama? **Rancang ulang seolah-olah sudah ada sejak awal**, bukan menempel.","apply redesign from first principles. kebutuhan multi-tenant ini jangan ditempel.","Model data diubah agar tenant jadi bagian kunci sejak awal, bukan kolom tambahan dengan if di mana-mana."],
+["separate-before-serializing-shared-state","Arsitektur","Aktor konkuren menulis ke berkas, branch, atau key yang sama? **Hilangkan pembagiannya dulu**; serialkan hanya bila satu penulis memang invarian.","apply separate before serializing shared state. beri tiap percobaan worktree sendiri, tanpa lock.","Tiap percobaan mendapat worktree sendiri. Tidak ada lock yang ditambahkan."],
+["sequence-verifiable-units","Verifikasi","Pecah kerja jadi unit kecil yang **masing-masing berakhir pada keadaan terverifikasi**, cek tiap unit sebelum berikutnya.","apply sequence verifiable units. sapuan 40 file ini jangan sekaligus.","Sapuan dibagi unit kecil; tiap unit dicek sebelum berikutnya, dan commit atau PR ditumpuk agar urutannya membuktikan dirinya."],
+["subtract-before-you-add","Inti","Menambah, merefaktor, atau menulis ulang? **Hapus dulu** kode mati, validator berlebih, dan referensi stub, baru bangun di atas basis yang lebih sederhana.","apply subtract before you add. hapus adaptor lama dulu, baru rancang yang tersisa.","Tiga adaptor usang dihapus lebih dulu. Adaptor baru dirancang untuk apa yang tersisa."],
+["test-behavior-not-implementation","Verifikasi","Uji **apa yang bisa diamati pengguna kode**, agar tes gagal saat perilaku rusak dan tetap lulus saat hanya internal berubah.","apply test behavior not implementation. tes ini bergantung pada helper privat.","Tes ditulis ulang lewat antarmuka publik dengan input konkret; nilai harapan diturunkan dari kebutuhan, bukan dari kode yang diuji."],
+["type-system-discipline","Arsitektur","Buat **kompilator menolak** keadaan mustahil, primitif tertukar, dan varian yang tak ditangani. Parse data eksternal di batas.","apply type system discipline pada signature ini.","Dua string id diberi tipe bermerek berbeda; payload JSON diparse sekali di batas menjadi model bertipe."]
+];
+PR.forEach(function(p){
+  SK.push({n:"principle-"+p[0],c:"r",g:p[1],
+    d:p[2],
+    t:"Sebut namanya untuk mengarahkan: “"+p[0].replace(/-/g," ")+"”. poteto-mode membaca indeks prinsip di awal tugas.",
+    i:p[3],
+    o:["Agen menyebut prinsip yang membentuk keputusan dan pilihan yang berubah:",p[4]],
+    s:[],
+    x:"Prinsip tidak kamu panggil sebagai tugas; kamu memakai namanya untuk mengarahkan. Agen harus menyebut keputusan apa yang diubah prinsip itu. Sebutan tanpa keputusan berarti prinsip hanya disebut, tidak diterapkan."});
+});
+
+/* ===== Data: cara memanggil ===== */
+var WAYS=[
+{k:"a",t:"Ketik /nama-skill",d:"Jalur paling pasti. Berlaku untuk semua skill.",
+ labs:[["Pesan kamu","/nama-skill …"],["Bot mencocokkan","nama = folder"],["Muat SKILL.md","skills/architect"],["Bot bekerja","ikuti instruksi"],["Hasil","kerangka tipe"]],
+ st:[
+ ["Pesan kamu","Kamu mengetik `/architect desain pipeline impor`. Tanda `/` hanya **cara menyebut nama skill**, bukan perintah bawaan aplikasi."],
+ ["Bot mencocokkan","Nama `architect` dicocokkan dengan folder skill bernama sama. Hampir semua skill pstack bertanda `disable-model-invocation: true`, jadi ini jalur yang pasti: skill dimuat __saat kamu menyebut namanya__."],
+ ["Memuat SKILL.md","Bot membaca `skills/architect/SKILL.md`. Isinya instruksi kerja, bukan program yang dijalankan aplikasi."],
+ ["Bot bekerja","Mengikuti instruksi skill: menelusuri sistem yang tersentuh, menyketsa dua bentuk, memilih satu."],
+ ["Hasil","Kerangka tipe, signature, dan struktur modul. Implementasi lalu mengisinya."]]},
+{k:"b",t:"Kata kunci di kalimat biasa",d:"Sebut frasa pemicu seperti “blast radius of X”. Tidak dijamin.",
+ labs:[["Pesan kamu","“blast radius of X”"],["Bot mencocokkan","frasa ↔ deskripsi"],["Muat SKILL.md","jika cocok"],["Bot bekerja","ikuti instruksi"],["Hasil","laporan"]],
+ st:[
+ ["Pesan kamu","Kamu menulis kalimat biasa: “**interrogate** this branch”, “**blast radius of** normalizeSku()”, “**how does** X work”, “**swarm this**”, “**throw it in the arena**”."],
+ ["Bot mencocokkan","Deskripsi tiap skill memuat frasa pemicu (blast-radius: “blast radius of X”, “what could this break”). Bot mencocokkan kalimatmu dengan frasa itu."],
+ ["Memuat SKILL.md","Bila cocok, SKILL.md dimuat. ==Catatan jujur==: karena hampir semua skill pstack bertanda `disable-model-invocation: true`, pemuatan lewat kalimat biasa **tidak dijamin**. Bila bot tidak memuatnya, awali dengan `/` (mis. `/blast-radius`)."],
+ ["Bot bekerja","Sama seperti jalur pertama: bot mengikuti instruksi skill yang termuat."],
+ ["Hasil","Laporan sesuai skill. Pengecualian: `/tdd` __hanya dipakai bila kamu memintanya__ (TDD, tes yang gagal, atau regression test), atau bila bug punya target tes lokal yang jelas dan murah."]]},
+{k:"c",t:"Tidak langsung, lewat /poteto-mode",d:"Satu pintu; skill lain dan prinsip dimuat sesuai langkah.",
+ labs:[["Pesan kamu","/poteto-mode + tujuan"],["Bot mencocokkan","tugas → playbook"],["Muat skill lain","sesuai langkah"],["Bot bekerja","todo dari playbook"],["Hasil","bukti + prinsip"]],
+ st:[
+ ["Pesan kamu","Kamu mengetik `/poteto-mode` plus tujuan dan cara cek selesai. Kamu __tidak perlu__ menyebut skill lain."],
+ ["Bot mencocokkan","poteto-mode membaca indeks **24 prinsip**, lalu mencocokkan tugas ke satu dari **22 playbook** dan menyalin langkahnya ke todo list."],
+ ["Memuat skill lain","Saat langkah butuh, poteto-mode memakai architect, swarm, arena, interrogate, unslop, no-comments, tdd, benchmark-checklist, show-me-your-work, dan membaca file prinsip yang berlaku."],
+ ["Bot bekerja","Mengerjakan todo list. Tiap prinsip yang membentuk keputusan disebut bersama pilihan yang diubahnya."],
+ ["Hasil","Laporan dengan bukti. Catatan: `typescript-best-practices` __tidak termuat sendiri__; ketik `/typescript-best-practices` saat tugas menyentuh file .ts atau .tsx. Nama prinsip bisa kamu pakai mengarahkan: “apply prove it works”."]]}
+];
+
+/* ===== Data: peta poteto-mode ===== */
+var MAP=[
+{id:"prompt",x:8,y:164,w:108,h:56,t:"Prompt kamu",s:"tujuan + cek",fill:"#ffffff",
+ det:["Prompt kamu","Cukup sebut tujuan, cara cek selesai, dan batasan nyata. Tidak perlu memilih playbook atau menyebut skill."]},
+{id:"pm",x:156,y:158,w:140,h:68,t:"/poteto-mode",s:"baca indeks prinsip",fill:"var(--p-mulai)",
+ det:["/poteto-mode","Membaca bagian Prinsip, mencocokkan tugas ke satu playbook, menyalin langkahnya ke todo list, lalu memanggil skill lain saat langkahnya butuh. Balasannya ditulis lewat unslop dan menyebut prinsip yang dipakai."]},
+{id:"inv",x:352,y:6,w:360,h:52,t:"Investigation",s:"hanya baca · /why untuk motif",fill:"#ffffff",
+ det:["Playbook Investigation","Untuk pertanyaan read-only: bagaimana X bekerja, kenapa Y dibuat begini, apakah kita yakin. Memicu: “jangan ubah kode dulu”. Menelusuri kode, menambah /why untuk pertanyaan motif, dan mengembalikan penjelasan bersitasi."]},
+{id:"bug",x:352,y:70,w:360,h:52,t:"Bug fix",s:"repro · akar masalah · /tdd bila murah",fill:"#ffffff",
+ det:["Playbook Bug fix","Mereproduksi cacat, mencari akar masalahnya, lalu memperbaiki dengan bukti runtime. Bila ada jalur tes yang murah, /tdd dapat dipakai."]},
+{id:"feat",x:352,y:134,w:360,h:52,t:"Feature",s:"nama bentuk data dulu · /architect lintas fungsi",fill:"#ffffff",
+ det:["Playbook Feature","Perilaku baru atau berubah, dibangun dari bentuk data yang dinamai lebih dulu. Pekerjaan yang melintasi batas fungsi memicu /architect."]},
+{id:"ref",x:352,y:198,w:360,h:52,t:"Refactoring",s:"kunci perilaku dulu · buktikan tak berubah",fill:"#ffffff",
+ det:["Playbook Refactoring","Perubahan struktur yang menjaga perilaku. Perilaku direkam dulu, lalu dibuktikan tidak berubah setelah struktur dipindah."]},
+{id:"perf",x:352,y:262,w:360,h:52,t:"Perf issue",s:"profile dulu · /benchmark-checklist",fill:"#ffffff",
+ det:["Playbook Perf issue","Menelusuri kelambatan yang terukur dan memperbaikinya terhadap baseline. Baseline dan tiap angka sesudahnya diperiksa dengan /benchmark-checklist."]},
+{id:"big",x:352,y:326,w:360,h:52,t:"Tugas besar atau tak ada yang cocok",s:"→ /figure-it-out · /show-me-your-work",fill:"var(--p-kerja)",
+ det:["Jalur figure-it-out","Kerja besar, lintas bagian, tanpa pengawasan, atau tanpa playbook yang pas diarahkan ke /figure-it-out, yang merancang fase kerja dan jejak keputusan sebelum kode."]},
+{id:"end",x:752,y:156,w:120,h:72,t:"Verifikasi",s:"bukti + laporan",fill:"var(--p-kerja)",
+ det:["Verifikasi dan laporan","Hasil dibuktikan pada artefak sungguhan (bukan sekadar build hijau) dan dilaporkan singkat, dengan label bukti dan prinsip yang mengubah keputusan."]}
+];
+
+/* ===== Data: pemilih tugas ===== */
+var TASKS=[
+{id:"bug",l:"mengejar bug yang membingungkan",
+ p:"/poteto-mode job ekspor menulis dua record setelah retry. repro dulu, lalu perbaiki dan verifikasi.",
+ st:[{k:"how",w:"Pahami alur sekarang sebelum menyentuh apa pun."},{k:"why",w:"Bila dicurigai riwayat: cari tahu apa yang berubah dan kenapa."},{k:"principle-fix-root-causes",w:"Telusuri gejala ke tempat pertama sistem salah."},{k:"tdd",w:"Bila ada jalur tes murah: tes yang gagal dulu."},{k:"principle-prove-it-works",w:"Buktikan di artefak asli, bukan “sudah dikompilasi”."}]},
+{id:"feat",l:"membuat fitur baru",
+ p:"/poteto-mode tambah flag --json. output teks harus identik byte demi byte. verifikasi keduanya.",
+ st:[{k:"architect",w:"Tipe dan batas modul dulu, terutama bila melintasi fungsi."},{l:"implementasi",w:"Playbook Feature: bentuk data dinamai, lalu dibangun."},{k:"blast-radius",w:"Apa yang bisa rusak di luar diff."},{k:"interrogate",w:"Penelaah adversarial; hanya temuan terbukti yang bertahan."},{k:"principle-prove-it-works",w:"Jalankan fitur sungguhan sebelum bilang selesai."}]},
+{id:"refac",l:"refactor besar",
+ p:"/poteto-mode pindahkan parsing ke satu modul, nol perubahan perilaku. rekam output sekarang dulu dan buktikan tidak berubah sesudahnya.",
+ st:[{k:"architect",w:"Tentukan bentuk akhir; untuk desain diperdebatkan ia memanggil arena."},{k:"principle-subtract-before-you-add",w:"Hapus kode mati dulu, baru bangun di atas basis sederhana."},{k:"principle-sequence-verifiable-units",w:"Unit kecil yang tiap-tiapnya terverifikasi."},{k:"blast-radius",w:"Cari dampak di luar diff."},{k:"interrogate",w:"Telaah akhir sebelum PR."}]},
+{id:"rev",l:"mereview perubahan",
+ p:"/interrogate seluruh branch, tapi skeptis. jangan ubah apa pun dulu. tanpa nitpick kecuali bug atau regresi perilaku.",
+ st:[{k:"interrogate",w:"Beberapa model mencoba mematahkan perubahan; baca juga daftar Dibuang."},{k:"blast-radius",w:"Untuk diff kecil yang tidak kamu percayai."},{k:"no-comments",w:"Serahkan komentar ke peninjau segar sebelum review."}]},
+{id:"paham",l:"memahami kode yang belum kukenal",
+ p:"use /how first to understand how this initialization works. then use /why to figure out why it broke recently.",
+ st:[{k:"how",w:"Mekanika dulu: alur runtime dan tipe kunci."},{k:"why",w:"Sejarah kedua: commit dan diskusi PR."},{k:"teach",w:"Bila ringkasan belum cukup, minta penjelasan bertahap."}]},
+{id:"ctx",l:"melanjutkan kerja lama atau ketinggalan chat",
+ p:"/recall bantu saya ingat kerja ekspor minggu lalu",
+ st:[{k:"recall",w:"Membangun ulang konteks dari riwayat chatmu dan catatan bersama."},{k:"ketchup",w:"Di chat yang sedang jalan: apa yang berubah dan apa yang menunggu keputusanmu."}]},
+{id:"doc",l:"menulis dokumen, README, atau deskripsi PR",
+ p:"/technical-writing tulis tutorial memakai paket config baru, untuk pengguna yang belum pernah melihatnya",
+ st:[{k:"technical-writing",w:"Pilih satu jenis dokumen dan gaya kalimat yang konsisten."},{k:"unslop",w:"Buang ciri tulisan AI."}]},
+{id:"ai",l:"tulisan terasa seperti buatan AI",
+ p:"/unslop draf berikut, tanpa em dash. jangan ubah maknanya.",
+ st:[{k:"unslop",w:"Memindai pola AI lalu menulis ulang dengan makna tetap."},{k:"bro",w:"Bila balasan agen terlalu berjargon: nyatakan ulang sederhana."}]},
+{id:"bench",l:"menilai angka benchmark atau speedup",
+ p:"/benchmark-checklist periksa speedup 40% ini sebelum masuk deskripsi PR",
+ st:[{k:"principle-explain-the-number",w:"Cari pembatas angkanya dan singkirkan kemungkinan salah ukur."},{k:"benchmark-checklist",w:"Tujuh pertanyaan, dijawab dari run nyata."}]},
+{id:"night",l:"menitipkan kerja panjang tanpa pengawasan",
+ p:"/poteto-mode saya mau tidur. migrasikan semua caller ke parser baru di worktree baru. selesai berarti nol caller lama, semua fixture lulus, API lama dihapus. catat log keputusan. kalau benar-benar buntu setelah beberapa jam, berhenti dan tulis kenapa.",
+ st:[{k:"figure-it-out",w:"Merancang fase dan jejak keputusan sebelum kode."},{k:"show-me-your-work",w:"TSV keputusan yang kamu audit paginya."},{k:"ketchup",w:"Status cepat di chat yang menjalankannya."}]},
+{id:"mig",l:"migrasi besar lintas banyak bagian",
+ p:"/poteto-mode migrasikan setiap paket ke store baru. kamu pemiliknya sampai tiap paket terkonversi dan merge. saya cek dua kali sehari.",
+ st:[{k:"figure-it-out",w:"Satu run yang rigor untuk seluruh program."},{k:"swarm",w:"Worker paralel per paket, satu laporan."},{k:"principle-migrate-callers-then-delete-legacy-apis",w:"Migrasikan caller dan hapus API lama dalam satu gelombang."},{k:"show-me-your-work",w:"Jejak keputusan yang bisa ditinjau."}]},
+{id:"design",l:"memilih desain yang mahal diubah belakangan",
+ p:"/arena ini, 5 kandidat. format cache key mahal diubah belakangan.",
+ st:[{k:"architect",w:"Sketsa bentuk dan batas."},{k:"arena",w:"Beberapa percobaan paralel, ambil basis, cangkokkan yang terbaik."},{k:"interrogate",w:"Telaah setelah ada kode yang bisa dipatahkan."}]},
+{id:"vague",l:"belum bisa menjelaskan apa yang kumau",
+ p:"/in-your-own-words baca utas ini. jangan ubah kode dulu.",
+ st:[{k:"in-your-own-words",w:"Salah paham ketahuan di pernyataan ulang, sebelum ada kode."},{k:"sharpen",w:"Perdalam promptmu, bukan perbesar."},{k:"reframe",w:"Bila belum tahu istilahnya: pelajari kata ahli untuk masalahmu."}]},
+{id:"repeat",l:"agen terus mengulang kesalahan yang sama",
+ p:"/correct agen terus menambah flag konfigurasi baru tanpa mendaftarkannya di skema",
+ st:[{k:"correct",w:"Perbaikan masuk ke repo: arsitektur, tipe, lint, atau tes."},{k:"principle-encode-lessons-in-structure",w:"Prinsip di baliknya: sandikan, bukan tambah teks."}]},
+{id:"verify",l:"proyek belum punya cara membuktikan perilaku",
+ p:"/create-verification-skill",
+ st:[{k:"create-verification-skill",w:"Skill verify-<app> yang menjalankan aplikasi seperti pengguna. Perlu repo nyata."},{k:"maintain-verification-skill",w:"Pemeriksaan berkala agar peta fiturnya tetap jujur."},{k:"create-formal-verification-skill",w:"Untuk konkurensi, retry, mesin status, parser: properti diperiksa pada semua kasus dalam lingkup."}]}
+];
+
+/* ===== Data: skenario ===== */
+var SCN=[
+{id:"csv",t:"Tambah fitur ekspor CSV",
+ prompt:"/poteto-mode tambah ekspor CSV di halaman laporan. /architect dulu, saya paling peduli cara pemanggil memakainya. output halaman lain tetap identik. selesai berarti file CSV dari data nyata berisi semua baris. tunjukkan isinya, bukan hanya build hijau.",
+ st:[
+ {k:"architect",lab:"/architect",sub:"bentuk sebelum kode",what:"Telusuri sistem yang tersentuh, sketsa dua bentuk, pilih yang membuat pemanggil tahu paling sedikit.",cmd:"/architect desain ekspor CSV di halaman laporan. saya paling peduli cara pemanggil memakainya.",out:"Bentuk A: exportReport(filter): Promise<CsvFile>\nBentuk B: pipeline Reader → Formatter → Sink\nDipilih A: tiap state punya satu pemilik."},
+ {lab:"implementasi",sub:"playbook Feature",what:"poteto-mode memakai playbook Feature: bentuk data dinamai dulu, lalu dibangun. Teks lain tetap identik.",cmd:"/poteto-mode tambah ekspor CSV di halaman laporan. output lain tetap identik. verifikasi kedua bentuk.",out:"Todo disalin dari playbook Feature.\nKode mengisi kerangka tipe dari langkah 1."},
+ {k:"blast-radius",lab:"/blast-radius",sub:"dampak di luar diff",what:"Cari apa yang bisa rusak di tempat lain, dan buktikan satu fakta penyebab ia aman dengan menjalankan kode.",cmd:"/blast-radius perubahan ekspor CSV di PR ini",out:"Fakta aman: formatter hanya menerima baris yang sudah tervalidasi. Bukti: skrip dijalankan, lulus.\nRisiko: header kolom dibaca layanan lain (file:line)."},
+ {k:"interrogate",lab:"/interrogate",sub:"patahkan perubahan",what:"Penelaah dari beberapa model mencoba mematahkan perubahan. Hanya temuan yang terbukti ketika dijalankan ulang yang tersisa.",cmd:"/interrogate seluruh branch, tapi skeptis. tanpa nitpick kecuali bug atau regresi perilaku.",out:"Temuan terverifikasi (1): nilai dengan koma di dalam kutip terpotong.\nperintah dan output terlampir.\nDibuang: 5 temuan tak terbukti."},
+ {k:"principle-prove-it-works",lab:"prove-it-works",sub:"bukti nyata",what:"Sebelum bilang selesai, verifikasi artefak sungguhan: buka file CSV dari data nyata, bukan hanya build hijau.",cmd:"apply prove it works. ekspor dari data nyata dan tunjukkan isi file CSV-nya.",out:"report.csv: 1 header + 42 baris, cocok dengan 42 baris di database.\nBukti: output perintah terlampir."}],
+ sketch:["Tujuan: ekspor CSV di halaman laporan, tanpa mengubah output lain.","Playbook: Feature","Prinsip yang dipakai:","  foundational-thinking → bentuk data CsvRow dinamai sebelum logika","  prove-it-works → laporan menyertakan isi file CSV nyata","Hasil: 42 baris terekspor (cocok dengan database).","Temuan interrogate yang terbukti: 1, diperbaiki. Dibuang: 5.","PR dibuka dengan deskripsi ringkas dan bukti."]},
+{id:"bug",t:"Bug misterius",
+ prompt:"/poteto-mode ekspor csv kehilangan baris terakhir sejak deploy kemarin. job gagal: 4812. repro dulu, lalu perbaiki. selesai berarti fixture 60 ribu baris terekspor semua. tunjukkan jumlah baris sebelum dan sesudah.",
+ st:[
+ {k:"how",lab:"/how",sub:"cara kerja sekarang",what:"Pahami bagaimana job ekspor menulis batch sebelum menyentuh apa pun.",cmd:"/how bagaimana job ekspor menulis batch? di mana batch terakhir ditutup?",out:"Alur: loop batch → writer.append → close().\nBagian tidak jelas: flush batch terakhir."},
+ {k:"why",lab:"/why",sub:"riwayat perubahan",what:"Cari alasan dan perubahan terbaru dari commit dan diskusi PR. Inferensi ditandai sebagai inferensi.",cmd:"/why kenapa penulisan batch diubah di deploy kemarin?",out:"PR #… mengganti close() dengan flush asinkron.\nTidak dijawab catatan: apakah close() ditunggu."},
+ {k:"principle-fix-root-causes",lab:"fix-root-causes",sub:"akar masalah",what:"Telusuri gejala ke tempat pertama sistem salah dan perbaiki di sana, bukan guard di hilir.",cmd:"apply fix root causes. telusuri sampai titik pertama baris hilang.",out:"Baris terakhir hilang karena flush tidak ditunggu sebelum close.\nPerbaikan di writer, bukan filter di hilir."},
+ {k:"tdd",lab:"/tdd",sub:"tes gagal dulu",what:"Bila jalur tesnya murah: tulis tes yang gagal, perbaiki, jalankan ulang. Bila tidak, pemeriksaan eksekusi terdekat.",cmd:"/tdd jika ada jalur tes murah untuk batch terakhir.",out:"Tes: last_batch_is_flushed. Sebelum: GAGAL (59.999 dari 60.000). Sesudah: LULUS."},
+ {k:"principle-prove-it-works",lab:"prove-it-works",sub:"hitung ulang di artefak",what:"Jalankan ekspor pada fixture 60 ribu baris dan tampilkan jumlah baris sebelum dan sesudah.",cmd:"apply prove it works. ekspor fixture 60 ribu baris, tunjukkan jumlah baris sebelum dan sesudah.",out:"Sebelum perbaikan: 59.999 baris. Sesudah: 60.000 baris."}],
+ sketch:["Tujuan: baris terakhir ekspor CSV hilang sejak deploy kemarin.","Playbook: Bug fix","Direproduksi: ya, pada fixture 60 ribu baris (59.999 terekspor).","Akar masalah: flush batch terakhir tidak ditunggu sebelum close.","Perbaikan: di writer. Tes regresi: last_batch_is_flushed (gagal sebelum, lulus sesudah).","Bukti: 60.000 baris setelah perbaikan.","Prinsip: fix-root-causes → tidak menambah filter di hilir."]},
+{id:"slop",t:"Tulisan terasa AI",
+ prompt:"/unslop draf berikut, tanpa em dash. jangan ubah maknanya:\n\n<tempel drafmu di sini>",
+ st:[
+ {lab:"tempel draf",sub:"bahan mentah",what:"Siapkan teks yang terasa kaku. Untuk README atau deskripsi PR, sebut targetnya.",cmd:"Additionally, this crucial update serves as a pivotal step, ensuring a seamless experience for users.",out:"(draf asli, belum diubah)"},
+ {k:"unslop",lab:"/unslop",sub:"buang ciri AI",what:"Memindai pola AI (kosakata klise, “serves as”, frasa -ing kosong, kalimat generik) lalu menulis ulang dengan makna dan nada tetap.",cmd:"/unslop teks di atas, tanpa em dash",out:"This update adds retry limits. Failed jobs now stop after five attempts."},
+ {lab:"cek makna",sub:"fakta tetap sama",what:"Bandingkan klaim sebelum dan sesudah. Kalimat yang bisa muncul tanpa perubahan di dokumen proyek lain dibuang atau diberi fakta.",cmd:"bandingkan klaim sebelum dan sesudah. apa yang berubah maknanya?",out:"Tidak ada klaim yang berubah. Satu klaim samar dibuang, satu angka ditambahkan."},
+ {k:"technical-writing",lab:"/technical-writing",sub:"bila dokumen",what:"Untuk dokumen, RFC, README, deskripsi PR: satu jenis dokumen per halaman dan kalimat aktif.",cmd:"/technical-writing rapikan deskripsi PR ini",out:"Struktur: konteks, perubahan, cara menguji."}],
+ sketch:["Sebelum:","  Additionally, this crucial update serves as a pivotal step, ensuring a seamless experience for users.","Sesudah:","  This update adds retry limits. Failed jobs now stop after five attempts.","","Aturan yang dipakai: kosakata AI (additionally, crucial, pivotal), “serves as” → “is”, frasa -ing kosong, kalimat generik → fakta.","Catatan: daftar aturan unslop berbasis pola bahasa Inggris."]},
+{id:"mig",t:"Migrasi besar",
+ prompt:"/poteto-mode saya mau tidur. migrasikan setiap caller ke parser baru di worktree baru dari <base>. selesai berarti nol caller lama, semua fixture parser lulus, API lama dihapus. catat log keputusan. jangan tanya saya sebelum commit. /loop sampai selesai. kalau benar-benar buntu setelah beberapa jam, berhenti dan tulis kenapa.",
+ st:[
+ {k:"figure-it-out",lab:"/figure-it-out",sub:"rancang run",what:"poteto-mode mengarahkan kerja besar tanpa pengawasan ke figure-it-out: definisi selesai yang bisa lulus atau gagal, skala, fase.",cmd:"/figure-it-out migrasikan semua caller ke parser baru. hapus API lama.",out:"Selesai = nol caller lama, fixture lulus, API lama dihapus.\nFase: percontohan → alat → sapuan → hapus API lama."},
+ {k:"swarm",lab:"/swarm",sub:"paralel per paket",what:"Worker per irisan, masing-masing dengan cek sendiri; laporan tunggal PASS, ISSUES, atau BLOCKED.",cmd:"/swarm verifikasi tiap paket terhadap fixture parser baru. satu worker per paket. satu laporan.",out:"auth PASS · billing ISSUES (1 fixture gagal) · export PASS"},
+ {k:"principle-sequence-verifiable-units",lab:"loop kerja",sub:"satu perubahan, satu cek",what:"Autonomous run memakai /loop (fitur bawaan Cursor, bukan skill pstack) untuk memeriksa ulang kondisi selesai. Tiap putaran: ubah sekecil mungkin, verifikasi, commit atau buang, catat satu baris.",cmd:"/loop sampai selesai. kalau benar-benar buntu setelah beberapa jam, berhenti dan tulis kenapa.",out:"Putaran 14: 3 caller dimigrasi, fixture lulus → commit.\nPutaran 15: tak ada kemajuan → dibuang, dicatat."},
+ {k:"show-me-your-work",lab:"/show-me-your-work",sub:"audit pagi",what:"Jejak keputusan dalam TSV: waktu, fase, keputusan, alasan, bukti, hasil. Penutupnya bagian Perhatian.",cmd:"/show-me-your-work ceritakan apa yang kamu lakukan semalam",out:"Perhatian: baris 7 mengubah fixture, periksa maksudnya.\nSisa caller lama: 0."}],
+ sketch:["Playbook: figure-it-out (kerja besar tanpa pengawasan)","Definisi selesai: 0 caller lama, semua fixture parser lulus, API lama dihapus.","Ringkasan semalam: 214 caller dimigrasi, 3 percobaan dibuang, 0 sisa.","Perhatian (baca dulu):","  baris 7: fixture diubah, periksa maksudnya","  baris 11: tidak ada kemajuan pada percobaan ke-4, tujuan tidak dilonggarkan","Jejak: decisions.tsv (waktu, fase, keputusan, alasan, bukti, hasil)"],
+ loop:true}
+];
+
+/* ===== Data: tabel cheat ===== */
+var CHEAT=[
+["Tugas serius, tak tahu mulai dari mana","/poteto-mode <tujuan + cek selesai>","Playbook dicocokkan, todo list, bukti","m"],
+["Bingung skill mana","/poteto-help <pertanyaan>","Jawaban + prompt untuk dikirim","m"],
+["Pilih model dan budget","/setup-pstack (sekali)","Rule ~/.cursor/rules/pstack-models.mdc","m"],
+["Jelaskan cara kerja subsistem","/how <pertanyaan>","Alur runtime, tipe kunci","p"],
+["Kenapa dibuat begini","/why <pertanyaan>","Jawaban bersitasi dari commit dan PR","p"],
+["Paham sungguhan","/teach <topik>","Penjelasan bertahap, diagram demi diagram","p"],
+["Tentukan bentuk sebelum kode","/architect <fitur>","Tipe, signature, modul","p"],
+["Ketinggalan chat","/ketchup","Apa yang berubah + keputusan menunggu","p"],
+["Nyatakan ulang tujuanku","/in-your-own-words","Pemahaman bot, sebelum ada kode","p"],
+["Perdalam prompt","/sharpen <prompt>","Prompt ditulis ulang, tugas tidak dikerjakan","p"],
+["Jawaban terlalu berjargon","/bro","Pesan terakhir dalam bahasa biasa","p"],
+["Beberapa percobaan, ambil terbaik","/arena <tugas>, N kandidat","Basis + cangkokan, terverifikasi","k"],
+["Cakupan paralel","/swarm <irisan>","Satu laporan PASS, ISSUES, BLOCKED","k"],
+["Patahkan perubahanku","/interrogate <ruang lingkup>","Temuan terbukti + daftar Dibuang","k"],
+["Apa yang bisa rusak","/blast-radius <perubahan>","Satu fakta aman, dibuktikan dijalankan","k"],
+["Kerja besar atau tanpa pengawasan","/figure-it-out","Playbook yang bisa diaudit","k"],
+["Jejak keputusan","/show-me-your-work","decisions.tsv + bagian Perhatian","k"],
+["Bug dengan tes dulu","/tdd (jika jalur tes murah)","Tes gagal sebelum, lulus sesudah","k"],
+["Kesalahan berulang","/correct <kesalahan>","Dibuat mustahil lewat arsitektur, tipe, lint, tes","k"],
+["Periksa angka benchmark","/benchmark-checklist","Vonis + rentang + pembatas","k"],
+["Bukti perilaku aplikasi","/create-verification-skill (perlu repo)","Skill verify-<app>","k"],
+["Properti pada semua kasus","/create-formal-verification-skill <properti>","Properti diperiksa + contoh tandingan","k"],
+["Tulisan terasa AI","/unslop <teks>","Teks tanpa ciri AI","t"],
+["Dokumen, README, PR","/technical-writing","Struktur dan gaya yang konsisten","t"],
+["Buang komentar","/no-comments","Komentar dihapus, akar masalah diperbaiki","t"],
+["File .ts atau .tsx","/typescript-best-practices (ketik sendiri)","Aturan tipe yang konkret","t"],
+["Ingat kerja lama","/recall <topik>","Ringkasan keadaan terkini","t"],
+["Skill mode milikku","/automate-me","Skill <namamu>-mode","t"],
+["Arahkan agen mid-task","“apply prove it works”, “subtract before you add”","Prinsip diterapkan + keputusan yang berubah","r"]
+];
+
+/* ===== Util ===== */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+/* mini-markup: **tebal**, `kode`, __garis bawah__, ==highlight== */
+function md(s,mc){
+  var out=esc(s);
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+/* teks yang sudah berisi tag aman dari data internal */
+function raw(s){return s;}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function displayName(n){return n.indexOf("principle-")===0?n:"/"+n;}
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";var old=b.textContent;b.textContent="Tersalin";toast("Tersalin ke papan klip");
+    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
+  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+});
+
+/* ===== Hitung dinamis ===== */
+$("#f-skill").textContent=SK.length;
+$("#h-count").textContent=SK.length;
+$("#f-pr").textContent=SK.filter(function(s){return s.c==="r";}).length;
+
+/* ===== Navigasi aktif ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){links.forEach(function(a){a.removeAttribute("aria-current");});var a=map[en.target.id];if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}}
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+
+/* ===== 01: tiga cara memanggil ===== */
+(function(){
+  var tabs=$("#wayTabs"),flow=$("#wayFlow"),box=$("#wayBox"),cnt=$("#wayCnt");
+  var cur=0,step=0;
+  tabs.innerHTML=WAYS.map(function(w,i){return '<button type="button" role="tab" class="tab" id="wt'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'"><span class="k"><s>'+w.k+'</s>jalur '+w.k+'</span><span class="t">'+esc(w.t)+'</span><span class="d">'+esc(w.d)+'</span></button>';}).join("");
+  function render(){
+    var w=WAYS[cur];
+    flow.innerHTML=w.labs.map(function(l,i){return '<button type="button" class="node'+(i===step?" on":(i<step?" done":""))+'" data-s="'+i+'" aria-label="Langkah '+(i+1)+': '+esc(l[0])+'" '+(i===step?'aria-current="step"':'')+'>'+esc(l[0])+'<small>'+esc(l[1])+'</small></button>';}).join("");
+    var s=w.st[step];
+    box.innerHTML='<h4>'+(step+1)+'. '+esc(s[0])+'</h4><p>'+md(s[1],cur===1?4:1)+'</p>';
+    cnt.textContent="langkah "+(step+1)+" dari "+w.st.length;
+    $("#wayPrev").disabled=step===0;$("#wayNext").disabled=step===w.st.length-1;
+    $("#wayPrev").style.opacity=step===0?.4:1;$("#wayNext").style.opacity=step===w.st.length-1?.4:1;
+    $$(".tab",tabs).forEach(function(t,i){t.setAttribute("aria-selected",i===cur);t.tabIndex=i===cur?0:-1;});
+  }
+  tabs.addEventListener("click",function(e){var t=e.target.closest(".tab");if(!t)return;cur=+t.dataset.i;step=0;render();});
+  tabs.addEventListener("keydown",function(e){
+    var k=e.key,n=WAYS.length,d=0;
+    if(k==="ArrowDown"||k==="ArrowRight")d=1;else if(k==="ArrowUp"||k==="ArrowLeft")d=-1;else return;
+    e.preventDefault();cur=(cur+d+n)%n;step=0;render();$$(".tab",tabs)[cur].focus();
+  });
+  flow.addEventListener("click",function(e){var n=e.target.closest(".node");if(!n)return;step=+n.dataset.s;render();});
+  $("#wayPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#wayNext").addEventListener("click",function(){if(step<WAYS[cur].st.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== 02: peta poteto-mode (SVG) ===== */
+(function(){
+  var svg=$("#mapSvg"),det=$("#mapDetail"),NS="http://www.w3.org/2000/svg";
+  function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+  var byId={};MAP.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#ar)"},edges);
+  }
+  edge(byId.prompt,byId.pm);
+  ["inv","bug","feat","ref","perf","big"].forEach(function(id){edge(byId.pm,byId[id]);edge(byId[id],byId.end);});
+  var nodes=[];
+  MAP.forEach(function(n){
+    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
+    var t=mk("text",{x:n.x+14,y:n.y+(n.h>=60?n.h/2-2:22),"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:n.y+(n.h>=60?n.h/2+16:40),"class":"sub"},g);s.textContent=n.s;
+    nodes.push(g);
+  });
+  function select(id){
+    nodes.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];det.innerHTML="<b>"+esc(n.det[0])+"</b><span>"+esc(n.det[1])+"</span>";
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select("pm");
+})();
+
+/* ===== 03: penjelajah skill ===== */
+var state={q:"",cat:"all",open:{}};
+var grid=$("#grid"),chipsEl=$("#chips"),qEl=$("#q"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" aria-pressed="'+(state.cat==="all")+'" data-c="all">Semua <span class="n">'+c.all+'</span></button>'+
+   CATS.map(function(k){return '<button type="button" class="chip" aria-pressed="'+(state.cat===k.id)+'" data-c="'+k.id+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+(s.g||"")+" "+CAT[s.c].name).toLowerCase();}
+SK.forEach(function(s){s._h=hay(s);});
+function visible(){
+  var q=state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return q.every(function(w){return s._h.indexOf(w)>-1;});
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(displayName(n))+'</a>';}).join("");
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
+   '<span class="card-top"><span class="nm">'+esc(displayName(s.n))+'</span><span style="display:flex;gap:8px;align-items:center"><span class="tag c-'+s.c+'">'+esc(s.g?c.name+" · "+s.g:c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '<span class="tr"><b>Trigger</b><span>'+esc(s.t)+'</span></span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="Contoh untuk '+esc(s.n)+'">'+
+    '<div class="blk"><h4><span>Contoh input</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div></div>'+
+    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
+    (s.x?'<div class="x"><span>'+esc(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">Tidak ada skill yang cocok dengan “'+esc(state.q)+'”. Coba kata kunci lain atau pilih <b>Semua</b>.</div>';
+  resEl.textContent="Menampilkan "+v.length+" dari "+SK.length+" skill";
+  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus();qEl.select();document.getElementById("skill").scrollIntoView({behavior:reduce?"auto":"smooth"});}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== 04: pemilih tugas ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.st.map(function(s,j){
+       var c=s.k?chipFor(s.k):null,lab=s.k?displayName(s.k):s.l;
+       var chip=s.k?'<a class="sk c-'+(c?c.id:"m")+'" role="button" tabindex="0" data-go="'+s.k+'">'+esc(lab)+'</a>':'<span class="sk plain">'+esc(lab)+'</span>';
+       return '<li><span class="num">'+(j+1)+'</span><div>'+chip+'<p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     '<div class="cmd"><div class="lab">Prompt contoh (bisa disalin)</div><div class="row"><pre data-copy-src>'+esc(t.p)+'</pre><button class="copy" type="button">Salin</button></div></div>'+
+     '<p class="note">Dengan /poteto-mode kamu tidak perlu menyebut urutan ini; ia menjalankannya sesuai playbook. Pakai skill langsung bila mau lebih atau kurang ketelitian dari default.</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== 05: skenario ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut"),extra=$("#scnExtra");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" id="st'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  var loopSvg='<div class="diagram" style="margin-top:32px"><div class="eyebrow">Putaran kerja semalam</div>'+
+   '<svg viewBox="0 0 640 256" role="img" aria-label="Diagram putaran: cek kondisi selesai, ubah sekecil mungkin, verifikasi, bila ada kemajuan commit, bila tidak buang, catat satu baris, ulangi" style="min-width:600px">'+
+   '<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>'+
+   '<g fill="none" stroke="#0d0d0d" stroke-width="1.25" marker-end="url(#ar2)"><path d="M128 44H158"/><path d="M300 44H330"/><path d="M452 44H473"/><path d="M522 74L455 138"/><path d="M568 74L575 138"/><path d="M455 188V202"/><path d="M575 188V202"/><path d="M330 224H68V70"/></g>'+
+   '<g stroke="#0d0d0d" stroke-width="1.5">'+
+   '<rect x="8" y="20" width="120" height="48" rx="8" fill="#ffffff"/><rect x="160" y="20" width="140" height="48" rx="8" fill="#ffffff"/><rect x="332" y="20" width="120" height="48" rx="8" fill="#C3EBD2"/>'+
+   '<path d="M545 8L620 44L545 80L470 44Z" fill="#ffffff"/>'+
+   '<rect x="410" y="140" width="90" height="48" rx="8" fill="#ffffff"/><rect x="530" y="140" width="90" height="48" rx="8" fill="#ffffff"/><rect x="330" y="204" width="260" height="40" rx="8" fill="#C3EBD2"/></g>'+
+   '<g font-size="12.5" text-anchor="middle"><text x="68" y="42" font-weight="600">Cek kondisi</text><text x="68" y="58" fill="#646f79">selesai</text>'+
+   '<text x="230" y="42" font-weight="600">Ubah sekecil</text><text x="230" y="58" fill="#646f79">mungkin</text>'+
+   '<text x="392" y="42" font-weight="600">Verifikasi</text><text x="392" y="58" fill="#646f79">artefak asli</text>'+
+   '<text x="545" y="48" font-weight="600">Kemajuan?</text>'+
+   '<text x="455" y="170" font-weight="600">Commit</text><text x="575" y="170" font-weight="600">Buang</text>'+
+   '<text x="460" y="229" font-weight="600">Catat satu baris keputusan</text>'+
+   '<text x="478" y="112" fill="#646f79">ya</text><text x="586" y="112" fill="#646f79">tidak</text></g>'+
+   '<text x="74" y="150" font-size="11.5" fill="#646f79">ulangi sampai kondisi</text><text x="74" y="165" font-size="11.5" fill="#646f79">selesai terpenuhi</text></svg>'+
+   '<p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p></div>';
+  function render(){
+    var s=SCN[cur],t=s.st[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.st.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.lab)+'</b><span>'+esc(x.sub)+'</span></span></button>';}).join("");
+    var c=t.k?chipFor(t.k):null;
+    det.innerHTML='<div><div class="eyebrow">Langkah '+(step+1)+' dari '+s.st.length+'</div><h4>'+esc(t.lab)+(c?' <span class="tag c-'+c.id+'" style="font-size:11px;vertical-align:middle">'+esc(c.name)+'</span>':'')+'</h4></div>'+
+     '<p>'+esc(t.what)+'</p>'+
+     '<div class="cmd"><div class="lab">Prompt contoh</div><div class="row"><pre data-copy-src>'+esc(t.cmd)+'</pre><button class="copy" type="button">Salin</button></div></div>'+
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.out)+'</pre></div>';
+    cnt.textContent="langkah "+(step+1)+" dari "+s.st.length;
+    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.st.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.st.length-1?.4:1;
+    extra.innerHTML=s.loop?loopSvg:"";
+    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px"><div class="cmd"><div class="lab">Prompt utuh untuk skenario ini</div><div class="row"><pre data-copy-src>'+esc(s.prompt)+'</pre><button class="copy" type="button">Salin</button></div></div><pre class="codebox" style="background:var(--surface)">'+esc(s.sketch.join("\n"))+'</pre></div>';
+  }
+  tabs.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=+b.dataset.i;step=0;render();});
+  tabs.addEventListener("keydown",function(e){
+    var n=SCN.length,d=0;if(e.key==="ArrowRight"||e.key==="ArrowDown")d=1;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")d=-1;else return;
+    e.preventDefault();cur=(cur+d+n)%n;step=0;render();$$(".chip",tabs)[cur].focus();
+  });
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].st.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== 07: tabel cheat + legenda ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[3]+'"></span>'+esc(r[0])+'</th><td><code>'+esc(r[1])+'</code></td><td>'+esc(r[2])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+</script>
+</body>
+</html>

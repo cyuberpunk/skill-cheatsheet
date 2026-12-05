@@ -1,0 +1,14 @@
+{
+  "root": "/workspace/<repo>-cheatsheet",
+  "cards": 21,
+  "search": "sonner",
+  "search_expect": 2,
+  "cheat_rows": 21,
+  "scenarios": 5,
+  "tools": 2,
+  "tool_contains": "/plugin install <plugin>@<marketplace>",
+  "life_node": "<data-id in #lifeSvg>",
+  "ship_node": "<data-id in #shipSvg>",
+  "max_median": 18.5,
+  "out": "/workspace/<repo>-cheatsheet/verify-out"
+}

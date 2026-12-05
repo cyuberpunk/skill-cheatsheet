@@ -1,0 +1,42 @@
+---
+name: skill-cheatsheet
+description: Build an interactive, offline, single-file HTML cheatsheet in Bahasa Indonesia for an agent-skill repo (a repo with SKILL.md files, plugin.json, commands, agents, hooks). Use when the user gives a skills repo URL or path and asks for a cheatsheet, explainer page, "web page of how to use these skills", or a verified update of an existing one. Covers repo census, template build, and a browser verification gate.
+---
+
+# skill-cheatsheet
+
+Turns one agent-skill repo into one offline `index.html`: install tabs, a card per skill, two diagrams, a task picker, scenarios, and a printable table. All page copy is Bahasa Indonesia. `$SKILL` below means this skill's folder.
+
+## Inputs
+- Repo URL or local path. Output folder `<repo>-cheatsheet/` (e.g. `/workspace/<repo>-cheatsheet/`).
+- Needed in the footer: latest release tag (or `tidak ada tag rilis`), commit short and full hash, commit time in Asia/Jakarta labeled WIB, license and copyright as in the repo.
+
+## Steps
+1. **Census.** `python3 $SKILL/scripts/repo_census.py <url-or-path> --out <out>/census.json` (pass `--pretty` to read it). It lists SKILL.md files, frontmatter (`disable-model-invocation`), commands, agents, hooks, manifests, README install lines, and README-versus-folder gaps. The folder count is the card count. (Subagent `repo-reader` can do this and write a facts sheet.)
+2. **Read.** Open the README and enough SKILL.md files to quote real rules. Install methods only as the README states; otherwise write `README tidak menyebut`. Quote numeric values verbatim; if the repo has none, skip the optional quick-reference section.
+3. **Draft.** `python3 $SKILL/scripts/draft_data.py --census <out>/census.json --repo <repo> --out <out>`. It writes `<out>/src/` with every mechanical fact filled (names, quoted descriptions, flags, paths, counts, README install lines, version, commit, WIB date, license, a proposed five-color mapping) and leaves `{{TODO-ID: ...}}` for anything needing judgment or Indonesian prose. Find them with `grep -rn TODO-ID <out>/src` and replace each (data is in `data1.js` `data3.js` and `body.html`; no changes to `app.js`). Check the proposed grouping: exactly five categories d,b,v,r,s (pastels); split or merge as needed and say so on the page. Verify fails while any `TODO-ID` remains.
+4. **Build.** `python3 <out>/src/build.py` writes `<out>/index.html`.
+5. **Verify.** `python3 $SKILL/scripts/verify.py --root <out> --cards <N> --search <term> --search-expect <k> --tools <t> --tool-contains "<install cmd>" --life-node <id> --ship-node <id>`. Fix and rebuild until exit code 0. (Subagent `cheatsheet-verifier` runs it read-only.)
+6. **Look.** Open `verify-out/shot-viewport-*.png` (and `shot-*.png`) and check them by eye. Report path, counts, commit, verify numbers, and every `?` or un-rechecked figure.
+
+## Update an existing cheatsheet
+Each `<out>/` keeps `census.json` (baseline) and the footer carries `data-commit`.
+1. `python3 $SKILL/scripts/repo_census.py <repo> --out /tmp/new-census.json`, then `python3 $SKILL/scripts/census_diff.py <out>/census.json /tmp/new-census.json` (NEW may also be a repo path or git URL; `--json` for machine output). Exit 0 = nothing changed, 1 = changed.
+2. Patch only what the diff names: added, removed or renamed skills (cards in `data1.js`, `CHEAT` rows, `SCN` and `TASKS` references, counts in `body.html`), changed descriptions or `disable-model-invocation` (the card `inv`, `cmd`, `x`), install lines (`TOOLS`), version, commit and date in the footer, and the five-color grouping if a skill moved.
+3. Copy the new census over `<out>/census.json`, rebuild, re-run `verify.py` with the new `--cards`, look at the screenshots, and report the diff.
+
+## Rules (full detail in `references/AGENTS.md` and `references/DESIGN.md`)
+- Colors: only `#FFE8A3 #BCDCF7 #C3EBD2 #F8CBDC #DCD1F6` plus `#ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79`. Emphasis with highlight, bold, underline.
+- Never `scrollIntoView` (set `nav.scrollLeft` / `window.scrollTo`), never `backdrop-filter` (even in text). Search debounce 120ms. `.card{content-visibility:auto;contain-intrinsic-size:auto 120px}`, no content-visibility on sections.
+- No em or en dashes in page copy. Write issue numbers as `isu 445`, never `#445`.
+- Do not invent commands, harness support, versions, or numbers. Mark unknowns `?` or `README tidak menyebut`. Card examples are labeled `contoh ilustrasi`. Cover every shipped skill, even ones the README forgot; leftover non-skill files go in the report only.
+- Comparison figures copied from an earlier cheatsheet must be flagged as not re-checked.
+
+## Verification gate (all must hold)
+0 JS errors at 1280x800 and 390x844 (also after interactions), overflowX 0, hex allow-list only, cards equal repo skill count, rAF scroll median about 16.7ms, interactions pass (tool tabs and arrow keys, both diagrams, search, chips, card, open-all, picker, every scenario, copy, cheat rows, nav), and viewport screenshots reviewed. Full-page shots are blank under content-visibility unless the override in `verify.py` is applied.
+
+## Files
+- `scripts/`: `repo_census.py`, `draft_data.py` (census to draft `src/`), `census_diff.py` (update mode), `build.py`, `verify.py` (`--help`, or `--config verify.config.example.json`), `hex_check.py` (also the PostToolUse hook in this plugin: warns, never blocks).
+- `assets/template/src/` (starter, placeholders) and `assets/template/optional/` (quick-reference demo, only if the repo has concrete values).
+- `references/AGENTS.md` (workflow, truth rules, report format), `references/DESIGN.md` (tokens, components).
+- Requires `python3`, `git`, and for verify: `pip install --break-system-packages playwright` plus system Chrome at `/usr/bin/google-chrome` (override with `--chrome`).

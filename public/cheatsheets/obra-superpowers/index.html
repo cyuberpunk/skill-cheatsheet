@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet Superpowers: 15 skill, alur brainstorm sampai merge</title>
+<meta name="description" content="Cheatsheet interaktif Bahasa Indonesia untuk obra/superpowers: cara pasang di 16 tool, alur dasar brainstorm sampai finishing, 15 skill dengan contoh, pemilih skill, skenario, dan tabel ringkas.">
+<style>
+/* 5 pastel: README membagi skill jadi 4 grup (Testing, Debugging, Collaboration, Meta);
+   Collaboration (9 skill) dipecah jadi 2 warna: rencana & eksekusi (6), review & selesai (3). Netral = token Asana:
+   surface dan border #f3f3f3, teks tubuh #0d0d0d, aksen #0d0e10, primary #646f79.
+   Radius: tombol/chip/pill = 64px; kartu dan diagram = 8px; panel besar = 20px; kode/tag kecil = 4px. */
+:root{
+  --p-define:#FFE8A3;   /* kuning: Collaboration, rencana & eksekusi (6) */
+  --p-build:#BCDCF7;   /* biru: Collaboration, review & selesai (3) */
+  --p-verify:#C3EBD2;   /* mint: Testing (1) */
+  --p-review:#F8CBDC;   /* mawar: Debugging (3) */
+  --p-ship:#DCD1F6; /* lavender: Meta (2) */
+
+  --paper:#ffffff;
+  --surface:#f3f3f3;
+  --line:#f3f3f3;
+  --ink:#0d0d0d;
+  --accent:#0d0e10;
+  --primary:#646f79;
+  --on-primary:#ffffff;
+  --ink-2:#0d0e10;
+  --ink-3:#646f79;
+  --line-2:#646f79;
+
+  --r-xs:4px; --r-md:8px; --r-lg:20px; --r-pill:64px;
+  --shadow-card:rgba(0, 0, 0, 0.15) 0px 2px 8px 0px;
+  --t1:100ms ease-in-out; --t2:200ms ease-in-out; --t3:300ms ease-in-out;
+  --font:"TWK Lausanne","Helvetica Neue",Helvetica,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:300;line-height:1.1;letter-spacing:-1.08px;padding-bottom:4px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:400;line-height:1.2}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{margin:0}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* penekanan: highlight, tebal, garis bawah */
+mark{background:var(--p-define);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+b,strong{font-weight:600}
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--ink)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-flex;gap:2px}
+.brand i s{display:block;width:6px;height:16px;border-radius:2px;border:1px solid var(--ink)}
+.navl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navl::-webkit-scrollbar{display:none}
+.navl a{white-space:nowrap;text-decoration:none;font-size:16px;padding:8px 12px;border-radius:var(--r-pill);color:var(--ink);transition:background var(--t1)}
+.navl a:hover{background:var(--surface)}
+.navl a[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+
+section{padding:64px 0 0}
+.eyebrow{font:400 16px/1.5 var(--font);color:var(--primary);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink);max-width:65ch;margin-top:16px}
+.sec-head{margin-bottom:32px}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--paper);border-radius:var(--r-pill);padding:12px 24px;min-height:48px;font-size:16px;font-weight:400;text-decoration:none;transition:background var(--t1),box-shadow var(--t2),color var(--t1),border-color var(--t1)}
+.btn:hover{background:var(--surface)}
+.btn.pri{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.pri:hover{background:var(--accent);border-color:var(--accent)}
+.btn.sm{padding:8px 16px;min-height:48px;font-size:16px}
+.copy{border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1)}
+.copy:hover{background:var(--surface)}
+.copy[data-done="1"]{background:var(--p-verify);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.hero h1 mark{padding:0 8px}
+.hero .lead{font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.fact b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-1.08px}
+.fact span{font-size:16px;color:var(--primary)}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow-card);overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);font:400 16px/1.5 var(--font);color:var(--primary)}
+.panel-b{padding:20px;display:grid;gap:16px}
+.cmd{display:grid;gap:8px}
+.cmd .lab{font-size:16px;color:var(--primary)}
+.cmd .row{display:flex;gap:8px;align-items:flex-start}
+.cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.cmd .row .copy{flex:none;margin-top:4px}
+
+/* cara memanggil */
+.ways{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;transition:background var(--t1),border-color var(--t1)}
+.tab:hover{box-shadow:var(--shadow-card)}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--surface)}
+.tab .k{font:600 12px/1 var(--mono);display:flex;gap:8px;align-items:center}
+.tab .k s{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;text-decoration:none;font-size:11px}
+.tab[aria-selected="true"] .k s{background:var(--ink);color:var(--paper)}
+.tab .t{font-weight:600}
+.tab .d{font-size:16px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;position:relative}
+.node{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r-md);padding:12px 8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:background var(--t2),opacity var(--t2);margin-right:24px}
+.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:24px;height:0;border-top:1.5px solid var(--ink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;z-index:1;transform:translateX(0)}
+.node small{font:400 12px/1.2 var(--mono);color:var(--primary)}
+.node.on{background:var(--p-define);box-shadow:var(--shadow-card)}
+.node.done{background:var(--surface)}
+.node.dim{opacity:.55}
+.step-box{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;min-height:176px;display:grid;gap:12px;align-content:start}
+.step-box h4{font-size:24px;font-weight:500}
+.step-box p{color:var(--ink)}
+.stepper-ctl{display:flex;gap:8px;align-items:center;margin-top:16px}
+.stepper-ctl .cnt{margin-left:auto;font:400 16px/1.5 var(--font);color:var(--primary)}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;font-size:16px;color:var(--ink);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* anatomi prompt */
+.anat{margin-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.anat li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}
+.anat li:last-child{border-bottom:0}
+.anat li i{font:600 12px/1 var(--mono);font-style:normal;color:var(--ink-3)}
+.anat li span{color:var(--ink-2)}
+.ex-prompt{margin-top:16px}
+
+/* diagram routing */
+.diagram{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--paper);overflow-x:auto}
+.diagram svg{display:block;min-width:720px;width:100%;height:auto}
+.diagram .hint{display:none;font-size:16px;color:var(--primary);margin-top:8px}
+
+.svg-node{cursor:pointer}
+.svg-node:hover rect,.svg-node:focus-visible rect{stroke-width:2.5}
+.svg-node.sel rect{stroke-width:3.5}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke-width:3;stroke-dasharray:0}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .sub{font-size:11.5px;fill:var(--ink-3)}
+svg .ttl{font-size:13.5px;font-weight:600}
+svg .edge{fill:none;stroke:var(--ink);stroke-width:1.25}
+svg .edge.soft{stroke:var(--line-2)}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:4px;background:var(--surface)}
+.detail b{font-size:16px}
+
+/* explorer */
+.toolbar{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:16px 24px;align-items:center;position:sticky;top:64px;z-index:10;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 48px;border:1px solid var(--primary);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);transition:border-color var(--t2),box-shadow var(--t2);min-height:48px}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;border:1px solid var(--line-2);border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-3);background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1),border-color var(--t1),color var(--t1)}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+.chip .n{font:400 16px/1 var(--font);color:var(--primary)}
+.chip:hover{background:var(--surface)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.chip[aria-pressed="true"] .n,.chip[aria-selected="true"] .n{color:var(--paper)}
+.chip[aria-pressed="true"] i,.chip[aria-selected="true"] i{border-color:var(--paper)}
+.c-d{background:var(--p-define)!important} .c-b{background:var(--p-build)!important} .c-v{background:var(--p-verify)!important} .c-r{background:var(--p-review)!important} .c-s{background:var(--p-ship)!important}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0;font-size:16px;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);overflow:hidden}
+.card:hover{box-shadow:var(--shadow-card)}
+.card.open{border-color:var(--ink);grid-column:1/-1}
+.card-btn{width:100%;text-align:left;background:none;border:0;padding:16px 16px 16px 20px;display:grid;gap:8px;position:relative}
+.card-btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-right:1px solid var(--ink)}
+.card[data-c="d"] .card-btn::before{background:var(--p-define)} .card[data-c="b"] .card-btn::before{background:var(--p-build)} .card[data-c="v"] .card-btn::before{background:var(--p-verify)} .card[data-c="r"] .card-btn::before{background:var(--p-review)} .card[data-c="s"] .card-btn::before{background:var(--p-ship)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font:600 16px/1.2 var(--mono);word-break:break-word}
+.tag{font-size:16px;font-weight:400;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
+.card .d{font-size:16px;color:var(--ink)}
+.card .tr{font-size:16px;color:var(--primary);display:flex;gap:8px;align-items:baseline}
+.card .tr b{font:500 16px/1.5 var(--font);color:var(--primary)}
+.chev{width:20px;height:20px;flex:none;transition:transform var(--t2)}
+.card.open .chev{transform:rotate(180deg)}
+.chev path{stroke:var(--ink);stroke-width:2;fill:none}
+.card-body{display:none;border-top:1px solid var(--line);background:var(--surface);padding:20px;gap:20px;grid-template-columns:1fr 1fr}
+.card.open .card-body{display:grid}
+.blk h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk h4 em{font-style:normal;border:1px solid var(--primary);border-radius:var(--r-pill);padding:2px 8px;font:400 16px/1.5 var(--font);color:var(--ink);letter-spacing:0}
+.codebox{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.card-body .x{grid-column:1/-1;font-size:16px;color:var(--ink);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-body .x a{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r-pill);padding:2px 10px;font:500 12px/1.6 var(--mono);text-decoration:none;cursor:pointer}
+.card-body .x a:hover{background:var(--surface)}
+.empty{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:32px;text-align:center;color:var(--ink-3)}
+
+/* pemilih tugas */
+.helper{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
+.tasks{display:grid;gap:8px;border:0;margin:0;padding:0}
+.tasks legend{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:12px;padding:0}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px;transition:background var(--t1),border-color var(--t1)}
+.task label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;transition:background var(--t1)}
+.task label:hover{background:var(--surface)}
+.task input:checked+label{border-color:var(--accent);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.rec{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px;position:sticky;top:112px;background:var(--paper);box-shadow:var(--shadow-card)}
+.rec h3{font-size:24px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.seq li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.seq li:last-child{padding-bottom:0}
+.seq li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.seq li:last-child::before{display:none}
+.seq .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1}
+.seq .sk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font:600 13px/1.6 var(--mono);background:var(--paper);cursor:pointer;text-decoration:none}
+.seq .sk.plain{cursor:default;background:var(--surface);border-style:dashed}
+.seq .sk:not(.plain):hover{box-shadow:var(--shadow-card)}
+.seq p{font-size:16px;color:var(--ink);margin-top:4px}
+
+/* skenario */
+.scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.scn-tabs .chip{padding:8px 16px}
+.scn{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.chain{display:grid;gap:0}
+.cnode{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;border:0;background:none;padding:0 0 16px;position:relative}
+.cnode:last-child{padding-bottom:0}
+.cnode::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.cnode:last-child::before{display:none}
+.cnode .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1;transition:background var(--t2)}
+.cnode .bx{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;display:grid;gap:2px;transition:background var(--t1),border-color var(--t1)}
+.cnode .bx b{font:600 16px/1.3 var(--mono)}
+.cnode .bx span{font-size:16px;color:var(--primary)}
+.cnode:hover .bx{box-shadow:var(--shadow-card)}
+.cnode[aria-current="step"] .bx{border-color:var(--ink);background:var(--surface)}
+.cnode[aria-current="step"] .num{background:var(--ink);color:var(--paper)}
+.cnode.past .num{background:var(--p-verify)}
+.scn-detail{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.scn-detail>div:first-child>h4{font-size:24px}
+.out-sketch{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.out-sketch .panel-h{border-radius:0}
+.out-sketch pre{margin:0;padding:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* setup */
+.setup{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding-bottom:32px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:1.5px solid var(--ink)}
+.tl li:last-child::before{display:none}
+.tl .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 16px/1 var(--mono);background:var(--p-define)}
+.tl li.opt .num{background:var(--paper);border-style:dashed}
+.tl h3{margin-bottom:4px}
+.tl p{color:var(--ink);font-size:16px}
+.tl .cmd{margin-top:12px}
+.pit{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.pit h3{margin-bottom:16px}
+.pit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pit li{font-size:16px;color:var(--ink);display:grid;grid-template-columns:20px 1fr;gap:8px}
+.pit li::before{content:"";width:8px;height:8px;margin-top:8px;border:1.5px solid var(--ink);border-radius:2px}
+
+/* tabel cheat */
+.tablewrap{border:1px solid var(--ink);border-radius:var(--r-md);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:640px}
+th,td{padding:8px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent);color:var(--on-primary);font:500 16px/1.5 var(--font);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:500;width:34%}
+td code{white-space:normal;word-break:break-word}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:16px;color:var(--ink)}
+
+footer{padding:64px 0 112px;color:var(--primary);font-size:16px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--accent);color:var(--on-primary);padding:8px 16px;border-radius:var(--r-pill);font-size:16px;opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .hero-grid,.ways,.anat,.helper,.scn,.setup{grid-template-columns:1fr;gap:32px}
+  .rec{position:static}
+  .toolbar{grid-template-columns:1fr;position:static}
+  .facts{grid-template-columns:repeat(2,1fr);gap:24px 48px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding-top:48px}
+  .hero{padding-top:48px}
+  .hero .lead{font-size:17px}
+  .grid{grid-template-columns:1fr}
+  .card-body{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:0}
+  .node{margin-right:0;margin-bottom:24px;min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px}
+  .node:last-child{margin-bottom:0}
+  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:0;height:24px;border-top:0;border-left:1.5px solid var(--ink)}
+  .node:not(:last-child)::before{right:auto;left:calc(50% - 4px);top:auto;bottom:-24px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .anat li{grid-template-columns:24px 1fr}
+  .anat li span{grid-column:2}
+  .diagram{padding:16px}
+  .diagram .hint{display:block}
+  .brand span{display:none}
+  .search kbd{display:none}
+  .fact b{font-size:32px}
+  .card.open{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px}
+  .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
+  #cheat{padding:0}
+  .tablewrap{border-radius:0;overflow:visible}
+  table{min-width:0;font-size:10.5px}
+  thead th{position:static}
+  tr{break-inside:avoid}
+  h2{font-size:22px}
+  footer{padding:12px 0 0}
+}
+
+/* ===== tambahan khusus Superpowers ===== */
+.tool-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tool-panel{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card)}
+.tp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tp-h h3{font-size:24px}
+.tp-row{display:grid;grid-template-columns:168px 1fr;gap:8px 24px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:start}
+.tp-row:last-child{border-bottom:0}
+.tp-row>b{font-weight:500;color:var(--primary)}
+.tp-row p{margin:0}
+.tp-row p+p,.tp-row .cmd+p,.tp-row p+.cmd{margin-top:12px}
+.tp-row .cmd+.cmd{margin-top:12px}
+.tp-row .cmd .lab{font-size:16px}
+.tp-src{font:400 12px/1.5 var(--mono);color:var(--ink-3)}
+.lvl{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font-size:16px}
+.subtle{color:var(--ink-3);font-size:16px}
+.invu,.invm{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.invu{background:var(--p-define)}
+.invm{background:var(--p-build)}
+.hint{font-size:16px;color:var(--primary);margin:8px 0 0}
+.diagram{overflow-x:auto;min-width:0}
+.svg-node.sel rect{stroke-width:3.5}
+.card .tag{max-width:min(100%,16rem);overflow:hidden;text-overflow:ellipsis}
+.matrix{margin-top:48px}
+.matrix h3{margin-bottom:16px}
+.yes,.no,.part{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.yes{background:var(--p-verify)}
+.no{background:var(--paper);color:var(--ink-3);border-style:dashed}
+.part{background:var(--p-define)}
+.cmd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cmd-chips .chip{font:600 16px/1.2 var(--mono)}
+.card-top{flex-wrap:wrap;row-gap:8px}
+.card-top .nm{flex:0 1 auto;word-break:normal;overflow-wrap:anywhere}
+.cmd-box{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;padding:20px 24px;display:grid;gap:16px}
+.cmd-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.cmd-top h3{font:600 24px/1.2 var(--mono)}
+.cmd-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px}
+.cmd-body h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px}
+.cmd-body ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.cmd-body li{display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:s}
+.cmd-body li::before{content:counter(s);width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono)}
+.cmd-body .full{grid-column:1/-1}
+.avail{display:grid;gap:8px}
+.avail div{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.avail div:last-child{border-bottom:0;padding-bottom:0}
+.avail b{font-weight:500}
+.anat2{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.anat2>div,.cmd-body>*,.tp-row>*{min-width:0}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.layer{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;align-content:start}
+.layer b{font-size:16px}
+.layer .k{font:600 12px/1 var(--mono);color:var(--ink-3)}
+.layer code{white-space:normal;word-break:break-word}
+.vs td:first-child,.vs th:first-child{width:22%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.picker>*,.scn>*,.stats>*{min-width:0}
+@media (max-width:960px){
+  .picker,.stats{grid-template-columns:1fr}
+
+  .cmd-body{grid-template-columns:1fr}
+  .layers{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .tp-row{grid-template-columns:1fr}
+  .avail div{grid-template-columns:1fr;gap:2px}
+  .cmd-top{padding:16px}
+  .cmd-body{padding:16px}
+}
+
+.tablewrap{min-width:0;max-width:100%;width:100%}
+.wrap{min-width:0}
+
+p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail code,td code,th code,.lvl{white-space:pre-wrap;word-break:break-word}
+
+</style></head>
+<body>
+<a class="sr" href="#main">Lewati ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      superpowers
+    </a>
+    <nav class="navl" aria-label="Bagian halaman">
+      <a href="#pasang">Pasang</a>
+      <a href="#alur">Alur</a>
+      <a href="#muat">Cara muat</a>
+      <a href="#skill">15 skill</a>
+      <a href="#pilih">Pilih skill</a>
+      <a href="#skenario">Skenario</a>
+      <a href="#aturan">Aturan besi</a>
+      <a href="#banding">vs lain</a>
+      <a href="#cheat">Tabel cheat</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Agenmu <mark>bertanya dulu</mark>, merencanakan, lalu <mark class="m5">membuktikan</mark>.</h1>
+      <p class="lead"><b>Superpowers</b> adalah metodologi pengembangan perangkat lunak lengkap untuk coding agent, dibangun dari skill yang bisa disusun plus instruksi awal yang memastikan agen memakainya. Agen berhenti untuk <u>menggali apa yang sebenarnya kamu mau</u>, menyusun rencana yang jelas, mengerjakannya lewat subagen dengan review, dan memakai <u>TDD</u>. Skill terpicu otomatis: kamu tidak perlu melakukan apa pun yang khusus.</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Pasang di tool-mu</a>
+        <a class="btn" href="#skill">Jelajahi skill</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>langkah tercepat</span><span class="subtle">klik Salin</span></div>
+      <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> Pasang di Claude Code (marketplace resmi)</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>/plugin install superpowers@claude-plugins-official</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> Sesi baru. Cek pemasangan: skill harus terpicu sebelum kode apa pun (saran README untuk Muse)</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>Let's make a react todo list</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> Kalau suatu sesi terasa salah</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>figure out what went wrong with superpowers in this session</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">15</b><span class="subtle">skill, semua di folder skills/</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">16</b><span class="subtle">tool yang punya cara pasang di README</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">7</b><span class="subtle">langkah alur dasar</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">2</b><span class="subtle">cara eksekusi rencana: subagen atau inline</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pasang di <mark class="m2">tiap tool</mark></h2>
+      <p class="lead">README: <mark>pemasangan berbeda per harness</mark>, dan kalau kamu memakai lebih dari satu, pasang Superpowers terpisah untuk masing-masing. Semuanya adalah isi yang sama (skill yang sama); yang berubah hanya lapisan tipis yang menyuntik <code>using-superpowers</code> di awal sesi dan menerjemahkan nama alat. Repo ini <b>tidak punya</b> folder <code>commands/</code> atau <code>agents/</code>, jadi tidak ada slash command bawaan untuk dihafal.</p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih tool"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+
+    <div class="matrix">
+      <h3>Perbandingan satu layar</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Cara pasang</th><th scope="col">Pembaruan</th><th scope="col">Bootstrap atau catatan</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+      <p class="lead" style="margin-top:16px">Satu aturan dari README: <mark>instal terpisah per harness</mark>. OpenCode misalnya punya instal sendiri meski kamu sudah memakai Superpowers di tool lain. Tentang pembaruan, README hanya berkata: tergantung coding agent, dan sering otomatis.</p>
+    </div>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Alur dasar dari README: <mark class="m3">brainstorm → merge</mark></h2>
+      <p class="lead">Tujuh langkah, dan README menegaskan: <u>mandatory workflows, not suggestions</u>. Klik node untuk melihat skill dan perilakunya. Warna di diagram mengikuti kelompok skill di penjelajah. Baris bawah adalah pintu masuk lain yang dipicu situasi, bukan urutan.</p>
+    </div>
+    <div class="diagram panel" style="padding:24px 16px 8px">
+      <svg viewBox="0 0 1000 350" role="group" aria-label="Diagram alur dasar: brainstorm, worktree, plan, eksekusi, TDD, review, selesai" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+      </svg>
+      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>Bagaimana skill sampai ke agen: <u>bootstrap</u> adalah seluruh integrasi</h3>
+        <p class="lead" style="font-size:16px">Panduan porting repo menyebut tiga komponen. Skill sama persis di semua harness; yang berbeda hanya <mark class="m1">pemetaan alat</mark> dan <mark class="m2">bootstrap</mark>. Tanpa bootstrap, berkas skill hanya diam di disk.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">1 · SKILL</span><b>Sama di semua harness</b><span>Semua yang ada di <code>skills/</code> dibagi verbatim. Skill menyebut <u>aksi</u> (&quot;invoke a skill&quot;, &quot;dispatch a subagent&quot;, &quot;create a todo&quot;), tidak pernah nama alat tertentu. Karena itu porting tidak boleh mengubah isi SKILL.md.</span></div>
+          <div class="layer"><span class="k">2 · PEMETAAN ALAT</span><b>Per harness</b><span>Terjemahan aksi ke alat nyata ada di <code>references/&lt;harness&gt;-tools.md</code> atau di injektor bootstrap. Contoh: di Gemini CLI &quot;dispatch a subagent&quot; menjadi <code>invoke_agent</code>; di Hermes menjadi <code>delegate_task</code>.</span></div>
+          <div class="layer"><span class="k">3 · BOOTSTRAP</span><b>Per harness, tiap sesi</b><span>Isi penuh <code>using-superpowers/SKILL.md</code> disuntik di awal setiap sesi dalam tag <code>EXTREMELY_IMPORTANT</code>, ditambah pemetaan alat. Itulah yang membuat agen tahu skill ada dan wajib memeriksanya sebelum bertindak.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram panel" style="padding:24px 16px 8px">
+          <div class="eyebrow">Dari sesi baru sampai skill yang diikuti. Klik node.</div>
+          <svg viewBox="0 0 900 240" role="group" aria-label="Diagram: sesi dimulai, hook atau injektor lain, using-superpowers, peta alat dan skill yang cocok" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+          </svg>
+          <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Semua <mark>15</mark> skill, dikelompokkan lima warna</h2>
+      <p class="lead">README membagi skill jadi <b>empat grup</b>: Testing (1), Debugging (3), Collaboration (9), dan Meta (2). Di sini Collaboration <u>dipecah jadi dua warna</u>, yaitu rencana &amp; eksekusi (6) dan review &amp; selesai (3), supaya cocok dengan lima warna. Repo memuat 15 folder skill dan tidak ada yang lain. Klik kartu untuk contoh input dan output berlabel <b>contoh ilustrasi</b>.</p>
+    </div>
+    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
+      <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
+        <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
+        <label class="sr" for="q">Cari skill</label>
+        <input id="q" type="search" placeholder="Cari: plan, tdd, bug, review, worktree, subagen…" autocomplete="off">
+      </div>
+    </div>
+    <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skill mana untuk <mark class="m2">tugas apa</mark>?</h2>
+      <p class="lead">Pilih situasimu. Kamu mendapat <b>urutan skill</b>, alasan tiap langkah, dan prompt yang bisa disalin. Klik nama skill untuk membuka kartunya.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="subtle" style="margin-bottom:8px">Aku sedang …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Lima skenario dari awal sampai akhir</h2>
+      <p class="lead">Tiap skenario punya <b>alur bertahap</b>, prompt yang bisa disalin, dan sketsa output. Klik langkah atau pakai tombol untuk maju. Format keluaran yang dikutip mengikuti teks di SKILL.md; isi spesifiknya adalah <u>contoh ilustrasi</u>.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aturan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Aturan besi dan <mark class="m4">gerbang</mark></h2>
+      <p class="lead">Beberapa skill berisi aturan yang sengaja dibuat keras. Teks aslinya Bahasa Inggris dan dikutip persis; penjelasannya dari SKILL.md masing-masing.</p>
+    </div>
+    <div class="layers rules">
+      <div class="layer"><span class="k">TDD</span><b>Hukum besi</b><code>NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST</code><span>Kode yang ditulis sebelum tes: hapus dan mulai ulang. Jangan disimpan sebagai referensi.</span></div>
+      <div class="layer"><span class="k">DEBUGGING</span><b>Hukum besi</b><code>NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST</code><span>Fase 1 harus selesai sebelum mengusulkan perbaikan. Tiga perbaikan gagal berarti pertanyakan arsitekturnya.</span></div>
+      <div class="layer"><span class="k">VERIFIKASI</span><b>Hukum besi</b><code>NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE</code><span>Belum menjalankan perintahnya di pesan ini berarti belum boleh bilang lulus.</span></div>
+      <div class="layer"><span class="k">BRAINSTORMING</span><b>HARD-GATE</b><span>Tidak ada yang dibangun sampai kamu menyetujui design doc. &quot;Building&quot; mencakup menulis kode produk, scaffolding, memasang dependensi, dan memanggil skill implementasi. Membaca dan menjelajah boleh.</span></div>
+      <div class="layer"><span class="k">FINISHING</span><b>Buang hanya atas permintaan</b><span>Menu hanya memuat opsi merge, PR, dan simpan. Membuang kerja menunggu permintaan eksplisit, lalu kata <code>discard</code> harus diketik. Agen tidak pernah memakai <code>--force</code> atas inisiatifnya sendiri.</span></div>
+      <div class="layer"><span class="k">SDD DAN INLINE</span><b>Empat hal yang menghentikan</b><span>Operasi destruktif, aksi sensitif keamanan, efek samping di luar worktree (merge, push, publish), dan rencana yang rusak total. Selebihnya agen memutuskan, mencatat <code>Ruling:</code>, dan melaporkannya di akhir.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="banding">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Beda singkat dengan <mark class="m4">agent-skills, mattpocock, dan pstack</mark></h2>
+      <p class="lead">Empat kumpulan skill yang berdekatan tujuannya, dengan kontrak berbeda. Kolom lain merujuk cheatsheet sebelumnya; kolom Superpowers merujuk README dan SKILL.md repo ini.</p>
+    </div>
+    <div class="tablewrap vs">
+      <table>
+        <thead><tr><th scope="col">Hal</th><th scope="col">obra/superpowers</th><th scope="col">addyosmani/agent-skills</th><th scope="col">mattpocock/skills</th><th scope="col">pstack</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fokus</th><td>Metodologi lengkap: tanya dulu, rencana kecil, eksekusi dengan subagen dan review, TDD. Alur adalah <u>wajib</u>, bukan saran.</td><td>Siklus rekayasa dari spec sampai ship, tiap fase dengan gerbang bukti.</td><td>Skill kecil, bisa disusun, kontrol tetap di tanganmu. Grill dulu, baru bangun.</td><td>Cara kerja agen: playbook, prinsip, dan penelaahan adversarial.</td></tr>
+          <tr><th scope="row">Jumlah</th><td>15 skill. Tidak ada folder commands atau agents.</td><td>26 skill (ditambah 5 persona dan 7 checklist).</td><td>27 resmi di plugin, plus 9 beta dan 4 misc beku.</td><td>59 (termasuk 24 prinsip).</td></tr>
+          <tr><th scope="row">Cara aktif</th><td>Bootstrap <code>using-superpowers</code> disuntik tiap sesi; agen wajib memeriksa skill sebelum respons apa pun (aturan 1 persen).</td><td>Skill dipilih agen dari deskripsinya; command pendek hanya di Claude Code dan Gemini CLI.</td><td>Skill pengguna hanya jalan jika kamu mengetik namanya; skill model boleh otomatis.</td><td>Hampir semua skill dipanggil dengan <code>/nama</code>; <code>/potato-mode</code> jadi satu pintu.</td></tr>
+          <tr><th scope="row">Pasang</th><td>Plugin atau ekstensi per harness (16 di README), dipasang terpisah di tiap harness.</td><td><code>npx skills add addyosmani/agent-skills</code>, atau plugin native per tool.</td><td>Plugin yang memperbarui diri, atau <code>npx skills@latest add mattpocock/skills</code>. Jangan keduanya.</td><td>Plugin lewat <code>/add-plugin pstack</code>, lalu <code>/setup-pstack</code> sekali.</td></tr>
+          <tr><th scope="row">Mulai dari mana</th><td>Tidak ada langkah setup: mulai membangun, dan <code>brainstorming</code> terpicu sendiri.</td><td><code>/spec</code> untuk fitur baru, atau skill <code>using-agent-skills</code>.</td><td><code>/setup-matt-pocock-skills</code> sekali per repo, lalu <code>/grill-with-docs</code>.</td><td><code>/potato-mode</code> untuk tugas teliti, <code>/potato-help</code> bila ragu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cheat" style="padding-bottom:64px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ringkasan satu halaman</h2>
+      <p class="lead">Kebutuhan, skill, dan hasilnya. Kolom <b>Skill</b> memakai ejaan <code>superpowers:nama</code> seperti di dalam teks skill; di OpenCode pakai id polos. Karena skill terpicu otomatis, kamu cukup menjelaskan kebutuhanmu. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sumber: README, RELEASE-NOTES, skills/*/SKILL.md, hooks/, docs/, .opencode/INSTALL.md, dan references/*-tools.md di obra/superpowers (v7.0.2, commit 22f0b46, MIT). Contoh input dan output adalah ilustrasi; kutipan berbahasa Inggris diambil dari repo.</span>
+    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+"use strict";
+/* ===== Kategori: README punya 4 grup (Testing 1, Debugging 3, Collaboration 9, Meta 2);
+   Collaboration dipecah 2 warna (rencana & eksekusi 6, review & selesai 3) agar pas 5 pastel ===== */
+var CATS=[
+  {id:"d",name:"Rencana & eksekusi",mk:"1"},
+  {id:"b",name:"Review & selesai",mk:"2"},
+  {id:"v",name:"Testing",mk:"3"},
+  {id:"r",name:"Debugging",mk:"4"},
+  {id:"s",name:"Meta",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* n nama skill, c kategori, g sub-tag, inv boot|auto, d ringkas, t kapan, cmd keterangan pemicu,
+   i contoh input, o contoh output (ilustrasi), s lihat juga, x catatan */
+var SK=[
+/* ===== Collaboration: rencana & eksekusi (6) ===== */
+{n:"brainstorming",c:"d",g:"langkah 1",inv:"auto",
+ cmd:"Terpicu otomatis sebelum kerja kreatif. using-superpowers juga mewajibkannya sebelum masuk plan mode bila belum brainstorming.",
+ d:"Sebelum membangun apa pun: **gali apa yang sebenarnya kamu mau dan kenapa**, mainkan ulang pemahamannya untuk dikoreksi, lalu tulis design doc. ==Tidak ada yang dibangun sebelum doc disetujui==.",
+ t:"Sebelum kerja kreatif apa pun: fitur, komponen, perubahan perilaku. Berlaku juga di luar software (talk, bisnis, renovasi).",
+ i:"Let's make a react todo list",
+ o:["Skill terpicu sebelum satu baris kode pun ditulis (ini cara README menyuruhmu mengecek instalan).","Permintaan belum spesifik, jadi pesan pertama: satu pertanyaan terbuka tentang hal terbesar yang belum jelas, lengkap dengan alasannya, lalu tawaran ringan: \"Or if you'd rather I just dive in, say so.\"","Setelah paham: pendekatan dipaparkan di pesan tersendiri dengan rekomendasi, kamu memilih, lalu design doc ditulis ke docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md.","Kamu menyetujui doc, baru writing-plans dipanggil. Tidak ada skill lain di antaranya."],
+ s:["writing-plans","using-git-worktrees","using-superpowers"],
+ x:"Ukuran kerja menentukan doc: perubahan kecil dapat doc singkat, proyek dapat doc penuh yang diperiksa subagen \"builder check\" dulu. Ada **visual companion** (tab browser untuk mockup) yang ditawarkan sekali, tepat saat dibutuhkan, dan **spike** sekali pakai bila kamu setuju. Versi 7.0.2 menyetel ulang: bertanya lebih sedikit, mulai dari \"kenapa\"."},
+{n:"using-git-worktrees",c:"d",g:"langkah 2",inv:"auto",
+ cmd:"Terpicu otomatis setelah design disetujui, atau sebelum mengeksekusi rencana. SDD dan executing-plans memintanya di Setup.",
+ d:"Pastikan ada **workspace terisolasi**: deteksi dulu apakah sudah di worktree, lalu alat native harness, baru `git worktree add` sebagai cadangan. Lanjut setup proyek dan ==tes baseline harus bersih==.",
+ t:"Memulai kerja fitur yang butuh isolasi dari workspace saat ini, atau sebelum mengeksekusi rencana implementasi.",
+ i:"Design doc sudah kusetujui. Siapkan workspace terisolasi untuk fitur ekspor CSV.",
+ o:["Step 0: cek GIT_DIR dan GIT_COMMON. Jika sudah di linked worktree, tidak membuat lagi.","Minta persetujuan dulu: \"Would you like me to set up an isolated worktree? It protects your current branch from changes.\"","Pakai alat native (mis. EnterWorktree) bila ada. Tanpa itu: git worktree di .worktrees/, setelah memastikan direktori itu di-ignore.","Setup proyek (npm, cargo, pip, go), jalankan tes baseline, lalu laporan: \"Worktree ready at <full-path>\", \"Tests passing (<N> tests, 0 failures)\", \"Ready to implement <feature-name>\"."],
+ s:["writing-plans","subagent-driven-development","finishing-a-development-branch"],
+ x:"Urutan direktori: preferensi pengguna, lalu `.worktrees/` yang ada, lalu `worktrees/`, lalu default `.worktrees/`. Jika tidak di-ignore: tambahkan ke .gitignore dan commit. Sandbox menolak membuat worktree: kerja di tempat dan beri tahu kamu. Tes baseline gagal: laporkan dan tanya; melanjutkan adalah keputusanmu."},
+{n:"writing-plans",c:"d",g:"langkah 3",inv:"auto",
+ cmd:"Dipanggil brainstorming setelah doc disetujui, atau terpicu saat ada spec untuk tugas multi-langkah.",
+ d:"Mengubah spec jadi **rencana implementasi** untuk engineer yang belum pernah melihat codebase: tugas kecil, path file persis, antarmuka Consumes dan Produces, serta langkah dengan hasil yang bisa dicek.",
+ t:"Punya spec atau requirement untuk tugas multi-langkah, sebelum menyentuh kode.",
+ i:"Buat rencana implementasi dari design doc ekspor CSV yang tadi kita setujui.",
+ o:["Mengumumkan: \"I'm using the writing-plans skill to create the implementation plan.\"","Menyimpan ke docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md dengan header wajib: Goal, Architecture, Tech Stack, Spec, Global Constraints, Review Focus.","Tiap Task punya Files, Interfaces (Consumes dan Produces), lalu langkah: tulis tes gagal, jalankan (Expected: FAIL), implementasi, jalankan (PASS), commit.","Self-review, lalu: \"Plan complete and saved to … Which execution approach would you prefer?\" dengan pilihan Subagent-driven atau Native."],
+ s:["subagent-driven-development","executing-plans","brainstorming","test-driven-development"],
+ x:"Ukuran tugas: unit terkecil yang punya siklus tes sendiri dan layak dijaga reviewer. Satu langkah berisi satu hal yang bisa dicek. **Rencana yang lebih panjang dari kodenya** berarti menulis kodenya, bukan merencanakan; baris seperti \"TBD\" atau \"handle edge cases\" adalah kegagalan sebaliknya. Lokasi bisa diganti preferensimu."},
+{n:"subagent-driven-development",c:"d",g:"langkah 4a",inv:"auto",
+ cmd:"Dipilih di serah-terima writing-plans (\"Subagent-driven\", paling teliti). Dipakai bila tugas sebagian besar independen.",
+ d:"Eksekusi rencana dengan **subagen baru per tugas**, **review tugas** (kepatuhan spec dan kualitas kode) setelah tiap tugas, lalu **review seluruh cabang** di akhir. Progres dicatat di ledger, bukan hanya todo.",
+ t:"Punya rencana dengan tugas yang sebagian besar independen dan kamu mau gerbang review di setiap tugas.",
+ i:"Eksekusi rencana docs/superpowers/plans/ekspor-csv.md dengan subagent-driven.",
+ o:["Setup: worktree, lalu sdd-workspace membuat direktori git-ignored .superpowers/sdd/<nama-plan>/ berisi ledger progress.md. Baris pertama ledger menamai berkas plan.","Pre-flight scan konflik antar tugas; tabelnya masuk ledger.","Per tugas: implementer melapor DONE, DONE_WITH_CONCERNS, BLOCKED, atau NEEDS_CONTEXT, lalu task reviewer memberi verdict spec dan kualitas. Temuan Critical/Important masuk fix loop, maksimal lima ronde.","Bersih: \"Task <N>: complete (commits <base7>..<head7>, review clean)\". Semua tugas selesai: review seluruh cabang dengan model paling mampu, lalu finishing-a-development-branch."],
+ s:["executing-plans","requesting-code-review","test-driven-development","using-git-worktrees","finishing-a-development-branch"],
+ x:"**Jalan terus tanpa bertanya antar tugas.** Hanya empat hal yang menghentikan: operasi destruktif, aksi sensitif keamanan, efek samping di luar worktree (merge, push, publish), dan rencana rusak total. Selain itu agen memutuskan dan mencatat `Ruling:`; semuanya dilaporkan di pesan akhir. Jangan pernah mengirim beberapa implementer paralel. Pilih model terkecil yang sanggup per peran."},
+{n:"executing-plans",c:"d",g:"langkah 4b",inv:"auto",
+ cmd:"Dipilih di serah-terima writing-plans (\"Native\", paling hemat), atau dipakai otomatis bila harness tidak punya alat subagen.",
+ d:"Eksekusi rencana **sendiri, inline, di sesi ini**: tanpa implementer atau reviewer per tugas, hanya **satu review segar atas seluruh cabang** di akhir. Ledger dan TDD menjadi gerbang per tugas.",
+ t:"Kamu memilih eksekusi inline, atau harness tidak punya alat subagen. Tugas sebagian besar independen.",
+ i:"Pilih Native: kerjakan rencana ini sendiri di sesi ini.",
+ o:["Membuat workspace dan ledger dengan format yang sama seperti SDD, sehingga eksekutor bisa diganti di tengah jalan dan dilanjutkan dari ledger yang sama.","Memuat test-driven-development sebelum Task 1, lalu pre-flight scan antar antarmuka tugas.","Per tugas: task-start, langkah RED-GREEN, bandingkan tiap baris \"Expected:\" dengan keluaran nyata. task-done menjalankan tes dan menulis baris \"Task <N>: complete (…)\" hanya jika lulus.","Akhir: review seluruh cabang oleh reviewer segar. Tanpa alat subagen: self-review yang dinyatakan terus terang di ledger dan pesan akhir."],
+ s:["subagent-driven-development","writing-plans","test-driven-development","verification-before-completion","finishing-a-development-branch"],
+ x:"Tidak berhenti bertanya antar tugas. Pesan akhir wajib memuat daftar **\"Rulings I made\"** dan **\"Deferred minors\"** secara lengkap. Setelah compaction, percaya ledger dan `git log`, bukan ingatanmu."},
+{n:"dispatching-parallel-agents",c:"d",g:"pendukung",inv:"auto",
+ cmd:"Terpicu otomatis ketika ada 2+ tugas independen tanpa state bersama dan tanpa urutan ketergantungan.",
+ d:"Satu agen per **domain masalah independen** (mis. tiga file tes gagal dengan akar berbeda), dijalankan bersamaan. Lalu baca ringkasan, cek bentrok, dan jalankan suite penuh.",
+ t:"Beberapa kegagalan atau tugas yang tidak saling terkait, dan penyelidikan sekuensial hanya buang waktu.",
+ i:"Ada tiga file tes gagal: agent-tool-abort.test.ts, batch-completion-behavior.test.ts, dan tool-approval-race-conditions.test.ts. Selidiki paralel.",
+ o:["Mengelompokkan per domain: alur abort, perilaku batch completion, race condition approval.","Tiga dispatch dalam satu respons: itulah yang membuatnya paralel. Satu dispatch per respons berarti sekuensial.","Tiap prompt: lingkup spesifik (satu file tes), tujuan jelas, batasan \"jangan ubah kode lain\", dan keluaran yang diminta.","Membaca tiap ringkasan, memastikan perbaikan tidak bentrok, menjalankan suite penuh, mengintegrasikan."],
+ s:["systematic-debugging","subagent-driven-development","verification-before-completion"],
+ x:"**Jangan** dipakai bila kegagalan saling terkait, perlu pemahaman state seluruh sistem, atau agen akan saling mengganggu. Prompt yang buruk: \"Fix all the tests\" (terlalu luas) atau \"Fix the race condition\" (tanpa konteks). Contoh dalam skill menegaskan: jangan hanya menaikkan timeout, cari akar masalahnya."},
+
+/* ===== Collaboration: review & selesai (3) ===== */
+{n:"requesting-code-review",c:"b",g:"langkah 6",inv:"auto",
+ cmd:"Terpicu otomatis setelah tiap tugas, setelah fitur besar, dan sebelum merge ke main.",
+ d:"Dispatch **subagen peninjau** dengan konteks yang disusun rapi (bukan riwayat sesimu) supaya masalah tertangkap sebelum merambat. Template `code-reviewer.md` meminta DESCRIPTION, PLAN_OR_REQUIREMENTS, BASE_SHA, HEAD_SHA.",
+ t:"Wajib: setelah tiap tugas di SDD, setelah fitur besar, sebelum merge ke main. Opsional: saat buntu, sebelum refactor, setelah bug rumit.",
+ i:"Tugas 2 selesai (verifyIndex dan repairIndex). Minta review dari BASE a7981ec sampai HEAD 3df7661.",
+ o:["Mengisi template reviewer dan men-dispatch subagen general-purpose.","Strengths: Clean architecture, real tests.","Issues: Important: Missing progress indicators. Minor: Magic number (100) for reporting interval.","Assessment: Ready to proceed. Critical diperbaiki segera, Important sebelum lanjut, Minor dicatat. Bantah reviewer yang keliru, dengan alasan."],
+ s:["receiving-code-review","subagent-driven-development","finishing-a-development-branch"],
+ x:"Template reviewer: read-only atas checkout, spec dianggap **dokumen visi** (diam bukan izin), wajib mendaftar \"Declined to judge\", dan **tidak boleh men-dispatch subagen lain**. Dilarang melewatkan review karena \"ini sederhana\"."},
+{n:"receiving-code-review",c:"b",g:"pendukung",inv:"auto",
+ cmd:"Terpicu otomatis saat menerima feedback review, terutama yang tidak jelas atau meragukan secara teknis.",
+ d:"Terima feedback dengan **kerja teknis, bukan performa sosial**: baca, pahami, verifikasi terhadap codebase, evaluasi, lalu balas atau bantah dengan alasan. ==Dilarang== \"You're absolutely right!\".",
+ t:"Menerima feedback review, sebelum mengimplementasikan saran, terutama bila tidak jelas atau tampak keliru secara teknis.",
+ i:"Reviewer menulis: \"Fix items 1-6\". Aku paham 1, 2, 3, 6 tapi belum jelas 4 dan 5.",
+ o:["Tidak mengerjakan sebagian dulu. Jawaban: \"Understand 1,2,3,6. Need clarification on 4 and 5 before implementing.\"","Setelah jelas: urutkan blocking (rusak, keamanan), perbaikan sederhana, lalu perbaikan kompleks.","Uji tiap perbaikan satu per satu dan pastikan tidak ada regresi.","Terima benar: \"Fixed. [apa yang berubah]\" tanpa ucapan terima kasih. Bila ternyata kamu keliru membantah: koreksi singkat dan faktual."],
+ s:["requesting-code-review","test-driven-development","verification-before-completion"],
+ x:"Cek YAGNI: reviewer minta \"implement proper metrics tracking\"? Grep pemakaian dulu; jika tidak dipanggil: \"Remove it (YAGNI)?\". Feedback dari mitra manusia dipercaya, dari pihak luar dicek dulu. Balasan di thread GitHub lewat `gh api` ke `/replies`, bukan komentar tingkat atas."},
+{n:"finishing-a-development-branch",c:"b",g:"langkah 7",inv:"auto",
+ cmd:"Terpicu otomatis saat implementasi selesai dan semua tes lulus. SDD dan executing-plans memanggilnya di akhir.",
+ d:"Verifikasi tes, deteksi lingkungan, lalu **sajikan opsi** (merge lokal, push dan PR, atau simpan), jalankan pilihanmu, dan bersihkan worktree. Membuang kerja hanya atas permintaan eksplisit, dengan mengetik `discard`.",
+ t:"Implementasi selesai, tes lulus, dan kamu perlu memutuskan cara mengintegrasikan pekerjaan.",
+ i:"Semua tugas rencana sudah selesai. Selesaikan cabang ini.",
+ o:["Mengumumkan: \"I'm using the finishing-a-development-branch skill to complete this work.\"","Menjalankan suite penuh. Gagal: berhenti, menu baru muncul setelah hijau.","\"Implementation complete. What would you like to do?\" lalu persis tiga opsi: 1 Merge back to <base-branch> locally, 2 Push and create a Pull Request, 3 Keep the branch as-is.","Pilihan 2 menjaga worktree (perbaikan PR dikerjakan di sana). Pilihan 1: tes di hasil merge, bersihkan worktree, hapus cabang."],
+ s:["subagent-driven-development","executing-plans","using-git-worktrees","verification-before-completion"],
+ x:"Detached HEAD: hanya 2 opsi (push sebagai cabang baru + PR, atau simpan). Cabang basis dikonfirmasi dulu. Hanya worktree di `.worktrees/` atau `worktrees/` yang dibersihkan; bila penghapusan ditolak karena berkas belum di-commit, **jangan `--force`**, tanyakan dulu. Discard: wajib ketik kata `discard`."},
+
+/* ===== Testing (1) ===== */
+{n:"test-driven-development",c:"v",g:"langkah 5",inv:"auto",
+ cmd:"Terpicu otomatis saat mengimplementasikan fitur atau bugfix. executing-plans memuatnya sebelum Task 1.",
+ d:"RED-GREEN-REFACTOR: **tulis tes gagal dulu**, lihat gagalnya, tulis kode minimal, lihat lulus. Kode yang ditulis sebelum tes ==dihapus, bukan disimpan sebagai referensi==.",
+ t:"Mengimplementasikan fitur, bugfix, refactor, atau perubahan perilaku, sebelum menulis kode implementasi.",
+ i:"Bug: formulir menerima email kosong. Perbaiki dengan TDD.",
+ o:["RED: test('rejects empty email') memanggil submitForm({ email: '' }) dan mengharapkan error \"Email required\".","Verify RED: keluaran FAIL: expected 'Email required', got undefined. Gagal karena fiturnya belum ada, bukan salah ketik.","GREEN: tambah if (!data.email?.trim()) return { error: 'Email required' }, tidak lebih.","Verify GREEN: PASS. REFACTOR: ekstrak validasi bila ada banyak kolom."],
+ s:["systematic-debugging","verification-before-completion","writing-skills"],
+ x:"**Hukum besi:** `NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST`. Pengecualian hanya dengan izin mitra manusiamu: prototipe sekali pakai, kode hasil generate, berkas konfigurasi. Berkas pendukung `writing-good-tests.md`: namai kerusakan yang ditangkap tes, tes perilaku nyata bukan perilaku mock."},
+
+/* ===== Debugging (3) ===== */
+{n:"systematic-debugging",c:"r",g:"akar masalah",inv:"auto",
+ cmd:"Terpicu otomatis saat ada bug, tes gagal, atau perilaku tak terduga, sebelum mengusulkan perbaikan. Peta di using-superpowers: \"Fix this bug\" memanggil ini dulu.",
+ d:"Empat fase: **akar masalah, pola, hipotesis, implementasi**. ==Tidak ada perbaikan tanpa investigasi akar masalah dulu.== Tiga perbaikan yang gagal berarti arsitekturnya perlu dipertanyakan.",
+ t:"Bug, tes gagal, perilaku tak terduga, build gagal, masalah performa. Terutama saat terburu-buru atau sudah mencoba beberapa kali.",
+ i:"Tes checkout gagal acak di CI. Cari penyebabnya.",
+ o:["Fase 1: baca pesan error sampai habis, reproduksi konsisten, cek perubahan terbaru, pasang log di tiap batas komponen, telusuri aliran data.","Fase 2: bandingkan dengan contoh yang berfungsi. Fase 3: satu hipotesis tertulis, ubah satu variabel saja.","Fase 4: buat tes gagal lebih dulu (lewat test-driven-development), satu perbaikan, verifikasi.","Jika 3 perbaikan atau lebih gagal: STOP, diskusikan arsitektur dengan mitra manusia sebelum perbaikan keempat."],
+ s:["test-driven-development","verification-before-completion","dispatching-parallel-agents"],
+ x:"**Hukum besi:** `NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST`. Teknik pendukung di folder skill: `root-cause-tracing.md` (telusuri mundur), `defense-in-depth.md` (validasi di setiap lapisan), `condition-based-waiting.md` (ganti timeout sembarang dengan polling kondisi), dan `find-polluter.sh` (bisection untuk tes yang mencemari state). Menurut skill, 95% kasus yang tampak \"tanpa akar masalah\" ternyata investigasi yang belum tuntas."},
+{n:"verification-before-completion",c:"r",g:"bukti",inv:"auto",
+ cmd:"Terpicu otomatis tepat sebelum mengklaim selesai, diperbaiki, atau lulus; sebelum commit atau PR. executing-plans menjadikannya penentu klaim.",
+ d:"**Bukti sebelum klaim**: jalankan perintah verifikasi penuh di pesan ini, baca keluarannya, baru nyatakan status. Kata \"should\", \"probably\", dan \"seems to\" adalah ==bendera merah==.",
+ t:"Sebelum klaim apa pun tentang status kerja: selesai, bug beres, tes lulus, build sukses. Juga sebelum commit, PR, atau pindah tugas.",
+ i:"Bug login sudah kamu perbaiki? Buktikan sebelum bilang selesai.",
+ o:["Mengidentifikasi perintah yang membuktikan klaim, menjalankannya penuh dan segar, lalu membaca keluaran dan exit code.","\"Tests pass\" butuh keluaran: 0 failures, bukan \"should pass now\". Linter bersih bukan bukti build sukses.","Tes regresi: tulis, lulus, batalkan perbaikan, HARUS gagal, pulihkan, lulus lagi.","Laporan agen lain: cek diff VCS, jangan percaya \"success\"."],
+ s:["test-driven-development","systematic-debugging","executing-plans","finishing-a-development-branch"],
+ x:"**Hukum besi:** `NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE`. Berlaku juga untuk parafrase dan implikasi sukses, mis. mengungkapkan kepuasan (\"Great!\", \"Done!\") sebelum verifikasi."},
+{n:"diagnosing-superpowers",c:"r",g:"sesi bermasalah",inv:"auto",
+ cmd:"Terpicu saat kamu minta (README: \"figure out what went wrong with superpowers in this session\"). Untuk sesi lama, sebut id sesinya.",
+ d:"Cari tahu **apa yang salah di sebuah sesi** dengan bukti: baca transkrip di disk dan laporkan temuan dengan `path:line`. Bundel yang sudah dibersihkan untuk laporan bug hanya dibuat bila diminta.",
+ t:"Sesi superpowers bermasalah: kerja berulang, rencana diabaikan, skill tidak terpicu, terlalu lama, atau terlalu mahal.",
+ i:"figure out what went wrong with superpowers in this session",
+ o:["Intake dulu: satu pertanyaan sekali jalan sampai ada pernyataan masalah (sesi, rentang giliran, harapanmu, yang terjadi, yang kamu amati). \"It took too long\" hanyalah keluhan.","Lokasi: path sesi terverifikasi; kasus ditulis di ~/.superpowers/diagnosing-superpowers/<session-id>/.","Tujuh analis paralel: skill-timeline, plan-adherence, repeated-work, stumbles, quality-evidence, request-conflicts, cost-and-time. Temuan tanpa path:line dibuang.","Laporan lengkap. GitHub issue hanya setelah kamu menyetujui teks persisnya; bundel hanya bila diminta."],
+ s:["using-superpowers","systematic-debugging"],
+ x:"Hanya-baca atas berkas sesi. Skill ini **melaporkan, tidak mendiagnosis superpowers** dan tidak menyarankan perubahan skill; yang memutuskan adalah pihak yang memilah isu. Arsip bundel baru dibuat setelah kamu melihat log pembersihan dan daftar berkas, dan skill memperingatkan pembersihan bisa terlewat sesuatu: periksa tiap berkas sebelum membagikan."},
+
+/* ===== Meta (2) ===== */
+{n:"writing-skills",c:"s",g:"meta",inv:"auto",
+ cmd:"Terpicu otomatis saat membuat skill baru, mengubah skill, atau memverifikasi skill sebelum rilis. README: kontributor mengikuti skill ini.",
+ d:"**TDD untuk dokumentasi proses**: skenario tekanan dengan subagen adalah tesnya, SKILL.md adalah kodenya. Lihat agen gagal tanpa skill, tulis skill minimal, tutup celah.",
+ t:"Membuat skill baru, mengedit skill yang ada, atau memeriksa bahwa skill berfungsi sebelum dipakai.",
+ i:"Aku mau menulis skill baru untuk tim. Ikuti writing-skills.",
+ o:["RED: buat skenario tekanan (3+ tekanan sekaligus untuk skill disiplin), jalankan TANPA skill, catat rasionalisasi agen apa adanya.","GREEN: tulis SKILL.md dengan frontmatter name dan description (maks 1024 karakter) yang dimulai \"Use when…\", lalu jalankan DENGAN skill.","REFACTOR: temukan rasionalisasi baru, tambah penangkal, tes ulang sampai kedap.","Selesaikan dan uji satu skill sebelum pindah ke skill berikutnya."],
+ s:["test-driven-development","using-superpowers"],
+ x:"Description hanya berisi **kapan dipakai**, tidak meringkas alur: agen yang membaca ringkasan alur akan mengikuti ringkasan itu, bukan skillnya. Pilih bentuk sesuai kegagalan dasar (larangan untuk pelanggaran aturan, resep untuk bentuk keluaran yang salah). Referensi di `references/`: discovery, flowcharts, bulletproofing, testing-skills-with-subagents, persuasion-principles."},
+{n:"using-superpowers",c:"s",g:"bootstrap",inv:"boot",
+ cmd:"Tidak dipanggil manual: disuntik di awal sesi oleh hook, ekstensi, atau manifest harness. Subagen yang di-dispatch mengabaikannya (SUBAGENT-STOP).",
+ d:"Pengantar sistem skill. Aturannya: bila ada peluang ==1% sebuah skill berlaku, WAJIB memanggilnya== sebelum respons apa pun, termasuk pertanyaan klarifikasi dan eksplorasi codebase.",
+ t:"Setiap awal percakapan. Otomatis; kamu tidak perlu melakukan apa pun.",
+ i:"Fix this bug: login gagal setelah ganti password.",
+ o:["Sebelum menjawab (juga sebelum bertanya), agen memeriksa skill yang relevan.","Peta dari skill ini: \"Fix this bug\" memanggil superpowers:systematic-debugging dulu, baru skill domain. \"Let's build X\" memanggil superpowers:brainstorming dulu.","Agen mengumumkan \"Using [skill] to [purpose]\" lalu mengikuti skill persis dan membuat todo per item checklist.","Instruksi pengguna (CLAUDE.md, AGENTS.md, GEMINI.md, permintaan langsung) mengalahkan skill, dan skill mengalahkan perilaku bawaan."],
+ s:["brainstorming","systematic-debugging","diagnosing-superpowers"],
+ x:"Tabel **Red Flags** berisi 12 pikiran yang berarti \"berhenti, kamu sedang merasionalisasi\", mis. \"This is just a simple question\" (Questions are tasks) dan \"The skill is overkill\" (Simple things become complex). Referensi pemetaan alat per harness: claude-code, codex, pi, antigravity, hermes, muse. File `gemini-tools.md` juga ada di folder itu, tetapi tidak tercantum di daftar skill."}
+];
+
+
+/* ===== Tool: teks pasang mengikuti README, .opencode/INSTALL.md, docs/README.*.md, dan references/*-tools.md ===== */
+var TOOLS=[
+{name:"Claude Code",lvl:"marketplace resmi atau marketplace Superpowers",
+ inst:[["Marketplace resmi Anthropic","/plugin install superpowers@claude-plugins-official"],["Atau marketplace Superpowers: daftarkan","/plugin marketplace add obra/superpowers-marketplace"],["Lalu pasang","/plugin install superpowers@superpowers-marketplace"]],
+ inv:"Skill terpicu **otomatis**. Claude Code adalah harness acuan: skill memakai kosakatanya (`Agent` untuk subagen, todo, `Skill`).",
+ upd:"Bergantung harness, sering otomatis (README, bagian Updating).",
+ note:"Setelah compaction, Claude Code memuat ulang tiap skill dengan batas **20.000 karakter**; karena itu v7.0.1 memindahkan sebagian isi skill panjang ke `references/` dan menambah tes yang gagal bila SKILL.md mencapai 20.000 byte. `claude-code-tools.md` juga memuat orkestrasi yang lebih murah: satu subagen orkestrator di model menengah menjalankan SDD untuk seluruh rencana, hanya bila kamu minta.",
+ src:"README.md · skills/using-superpowers/references/claude-code-tools.md · RELEASE-NOTES.md",
+ mx:["/plugin install superpowers@claude-plugins-official","otomatis, umumnya","Hook SessionStart; harness acuan"]},
+{name:"Antigravity",lvl:"plugin dari repo",
+ inst:[["Dari repo ini","agy plugin install https://github.com/obra/superpowers"]],
+ inv:"Antigravity mencantumkan deskripsi tiap skill terpasang. Deskripsi `using-superpowers` mendorong model memuat skill itu di awal percakapan. Subagen lewat `invoke_subagent` (`self` untuk kerja penuh, `research` untuk baca-saja).",
+ upd:"Instal ulang dengan perintah yang sama.",
+ note:"Antigravity **tidak punya alat todo**. Saat skill menyuruh membuat todo, agen memelihara *task artifact*: checklist markdown lewat `write_to_file` dengan `IsArtifact: true` dan `ArtifactType: \"task\"`, lalu ditandai `- [x]` saat selesai.",
+ src:"README.md · skills/using-superpowers/references/antigravity-tools.md",
+ mx:["agy plugin install https://github.com/obra/superpowers","instal ulang","deskripsi skill; task artifact"]},
+{name:"Codex App",lvl:"marketplace plugin resmi Codex",
+ inst:[["Di aplikasi Codex","Plugins (sidebar), cari Superpowers di bagian Coding, klik +, ikuti petunjuk"]],
+ inv:"Skill terpicu **otomatis**. Subagen butuh `multi_agent = true` di `~/.codex/config.toml` (bagian `[features]`).",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Saat sandbox memblokir cabang atau push (detached HEAD di worktree yang dikelola luar), agen commit semua pekerjaan dan mengarahkanmu ke kontrol aplikasi: **Create branch** atau **Hand off to local**. Agen tetap bisa menjalankan tes dan menyiapkan nama cabang, pesan commit, dan deskripsi PR untuk kamu salin.",
+ src:"README.md · skills/using-superpowers/references/codex-tools.md",
+ mx:["Plugins, lalu Superpowers, klik +","tidak disebut README","codex-tools.md; multi_agent"]},
+{name:"Codex CLI",lvl:"marketplace plugin resmi Codex",
+ inst:[["Buka antarmuka plugin","/plugins"],["Cari, lalu pilih Install Plugin","superpowers"]],
+ inv:"Skill terpicu **otomatis**. Aktifkan `multi_agent = true` di `~/.codex/config.toml` agar `dispatching-parallel-agents` dan `subagent-driven-development` punya alat subagen.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Beri anak konteks bersih dengan `spawn_agent {fork_turns: \"none\"}`; bawaan `\"all\"` menyalin seluruh transkripmu. Ronde perbaikan: lanjutkan implementer dengan `followup_task`. V2 tidak punya `close_agent`. Setiap `spawn_agent` harus menetapkan `model` **dan** `reasoning_effort` eksplisit.",
+ src:"README.md · skills/using-superpowers/references/codex-tools.md",
+ mx:["/plugins, cari superpowers, Install Plugin","tidak disebut README","codex-tools.md; spawn_agent"]},
+{name:"Cursor",lvl:"marketplace plugin",
+ inst:[["Di chat Cursor Agent","/add-plugin superpowers"]],
+ inv:"Skill terpicu **otomatis**. Atau cari \"superpowers\" di marketplace plugin Cursor. Hook `sessionStart` (hooks/hooks-cursor.json) menyuntik bootstrap.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Skrip hook memilih medan keluaran sesuai platform: Cursor memakai `additional_context` (snake_case), Claude Code `hookSpecificOutput.additionalContext`, Copilot CLI dan lainnya `additionalContext` di level atas.",
+ src:"README.md · .cursor-plugin/plugin.json · hooks/hooks-cursor.json · hooks/session-start",
+ mx:["/add-plugin superpowers","tidak disebut README","hook sessionStart"]},
+{name:"Devin CLI",lvl:"plugin dari repo",
+ inst:[["Dari repo ini","devin plugins install obra/superpowers"]],
+ inv:"Skill terpicu **otomatis**. Manifest `.devin-plugin` ada di repo; README tidak punya catatan pemetaan alat khusus Devin.",
+ upd:"devin plugins update superpowers",
+ note:"",
+ src:"README.md",
+ mx:["devin plugins install obra/superpowers","devin plugins update superpowers","manifest .devin-plugin"]},
+{name:"Factory Droid",lvl:"marketplace dari repo",
+ inst:[["Daftarkan marketplace","droid plugin marketplace add https://github.com/obra/superpowers"],["Pasang plugin","droid plugin install superpowers@superpowers"]],
+ inv:"Skill terpicu **otomatis**. README tidak punya catatan pemetaan alat khusus Droid.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"",
+ src:"README.md",
+ mx:["droid plugin install superpowers@superpowers","tidak disebut README","marketplace dari repo ini"]},
+{name:"Gemini CLI",lvl:"ekstensi dari repo",
+ inst:[["Pasang ekstensi","gemini extensions install https://github.com/obra/superpowers"]],
+ inv:"Skill dimuat lewat `activate_skill`. Subagen: `invoke_agent` dengan `agent_name: \"generalist\"` (atau ketik `@generalist`). Todo: `write_todos`. Berkas instruksi: `GEMINI.md`.",
+ upd:"gemini extensions update superpowers",
+ note:"`gemini-extension.json` mendeklarasikan `contextFileName: GEMINI.md`, yang memuat `using-superpowers/SKILL.md` dan `gemini-tools.md`. Dispatch paralel: beberapa `invoke_agent` dalam satu respons. Skill pribadi ada di `~/.gemini/skills/`, alias lintas-runtime `~/.agents/skills/`.",
+ src:"README.md · GEMINI.md · gemini-extension.json · references/gemini-tools.md",
+ mx:["gemini extensions install https://github.com/obra/superpowers","gemini extensions update superpowers","GEMINI.md; activate_skill"]},
+{name:"GitHub Copilot CLI",lvl:"marketplace Superpowers",
+ inst:[["Daftarkan marketplace","copilot plugin marketplace add obra/superpowers-marketplace"],["Pasang plugin","copilot plugin install superpowers@superpowers-marketplace"]],
+ inv:"Skill terpicu **otomatis**. Bootstrap dikirim lewat hook SessionStart sebagai `additionalContext` (Copilot CLI v1.0.11 ke atas).",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Sejak v7.0.2, `hooks.json` punya bentuk `powershell` karena Copilot CLI dan VS Code Copilot menjalankan hook lewat PowerShell di Windows; sebelumnya perintah ditolak (ParserError) dan bootstrap hilang.",
+ src:"README.md · hooks/hooks.json · RELEASE-NOTES.md v7.0.2",
+ mx:["copilot plugin install superpowers@superpowers-marketplace","tidak disebut README","hook SessionStart; bentuk powershell"]},
+{name:"Grok Build CLI",lvl:"marketplace plugin resmi xAI",
+ inst:[["Dari marketplace resmi xAI","grok plugin install superpowers@xai-official --trust"],["Atau lewat TUI, cari Superpowers","/marketplace"]],
+ inv:"Skill terpicu **otomatis**. README tidak punya catatan pemetaan alat khusus Grok Build.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"",
+ src:"README.md",
+ mx:["grok plugin install superpowers@xai-official --trust","tidak disebut README","marketplace resmi xAI"]},
+{name:"Kimi Code",lvl:"marketplace Kimi atau repo",
+ inst:[["Buka plugin manager","/plugins"],["Marketplace","Marketplace > Superpowers > install"],["Atau langsung dari repo","/plugins install https://github.com/obra/superpowers"]],
+ inv:"Memakai alat bawaan Kimi: `Skill` untuk memuat skill, `Agent` untuk subagen, `TodoList`, `AskUserQuestion`, `Read` `Write` `Edit`, `Bash`, `Grep`, `Glob`, `FetchURL`, `WebSearch`.",
+ upd:"Lewat plugin manager Kimi. Perubahan plugin berlaku di sesi baru: mulai dengan `/new`.",
+ note:"Manifest `.kimi-plugin/plugin.json` melakukan tiga hal: menunjuk ke `skills/`, memuat `using-superpowers` saat sesi mulai lewat `sessionStart.skill`, dan memberi pemetaan alat lewat `skillInstructions`. **Tanpa** salinan skill, symlink, hook, atau dependensi runtime. Validasi cabang dev: `/plugins install https://github.com/obra/superpowers/tree/dev`.",
+ src:"README.md · docs/README.kimi.md",
+ mx:["/plugins install https://github.com/obra/superpowers","plugin manager, lalu /new","manifest sessionStart.skill"]},
+{name:"OpenCode",lvl:"plugin OpenCode, pasang terpisah",
+ inst:[["Katakan pada OpenCode","Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md"],["V1: opencode.json","{\"plugin\": [\"superpowers@git+https://github.com/obra/superpowers.git\"]}"],["V2 (2.0.4 ke atas): opencode.json","{\"plugins\": [\"superpowers@git+https://github.com/obra/superpowers.git\"]}"]],
+ inv:"Alat bawaan `skill`: \"use skill tool to list skills\", \"use skill tool to load brainstorming\". Pakai **id polos** (`brainstorming`), bukan `superpowers:brainstorming`. Cek instalasi dengan bertanya: \"Tell me about your superpowers\".",
+ upd:"Mulai ulang OpenCode. Cache paket bisa mengunci commit lama: bersihkan cache atau instal ulang. Sematkan versi dengan menambah `#v7.0.2` pada spec git.",
+ note:"V2 tidak punya alat todo (lacak rencana di berkas markdown) dan memakai `subagent` dengan `agent: \"general\"`; V1 memakai `todowrite` dan `task` dengan `subagent_type`. Plugin V2 butuh versi 6.4.1 atau lebih baru. Di Windows, bila plugin git gagal terpasang, instal dengan npm lalu arahkan ke path absolut (OpenCode tidak memperluas `~`).",
+ src:"README.md · .opencode/INSTALL.md · docs/README.opencode.md",
+ mx:["Fetch and follow … .opencode/INSTALL.md","restart; cache bisa menahan commit lama","id skill polos; V1 dan V2 berbeda"]},
+{name:"Pi",lvl:"paket Pi dari repo",
+ inst:[["Paket dari repo","pi install git:github.com/obra/superpowers"],["Pengembangan lokal (paket sementara)","pi -e /path/to/superpowers"]],
+ inv:"Pi punya skill native, jadi tidak perlu alat `Skill` kompatibilitas. Ekstensi kecil menyuntik bootstrap `using-superpowers` saat sesi mulai **dan lagi setelah compaction**.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Inti Pi tidak membawa alat subagen atau task-list; paket pendamping opsional (mis. `pi-subagents`) yang menyediakannya. Tanpa itu, pakai berkas rencana atau `TODO.md`. Sejak v7.0.2 setiap prompt mendapat bootstrap dan filter `skills` di entri paket bekerja.",
+ src:"README.md · skills/using-superpowers/references/pi-tools.md · RELEASE-NOTES.md",
+ mx:["pi install git:github.com/obra/superpowers","tidak disebut README","ekstensi Pi; ulang setelah compaction"]},
+{name:"Qwen Code",lvl:"ekstensi dari repo",
+ inst:[["Dari repo, pilih superpowers saat diminta","qwen extensions install obra/superpowers"]],
+ inv:"Skill terpicu **otomatis**. Qwen Code memasang plugin dari marketplace Claude Code secara langsung.",
+ upd:"qwen extensions update superpowers",
+ note:"",
+ src:"README.md",
+ mx:["qwen extensions install obra/superpowers","qwen extensions update superpowers","baca marketplace Claude Code"]},
+{name:"Hermes Agent",lvl:"plugin Hermes dari repo",
+ inst:[["Pasang dan aktifkan","hermes plugins install obra/superpowers --enable"]],
+ inv:"Panggil dengan `skill_view(\"brainstorming\")`. Bila tidak ditemukan, baca langsung `~/.hermes/plugins/superpowers/skills/<nama>/SKILL.md`. Subagen: `delegate_task`; todo: `todo`.",
+ upd:"README tidak menyebut perintah pembaruan. Mulai ulang sesi Hermes yang aktif setelah instal.",
+ note:"Hermes **tidak punya hook pasca-compaction**: sesi sangat panjang yang compact melewati giliran pertama kehilangan bootstrap; mulai sesi baru bila skill berhenti terpicu. Berkas instruksi: `AGENTS.md` di proyek atau `~/.hermes/SOUL.md` global. Sejak v7.0.2 subagen `delegate_task` tidak lagi mendapat bootstrap milik kontroler.",
+ src:"README.md · skills/using-superpowers/references/hermes-tools.md · RELEASE-NOTES.md",
+ mx:["hermes plugins install obra/superpowers --enable","restart sesi aktif","skill_view; tanpa hook compaction"]},
+{name:"Muse",lvl:"plugin Muse native",
+ inst:[["Dari checkout lokal","muse plugins install ./\nmuse plugins approve superpowers"],["Atau clone dulu","git clone https://github.com/obra/superpowers.git\nmuse plugins install ./superpowers\nmuse plugins approve superpowers"]],
+ inv:"Baca `SKILL.md` skill itu atau pakai alat skill native (`muse skills`). Subagen: `subagent_spawn`; todo: `write_todos`; berkas instruksi `CLAUDE.md` atau `AGENTS.md`. Bootstrap masuk lewat hook `SessionStart`.",
+ upd:"muse plugins update superpowers",
+ note:"Mulai ulang sesi Muse setelah instal: skill langsung aktif, hook butuh persetujuan pada instal pertama. **Cek:** sesi baru, kirim `Let's make a react todo list`; instal yang benar memicu `brainstorming` sebelum kode apa pun. Sejak v7.0.2 hook dijalankan dengan `bash` (di Debian dan Ubuntu `sh` adalah dash dan hook gagal).",
+ src:"README.md · skills/using-superpowers/references/muse-tools.md · RELEASE-NOTES.md",
+ mx:["muse plugins install ./ lalu approve","muse plugins update superpowers","hook SessionStart; subagent_spawn"]}
+];
+
+/* ===== Diagram alur dasar (README: The Basic Workflow). Warna = tahap alur ===== */
+var LIFE=[
+  {id:"boot",x:16,y:8,w:290,h:44,fill:"#ffffff",dash:1,t:"Bootstrap: using-superpowers",s:"disuntik di tiap awal sesi",
+   d:"Sebelum langkah 1: skill using-superpowers disuntik saat sesi mulai (hook, ekstensi, atau manifest, tergantung harness). Ia yang membuat agen memeriksa skill sebelum respons apa pun. README: \"The agent checks for relevant skills before any task. Mandatory workflows, not suggestions.\""},
+  {id:"spike",x:322,y:8,w:420,h:44,fill:"#ffffff",dash:1,t:"Dalam brainstorming: spike, visual companion",s:"opsional, hanya bila kamu setuju",
+   d:"Spike: build cepat sekali pakai untuk merasakan apa yang kamu mau, dilabeli sementara, tanpa tes atau rencana; mempertahankan hasilnya menjadi permintaan baru yang kembali lewat gerbang. Visual companion: tab browser untuk mockup, ditawarkan tepat saat tampilan itu perlu kamu putuskan."},
+  {id:"brain",x:16,y:68,w:124,h:70,fill:"#FFE8A3",t:"BRAINSTORM",s:"1 · design doc",
+   d:"Skill brainstorming. Aktif sebelum membangun apa pun: menggali apa yang sebenarnya kamu mau dan kenapa, memainkan ulang pemahamannya dalam potongan pendek, memaparkan pendekatan, lalu menulis design doc. Perubahan kecil disepakati di chat; proyek mendapat dokumen tertulis. Tidak ada yang dibangun sebelum kamu menyetujuinya."},
+  {id:"tree",x:158,y:68,w:124,h:70,fill:"#FFE8A3",t:"WORKTREE",s:"2 · isolasi",
+   d:"Skill using-git-worktrees. Aktif setelah design disetujui: membuat workspace terisolasi di cabang baru, menjalankan setup proyek, dan memverifikasi baseline tes yang bersih."},
+  {id:"plan",x:300,y:68,w:124,h:70,fill:"#FFE8A3",t:"PLAN",s:"3 · rencana",
+   d:"Skill writing-plans. Aktif dengan design yang disetujui: memecah kerja jadi tugas kecil (README: 2 sampai 5 menit), tiap tugas dengan path file persis, kode lengkap, dan langkah verifikasi. Disimpan di docs/superpowers/plans/."},
+  {id:"exec",x:442,y:68,w:124,h:70,fill:"#FFE8A3",t:"EKSEKUSI",s:"4 · SDD / inline",
+   d:"Dua pilihan di serah-terima rencana. subagent-driven-development: subagen baru per tugas dengan review setelah tiap tugas (paling teliti). executing-plans: semua tugas dikerjakan inline di sesi ini dengan satu review segar atas seluruh cabang di akhir (paling hemat). Keduanya berjalan tanpa jeda tanya antar tugas."},
+  {id:"tdd",x:584,y:68,w:124,h:70,fill:"#C3EBD2",t:"TDD",s:"5 · RED-GREEN",
+   d:"Skill test-driven-development. Aktif selama implementasi: tulis tes gagal, lihat gagal, tulis kode minimal, lihat lulus, commit. Kode yang ditulis sebelum tes dihapus. Berjalan di dalam setiap tugas pada langkah 4."},
+  {id:"review",x:726,y:68,w:124,h:70,fill:"#BCDCF7",t:"REVIEW",s:"6 · antar tugas",
+   d:"Skill requesting-code-review. Aktif di antara tugas: meninjau terhadap rencana dan melaporkan masalah menurut tingkat keparahan. Isu Critical memblokir kemajuan."},
+  {id:"finish",x:868,y:68,w:116,h:70,fill:"#BCDCF7",t:"SELESAI",s:"7 · merge / PR",
+   d:"Skill finishing-a-development-branch. Aktif saat tugas selesai: memverifikasi tes, menyajikan opsi (merge, PR, simpan, atau buang atas permintaanmu), dan membersihkan worktree."},
+  {id:"dbg",x:16,y:216,w:312,h:56,fill:"#F8CBDC",dash:1,t:"Bug atau tes gagal",s:"systematic-debugging",
+   d:"Dipicu sebelum mengusulkan perbaikan apa pun. Empat fase: akar masalah, pola, hipotesis, implementasi. Perbaikan dibuktikan dengan tes gagal dari test-driven-development."},
+  {id:"par",x:344,y:216,w:312,h:56,fill:"#FFE8A3",dash:1,t:"2+ masalah independen",s:"dispatching-parallel-agents",
+   d:"Satu agen per domain masalah, dijalankan bersamaan lewat beberapa dispatch dalam satu respons. Lalu baca ringkasan, cek bentrok, jalankan suite penuh."},
+  {id:"ver",x:672,y:216,w:312,h:56,fill:"#F8CBDC",dash:1,t:"Sebelum klaim selesai",s:"verification-before-completion",
+   d:"Evidence before claims: jalankan perintah verifikasi penuh, baca keluarannya, baru klaim. Berlaku sebelum commit, PR, atau pindah ke tugas berikutnya."},
+  {id:"rec",x:16,y:284,w:312,h:56,fill:"#BCDCF7",dash:1,t:"Menerima feedback review",s:"receiving-code-review",
+   d:"Verifikasi sebelum mengimplementasikan, tanya bila ada yang tidak jelas, bantah dengan alasan teknis, dan kerjakan satu item per satu dengan tes."},
+  {id:"diag",x:344,y:284,w:312,h:56,fill:"#F8CBDC",dash:1,t:"Sesi terasa salah",s:"diagnosing-superpowers",
+   d:"Katakan: \"figure out what went wrong with superpowers in this session\". Skill membaca transkrip sesi, melaporkan dengan bukti path:line, dan bila kamu mau, membungkus bundel yang sudah dibersihkan untuk laporan bug."},
+  {id:"skill",x:672,y:284,w:312,h:56,fill:"#DCD1F6",dash:1,t:"Menulis atau mengubah skill",s:"writing-skills",
+   d:"TDD untuk dokumentasi proses: skenario tekanan dengan subagen sebagai tes, SKILL.md sebagai kode. Dipakai kontributor dan siapa pun yang membuat skill sendiri."}
+];
+
+/* ===== Diagram cara muat: bootstrap adalah seluruh integrasi ===== */
+var SHIPG=[
+  {id:"start",x:16,y:80,w:140,h:70,fill:"#FFE8A3",t:"Sesi dimulai",s:"tiap sesi baru",
+   d:"Di hooks/hooks.json, hook SessionStart berlaku untuk startup, clear, dan compact: bootstrap disuntik ulang setelah /clear dan compaction. Panduan porting menegaskan syarat utamanya: harness harus bisa menyuntik teks di awal tiap sesi, tanpa kamu perlu memilih ikut."},
+  {id:"hook",x:200,y:16,w:170,h:70,fill:"#BCDCF7",t:"Hook SessionStart",s:"skrip session-start",
+   d:"Skrip session-start membaca skills/using-superpowers/SKILL.md, membungkusnya dalam <EXTREMELY_IMPORTANT> (\"You have superpowers.\") dan mengeluarkan JSON konteks sesuai platform. Dipakai Claude Code, Cursor (hooks-cursor.json), Copilot CLI, Muse, dan sebagainya. v7.0.2: tidak memulai proses anak sama sekali."},
+  {id:"alt",x:200,y:144,w:170,h:70,fill:"#BCDCF7",t:"Tanpa hook shell",s:"plugin / manifest / md",
+   d:"Pi: ekstensi menyuntik bootstrap saat mulai dan setelah compaction. Kimi: manifest memuat using-superpowers lewat sessionStart.skill. OpenCode: plugin menyuntik bootstrap. Gemini: GEMINI.md memuat skill itu. Antigravity: deskripsi using-superpowers mendorong model memuatnya. Hermes: plugin, tanpa hook pasca-compaction."},
+  {id:"using",x:420,y:80,w:190,h:70,fill:"#C3EBD2",t:"using-superpowers",s:"aturan 1 persen",
+   d:"Isinya: jika ada peluang 1% sebuah skill berlaku, wajib memanggilnya sebelum respons apa pun. Skill proses (brainstorming, systematic-debugging) lebih dulu daripada skill implementasi. Panduan porting: \"The bootstrap is the entire integration. Without it, the skill files are inert.\""},
+  {id:"map",x:660,y:16,w:220,h:70,fill:"#F8CBDC",t:"Peta alat harness",s:"references/*-tools.md",
+   d:"Skill menyebut aksi (\"dispatch a subagent\", \"create a todo\", \"read a file\"), bukan nama alat. Terjemahan ke alat nyata ada di references/<harness>-tools.md atau di injektor bootstrap. Porting tidak boleh mengubah isi SKILL.md; ia hanya menambah pemetaan dan injektor."},
+  {id:"pick",x:660,y:144,w:220,h:70,fill:"#DCD1F6",t:"Skill yang cocok",s:"diumumkan, lalu diikuti",
+   d:"Agen mengumumkan \"Using [skill] to [purpose]\", mengikuti skill persis, dan membuat todo per item checklist. Instruksi pengguna (CLAUDE.md, AGENTS.md, GEMINI.md, permintaan langsung) mengalahkan skill, dan skill mengalahkan perilaku bawaan."}
+];
+
+
+/* ===== Pemilih tugas: urutan skill dari README (Basic Workflow) dan isi SKILL.md ===== */
+var TASKS=[
+{id:"fitur-baru",l:"ingin membangun fitur atau komponen baru",
+ p:"Let's make [fitur]. Gali dulu apa yang sebenarnya kuinginkan sebelum menulis kode apa pun.",
+ steps:[
+  {n:"brainstorming",w:"Menggali apa yang kamu mau dan kenapa, memaparkan pendekatan, lalu design doc yang harus kamu setujui sebelum apa pun dibangun."},
+  {n:"using-git-worktrees",w:"Workspace terisolasi di cabang baru dengan tes baseline bersih."},
+  {n:"writing-plans",w:"Design disetujui menjadi rencana tugas kecil dengan path file, kode, dan langkah verifikasi."},
+  {n:"subagent-driven-development",w:"Pilih ini bila tugas independen dan kamu mau review per tugas. Alternatifnya executing-plans untuk eksekusi inline yang lebih hemat."},
+  {n:"test-driven-development",w:"Berjalan di dalam tiap tugas: tes gagal dulu, kode minimal, lulus."},
+  {n:"finishing-a-development-branch",w:"Tes hijau, lalu pilih merge lokal, push dan PR, atau simpan."}]},
+{id:"bug",l:"menghadapi bug atau tes yang gagal",
+ p:"Tes ini gagal dan aku belum tahu sebabnya. Cari akar masalahnya dulu, jangan langsung menambal.",
+ steps:[
+  {n:"systematic-debugging",w:"Empat fase dan hukum besi: tidak ada perbaikan sebelum akar masalah ditemukan."},
+  {n:"test-driven-development",w:"Tulis tes yang mereproduksi bug dan lihat ia gagal, baru perbaiki. Bug tanpa tes tidak diperbaiki."},
+  {n:"verification-before-completion",w:"Buktikan dengan keluaran perintah yang dijalankan segar sebelum bilang \"sudah beres\"."}]},
+{id:"paralel",l:"punya 2+ kegagalan atau tugas yang independen",
+ p:"Ada tiga file tes yang gagal dengan penyebab berbeda. Selidiki paralel, satu agen per file, lalu gabungkan hasilnya.",
+ steps:[
+  {n:"dispatching-parallel-agents",w:"Satu agen per domain masalah, semua di-dispatch dalam satu respons agar jalan bersamaan."},
+  {n:"systematic-debugging",w:"Tiap agen mencari akar masalah di domainnya, bukan sekadar menaikkan timeout."},
+  {n:"verification-before-completion",w:"Setelah semua kembali: cek tidak bentrok dan jalankan suite penuh."}]},
+{id:"rencana-siap",l:"sudah punya rencana, tinggal dieksekusi",
+ p:"Rencana ada di docs/superpowers/plans/[nama].md. Eksekusi dengan [subagent-driven | inline] dan jangan berhenti bertanya antar tugas.",
+ steps:[
+  {n:"using-git-worktrees",w:"Pastikan workspace terisolasi; jangan mulai di main atau master tanpa persetujuanmu."},
+  {n:"subagent-driven-development",w:"Subagen baru per tugas plus review per tugas. Paling teliti, memakai satu konteks segar per tugas dan per review."},
+  {n:"executing-plans",w:"Pilihan lain: semua inline di sesi ini dengan satu review segar di akhir. Ledger dan workspace-nya sama, jadi eksekutor bisa diganti di tengah jalan."},
+  {n:"finishing-a-development-branch",w:"Setelah review akhir bersih: menu merge, PR, atau simpan."}]},
+{id:"review-masuk",l:"menerima feedback review yang meragukan",
+ p:"Reviewer menulis \"Fix items 1-6\" dan aku belum paham 4 dan 5. Tanyakan yang belum jelas dulu, verifikasi sarannya, baru kerjakan satu per satu.",
+ steps:[
+  {n:"receiving-code-review",w:"Baca, pahami, verifikasi terhadap codebase, lalu balas atau bantah dengan alasan. Tanpa \"You're absolutely right!\"."},
+  {n:"test-driven-development",w:"Tiap perbaikan diuji satu per satu."},
+  {n:"verification-before-completion",w:"Pastikan tidak ada regresi sebelum menyatakan semua item beres."}]},
+{id:"klaim",l:"hampir mengatakan \"sudah selesai\"",
+ p:"Sebelum kamu bilang ini beres, jalankan perintah verifikasinya dan tunjukkan keluarannya.",
+ steps:[
+  {n:"verification-before-completion",w:"Identifikasi perintah pembuktinya, jalankan penuh, baca keluarannya, baru klaim."},
+  {n:"requesting-code-review",w:"Setelah fitur besar atau sebelum merge ke main: dispatch reviewer dengan konteks yang disusun rapi."}]},
+{id:"cabang-selesai",l:"pekerjaan selesai dan siap diintegrasikan",
+ p:"Semua tugas sudah selesai dan tesnya lulus. Selesaikan cabang ini.",
+ steps:[
+  {n:"verification-before-completion",w:"Suite penuh dijalankan di pohon yang akan diintegrasikan."},
+  {n:"finishing-a-development-branch",w:"Tiga opsi persis: merge lokal, push dan PR, atau simpan. Membuang hanya atas permintaan eksplisit dengan mengetik discard."}]},
+{id:"sesi-salah",l:"melihat sesi superpowers yang terasa salah",
+ p:"figure out what went wrong with superpowers in this session",
+ steps:[
+  {n:"diagnosing-superpowers",w:"Intake satu pertanyaan sekali jalan, lalu laporan dengan bukti path:line. Bundel bersih dan GitHub issue hanya bila kamu minta atau setujui."},
+  {n:"using-superpowers",w:"Bila skill tidak terpicu: periksa bahwa bootstrap benar-benar masuk (hook, ekstensi, atau manifest sesuai harness-mu)."}]},
+{id:"skill-baru",l:"ingin menulis atau mengubah skill",
+ p:"Aku mau menulis skill baru. Mulai dari skenario tekanan tanpa skill, lalu tulis skill minimal.",
+ steps:[
+  {n:"writing-skills",w:"RED-GREEN-REFACTOR untuk dokumentasi proses, dengan subagen sebagai penguji."},
+  {n:"test-driven-development",w:"Latar wajib: skill ini mengadaptasi siklus RED-GREEN-REFACTOR untuk dokumen."}]}
+];
+
+/* ===== Skenario ===== */
+var SCN=[
+{t:"Fitur baru dari ide",
+ steps:[
+  {n:"brainstorming",sk:"brainstorming",a:"gali, setujui design doc",
+   p:"Let's make a react todo list",
+   d:"Permintaan belum spesifik, jadi skill bertanya, bukan menulis kode. Pendekatan dipaparkan di pesan tersendiri, kamu memilih, lalu design doc ditulis dan kamu setujui.",
+   o:"Pesan pertama: satu pertanyaan terbuka tentang hal terbesar yang belum jelas, disertai alasan bertanya, ditutup \"Or if you'd rather I just dive in, say so.\" Setelah paham: dua atau tiga pendekatan dengan rekomendasi. Lalu docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md ditulis. Skill berikutnya baru dipanggil setelah kamu menyetujui."},
+  {n:"using-git-worktrees",sk:"using-git-worktrees",a:"workspace terisolasi",
+   p:"Design doc sudah kusetujui. Siapkan workspace terisolasi, tes baseline harus hijau.",
+   d:"Deteksi dulu apakah sudah di worktree, minta persetujuan, pakai alat native bila ada, lalu setup dan tes baseline.",
+   o:"Worktree ready at <full-path>\nTests passing (<N> tests, 0 failures)\nReady to implement <feature-name>"},
+  {n:"writing-plans",sk:"writing-plans",a:"rencana tugas kecil",
+   p:"Buat rencana implementasi dari design doc itu.",
+   d:"Rencana ditulis untuk engineer yang belum pernah melihat codebase: path file persis, Interfaces, langkah dengan hasil terukur, dan header wajib.",
+   o:"Plan complete and saved to docs/superpowers/plans/<filename>.md. Please review the plan. Which execution approach would you prefer? Subagent-driven (paling teliti) atau Native (paling hemat). Disertai rekomendasi satu pilihan beserta alasan satu kalimat."},
+  {n:"subagent-driven-development",sk:"subagent-driven-development",a:"eksekusi + review per tugas",
+   p:"Pilih Subagent-driven. Jalankan seluruh rencana tanpa berhenti bertanya antar tugas.",
+   d:"Ledger dibuat, pre-flight scan dijalankan, lalu per tugas: implementer, task review, fix loop bila perlu. Di akhir ada review seluruh cabang.",
+   o:"Tiap tugas yang bersih menambah baris ledger: Task <N>: complete (commits <base7>..<head7>, review clean). Pesan akhir memuat \"Rulings I made\" bila ada keputusan yang diambil atas namamu."},
+  {n:"finishing-a-development-branch",sk:"finishing-a-development-branch",a:"merge, PR, atau simpan",
+   p:"Semua tugas selesai. Selesaikan cabang ini.",
+   d:"Tes penuh dulu, baru menu tiga opsi. Pilihanmu dijalankan, worktree dibersihkan sesuai aturan.",
+   o:"Implementation complete. What would you like to do?\n1. Merge back to <base-branch> locally\n2. Push and create a Pull Request\n3. Keep the branch as-is (I'll handle it later)\n\nWhich option?"}],
+ out:"Fitur berpindah dari kalimat satu baris menjadi cabang yang sudah diuji dan diulas, lalu kamu yang memutuskan cara menggabungkannya. Tidak ada kode yang ditulis sebelum design doc kamu setujui."},
+{t:"Bug: tes gagal",
+ steps:[
+  {n:"systematic-debugging",sk:"systematic-debugging",a:"akar masalah dulu",
+   p:"Formulir pendaftaran menerima email kosong. Cari akar masalahnya dulu, jangan langsung menambal.",
+   d:"Fase 1 sampai 3: baca error, reproduksi, bandingkan dengan yang berfungsi, satu hipotesis, uji minimal.",
+   o:"Hipotesis tertulis: \"validasi email hanya mengecek keberadaan field, bukan isinya\", dengan bukti dari aliran data. Belum ada perubahan kode."},
+  {n:"test-driven-development",sk:"test-driven-development",a:"tes gagal dulu",
+   p:"Tulis tes yang mereproduksi bug ini dan tunjukkan ia gagal.",
+   d:"RED lalu Verify RED: tes mengharapkan error \"Email required\" dan harus gagal karena fiturnya belum ada.",
+   o:"test('rejects empty email', async () => {\n  const result = await submitForm({ email: '' });\n  expect(result.error).toBe('Email required');\n});\n$ npm test\nFAIL: expected 'Email required', got undefined"},
+  {n:"test-driven-development",sk:"test-driven-development",a:"kode minimal, lulus",
+   p:"Sekarang tulis kode minimal supaya tes itu lulus.",
+   d:"GREEN lalu Verify GREEN, lalu REFACTOR bila perlu.",
+   o:"function submitForm(data: FormData) {\n  if (!data.email?.trim()) {\n    return { error: 'Email required' };\n  }\n  // ...\n}\n$ npm test\nPASS"},
+  {n:"verification-before-completion",sk:"verification-before-completion",a:"bukti, bukan keyakinan",
+   p:"Buktikan bug ini beres dengan menjalankan suite penuh, lalu laporkan keluarannya.",
+   d:"Tes regresi diverifikasi merah-hijau: tulis, lulus, batalkan perbaikan, harus gagal, pulihkan, lulus.",
+   o:"Perintah tes penuh dijalankan segar; laporan menyertakan jumlah lulus dan gagal serta exit code. Bukan \"should pass now\"."}],
+ out:"Bug diperbaiki di akarnya, dengan tes yang pernah kamu lihat gagal. Klaim \"selesai\" disertai keluaran perintah, bukan perasaan."},
+{t:"Tiga tes gagal, tiga akar",
+ steps:[
+  {n:"dispatching-parallel-agents",sk:"dispatching-parallel-agents",a:"kelompokkan per domain",
+   p:"Tiga file tes gagal: agent-tool-abort.test.ts, batch-completion-behavior.test.ts, tool-approval-race-conditions.test.ts. Selidiki paralel.",
+   d:"Kelompokkan kegagalan per domain, pastikan independen, lalu dispatch ketiganya dalam satu respons.",
+   o:"Domain: alur abort, perilaku batch completion, race condition approval. Tiga dispatch general-purpose dalam satu respons, masing-masing dengan lingkup satu file tes dan batasan \"jangan ubah kode lain\"."},
+  {n:"systematic-debugging",sk:"systematic-debugging",a:"tiap agen cari akar",
+   p:"Jangan hanya menaikkan timeout. Tentukan apakah ini masalah timing atau bug sebenarnya.",
+   d:"Contoh prompt di skill: ganti timeout sembarang dengan event-based waiting, perbaiki bug di implementasi bila ada.",
+   o:"Setiap agen mengembalikan ringkasan: apa yang ditemukan dan apa yang diperbaiki."},
+  {n:"verification-before-completion",sk:"verification-before-completion",a:"gabung dan uji penuh",
+   p:"Baca semua ringkasan, pastikan perbaikan tidak bentrok, lalu jalankan suite penuh.",
+   d:"Ringkasan agen bukan bukti: cek diff dan jalankan suite sendiri.",
+   o:"Diff dibaca, tidak ada bentrok antar perbaikan, suite penuh dijalankan dan keluarannya dilaporkan."},
+  {n:"requesting-code-review",sk:"requesting-code-review",a:"review sebelum merge",
+   p:"Minta review sebelum merge ke main.",
+   d:"Reviewer menerima konteks yang disusun rapi dan rentang commit, bukan riwayat sesimu.",
+   o:"Strengths, Issues (Critical, Important, Minor), dan Assessment. Critical diperbaiki segera, Important sebelum lanjut."}],
+ out:"Tiga masalah independen selesai bersamaan, lalu diverifikasi dan ditinjau sebagai satu kesatuan."},
+{t:"Eksekusi inline yang hemat",
+ steps:[
+  {n:"writing-plans",sk:"writing-plans",a:"pilih Native saat serah-terima",
+   p:"Pilih Native: kerjakan sendiri di sesi ini.",
+   d:"Di serah-terima, rencana disimpan dulu dan kamu memilih metode. Native berarti executing-plans.",
+   o:"Pilihanmu menentukan skill berikutnya: Native memanggil superpowers:executing-plans, Subagent-driven memanggil superpowers:subagent-driven-development. Bila kamu sudah menyebut metode sejak awal, agen hanya meminta konfirmasi isi rencana."},
+  {n:"executing-plans",sk:"executing-plans",a:"ledger, lalu loop tugas",
+   p:"Eksekusi seluruh rencana. Jangan berhenti bertanya antar tugas.",
+   d:"Setup workspace dan ledger, memuat test-driven-development, pre-flight scan, lalu loop per tugas dengan task-start dan task-done.",
+   o:"Ledger dimulai dengan baris identitas rencana. Tiap tugas selesai dicatat \"Task <N>: complete (commits …, tests: <command> -> <result>)\". Konflik dan penyimpangan dicatat sebagai \"Ruling:\"."},
+  {n:"requesting-code-review",sk:"requesting-code-review",a:"review segar seluruh cabang",
+   p:"Jalankan review akhir seluruh cabang dengan reviewer segar.",
+   d:"review-package dibuat, lalu reviewer di model paling mampu memakai code-reviewer.md. Tanpa alat subagen: self-review yang dinyatakan terus terang.",
+   o:"Temuan Critical dan Important masuk satu putaran perbaikan, masing-masing diverifikasi RED lalu GREEN. Minor dicatat sebagai \"Deferred minors\", tidak diperbaiki."},
+  {n:"finishing-a-development-branch",sk:"finishing-a-development-branch",a:"menu opsi",
+   p:"Review akhir bersih. Selesaikan cabang ini.",
+   d:"Sebelum workspace rencana dihapus, semua \"Rulings I made\" dan \"Deferred minors\" dipindahkan ke pesan akhir. Lalu skill ini menyajikan menu.",
+   o:"Menu tiga opsi: merge lokal, push dan PR, atau simpan."}],
+ out:"Satu konteks mengerjakan semua tugas, satu reviewer segar memeriksa hasilnya. Murah, dengan keputusan yang dibawa agen tercatat untuk kamu periksa."},
+{t:"Review masuk, sebagian ambigu",
+ steps:[
+  {n:"receiving-code-review",sk:"receiving-code-review",a:"tanya yang belum jelas dulu",
+   p:"Reviewer menulis: Fix items 1-6. Aku paham 1, 2, 3, 6. Item 4 dan 5 belum jelas.",
+   d:"Jika ada satu item yang tidak jelas, berhenti: item-item bisa saling terkait, jadi pemahaman parsial menghasilkan implementasi yang salah.",
+   o:"Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."},
+  {n:"receiving-code-review",sk:"receiving-code-review",a:"cek YAGNI dengan grep",
+   p:"Reviewer minta metrics tracking lengkap dengan database, filter tanggal, dan ekspor CSV. Cek dulu apakah dipakai.",
+   d:"Saran \"implementasi yang benar\" diperiksa terhadap pemakaian nyata di codebase.",
+   o:"Grepped codebase - nothing calls this endpoint. Remove it (YAGNI)? Or is there usage I'm missing?"},
+  {n:"test-driven-development",sk:"test-driven-development",a:"satu perbaikan, satu tes",
+   p:"Kerjakan item yang sudah jelas dengan urutan: blocking, perbaikan sederhana, perbaikan kompleks. Uji tiap perbaikan.",
+   d:"Tiap perbaikan lewat siklus tes gagal lalu lulus agar tidak ada regresi.",
+   o:"Tiap item selesai dengan satu baris faktual (\"Fixed. [apa yang berubah]\"), tanpa ucapan terima kasih."},
+  {n:"verification-before-completion",sk:"verification-before-completion",a:"buktikan semuanya",
+   p:"Jalankan verifikasi penuh sebelum menyatakan semua item review beres.",
+   d:"Bukan ringkasan keyakinan: perintah dijalankan segar dan keluarannya dibaca.",
+   o:"Suite penuh dijalankan, hasilnya dilaporkan bersama status tiap item review."}],
+ out:"Feedback diperiksa terhadap kenyataan codebase, bukan diterima mentah. Yang keliru dibantah dengan alasan, yang benar diperbaiki dengan tes."}
+];
+
+/* ===== Tabel cheat: kategori, kebutuhan, skill, hasil ===== */
+var CHEAT=[
+["d","Mau membangun sesuatu yang baru","superpowers:brainstorming","Pertanyaan, pendekatan, design doc yang kamu setujui"],
+["d","Perlu cabang terisolasi","superpowers:using-git-worktrees","Worktree baru dengan tes baseline bersih"],
+["d","Design disetujui, perlu rencana","superpowers:writing-plans","Rencana tugas kecil di docs/superpowers/plans/"],
+["d","Eksekusi dengan review per tugas","superpowers:subagent-driven-development","Subagen per tugas, task review, review cabang akhir"],
+["d","Eksekusi inline yang hemat","superpowers:executing-plans","Satu konteks, ledger, satu review segar di akhir"],
+["d","2+ masalah independen","superpowers:dispatching-parallel-agents","Satu agen per domain, jalan bersamaan"],
+["v","Menulis kode fitur atau bugfix","superpowers:test-driven-development","Tes gagal dulu, kode minimal, lulus"],
+["b","Menyelesaikan tugas atau fitur besar","superpowers:requesting-code-review","Strengths, Issues menurut tingkat, Assessment"],
+["b","Ada feedback review masuk","superpowers:receiving-code-review","Verifikasi dulu, balas teknis, kerjakan satu per satu"],
+["b","Implementasi selesai, tes hijau","superpowers:finishing-a-development-branch","Menu merge, PR, atau simpan, lalu bersih-bersih"],
+["r","Bug, tes gagal, perilaku aneh","superpowers:systematic-debugging","Akar masalah, pola, hipotesis, perbaikan satu per satu"],
+["r","Mau bilang \"selesai\" atau \"lulus\"","superpowers:verification-before-completion","Perintah dijalankan segar, keluaran dibaca, baru klaim"],
+["r","Sesi superpowers terasa salah","superpowers:diagnosing-superpowers","Laporan bukti path:line; bundel dan issue hanya atas persetujuanmu"],
+["s","Menulis atau mengubah skill","superpowers:writing-skills","Skenario tekanan, skill minimal, celah ditutup"],
+["s","Pengantar sistem skill (otomatis)","superpowers:using-superpowers","Aturan 1 persen, disuntik tiap awal sesi"]
+];
+
+
+/* ===== Util ===== */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s);
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Tersalin";toast("Tersalin ke papan klip");
+    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
+  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+}
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Navigasi aktif: geser nav lewat scrollLeft, tanpa memicu scroll halaman ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+
+/* ===== 01: pasang & panggil per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Pasang</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Pembaruan</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>Cara memanggil skill</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Catatan dari repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Sumber</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== grafik SVG ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    var r=mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
+    if(n.dash)r.setAttribute("stroke-dasharray","6 4");
+    var big=n.h>=60&&!n.dash;
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.dash){ty=n.y+22;sy=n.y+40;}
+    else if(big){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>";
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,function(edge){
+  ["brain","tree","plan","exec","tdd","review","finish"].forEach(function(id,i,a){if(i<a.length-1)edge(id,a[i+1]);});
+},function(svg,byId){
+  var l=mk("text",{x:16,y:204,"class":"sub"},svg);l.textContent="PINTU MASUK LAIN, DIPICU OLEH SITUASI";
+},"brain","ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,function(edge){
+  edge("start","hook");edge("start","alt");
+  edge("hook","using");edge("alt","using");
+  edge("using","map");edge("using","pick");
+},null,"start","ar2");
+
+/* ===== 04: penjelajah skill ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
+    CATS.map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
+  var invlab=s.inv==="boot"?'<span class="invu">disuntik saat sesi mulai</span>':'<span class="invm">terpicu otomatis</span>';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
+   '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '<span class="tr"><b>Pakai saat</b><span>'+md(s.t)+'</span></span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="Contoh untuk '+esc(s.n)+'">'+
+    '<div class="blk"><h4><span>Contoh input</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div></div>'+
+    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
+    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Cara dipicu</b>'+invlab+'<code>superpowers:'+esc(s.n)+'</code><span class="subtle">'+md(s.cmd)+' Di OpenCode pakai id polos <code>'+esc(s.n)+'</code>. Repo tidak punya slash command sendiri.</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">Tidak ada skill yang cocok dengan “'+esc(state.q)+'”. Coba kata kunci lain atau pilih <b>Semua</b>.</div>';
+  resEl.textContent="Menampilkan "+v.length+" dari "+SK.length+" skill";
+  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,Math.max(120,(window.innerHeight-el.offsetHeight)/2));
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),64);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== 05: pemilih tugas ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Prompt contoh (bisa disalin)",t.p)+
+     '<p class="note">Skill terpicu otomatis dari deskripsinya, jadi prompt di atas cukup menjelaskan situasimu; kamu juga boleh menyebut nama skillnya. Caranya persis mengikuti harness di tab Pasang.</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== 06: skenario ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">Langkah '+(step+1)+' dari '+s.steps.length+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Prompt contoh",t.p)+
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="langkah "+(step+1)+" dari "+s.steps.length;
+    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
+    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("Prompt pembuka skenario ini",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== 07: tabel cheat + legenda ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+</script>
+</body>
+</html>

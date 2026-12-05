@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet skill-cheatsheet: 12 bagian plugin, resep 8 langkah</title>
+<meta name="description" content="Cheatsheet interaktif Bahasa Indonesia untuk plugin skill-cheatsheet: cara pasang, 12 bagian (1 skill, 2 agent, 1 hook, 6 skrip, template, referensi), resep 8 langkah, dan gerbang tes.">
+<style>
+/* 5 pastel: repo tidak punya lima grup resmi; halaman ini memetakan bagian plugin ke Skill dan resep, Agents, Hook, Scripts, Template dan referensi.
+   Tulis di sini grup repo mana yang dipecah atau digabung supaya pas lima warna (sebut juga di halaman).
+   Netral = token Asana: surface dan border #f3f3f3, teks tubuh #0d0d0d, aksen #0d0e10, primary #646f79.
+   Radius: tombol/chip/pill = 64px; kartu dan diagram = 8px; panel besar = 20px; kode/tag kecil = 4px. */
+:root{
+  --p-define:#FFE8A3;   /* slot d: Skill dan resep */
+  --p-build:#BCDCF7;    /* slot b: Agents */
+  --p-verify:#C3EBD2;   /* slot v: Hook */
+  --p-review:#F8CBDC;   /* slot r: Scripts */
+  --p-ship:#DCD1F6;     /* slot s: Template dan referensi */
+
+  --paper:#ffffff;
+  --surface:#f3f3f3;
+  --line:#f3f3f3;
+  --ink:#0d0d0d;
+  --accent:#0d0e10;
+  --primary:#646f79;
+  --on-primary:#ffffff;
+  --ink-2:#0d0e10;
+  --ink-3:#646f79;
+  --line-2:#646f79;
+
+  --r-xs:4px; --r-md:8px; --r-lg:20px; --r-pill:64px;
+  --shadow-card:rgba(0, 0, 0, 0.15) 0px 2px 8px 0px;
+  --t1:100ms ease-in-out; --t2:200ms ease-in-out; --t3:300ms ease-in-out;
+  --font:"TWK Lausanne","Helvetica Neue",Helvetica,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:300;line-height:1.1;letter-spacing:-1.08px;padding-bottom:4px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:400;line-height:1.2}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{margin:0}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* penekanan: highlight, tebal, garis bawah */
+mark{background:var(--p-define);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+b,strong{font-weight:600}
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--ink)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-flex;gap:2px}
+.brand i s{display:block;width:6px;height:16px;border-radius:2px;border:1px solid var(--ink)}
+.navl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navl::-webkit-scrollbar{display:none}
+.navl a{white-space:nowrap;text-decoration:none;font-size:16px;padding:8px 12px;border-radius:var(--r-pill);color:var(--ink);transition:background var(--t1)}
+.navl a:hover{background:var(--surface)}
+.navl a[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+
+section{padding:64px 0 0}
+.eyebrow{font:400 16px/1.5 var(--font);color:var(--primary);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink);max-width:65ch;margin-top:16px}
+.sec-head{margin-bottom:32px}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--paper);border-radius:var(--r-pill);padding:12px 24px;min-height:48px;font-size:16px;font-weight:400;text-decoration:none;transition:background var(--t1),box-shadow var(--t2),color var(--t1),border-color var(--t1)}
+.btn:hover{background:var(--surface)}
+.btn.pri{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.pri:hover{background:var(--accent);border-color:var(--accent)}
+.btn.sm{padding:8px 16px;min-height:48px;font-size:16px}
+.copy{border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1)}
+.copy:hover{background:var(--surface)}
+.copy[data-done="1"]{background:var(--p-verify);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.hero h1 mark{padding:0 8px}
+.hero .lead{font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.fact b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-1.08px}
+.fact span{font-size:16px;color:var(--primary)}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow-card);overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);font:400 16px/1.5 var(--font);color:var(--primary)}
+.panel-b{padding:20px;display:grid;gap:16px}
+.cmd{display:grid;gap:8px}
+.cmd .lab{font-size:16px;color:var(--primary)}
+.cmd .row{display:flex;gap:8px;align-items:flex-start}
+.cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.cmd .row .copy{flex:none;margin-top:4px}
+
+/* cara memanggil */
+.ways{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;transition:background var(--t1),border-color var(--t1)}
+.tab:hover{box-shadow:var(--shadow-card)}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--surface)}
+.tab .k{font:600 12px/1 var(--mono);display:flex;gap:8px;align-items:center}
+.tab .k s{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;text-decoration:none;font-size:11px}
+.tab[aria-selected="true"] .k s{background:var(--ink);color:var(--paper)}
+.tab .t{font-weight:600}
+.tab .d{font-size:16px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;position:relative}
+.node{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r-md);padding:12px 8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:background var(--t2),opacity var(--t2);margin-right:24px}
+.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:24px;height:0;border-top:1.5px solid var(--ink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;z-index:1;transform:translateX(0)}
+.node small{font:400 12px/1.2 var(--mono);color:var(--primary)}
+.node.on{background:var(--p-define);box-shadow:var(--shadow-card)}
+.node.done{background:var(--surface)}
+.node.dim{opacity:.55}
+.step-box{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;min-height:176px;display:grid;gap:12px;align-content:start}
+.step-box h4{font-size:24px;font-weight:500}
+.step-box p{color:var(--ink)}
+.stepper-ctl{display:flex;gap:8px;align-items:center;margin-top:16px}
+.stepper-ctl .cnt{margin-left:auto;font:400 16px/1.5 var(--font);color:var(--primary)}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;font-size:16px;color:var(--ink);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* anatomi prompt */
+.anat{margin-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.anat li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}
+.anat li:last-child{border-bottom:0}
+.anat li i{font:600 12px/1 var(--mono);font-style:normal;color:var(--ink-3)}
+.anat li span{color:var(--ink-2)}
+.ex-prompt{margin-top:16px}
+
+/* diagram routing */
+.diagram{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--paper);overflow-x:auto}
+.diagram svg{display:block;min-width:720px;width:100%;height:auto}
+.diagram .hint{display:none;font-size:16px;color:var(--primary);margin-top:8px}
+
+.svg-node{cursor:pointer}
+.svg-node:hover rect,.svg-node:focus-visible rect{stroke-width:2.5}
+.svg-node.sel rect{stroke-width:3.5}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke-width:3;stroke-dasharray:0}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .sub{font-size:11.5px;fill:var(--ink-3)}
+svg .ttl{font-size:13.5px;font-weight:600}
+svg .edge{fill:none;stroke:var(--ink);stroke-width:1.25}
+svg .edge.soft{stroke:var(--line-2)}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:4px;background:var(--surface)}
+.detail b{font-size:16px}
+
+/* explorer */
+.toolbar{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:16px 24px;align-items:center;position:sticky;top:64px;z-index:10;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 48px;border:1px solid var(--primary);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);transition:border-color var(--t2),box-shadow var(--t2);min-height:48px}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;border:1px solid var(--line-2);border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-3);background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1),border-color var(--t1),color var(--t1)}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+.chip .n{font:400 16px/1 var(--font);color:var(--primary)}
+.chip:hover{background:var(--surface)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.chip[aria-pressed="true"] .n,.chip[aria-selected="true"] .n{color:var(--paper)}
+.chip[aria-pressed="true"] i,.chip[aria-selected="true"] i{border-color:var(--paper)}
+.c-d{background:var(--p-define)!important} .c-b{background:var(--p-build)!important} .c-v{background:var(--p-verify)!important} .c-r{background:var(--p-review)!important} .c-s{background:var(--p-ship)!important}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0;font-size:16px;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);overflow:hidden}
+.card:hover{box-shadow:var(--shadow-card)}
+.card.open{border-color:var(--ink);grid-column:1/-1}
+.card-btn{width:100%;text-align:left;background:none;border:0;padding:16px 16px 16px 20px;display:grid;gap:8px;position:relative}
+.card-btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-right:1px solid var(--ink)}
+.card[data-c="d"] .card-btn::before{background:var(--p-define)} .card[data-c="b"] .card-btn::before{background:var(--p-build)} .card[data-c="v"] .card-btn::before{background:var(--p-verify)} .card[data-c="r"] .card-btn::before{background:var(--p-review)} .card[data-c="s"] .card-btn::before{background:var(--p-ship)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font:600 16px/1.2 var(--mono);word-break:break-word}
+.tag{font-size:16px;font-weight:400;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
+.card .d{font-size:16px;color:var(--ink)}
+.card .tr{font-size:16px;color:var(--primary);display:flex;gap:8px;align-items:baseline}
+.card .tr b{font:500 16px/1.5 var(--font);color:var(--primary)}
+.chev{width:20px;height:20px;flex:none;transition:transform var(--t2)}
+.card.open .chev{transform:rotate(180deg)}
+.chev path{stroke:var(--ink);stroke-width:2;fill:none}
+.card-body{display:none;border-top:1px solid var(--line);background:var(--surface);padding:20px;gap:20px;grid-template-columns:1fr 1fr}
+.card.open .card-body{display:grid}
+.blk h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk h4 em{font-style:normal;border:1px solid var(--primary);border-radius:var(--r-pill);padding:2px 8px;font:400 16px/1.5 var(--font);color:var(--ink);letter-spacing:0}
+.codebox{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.card-body .x{grid-column:1/-1;font-size:16px;color:var(--ink);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-body .x a{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r-pill);padding:2px 10px;font:500 12px/1.6 var(--mono);text-decoration:none;cursor:pointer}
+.card-body .x a:hover{background:var(--surface)}
+.empty{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:32px;text-align:center;color:var(--ink-3)}
+
+/* pemilih tugas */
+.helper{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
+.tasks{display:grid;gap:8px;border:0;margin:0;padding:0}
+.tasks legend{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:12px;padding:0}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px;transition:background var(--t1),border-color var(--t1)}
+.task label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;transition:background var(--t1)}
+.task label:hover{background:var(--surface)}
+.task input:checked+label{border-color:var(--accent);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.rec{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px;position:sticky;top:112px;background:var(--paper);box-shadow:var(--shadow-card)}
+.rec h3{font-size:24px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.seq li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.seq li:last-child{padding-bottom:0}
+.seq li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.seq li:last-child::before{display:none}
+.seq .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1}
+.seq .sk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font:600 13px/1.6 var(--mono);background:var(--paper);cursor:pointer;text-decoration:none}
+.seq .sk.plain{cursor:default;background:var(--surface);border-style:dashed}
+.seq .sk:not(.plain):hover{box-shadow:var(--shadow-card)}
+.seq p{font-size:16px;color:var(--ink);margin-top:4px}
+
+/* skenario */
+.scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.scn-tabs .chip{padding:8px 16px}
+.scn{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.chain{display:grid;gap:0}
+.cnode{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;border:0;background:none;padding:0 0 16px;position:relative}
+.cnode:last-child{padding-bottom:0}
+.cnode::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.cnode:last-child::before{display:none}
+.cnode .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1;transition:background var(--t2)}
+.cnode .bx{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;display:grid;gap:2px;transition:background var(--t1),border-color var(--t1)}
+.cnode .bx b{font:600 16px/1.3 var(--mono)}
+.cnode .bx span{font-size:16px;color:var(--primary)}
+.cnode:hover .bx{box-shadow:var(--shadow-card)}
+.cnode[aria-current="step"] .bx{border-color:var(--ink);background:var(--surface)}
+.cnode[aria-current="step"] .num{background:var(--ink);color:var(--paper)}
+.cnode.past .num{background:var(--p-verify)}
+.scn-detail{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.scn-detail>div:first-child>h4{font-size:24px}
+.out-sketch{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.out-sketch .panel-h{border-radius:0}
+.out-sketch pre{margin:0;padding:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* setup */
+.setup{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding-bottom:32px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:1.5px solid var(--ink)}
+.tl li:last-child::before{display:none}
+.tl .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 16px/1 var(--mono);background:var(--p-define)}
+.tl li.opt .num{background:var(--paper);border-style:dashed}
+.tl h3{margin-bottom:4px}
+.tl p{color:var(--ink);font-size:16px}
+.tl .cmd{margin-top:12px}
+.pit{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.pit h3{margin-bottom:16px}
+.pit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pit li{font-size:16px;color:var(--ink);display:grid;grid-template-columns:20px 1fr;gap:8px}
+.pit li::before{content:"";width:8px;height:8px;margin-top:8px;border:1.5px solid var(--ink);border-radius:2px}
+
+/* tabel cheat */
+.tablewrap{border:1px solid var(--ink);border-radius:var(--r-md);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:640px}
+th,td{padding:8px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent);color:var(--on-primary);font:500 16px/1.5 var(--font);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:500;width:34%}
+td code{white-space:normal;word-break:break-word}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:16px;color:var(--ink)}
+
+footer{padding:64px 0 112px;color:var(--primary);font-size:16px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--accent);color:var(--on-primary);padding:8px 16px;border-radius:var(--r-pill);font-size:16px;opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .hero-grid,.ways,.anat,.helper,.scn,.setup{grid-template-columns:1fr;gap:32px}
+  .rec{position:static}
+  .toolbar{grid-template-columns:1fr;position:static}
+  .facts{grid-template-columns:repeat(2,1fr);gap:24px 48px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding-top:48px}
+  .hero{padding-top:48px}
+  .hero .lead{font-size:17px}
+  .grid{grid-template-columns:1fr}
+  .card-body{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:0}
+  .node{margin-right:0;margin-bottom:24px;min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px}
+  .node:last-child{margin-bottom:0}
+  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:0;height:24px;border-top:0;border-left:1.5px solid var(--ink)}
+  .node:not(:last-child)::before{right:auto;left:calc(50% - 4px);top:auto;bottom:-24px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .anat li{grid-template-columns:24px 1fr}
+  .anat li span{grid-column:2}
+  .diagram{padding:16px}
+  .diagram .hint{display:block}
+  .brand span{display:none}
+  .search kbd{display:none}
+  .fact b{font-size:32px}
+  .card.open{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px}
+  .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
+  #cheat{padding:0}
+  .tablewrap{border-radius:0;overflow:visible}
+  table{min-width:0;font-size:10.5px}
+  thead th{position:static}
+  tr{break-inside:avoid}
+  h2{font-size:22px}
+  footer{padding:12px 0 0}
+}
+
+/* ===== CSS tambahan (tool panel, kotak perintah, diagram cara panggil, pemilih, statistik) ===== */
+.tool-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tool-panel{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card)}
+.tp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tp-h h3{font-size:24px}
+.tp-row{display:grid;grid-template-columns:168px 1fr;gap:8px 24px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:start}
+.tp-row:last-child{border-bottom:0}
+.tp-row>b{font-weight:500;color:var(--primary)}
+.tp-row p{margin:0}
+.tp-row p+p,.tp-row .cmd+p,.tp-row p+.cmd{margin-top:12px}
+.tp-row .cmd+.cmd{margin-top:12px}
+.tp-row .cmd .lab{font-size:16px}
+.tp-src{font:400 12px/1.5 var(--mono);color:var(--ink-3)}
+.lvl{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font-size:16px}
+.subtle{color:var(--ink-3);font-size:16px}
+.invu,.invm{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.invu{background:var(--p-define)}
+.invm{background:var(--p-build)}
+.hint{font-size:16px;color:var(--primary);margin:8px 0 0}
+.diagram{overflow-x:auto;min-width:0}
+.svg-node.sel rect{stroke-width:3.5}
+.card .tag{max-width:min(100%,16rem);overflow:hidden;text-overflow:ellipsis}
+.matrix{margin-top:48px}
+.matrix h3{margin-bottom:16px}
+.yes,.no,.part{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.yes{background:var(--p-verify)}
+.no{background:var(--paper);color:var(--ink-3);border-style:dashed}
+.part{background:var(--p-define)}
+.cmd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cmd-chips .chip{font:600 16px/1.2 var(--mono)}
+.card-top{flex-wrap:wrap;row-gap:8px}
+.card-top .nm{flex:0 1 auto;word-break:normal;overflow-wrap:anywhere}
+.cmd-box{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;padding:20px 24px;display:grid;gap:16px}
+.cmd-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.cmd-top h3{font:600 24px/1.2 var(--mono)}
+.cmd-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px}
+.cmd-body h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px}
+.cmd-body ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.cmd-body li{display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:s}
+.cmd-body li::before{content:counter(s);width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono)}
+.cmd-body .full{grid-column:1/-1}
+.avail{display:grid;gap:8px}
+.avail div{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.avail div:last-child{border-bottom:0;padding-bottom:0}
+.avail b{font-weight:500}
+.anat2{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.anat2>div,.cmd-body>*,.tp-row>*{min-width:0}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.layer{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;align-content:start}
+.layer b{font-size:16px}
+.layer .k{font:600 12px/1 var(--mono);color:var(--ink-3)}
+.layer code{white-space:normal;word-break:break-word}
+.vs td:first-child,.vs th:first-child{width:22%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.picker>*,.scn>*,.stats>*{min-width:0}
+@media (max-width:960px){
+  .picker,.stats{grid-template-columns:1fr}
+
+  .cmd-body{grid-template-columns:1fr}
+  .layers{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .tp-row{grid-template-columns:1fr}
+  .avail div{grid-template-columns:1fr;gap:2px}
+  .cmd-top{padding:16px}
+  .cmd-body{padding:16px}
+}
+
+.tablewrap{min-width:0;max-width:100%;width:100%}
+.wrap{min-width:0}
+
+p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail code,td code,th code,.lvl{white-space:pre-wrap;word-break:break-word}
+
+.card .tr b{white-space:nowrap;flex:0 0 auto}
+.card .tr>span{min-width:0}
+.navl a{padding:8px 10px}
+
+/* Tata letak dua kolom untuk bagian aturan / nilai cepat (tanpa demo gerak). */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.demo-grid,.demo-grid>*{min-width:0;max-width:100%}
+.demo-grid table{min-width:0}
+@media (max-width:720px){
+  .demo-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+</style></head>
+<body>
+<!-- body.html: kerangka bagian halaman. ID elemen dipakai app.js dan verify.py: jangan diubah. -->
+<a class="sr" href="#main">Lewati ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      skill-cheatsheet
+    </a>
+    <nav class="navl" aria-label="Bagian halaman">
+      <a href="#pasang">Pasang</a>
+      <a href="#nilai">Aturan</a>
+      <a href="#alur">Alur</a>
+      <a href="#muat">Panggil</a>
+      <a href="#skill">12 kartu</a>
+      <a href="#pilih">Pilih</a>
+      <a href="#skenario">Skenario</a>
+      <a href="#banding">vs lain</a>
+      <a href="#cheat">Tabel</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Dari satu repo skill jadi <mark>cheatsheet interaktif</mark>, dengan gerbang tes yang <mark class="m5">wajib lulus</mark>.</h1>
+      <p class="lead"><b>skill-cheatsheet</b> adalah plugin pembuat halaman: ia mengubah repo skill agen menjadi satu <code>index.html</code> luring berbahasa Indonesia. Halaman ini adalah uji coba kit terhadap dirinya sendiri. Folder skill-nya hanya <b>1</b>; kartunya <b>12</b>, karena yang didaftar adalah semua bagian yang dikirim (skill, agent, hook, skrip, template, referensi).</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Pasang</a>
+        <a class="btn" href="#skill">Lihat semua kartu</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>langkah tercepat</span><span class="subtle">klik Salin</span></div>
+      <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> Daftarkan marketplace Claude Code</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>/plugin marketplace add &lt;path-or-git-url-of-this-folder&gt;</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> Pasang plugin</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>/plugin install skill-cheatsheet@skill-cheatsheet</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> Minta cheatsheet pertama</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>Buatkan cheatsheet untuk https://github.com/owner/repo</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">1</b><span class="subtle">skill di folder skills/</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">2</b><span class="subtle">agent Claude Code</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">1</b><span class="subtle">hook PostToolUse</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">6</b><span class="subtle">skrip di scripts/</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pasang: <mark class="m2">tiga cara di README</mark>, plus satu fakta lokal</h2>
+      <p class="lead">README menyebut <b>tiga cara</b>: plugin Claude Code (ikut skill, agent, dan hook), <code>npx skills</code> (hanya skill, dari repo git yang memuat folder ini), dan salin manual ke folder skills Cursor atau Codex (agent dan hook hanya untuk Claude Code). Repo ini <u>tidak punya</u> folder <code>commands/</code>. README <u>tidak menyebut</u> perintah pembaruan, dan <u>tidak menyebut</u> cara pasang Grok Bot. Tab keempat adalah <b>fakta lokal</b>: skill <code>skill-cheatsheet</code> sudah tersimpan di bot ini; itu bukan perintah dari README.</p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih cara pasang"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    <div class="matrix">
+      <h3>Perbandingan satu layar</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Cara</th><th scope="col">Perintah</th><th scope="col">Pembaruan</th><th scope="col">Yang didapat</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nilai">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Aturan cepat dan <mark class="m3">gerbang tes</mark></h2>
+      <p class="lead">Angka dan larangan di bawah dikutip dari <code>SKILL.md</code>, <code>references/AGENTS.md</code>, dan <code>references/DESIGN.md</code>. Bukan kira-kira. Nama properti CSS yang dilarang gerbang tes <u>tidak ditulis di halaman ini</u>, karena pemeriksa menghitung string itu di seluruh berkas.</p>
+    </div>
+    <div class="demo-grid qt">
+      <div>
+        <h3>Aturan jujur</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Aturan</th><th scope="col">Sumber</th></tr></thead>
+          <tbody>
+            <tr><td>Jangan mengarang perintah pasang, dukungan harness, versi, atau angka. Tulis <code>?</code> atau <code>README tidak menyebut</code>.</td><td>SKILL.md · Aturan</td></tr>
+            <tr><td>Kutip nilai angka apa adanya, sebut berkas sumber. Jika repo tidak punya nilai konkret, lewati bagian nilai cepat.</td><td>SKILL.md · langkah Baca</td></tr>
+            <tr><td>Contoh di kartu berlabel <code>contoh ilustrasi</code>. Angka perbandingan dari cheatsheet lama harus ditandai tidak dicek ulang.</td><td>SKILL.md · Aturan</td></tr>
+            <tr><td>Tulis nomor isu sebagai <code>isu 445</code>, bukan tanda pagar di depan nomor (itu hex palsu di pemeriksa).</td><td>AGENTS.md · Page copy</td></tr>
+            <tr><td>Tidak ada tanda pisah em atau en di salinan halaman.</td><td>SKILL.md · Aturan</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Aturan performa</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Aturan</th><th scope="col">Angka / catatan</th></tr></thead>
+          <tbody>
+            <tr><td>Jangan menggulir ke elemen lewat API yang menarik nav; set <code>nav.scrollLeft</code> atau <code>window.scrollTo</code>.</td><td>AGENTS.md · Performance rules</td></tr>
+            <tr><td>Debounce masukan <code>#q</code></td><td>120ms</td></tr>
+            <tr><td>Kartu off-screen</td><td><code>.card{content-visibility:auto;contain-intrinsic-size:auto 120px}</code>. Jangan content-visibility pada <code>section</code>.</td></tr>
+            <tr><td>Median waktu frame gulir</td><td>sekitar 16.7ms (batas skrip 18.5ms)</td></tr>
+            <tr><td>Viewport wajib</td><td>1280x800 dan 390x844, overflowX 0, 0 error JS</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="demo-grid qt" style="margin-top:32px">
+      <div>
+        <h3>Daftar izin warna</h3>
+        <p class="lead" style="font-size:16px">Hanya lima pastel plus lima netral Asana. Dikutip dari SKILL.md dan DESIGN.md.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Peran</th><th scope="col">Hex</th></tr></thead>
+          <tbody>
+            <tr><td>Lima pastel (d, b, v, r, s)</td><td><code>#FFE8A3 #BCDCF7 #C3EBD2 #F8CBDC #DCD1F6</code></td></tr>
+            <tr><td>Kertas, permukaan, tinta, aksen, primary</td><td><code>#ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Daftar cek gerbang</h3>
+        <p class="lead" style="font-size:16px">Semua harus benar sebelum halaman disebut selesai. Dikutip dari SKILL.md.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Cek</th><th scope="col">Lulus jika</th></tr></thead>
+          <tbody>
+            <tr><td>Error JS di dua viewport, termasuk setelah interaksi</td><td>0</td></tr>
+            <tr><td>overflowX sebelum dan sesudah tes gulir</td><td>0</td></tr>
+            <tr><td>Hex di seluruh HTML</td><td>hanya daftar izin</td></tr>
+            <tr><td>Jumlah <code>#grid .card</code></td><td>sama dengan <code>--cards</code> (untuk repo biasa: jumlah folder skill)</td></tr>
+            <tr><td>Interaksi</td><td>tab pasang dan panah, kedua diagram, cari, chip, kartu, buka semua, pemilih, setiap skenario, salin, baris cheat, nav</td></tr>
+            <tr><td>Screenshot</td><td>viewport explorer dan alur dilihat dengan mata (full-page bisa kosong tanpa override)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:32px;padding:20px 24px">
+      <h3 style="margin:0 0 8px">Celah yang sudah diketahui</h3>
+      <p class="lead" style="font-size:16px;margin:0"><code>claude plugin validate</code> lolos untuk plugin dan manifest marketplace (Claude Code 2.1.332), dengan satu peringatan: ikon belum diatur. Author di <code>plugin.json</code> adalah yara. <code>verify.py</code> mengasumsikan ID elemen template. Kode plugin ada di repo <code>cyuberpunk/skill-cheatsheet</code> di GitHub, belum ada tag rilis. Lisensi MIT ada di berkas <code>LICENSE</code>, Copyright (c) 2026 yara. README menuliskan <code>cyuberpunk/skill-cheatsheet</code> untuk npx, dan tidak menyebut Grok Bot.</p>
+    </div>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Resep kerja: <mark class="m3">8 aksi, 6 nomor di SKILL.md</mark></h2>
+      <p class="lead">Peta resmi ada di <code>SKILL.md</code>, langkah 1 sampai 6. Diagram ini memecah fakta footer (langkah 2) dan laporan (langkah 8) supaya tiap aksi jadi simpul. Klik simpul untuk melihat perintahnya. Baris bawah menyambung dari kiri; bukan jalur samping.</p>
+    </div>
+    <div class="diagram panel" style="padding:24px 16px 8px">
+      <svg viewBox="0 0 900 360" role="group" aria-label="Diagram alur: delapan aksi dari census sampai laporan" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+      </svg>
+      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>Cara bagian <u>dipanggil</u></h3>
+        <p class="lead" style="font-size:16px">README tidak menyebut awalan namespaced. Skill <code>skill-cheatsheet</code> tidak memasang <code>disable-model-invocation</code>, jadi agen boleh meraihnya sendiri. Dua agent dipicu sebagai subagen. Hook berjalan sendiri setelah Write atau Edit, dan tidak memblokir. Skrip dijalankan lewat <code>python3</code>.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">SKILL</span><b>skill-cheatsheet</b><span>Bisa otomatis. Tidak ada awalan namespaced di README.</span></div>
+          <div class="layer"><span class="k">AGENT</span><b>repo-reader · cheatsheet-verifier</b><span>Subagen Claude Code. Tidak ikut npx skills atau salin manual. Tidak menulis atau mengedit halaman.</span></div>
+          <div class="layer"><span class="k">HOOK</span><b>PostToolUse, Write atau Edit</b><span>Menjalankan hex_check.py --hook, batas 15 detik, selalu exit 0, tidak menimpa berkas.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram panel" style="padding:24px 16px 8px">
+          <div class="eyebrow">Tiga jalur: baca repo, peringatan saat menulis, lalu gerbang tes</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="Diagram cara agent, hook, dan skrip terhubung" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+          </svg>
+          <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Semua <mark>10</mark> kartu bagian plugin, dikelompokkan lima warna</h2>
+      <p class="lead">Repo ini <b>tidak punya lima grup resmi</b>. Census menghitung <b>1</b> folder skill (<code>skills/skill-cheatsheet/SKILL.md</code>), <b>2</b> agent, <b>1</b> hook, <b>0</b> command. Kartu di halaman ini adalah <b>12 bagian yang dikirim</b>: 1 skill + 2 agent + 1 hook + 6 skrip + template + referensi. Pemetaan ke lima warna dipilih untuk halaman ini: <mark>Skill dan resep</mark> (1 kartu), <mark class="m2">Agents</mark> (2), <mark class="m3">Hook</mark> (1), <mark class="m4">Scripts</mark> (6), <mark class="m5">Template dan referensi</mark> (2). Census tidak menemukan selisih README versus folder. Label <code>contoh ilustrasi</code> menandai contoh, bukan transkrip.</p>
+    </div>
+    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
+      <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
+        <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
+        <label class="sr" for="q">Cari skill</label>
+        <input id="q" type="search" placeholder="Cari: repo-reader, verify, hook, template…" autocomplete="off">
+      </div>
+    </div>
+    <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skill mana untuk <mark class="m2">tugas apa</mark>?</h2>
+      <p class="lead">Pilih situasimu. Kamu mendapat <b>urutan skill</b>, alasan tiap langkah, dan prompt yang bisa disalin. Klik nama skill untuk membuka kartunya.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="subtle" style="margin-bottom:8px">Aku sedang …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>4 skenario dari awal sampai akhir</h2>
+      <p class="lead">Tiap skenario punya <b>alur bertahap</b>, prompt yang bisa disalin, dan sketsa output. Perintah dikutip dari README dan SKILL.md; isi spesifik repo target adalah <u>contoh ilustrasi</u>.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banding">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Beda singkat dengan <mark class="m4">bundle sebelumnya</mark></h2>
+      <p class="lead">Kolom skill-cheatsheet merujuk README, SKILL.md, dan census folder plugin hari ini (4 Des 2026, WIB). Kolom emilkowalski/skills dan obra/superpowers merujuk census dan cheatsheet sebelumnya, dan <u>tidak dicek ulang di run ini</u>.</p>
+    </div>
+    <div class="tablewrap vs">
+      <table>
+        <thead><tr><th scope="col">Hal</th><th scope="col">skill-cheatsheet</th><th scope="col">emilkowalski/skills</th><th scope="col">obra/superpowers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fokus</th><td>Kit pembuat cheatsheet untuk repo skill mana pun</td><td>Skill desain dan gerak untuk UI</td><td>Pola kerja agen: TDD, debug, kolaborasi (tidak dicek ulang)</td></tr>
+          <tr><th scope="row">Jumlah</th><td>1 skill, 2 agent, 1 hook, 6 skrip, 0 command. Halaman ini menampilkan 12 kartu bagian.</td><td>21 skill, 0 command, 0 agent, 0 hook (census sebelumnya, tidak dicek ulang)</td><td>15 skill, 0 command, 0 agent, ada hooks (census sebelumnya, tidak dicek ulang)</td></tr>
+          <tr><th scope="row">Cara aktif</th><td>Skill bisa otomatis (tidak ada disable-model-invocation). Hook otomatis setelah tulis, tidak memblokir. Agent dipicu sebagai subagen.</td><td>5 skill hanya jika pengguna mengetik, 16 bisa otomatis (tidak dicek ulang)</td><td>Skill terpicu otomatis, termasuk using-superpowers di awal sesi (tidak dicek ulang)</td></tr>
+          <tr><th scope="row">Pasang</th><td>Plugin Claude, npx skills, salin manual. Grok Bot: fakta lokal, README tidak menyebut.</td><td>npx skills dan plugin emil@emilkowalski (tidak dicek ulang)</td><td>Cara pasang merujuk cheatsheet sebelumnya, tidak dicek ulang</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cheat" style="padding-bottom:64px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ringkasan satu halaman</h2>
+      <p class="lead">Kebutuhan, bagian plugin, dan hasilnya. README tidak menyebut awalan namespaced, jadi nama di kolom tengah ditulis apa adanya. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sumber: README.md, SKILL.md, LICENSE, agents/repo-reader.md, agents/cheatsheet-verifier.md, hooks/hooks.json, scripts/, assets/template/, references/AGENTS.md dan DESIGN.md, plus .claude-plugin/plugin.json di folder plugin skill-cheatsheet (versi 0.1.0 di plugin.json, author yara, tidak ada tag rilis, berkas plugin tertanggal 4 Des 2026, 23.31 WIB, LICENSE dan author yara ditambahkan 5 Des 2026, WIB; draft_data.py, census_diff.py, dan bagian Update ditambahkan 5 Des 2026 00.36 WIB, lisensi MIT, Copyright (c) 2026 yara). Contoh input dan output adalah ilustrasi; nilai performa, daftar warna, dan perintah pasang dikutip dari berkas kit. Angka emilkowalski dan superpowers di tabel banding tidak dicek ulang di run ini.</span>
+    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ===== data1.js: kategori + semua kartu =====
+   Folder skill di plugin = 1. Kartu di halaman ini = 12 bagian yang dikirim plugin.
+   Lima warna dipilih untuk halaman ini, bukan grup resmi repo. */
+var CATS=[
+  {id:"d",name:"Skill dan resep",mk:"1"},
+  {id:"b",name:"Agents",mk:"2"},
+  {id:"v",name:"Hook",mk:"3"},
+  {id:"r",name:"Scripts",mk:"4"},
+  {id:"s",name:"Template",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+var INV={
+  user:{t:"dipicu agen",c:"invu"},
+  model:{t:"bisa otomatis",c:"invm"},
+  hook:{t:"hook, tidak memblokir",c:"invm"},
+  cli:{t:"dijalankan python3",c:"invm"},
+  file:{t:"berkas kit",c:"invm"}
+};
+var CALL_PREFIX="";
+var PICKER_NOTE="Urutan mengikuti SKILL.md dan berkas agent. Prompt di bawah adalah __contoh ilustrasi__, bukan transkrip.";
+
+var SK=[
+{n:"skill-cheatsheet",c:"d",g:"resep",inv:"model",
+ cmd:"Panggil dengan nama skill `skill-cheatsheet`. README tidak menyebut awalan namespaced. Tidak ada `disable-model-invocation`, jadi agen boleh meraihnya sendiri bila permintaan cocok.",
+ d:"Resep membangun **satu `index.html` luring Bahasa Indonesia** dari repo skill agen, lalu melewati gerbang tes. SKILL.md menomori ==6 langkah==; diagram alur memecahnya jadi ==8 aksi== (fakta footer dipisah, laporan dipisah dari lihat). Ada juga bagian ==Update== untuk menyegarkan halaman lama lewat census_diff.py.",
+ t:"diberi URL atau path repo skill, lalu diminta cheatsheet, halaman penjelas, atau pembaruan yang diverifikasi.",
+ i:"Buatkan cheatsheet untuk https://github.com/owner/repo",
+ o:["Path index.html (atau diff census untuk pembaruan), jumlah kartu dan pemetaan lima warna, commit atau catatan jika tidak ada git, angka verify (error, overflowX, median frame), serta setiap tanda tanya atau angka yang tidak dicek ulang."],
+ s:["repo-reader","draft_data.py","census_diff.py","verify.py","references"],
+ x:"Folder skill plugin ini hanya 1. Kartu di halaman ini 12, karena yang didaftar adalah bagian yang dikirim, bukan hanya SKILL.md."},
+{n:"repo-reader",c:"b",g:"subagen",inv:"user",
+ cmd:"Subagen Claude Code. Tools di frontmatter: Read, Grep, Glob, Bash. Tidak ikut jika pasang lewat npx skills atau salin manual.",
+ d:"Membaca repo (clone dangkal jika URL), menjalankan `repo_census.py`, mengonfirmasi README, lalu menulis **lembar fakta**. Pada mode pembaruan ia juga menjalankan `census_diff.py` dan menaruh perubahan di atas. ==Tidak menulis halaman== dan tidak memasang apa pun.",
+ t:"langkah pertama workflow, sebelum salinan halaman diketik.",
+ i:"Baca repo https://github.com/owner/repo dan tulis facts.md. Jangan menyentuh HTML.",
+ o:["facts.md: jumlah skill/command/agent/hook, cara pasang per tool (atau README tidak menyebut), skill yang hanya bisa diketik pengguna, selisih README versus folder, nilai angka yang dikutip beserta nama berkas, dan setiap tanda tanya."],
+ s:["repo_census.py","census_diff.py","skill-cheatsheet"],
+ x:"Output dalam bahasa Inggris, sesuai instruksi agent. Isi halaman tetap Bahasa Indonesia, ditulis langkah berikutnya."},
+{n:"cheatsheet-verifier",c:"b",g:"subagen",inv:"user",
+ cmd:"Subagen Claude Code. Tools: Read, Bash. Tidak mengedit `index.html` atau apa pun di `src/`.",
+ d:"Menjalankan `verify.py` dan `hex_check.py`, melihat screenshot viewport, lalu **melapor PASS atau FAIL beserta angkanya**. ==Tidak memperbaiki halaman== dan tidak boleh mengendurkan argumen supaya lolos.",
+ t:"langkah terakhir sebelum cheatsheet disebut selesai.",
+ i:"Verifikasi folder /workspace/owner-repo-cheatsheet dengan --cards 21. Jangan mengedit apa pun.",
+ o:["PASS atau FAIL; error JS di 1280 dan 390; overflowX; daftar hex; jumlah kartu versus yang diharapkan; median frame; setiap baris kegagalan apa adanya; cacat yang terlihat di screenshot."],
+ s:["verify.py","hex_check.py"],
+ x:"Jika Playwright belum ada: `pip install --break-system-packages playwright`. Pakai Chrome sistem `/usr/bin/google-chrome`, jangan mengunduh peramban kedua."},
+{n:"hook-PostToolUse",c:"v",g:"hooks.json",inv:"hook",
+ cmd:"Otomatis setelah tool Write atau Edit di Claude Code. Perintah: `python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-cheatsheet/scripts/hex_check.py\" --hook`, batas waktu 15 detik. Selalu keluar 0.",
+ d:"Memberi **peringatan** jika berkas cheatsheet yang baru ditulis memuat warna di luar daftar izin, pola gulir terlarang, filter latar, atau tanda pisah em/en. ==Tidak memblokir dan tidak mengubah berkas==.",
+ t:"agen menulis atau menyunting `index.html` cheatsheet, atau bagian `src/` di sebelah `build.py` dan `head.css.html`.",
+ i:"Agen menyimpan index.html yang memuat warna di luar daftar izin (contoh ilustrasi: jangan menuliskan hex terlarang di halaman ini).",
+ o:["JSON systemMessage berisi daftar peringatan. Exit 0. Berkas tetap utuh. File lain, file yang tidak ada, atau stdin rusak: diam dan exit 0."],
+ s:["hex_check.py"],
+ x:"Hanya bereaksi jika `index.html` punya `id=\"grid\"` dan `id=\"toolChips\"`, atau bagian src di folder yang sama dengan `build.py` dan `head.css.html`."},
+{n:"repo_census.py",c:"r",g:"skrip",inv:"cli",
+ cmd:"`python3 $SKILL/scripts/repo_census.py <url-atau-path> --out <out>/census.json` (opsional `--pretty`, `--keep DIR` untuk clone yang tidak dihapus).",
+ d:"Menghitung fakta repo: SKILL.md (name, description, `disable-model-invocation`), commands, agents, hooks, manifest, petunjuk pasang di README, dan **selisih README versus folder**. Hanya membaca.",
+ t:"awal kerja, atau jumlah kartu masih diragukan. Jumlah folder skill adalah acuan kartu untuk repo biasa.",
+ i:"python3 scripts/repo_census.py /tmp/emil-skills --pretty --out census.json",
+ o:["JSON: skill_count, daftar skill, commands, agents, hooks, manifests, install_hints, discrepancies. Pada uji kit: emil-skills menghasilkan 21 skill dan menandai write-swift tidak disebut README."],
+ s:["repo-reader","draft_data.py","skill-cheatsheet"],
+ x:"Halaman ini menyimpang dari aturan 'jumlah kartu = jumlah folder skill', dengan alasan yang dijelaskan di bagian skill: yang didaftar adalah bagian plugin."},
+{n:"draft_data.py",c:"r",g:"skrip",inv:"cli",
+ cmd:"`python3 $SKILL/scripts/draft_data.py --census <out>/census.json --repo <repo> --out <out> [--slug owner/repo]`. Menolak menimpa `<out>/src` yang sudah ada.",
+ d:"Mengubah census menjadi **draf `src/`**: nama skill, deskripsi asli yang dikutip, `disable-model-invocation`, path, jumlah, perintah pasang dari README, versi, commit, tanggal WIB, lisensi, dan usulan lima kategori sudah terisi. Sisanya ditandai ==TODO-ID==.",
+ t:"census sudah ada dan kamu ingin memangkas isian manual sebelum menulis prosa Indonesia.",
+ i:"python3 scripts/draft_data.py --census census.json --repo /tmp/emil-skills --out /workspace/emil-cheatsheet",
+ o:["Pada uji kit di emilkowalski/skills (21 skill): 146 penanda TODO-ID tersisa, dibanding 234 di cetakan kosong untuk 5 skill contoh. Verify gagal sampai semuanya diganti; --allow-placeholders hanya untuk menguji render."],
+ s:["repo_census.py","census_diff.py","template"],
+ x:"Usulan pemetaan lima warna diambil dari grup folder repo, lalu judul bagian README; jika tidak ada, dipotong rata dan ditandai. Diagram alur digambar tanpa panah karena urutan resmi perlu dinilai. Menyimpan census.json di folder keluaran dan memasang commit di atribut footer."},
+{n:"census_diff.py",c:"r",g:"skrip",inv:"cli",
+ cmd:"`python3 $SKILL/scripts/census_diff.py <out>/census.json <census-baru.json | path repo | URL git> [--json]`. Exit 0 = tidak berubah, 1 = berubah, 2 = galat.",
+ d:"Mode pembaruan: membandingkan census lama dengan yang baru dan melaporkan **skill ditambah, dihapus, diganti nama**, deskripsi dan flag yang berubah, command, agent, hook, perintah pasang, manifest, serta versi dan commit.",
+ t:"repo sumber sudah bergerak dan cheatsheet lama perlu disegarkan tanpa membangun ulang dari nol.",
+ i:"python3 scripts/census_diff.py census.json /tmp/emil-skills",
+ o:["Pada uji salinan emil-skills: satu skill palsu ditambah, satu dihapus, satu deskripsi disunting; laporan menyebut tepat ketiganya dan exit 1. Tanpa perubahan: exit 0."],
+ s:["repo_census.py","draft_data.py","skill-cheatsheet"],
+ x:"Yang dibandingkan hanya fakta census. Teks Indonesia di halaman tetap harus ditambal dengan tangan untuk kartu yang disebut diff."},
+{n:"build.py",c:"r",g:"skrip",inv:"cli",
+ cmd:"`python3 <out>/src/build.py` atau `python3 $SKILL/scripts/build.py <src> --out PATH`. Menulis satu `index.html`.",
+ d:"Menyatukan tujuh bagian `src/` menjadi **satu berkas HTML**: head.css.html, extra.css.html, body.html, data1.js, data2.js, data3.js, app.js.",
+ t:"semua placeholder sudah diisi, sebelum gerbang tes.",
+ i:"python3 src/build.py",
+ o:["<out>/index.html plus jumlah byte di stdout."],
+ s:["template","verify.py"],
+ x:"Urutan bagian tetap. Jangan kembali ke pecahan part1-part4 ala pstack."},
+{n:"verify.py",c:"r",g:"skrip",inv:"cli",
+ cmd:"`python3 $SKILL/scripts/verify.py --root <out> --cards N [--search TERM --search-expect K --tools T --tool-contains TXT --life-node ID --ship-node ID --scenarios S --cheat-rows R --config FILE]`. Exit 0 = PASS, 1 = FAIL.",
+ d:"Gerbang Playwright di 1280x800 dan 390x844: 0 error JS, overflowX 0, hex daftar izin, jumlah kartu, median frame sekitar 16.7ms, plus semua interaksi. **Tidak mengubah `index.html`.**",
+ t:"baru saja build, atau halaman baru diubah.",
+ i:"python3 scripts/verify.py --root /workspace/repo-cheatsheet --cards 21 --search sonner --tools 2",
+ o:["JSON ringkas di stdout, verify-out.json, dan screenshot: shot-viewport-explorer-*.png, shot-viewport-alur-*.png, shot-desktop.png, shot-mobile.png (full-page memakai override content-visibility)."],
+ s:["cheatsheet-verifier","hex_check.py"],
+ x:"Skrip ini mengasumsikan ID elemen template (`#grid`, `#toolChips`, `#lifeSvg`, `#shipSvg`, `#scnTabs`, dan label `contoh ilustrasi`). Halaman yang tidak memakai template ini tidak akan lolos. `--allow-placeholders` hanya untuk menguji cetakan template."},
+{n:"hex_check.py",c:"r",g:"skrip",inv:"cli",
+ cmd:"`python3 $SKILL/scripts/hex_check.py FILE [--json] [--strict]`. Mode hook: `--hook` (baca JSON stdin, tidak pernah memblokir).",
+ d:"Memeriksa warna dan pola terlarang. Daftar izin: `#FFE8A3 #BCDCF7 #C3EBD2 #F8CBDC #DCD1F6` plus `#ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79`.",
+ t:"lint cepat, atau otomatis lewat hook setelah Write atau Edit.",
+ i:"python3 scripts/hex_check.py index.html --strict",
+ o:["OK, atau PERINGATAN (warna di luar izin, pola gulir terlarang, filter latar, tanda pisah em/en, content-visibility pada section). --strict keluar 1 jika ada peringatan."],
+ s:["hook-PostToolUse","verify.py"],
+ x:"Nomor isu yang ditulis sebagai tanda pagar plus angka akan tertangkap sebagai hex palsu. Tulis `isu 445`, bukan tanda pagar di depan nomor."},
+{n:"template",c:"s",g:"assets",inv:"file",
+ cmd:"Disalin otomatis oleh `draft_data.py` ke `<out>/src`; manual: `cp -r $SKILL/assets/template/src <out>/src` lalu ganti setiap placeholder. `app.js` tidak perlu diubah.",
+ d:"Cetakan 7 berkas `src/` dengan placeholder. Data di `data1.js` sampai `data3.js`; kerangka di `body.html`. Bagian nilai cepat ada di `optional/`, ==hanya jika repo punya nilai konkret==.",
+ t:"langkah draf, setelah census dan sebelum mengganti penanda TODO-ID.",
+ i:"cp -r $SKILL/assets/template/src /workspace/owner-repo-cheatsheet/src",
+ o:["Folder src siap diisi: head, extra CSS, body, tiga berkas data, app.js, plus salinan build.py."],
+ s:["build.py","draft_data.py","references","skill-cheatsheet"],
+ x:"Demo nilai cepat di optional/ merujuk contoh lama; ganti angkanya dengan kutipan repo target, atau jangan pakai bagian itu."},
+{n:"references",c:"s",g:"AGENTS+DESIGN",inv:"file",
+ cmd:"Baca `$SKILL/references/AGENTS.md` (alur, aturan jujur, format laporan) dan `$SKILL/references/DESIGN.md` (token, 5 pastel, komponen).",
+ d:"Aturan lengkap workflow dan desain. **Halaman wajib Bahasa Indonesia**; berkas referensi berbahasa Inggris supaya agen lain bisa mengikuti.",
+ t:"aturan warna, performa, atau cara menulis fakta yang tidak ada di README masih diragukan.",
+ i:"Nilai performa dan gerbang tes mana yang wajib kutip di bagian aturan cepat?",
+ o:["Debounce pencarian 120ms; content-visibility hanya pada .card dengan contain-intrinsic-size auto 120px; median frame sekitar 16.7ms; viewport 1280x800 dan 390x844; overflowX 0."],
+ s:["skill-cheatsheet","verify.py"],
+ x:"Jangan menuliskan nama properti filter latar di HTML, meski sebagai kutipan: gerbang tes menghitung string itu di seluruh berkas."}
+];
+
+
+/* ===== data2.js: cara pasang per tool + dua diagram ===== */
+var TOOLS=[
+{name:"Claude Code (plugin)",lvl:"cara lengkap di README",
+ inst:[["Daftarkan marketplace","/plugin marketplace add <path-or-git-url-of-this-folder>"],
+       ["Pasang plugin","/plugin install skill-cheatsheet@skill-cheatsheet"],
+       ["Tes lokal (README)","claude --plugin-dir /path/to/skill-cheatsheet"]],
+ inv:"Setelah terpasang, skill, 2 agent, dan hook ikut. README tidak menyebut awalan namespaced. Skill tidak memasang disable-model-invocation, jadi agen boleh meraihnya sendiri bila permintaan cocok. Agent dipicu sebagai subagen.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Manifest menamai marketplace dan plugin `skill-cheatsheet`, versi 0.1.0, lisensi MIT, berkas LICENSE, Copyright (c) 2026 yara. Author di plugin.json adalah yara. Perintah `claude plugin validate` lolos untuk plugin dan manifest marketplace (Claude Code 2.1.332), dengan satu peringatan: ikon belum diatur.",
+ src:"README.md · bagian Install · .claude-plugin/plugin.json · marketplace.json",
+ mx:["/plugin install skill-cheatsheet@skill-cheatsheet","tidak disebut README","1 skill, 2 agent, 1 hook"]},
+{name:"npx skills",lvl:"hanya skill, butuh repo git",
+ inst:[["Pasang ke proyek","npx skills@latest add cyuberpunk/skill-cheatsheet"]],
+ inv:"Hanya folder skill yang terpasang. Agent dan hook tidak ikut. Panggil dengan nama `skill-cheatsheet`.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"README: dari repo git yang memuat folder ini, yaitu cyuberpunk/skill-cheatsheet di GitHub.",
+ src:"README.md · bagian npx skills",
+ mx:["npx skills@latest add cyuberpunk/skill-cheatsheet","tidak disebut README","hanya folder skill"]},
+{name:"Salin manual (Cursor, Codex)",lvl:"README, tanpa agent atau hook",
+ inst:[["Salin folder skill","cp -r skills/skill-cheatsheet/ <folder-skills-tool>"]],
+ inv:"Skill bekerja tanpa agent dan hook. README: agent dan hook hanya untuk Claude Code. Contoh tujuan di README: `~/.claude/skills/`, `.cursor/skills/`, atau `~/.codex/skills/`.",
+ upd:"README tidak menyebut perintah pembaruan. Salin ulang folder untuk menarik revisi.",
+ note:"Ini cara untuk Cursor, Codex, atau harness lain yang membaca folder SKILL.md.",
+ src:"README.md · bagian Manual copy",
+ mx:["cp -r skills/skill-cheatsheet/ <folder-skills-tool>","tidak disebut README","hanya folder skill"]},
+{name:"Grok Bot (fakta lokal)",lvl:"README tidak menyebut",
+ inst:[["Status di ruang kerja ini","skill skill-cheatsheet sudah tersimpan"]],
+ inv:"Skill yang sudah disimpan dapat dipakai bot pemilik ini. Cara pasang resmi ke Grok Bot tidak ada di README.",
+ upd:"README tidak menyebut.",
+ note:"Ini fakta ruang kerja, bukan petunjuk README. Jangan anggap baris ini sebagai cara pasang resmi.",
+ src:"bukan dari README.md (fakta lokal, ditandai di halaman)",
+ mx:["sudah tersimpan, bukan perintah README","tidak disebut README","skill saja, fakta lokal"]}
+];
+
+/* 8 aksi: SKILL.md menomori 6 langkah; fakta footer dan laporan dipisah di sini. */
+var LIFE_META={first:"census",caption:"Baris bawah: langkah 5 sampai 8, dari kiri. SKILL.md menomori 6 langkah; diagram ini 8 aksi.",captionY:256};
+var LIFE=[
+  {id:"census",x:16,y:40,w:200,h:70,fill:"#FFE8A3",t:"1. CENSUS",s:"repo_census.py",
+   d:"Jalankan python3 $SKILL/scripts/repo_census.py <url-atau-path> --out <out>/census.json. Hitung dari pohon folder, bukan klaim README. Jumlah folder skill adalah acuan kartu untuk repo biasa. Subagen repo-reader bisa mengerjakan langkah ini dan menulis facts.md.",
+   to:["fakta"]},
+  {id:"fakta",x:236,y:40,w:200,h:70,fill:"#BCDCF7",t:"2. FAKTA",s:"tag, commit, lisensi",
+   d:"Catat untuk footer: tag rilis terbaru atau tulis tidak ada tag rilis; hash commit pendek dan penuh; waktu commit di Asia/Jakarta, dilabeli WIB; lisensi dan hak cipta seperti di repo. Jangan mengarang nomor versi dari plugin.json kecuali repo sendiri yang memakainya.",
+   to:["baca"]},
+  {id:"baca",x:456,y:40,w:200,h:70,fill:"#C3EBD2",t:"3. BACA",s:"README dan SKILL.md",
+   d:"Buka README dan cukup banyak SKILL.md untuk mengutip aturan nyata. Cara pasang hanya yang README tulis; selain itu tulis README tidak menyebut. Kutip nilai angka apa adanya. Jika repo tidak punya nilai konkret, lewati bagian nilai cepat.",
+   to:["scaffold"]},
+  {id:"scaffold",x:676,y:40,w:200,h:70,fill:"#F8CBDC",t:"4. DRAFT",s:"draft_data.py",
+   d:"python3 $SKILL/scripts/draft_data.py --census <out>/census.json --repo <repo> --out <out> menyalin cetakan dan mengisi fakta mekanis; sisanya bertanda TODO-ID. Ganti setiap TODO-ID di data1.js sampai data3.js dan body.html. app.js tidak perlu diubah. Kelompokkan tepat lima kategori d, b, v, r, s, dan jelaskan pemetaan itu di halaman.",
+   to:[]},
+  {id:"build",x:16,y:168,w:200,h:70,fill:"#DCD1F6",t:"5. BUILD",s:"build.py",
+   d:"python3 <out>/src/build.py menulis <out>/index.html. Tujuh bagian disatukan dalam urutan tetap. Setelah ini, jangan menyunting index.html langsung: ubah src/ lalu bangun ulang.",
+   to:["verify"]},
+  {id:"verify",x:236,y:168,w:200,h:70,fill:"#C3EBD2",t:"6. VERIFY",s:"verify.py",
+   d:"python3 $SKILL/scripts/verify.py --root <out> --cards N plus argumen pencarian, tab pasang, dan simpul diagram. Perbaiki dan bangun ulang sampai exit 0. Subagen cheatsheet-verifier menjalankannya tanpa mengedit.",
+   to:["lihat"]},
+  {id:"lihat",x:456,y:168,w:200,h:70,fill:"#BCDCF7",t:"7. LIHAT",s:"screenshot viewport",
+   d:"Buka shot-viewport-explorer dan shot-viewport-alur dengan mata. Jangan percaya full-page yang belum dilihat: kartu dengan content-visibility auto bisa kosong di PNG penuh kecuali override di verify.py sudah dipasang.",
+   to:["lapor"]},
+  {id:"lapor",x:676,y:168,w:200,h:70,fill:"#FFE8A3",t:"8. LAPOR",s:"angka dan tanda tanya",
+   d:"Laporkan path, jumlah dan pemetaan warna, versi atau catatan git, fakta penting repo, angka verify, serta setiap tanda tanya atau angka perbandingan yang tidak dicek ulang.",
+   to:[]}
+];
+
+/* Cara bagian saling terhubung: agent, hook, skrip. Panah hanya ke kanan. */
+var SHIP_META={first:"kamu"};
+var SHIPG=[
+  {id:"kamu",x:16,y:16,w:160,h:70,fill:"#FFE8A3",t:"Kamu atau agen",s:"minta cheatsheet",
+   d:"Permintaan masuk ke skill-cheatsheet. Langkah pertama adalah membaca repo, bukan menulis HTML.",
+   to:["reader"]},
+  {id:"reader",x:200,y:16,w:190,h:70,fill:"#BCDCF7",t:"repo-reader",s:"tidak menulis halaman",
+   d:"Subagen ini hanya menghasilkan fakta. Tools: Read, Grep, Glob, Bash. Ia memanggil repo_census.py, lalu menulis facts.md.",
+   to:["census"]},
+  {id:"census",x:414,y:16,w:200,h:70,fill:"#F8CBDC",t:"repo_census.py",s:"fakta JSON",
+   d:"Sensus hanya membaca. Keluaran: daftar SKILL.md, frontmatter, commands, agents, hooks, manifest, petunjuk pasang, dan selisih README versus folder.",
+   to:["facts"]},
+  {id:"facts",x:638,y:16,w:250,h:70,fill:"#ffffff",t:"facts.md + JSON",s:"lembar fakta",
+   d:"Lembar ini jadi bahan mengisi template. Baru setelah ini draf, ganti TODO-ID, dan build.py menulis index.html.",
+   to:[]},
+  {id:"tulis",x:16,y:96,w:160,h:70,fill:"#ffffff",dash:1,t:"Write atau Edit",s:"berkas cheatsheet",
+   d:"Setiap kali agen menulis index.html cheatsheet atau bagian src, hook PostToolUse berjalan. Ia tidak menghalangi penulisan.",
+   to:["hook"]},
+  {id:"hook",x:200,y:96,w:190,h:70,fill:"#C3EBD2",t:"Hook PostToolUse",s:"tidak memblokir",
+   d:"Matcher Write atau Edit. Perintah hex_check.py --hook, batas waktu 15 detik. Selalu exit 0. Tidak menimpa berkas.",
+   to:["hex"]},
+  {id:"hex",x:414,y:96,w:200,h:70,fill:"#F8CBDC",t:"hex_check.py --hook",s:"peringatan saja",
+   d:"Cek daftar izin warna dan pola terlarang. Jika bersih, diam. Jika ada masalah, cetak systemMessage. File yang bukan cheatsheet diabaikan.",
+   to:["warn"]},
+  {id:"warn",x:638,y:96,w:250,h:70,fill:"#ffffff",t:"systemMessage",s:"exit 0, berkas utuh",
+   d:"Peringatan muncul ke agen. Ini bukan gerbang PASS atau FAIL. Gerbang resmi tetap verify.py, dijalankan cheatsheet-verifier.",
+   to:[]},
+  {id:"src",x:16,y:176,w:160,h:70,fill:"#DCD1F6",t:"template + build.py",s:"index.html",
+   d:"Setelah placeholder diisi, build.py menyatukan src/ menjadi index.html. Berkas itu lalu masuk gerbang tes, bukan diedit manual untuk meraih PASS.",
+   to:["verifier"]},
+  {id:"verifier",x:200,y:176,w:190,h:70,fill:"#BCDCF7",t:"cheatsheet-verifier",s:"tidak mengedit",
+   d:"Subagen ini menjalankan verify.py dan hex_check.py, lalu melihat screenshot viewport. Ia melapor, bukan memperbaiki.",
+   to:["vfy"]},
+  {id:"vfy",x:414,y:176,w:200,h:70,fill:"#F8CBDC",t:"verify.py",s:"gerbang Playwright",
+   d:"Dua viewport, interaksi, hex, jumlah kartu, median frame. Chrome sistem, bukan unduhan Playwright. Exit 0 wajib sebelum disebut selesai.",
+   to:["gate"]},
+  {id:"gate",x:638,y:176,w:250,h:70,fill:"#C3EBD2",t:"PASS atau FAIL",s:"angka + screenshot",
+   d:"Jika FAIL, daftar kegagalan apa adanya dan berhenti. Jangan mengulang dengan argumen yang dikendurkan supaya lolos.",
+   to:[]}
+];
+
+
+/* ===== data3.js: pemilih tugas, skenario, tabel cheat ===== */
+var TASKS=[
+{id:"repo-baru",l:"dapat URL repo skill dan diminta cheatsheet",
+ p:"Buatkan cheatsheet untuk https://github.com/owner/repo. Ikuti resep skill-cheatsheet sampai lulus verify.",
+ steps:[
+  {n:"repo-reader",w:"Baca repo dulu, tulis facts.md, jangan menyentuh HTML."},
+  {n:"repo_census.py",w:"Sumber angka: jumlah folder skill, agent, hook, dan selisih README."},
+  {n:"draft_data.py",w:"Buat draf src/ dari census; ganti setiap TODO-ID dengan teks Indonesia dari lembar fakta."},
+  {n:"build.py",w:"Satukan src/ menjadi index.html."},
+  {n:"verify.py",w:"Gerbang wajib exit 0, dengan --cards sesuai hitungan yang dijelaskan di halaman."}
+ ]},
+{id:"cek-halaman",l:"punya folder cheatsheet yang sudah dibangun dan ingin tahu lulus atau gagal",
+ p:"Verifikasi /workspace/owner-repo-cheatsheet dengan jumlah kartu yang sudah disepakati. Jangan mengedit halaman.",
+ steps:[
+  {n:"cheatsheet-verifier",w:"Subagen ini hanya menjalankan tes dan melihat screenshot."},
+  {n:"verify.py",w:"Angka resmi: error, overflowX, hex, kartu, median frame, interaksi."},
+  {n:"hex_check.py",w:"Lint silang untuk warna dan pola terlarang."}
+ ]},
+{id:"warna-salah",l:"menulis index.html dan takut warnanya keluar dari lima pastel",
+ p:"Aku baru menulis src/head.css.html untuk cheatsheet ini. Tolong pastikan hook akan memperingatkan jika ada warna di luar daftar izin, tanpa menimpa berkasku.",
+ steps:[
+  {n:"hook-PostToolUse",w:"Setelah Write atau Edit, hook berjalan sendiri. Tidak memblokir."},
+  {n:"hex_check.py",w:"Mode --hook mencetak peringatan dan keluar 0. Berkas tetap utuh."},
+  {n:"references",w:"Daftar izin dan larangan pola ada di DESIGN.md dan AGENTS.md."}
+ ]},
+{id:"jumlah-kartu",l:"ragu jumlah kartu harus ikut folder skill atau ikut bagian lain",
+ p:"Census repo ini hanya 1 SKILL.md, tetapi plugin juga mengirim agent, hook, dan skrip. Bagaimana menghitung kartunya?",
+ steps:[
+  {n:"repo_census.py",w:"Untuk repo biasa, jumlah folder skill adalah acuan kartu."},
+  {n:"skill-cheatsheet",w:"Halaman ini menyimpang dengan sadar: 12 kartu bagian plugin, dan pemetaannya dijelaskan di halaman."},
+  {n:"references",w:"AGENTS.md: hitung dari pohon folder, lalu jelaskan jika kartu mencakup lebih dari SKILL.md."}
+ ]},
+{id:"pasang-cursor",l:"memasang kit ini di Cursor atau Codex",
+ p:"Bagaimana memasang skill-cheatsheet di Cursor? Aku tidak memakai Claude Code.",
+ steps:[
+  {n:"skill-cheatsheet",w:"README: salin skills/skill-cheatsheet/ ke folder skills tool itu."},
+  {n:"template",w:"Agent dan hook tidak ikut. Resep dan skrip di dalam folder skill tetap bisa dijalankan."}
+ ]},
+{id:"segarkan",l:"punya cheatsheet lama dan repo sumbernya sudah berubah",
+ p:"Repo emilkowalski/skills punya commit baru. Segarkan cheatsheet lamaku tanpa membangun ulang dari nol.",
+ steps:[
+  {n:"repo_census.py",w:"Jalankan census baru ke berkas sementara."},
+  {n:"census_diff.py",w:"Bandingkan dengan census.json lama; hanya kartu dan data yang disebut diff yang ditambal."},
+  {n:"build.py",w:"Bangun ulang setelah menambal src/."},
+  {n:"verify.py",w:"Jalankan lagi dengan --cards yang baru."}
+ ]}
+];
+
+var SCN=[
+{t:"Cheatsheet untuk repo baru",
+ out:"Folder /workspace/owner-repo-cheatsheet/ berisi src/ yang sudah diisi, index.html hasil build, dan verify-out/ dengan PASS, overflowX 0, median frame sekitar 16.7ms, plus screenshot viewport yang sudah dilihat.",
+ steps:[
+  {n:"Census",sk:"repo-reader",a:"fakta dulu, bukan HTML",
+   p:"Baca https://github.com/owner/repo, jalankan census, tulis facts.md. Jangan menulis halaman.",
+   d:"repo-reader meng-clone dangkal jika perlu, lalu memanggil repo_census.py. Jumlah folder skill menjadi acuan --cards untuk repo biasa.",
+   o:"census.json dan facts.md: jumlah, cara pasang per tool, disable-model-invocation, selisih README, nilai yang dikutip."},
+  {n:"Draf dan isi",sk:"draft_data.py",a:"fakta mekanis terisi, sisanya TODO-ID",
+   p:"python3 $SKILL/scripts/draft_data.py --census /workspace/owner-repo-cheatsheet/census.json --repo /tmp/owner-repo --out /workspace/owner-repo-cheatsheet",
+   d:"Draf menyalin cetakan, mengisi nama, kutipan deskripsi, flag, jumlah, perintah pasang, versi, commit, lisensi, dan usulan lima kategori. Ganti setiap TODO-ID dengan prosa Indonesia; app.js tidak diubah. Pecah atau gabung grup bila perlu, lalu jelaskan di halaman.",
+   o:"src/data1.js sampai data3.js dan body.html tanpa TODO-ID tersisa; census.json tersimpan di folder keluaran."},
+  {n:"Build",sk:"build.py",a:"satu index.html",
+   p:"python3 /workspace/owner-repo-cheatsheet/src/build.py",
+   d:"Tujuh bagian disatukan dalam urutan tetap. Keluaran default adalah ../index.html dari folder src.",
+   o:"index.html luring, plus jumlah byte di stdout."},
+  {n:"Gerbang tes",sk:"verify.py",a:"exit 0 wajib",
+   p:"python3 $SKILL/scripts/verify.py --root /workspace/owner-repo-cheatsheet --cards N --search TERM --tools T --life-node ID --ship-node ID",
+   d:"Jika gagal, perbaiki src/, bangun ulang, jalankan lagi. Jangan mengendurkan argumen. cheatsheet-verifier bisa menjalankan langkah ini tanpa mengedit.",
+   o:"pass: true, 0 error JS, overflowX 0, kartu = N, median frame sekitar 16.7ms, screenshot di verify-out/."},
+  {n:"Lihat dan lapor",sk:"skill-cheatsheet",a:"screenshot dengan mata",
+   p:"Buka shot-viewport-explorer dan shot-viewport-alur, lalu laporkan path, hitungan, commit, angka verify, dan setiap tanda tanya.",
+   d:"Full-page bisa menampilkan kartu kosong jika override content-visibility gagal. Jangan percaya PNG yang belum dilihat.",
+   o:"Laporan polos: path, pemetaan lima warna, fakta repo, angka verify, ambiguitas."}
+ ]},
+{t:"Hook menangkap warna di luar daftar",
+ out:"Hook mencetak systemMessage berisi peringatan warna di luar daftar izin, keluar 0, dan tidak menimpa index.html. Perbaikan tetap dikerjakan agen di src/, lalu dibangun ulang.",
+ steps:[
+  {n:"Tulis halaman",sk:"build.py",a:"index.html baru tertulis",
+   p:"(contoh ilustrasi) Agen menyimpan index.html hasil build yang tidak sengaja memuat warna di luar sepuluh hex izin.",
+   d:"Hook hanya bereaksi jika berkas itu index.html cheatsheet (punya id grid dan toolChips) atau bagian src di sebelah build.py.",
+   o:"Berkas tertulis. Hook PostToolUse memicu hex_check.py --hook."},
+  {n:"Hook berjalan",sk:"hook-PostToolUse",a:"tidak memblokir",
+   p:"Tidak ada prompt pengguna. Matcher Write atau Edit memanggil python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-cheatsheet/scripts/hex_check.py\" --hook",
+   d:"Batas waktu 15 detik, dari hooks.json. Stdin adalah JSON tool_input.file_path. Selalu exit 0.",
+   o:"Jika ada masalah: JSON systemMessage dan hookSpecificOutput. Jika bersih, atau berkas bukan cheatsheet: diam."},
+  {n:"Peringatan dibaca",sk:"hex_check.py",a:"berkas tetap utuh",
+   p:"python3 $SKILL/scripts/hex_check.py index.html --strict",
+   d:"Mode lint yang sama bisa dijalankan manual. --strict keluar 1 jika ada peringatan. Mode hook tidak memakai --strict, supaya tidak memblokir.",
+   o:"Peringatan warna di luar daftar izin, dengan catatan nomor isu jangan ditulis sebagai tanda pagar plus angka. Tidak ada perubahan berkas."}
+ ]},
+{t:"Verifikasi halaman yang sudah jadi",
+ out:"Laporan PASS atau FAIL. Jika PASS: 0 error JS, overflowX 0, hex hanya daftar izin, kartu sesuai --cards, median sekitar 16.7ms, screenshot sudah dilihat. Jika FAIL: daftar kegagalan, halaman tidak diubah.",
+ steps:[
+  {n:"Minta verifikasi",sk:"cheatsheet-verifier",a:"lapor, jangan perbaiki",
+   p:"Jalankan gerbang tes pada /workspace/owner-repo-cheatsheet dengan --cards N. Jangan mengedit index.html atau src/.",
+   d:"Subagen butuh folder dan jumlah kartu. Opsional: kata pencarian, jumlah tab pasang, teks tab ke-2, data-id simpul diagram, jumlah skenario dan baris cheat.",
+   o:"verify.py mulai berjalan, keluaran di <dir>/verify-out."},
+  {n:"Gerbang Playwright",sk:"verify.py",a:"dua viewport plus interaksi",
+   p:"python3 $SKILL/scripts/verify.py --root /workspace/owner-repo-cheatsheet --cards N --out /workspace/owner-repo-cheatsheet/verify-out",
+   d:"Launch: chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']). Interaksi: tab pasang dan panah, kedua diagram, pencarian, chip, kartu, buka semua, pemilih, setiap skenario, tombol salin, baris cheat, nav.",
+   o:"verify-out.json dan PNG viewport plus full-page (full-page dengan override content-visibility)."},
+  {n:"Lint silang dan lihat",sk:"hex_check.py",a:"screenshot dengan mata",
+   p:"python3 $SKILL/scripts/hex_check.py /workspace/owner-repo-cheatsheet/index.html",
+   d:"cheatsheet-verifier juga wajib melihat shot-viewport-explorer dan shot-viewport-alur, bukan hanya angka JSON.",
+   o:"OK atau daftar peringatan, plus catatan visual jika ada yang janggal di screenshot."}
+ ]},
+{t:"Segarkan cheatsheet lama",
+ out:"Laporan diff, kartu dan data yang disebut diff sudah ditambal, census.json baru menggantikan yang lama, dan verify lulus dengan --cards yang baru. Contoh: satu skill ditambah, satu dihapus, satu deskripsi berubah.",
+ steps:[
+  {n:"Census baru",sk:"repo_census.py",a:"fakta terbaru",
+   p:"python3 $SKILL/scripts/repo_census.py /tmp/owner-repo --out /tmp/new-census.json",
+   d:"Tarik commit terbaru repo sumber, lalu jalankan census ke berkas sementara. Census lama tetap di folder cheatsheet sebagai baseline.",
+   o:"/tmp/new-census.json berisi daftar skill, flag, command, agent, hook, dan perintah pasang saat ini."},
+  {n:"Bandingkan",sk:"census_diff.py",a:"exit 1 berarti ada perubahan",
+   p:"python3 $SKILL/scripts/census_diff.py /workspace/owner-repo-cheatsheet/census.json /tmp/new-census.json",
+   d:"Menampilkan skill ditambah, dihapus, diganti nama, deskripsi dan flag yang berubah, serta perubahan pasang, manifest, versi, dan commit. Tambahkan --json untuk keluaran mesin.",
+   o:"Contoh ilustrasi: + ditambah: fake-skill, - dihapus: write-swift, * gestures: description berubah. Exit 1."},
+  {n:"Tambal dan bangun",sk:"build.py",a:"hanya yang disebut diff",
+   p:"python3 /workspace/owner-repo-cheatsheet/src/build.py",
+   d:"Ubah kartu di data1.js, baris CHEAT, rujukan di skenario dan pemilih, angka di body.html, serta footer (versi, commit, tanggal WIB). Salin census baru ke census.json, lalu bangun ulang.",
+   o:"index.html baru dengan jumlah kartu yang diperbarui."},
+  {n:"Verifikasi ulang",sk:"verify.py",a:"--cards yang baru",
+   p:"python3 $SKILL/scripts/verify.py --root /workspace/owner-repo-cheatsheet --cards N",
+   d:"Jalankan gerbang penuh lagi, lihat screenshot, lalu laporkan diff dan angka verify.",
+   o:"pass: true dan laporan perubahan."}
+ ]}
+];
+
+var CHEAT=[
+["d","Bangun cheatsheet dari repo skill","skill-cheatsheet","Satu index.html luring Bahasa Indonesia, plus gerbang tes wajib lulus"],
+["b","Baca repo tanpa menyentuh halaman","repo-reader","facts.md dan census JSON; tidak ada HTML yang ditulis"],
+["b","Cek halaman yang sudah dibangun","cheatsheet-verifier","Laporan PASS atau FAIL dengan angka; halaman tidak diedit"],
+["v","Peringatan warna atau pola terlarang saat menulis","hook-PostToolUse","systemMessage, exit 0, berkas utuh"],
+["r","Hitung skill, agent, hook, selisih README","repo_census.py","JSON fakta; untuk repo biasa, skill_count = acuan kartu"],
+["r","Buat draf src dari census","draft_data.py","src/ dengan fakta terisi dan penanda TODO-ID"],
+["r","Segarkan halaman lama saat repo berubah","census_diff.py","Daftar skill baru, hilang, ganti nama, dan perubahan; exit 1 jika ada"],
+["r","Satukan src menjadi satu berkas","build.py","index.html luring"],
+["r","Gerbang tes 1280 dan 390","verify.py","Exit 0 atau 1, verify-out.json, screenshot"],
+["r","Lint cepat warna dan pola","hex_check.py","OK atau peringatan; --strict keluar 1 jika ada temuan"],
+["s","Mulai dari cetakan kosong","template","src/ dengan placeholder, lalu diisi dari fakta repo"],
+["s","Cek aturan warna, jujur, dan performa","references","AGENTS.md dan DESIGN.md"]
+];
+
+
+/* ===== Util ===== */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s);
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Tersalin";toast("Tersalin ke papan klip");
+    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
+  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+}
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Navigasi aktif: geser nav lewat scrollLeft, tanpa memicu scroll halaman ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+
+/* ===== 01: pasang & panggil per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Pasang</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Pembaruan</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>Cara memanggil skill</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Catatan dari repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Sumber</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== grafik SVG ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    var r=mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
+    if(n.dash)r.setAttribute("stroke-dasharray","6 4");
+    var big=n.h>=60&&!n.dash;
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.dash){ty=n.y+22;sy=n.y+40;}
+    else if(big){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>";
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+}
+function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"sub"},svg);l.textContent=LIFE_META.caption;}
+},LIFE_META.first,"ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
+
+/* ===== 04: penjelajah skill ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
+    CATS.map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model,invlab='<span class="'+iv.c+'">'+esc(iv.t)+'</span>';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
+   '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '<span class="tr"><b>Pakai saat</b><span>'+md(s.t)+'</span></span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="Contoh untuk '+esc(s.n)+'">'+
+    '<div class="blk"><h4><span>Contoh input</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div></div>'+
+    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
+    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Cara dipicu</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">Tidak ada skill yang cocok dengan “'+esc(state.q)+'”. Coba kata kunci lain atau pilih <b>Semua</b>.</div>';
+  resEl.textContent="Menampilkan "+v.length+" dari "+SK.length+" skill";
+  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,Math.max(120,(window.innerHeight-el.offsetHeight)/2));
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),64);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== 05: pemilih tugas ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Prompt contoh (bisa disalin)",t.p)+
+     '<p class="note">'+md(PICKER_NOTE)+'</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== 06: skenario ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">Langkah '+(step+1)+' dari '+s.steps.length+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Prompt contoh",t.p)+
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="langkah "+(step+1)+" dari "+s.steps.length;
+    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
+    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("Prompt pembuka skenario ini",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== 07: tabel cheat + legenda ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+(function(){
+  var stage=$("#demoStage"),btn=$("#demoPlay");
+  if(!stage||!btn)return;
+  function reset(){stage.classList.remove("demo-on");}
+  btn.addEventListener("click",function(){
+    reset();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      stage.classList.add("demo-on");
+    });});
+  });
+})();
+</script>
+</body>
+</html>

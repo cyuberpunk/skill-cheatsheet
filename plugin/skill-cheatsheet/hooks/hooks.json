@@ -1,0 +1,17 @@
+{
+  "description": "Warn (never block) when a written cheatsheet index.html or src part contains an off-palette color, scrollIntoView, backdrop-filter, or an em/en dash.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-cheatsheet/scripts/hex_check.py\" --hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet Emil Kowalski Skills: 21 skill, alur ide sampai kirim</title>
+<meta name="description" content="Cheatsheet interaktif Bahasa Indonesia untuk emilkowalski/skills: cara pasang, 21 skill desain dan animasi, nilai cepat (easing, durasi, spring), alur ide sampai kirim, pemilih skill, skenario, dan tabel ringkas.">
+<style>
+/* 5 pastel: ask-emil membagi skill jadi 4 grup (alur utama, perawatan, rujukan, standalone);
+   alur utama dipecah jadi Bangun dan Cek & kirim supaya pas 5 warna. Netral = token Asana:
+   surface dan border #f3f3f3, teks tubuh #0d0d0d, aksen #0d0e10, primary #646f79.
+   Radius: tombol/chip/pill = 64px; kartu dan diagram = 8px; panel besar = 20px; kode/tag kecil = 4px. */
+:root{
+  --p-define:#FFE8A3;   /* kuning: Rujukan (4) */
+  --p-build:#BCDCF7;   /* biru: Bangun (7) */
+  --p-verify:#C3EBD2;   /* mint: Cek & kirim (6) */
+  --p-review:#F8CBDC;   /* mawar: Perawatan (3) */
+  --p-ship:#DCD1F6; /* lavender: Swift, standalone (1) */
+
+  --paper:#ffffff;
+  --surface:#f3f3f3;
+  --line:#f3f3f3;
+  --ink:#0d0d0d;
+  --accent:#0d0e10;
+  --primary:#646f79;
+  --on-primary:#ffffff;
+  --ink-2:#0d0e10;
+  --ink-3:#646f79;
+  --line-2:#646f79;
+
+  --r-xs:4px; --r-md:8px; --r-lg:20px; --r-pill:64px;
+  --shadow-card:rgba(0, 0, 0, 0.15) 0px 2px 8px 0px;
+  --t1:100ms ease-in-out; --t2:200ms ease-in-out; --t3:300ms ease-in-out;
+  --font:"TWK Lausanne","Helvetica Neue",Helvetica,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:300;line-height:1.1;letter-spacing:-1.08px;padding-bottom:4px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:400;line-height:1.2}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{margin:0}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* penekanan: highlight, tebal, garis bawah */
+mark{background:var(--p-define);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+b,strong{font-weight:600}
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--ink)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-flex;gap:2px}
+.brand i s{display:block;width:6px;height:16px;border-radius:2px;border:1px solid var(--ink)}
+.navl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navl::-webkit-scrollbar{display:none}
+.navl a{white-space:nowrap;text-decoration:none;font-size:16px;padding:8px 12px;border-radius:var(--r-pill);color:var(--ink);transition:background var(--t1)}
+.navl a:hover{background:var(--surface)}
+.navl a[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+
+section{padding:64px 0 0}
+.eyebrow{font:400 16px/1.5 var(--font);color:var(--primary);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink);max-width:65ch;margin-top:16px}
+.sec-head{margin-bottom:32px}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--paper);border-radius:var(--r-pill);padding:12px 24px;min-height:48px;font-size:16px;font-weight:400;text-decoration:none;transition:background var(--t1),box-shadow var(--t2),color var(--t1),border-color var(--t1)}
+.btn:hover{background:var(--surface)}
+.btn.pri{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.pri:hover{background:var(--accent);border-color:var(--accent)}
+.btn.sm{padding:8px 16px;min-height:48px;font-size:16px}
+.copy{border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1)}
+.copy:hover{background:var(--surface)}
+.copy[data-done="1"]{background:var(--p-verify);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.hero h1 mark{padding:0 8px}
+.hero .lead{font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.fact b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-1.08px}
+.fact span{font-size:16px;color:var(--primary)}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow-card);overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);font:400 16px/1.5 var(--font);color:var(--primary)}
+.panel-b{padding:20px;display:grid;gap:16px}
+.cmd{display:grid;gap:8px}
+.cmd .lab{font-size:16px;color:var(--primary)}
+.cmd .row{display:flex;gap:8px;align-items:flex-start}
+.cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.cmd .row .copy{flex:none;margin-top:4px}
+
+/* cara memanggil */
+.ways{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;transition:background var(--t1),border-color var(--t1)}
+.tab:hover{box-shadow:var(--shadow-card)}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--surface)}
+.tab .k{font:600 12px/1 var(--mono);display:flex;gap:8px;align-items:center}
+.tab .k s{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;text-decoration:none;font-size:11px}
+.tab[aria-selected="true"] .k s{background:var(--ink);color:var(--paper)}
+.tab .t{font-weight:600}
+.tab .d{font-size:16px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;position:relative}
+.node{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r-md);padding:12px 8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:background var(--t2),opacity var(--t2);margin-right:24px}
+.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:24px;height:0;border-top:1.5px solid var(--ink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;z-index:1;transform:translateX(0)}
+.node small{font:400 12px/1.2 var(--mono);color:var(--primary)}
+.node.on{background:var(--p-define);box-shadow:var(--shadow-card)}
+.node.done{background:var(--surface)}
+.node.dim{opacity:.55}
+.step-box{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;min-height:176px;display:grid;gap:12px;align-content:start}
+.step-box h4{font-size:24px;font-weight:500}
+.step-box p{color:var(--ink)}
+.stepper-ctl{display:flex;gap:8px;align-items:center;margin-top:16px}
+.stepper-ctl .cnt{margin-left:auto;font:400 16px/1.5 var(--font);color:var(--primary)}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;font-size:16px;color:var(--ink);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* anatomi prompt */
+.anat{margin-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.anat li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}
+.anat li:last-child{border-bottom:0}
+.anat li i{font:600 12px/1 var(--mono);font-style:normal;color:var(--ink-3)}
+.anat li span{color:var(--ink-2)}
+.ex-prompt{margin-top:16px}
+
+/* diagram routing */
+.diagram{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--paper);overflow-x:auto}
+.diagram svg{display:block;min-width:720px;width:100%;height:auto}
+.diagram .hint{display:none;font-size:16px;color:var(--primary);margin-top:8px}
+
+.svg-node{cursor:pointer}
+.svg-node:hover rect,.svg-node:focus-visible rect{stroke-width:2.5}
+.svg-node.sel rect{stroke-width:3.5}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke-width:3;stroke-dasharray:0}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .sub{font-size:11.5px;fill:var(--ink-3)}
+svg .ttl{font-size:13.5px;font-weight:600}
+svg .edge{fill:none;stroke:var(--ink);stroke-width:1.25}
+svg .edge.soft{stroke:var(--line-2)}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:4px;background:var(--surface)}
+.detail b{font-size:16px}
+
+/* explorer */
+.toolbar{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:16px 24px;align-items:center;position:sticky;top:64px;z-index:10;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 48px;border:1px solid var(--primary);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);transition:border-color var(--t2),box-shadow var(--t2);min-height:48px}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;border:1px solid var(--line-2);border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-3);background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1),border-color var(--t1),color var(--t1)}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+.chip .n{font:400 16px/1 var(--font);color:var(--primary)}
+.chip:hover{background:var(--surface)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.chip[aria-pressed="true"] .n,.chip[aria-selected="true"] .n{color:var(--paper)}
+.chip[aria-pressed="true"] i,.chip[aria-selected="true"] i{border-color:var(--paper)}
+.c-d{background:var(--p-define)!important} .c-b{background:var(--p-build)!important} .c-v{background:var(--p-verify)!important} .c-r{background:var(--p-review)!important} .c-s{background:var(--p-ship)!important}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0;font-size:16px;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);overflow:hidden}
+.card:hover{box-shadow:var(--shadow-card)}
+.card.open{border-color:var(--ink);grid-column:1/-1}
+.card-btn{width:100%;text-align:left;background:none;border:0;padding:16px 16px 16px 20px;display:grid;gap:8px;position:relative}
+.card-btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-right:1px solid var(--ink)}
+.card[data-c="d"] .card-btn::before{background:var(--p-define)} .card[data-c="b"] .card-btn::before{background:var(--p-build)} .card[data-c="v"] .card-btn::before{background:var(--p-verify)} .card[data-c="r"] .card-btn::before{background:var(--p-review)} .card[data-c="s"] .card-btn::before{background:var(--p-ship)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font:600 16px/1.2 var(--mono);word-break:break-word}
+.tag{font-size:16px;font-weight:400;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
+.card .d{font-size:16px;color:var(--ink)}
+.card .tr{font-size:16px;color:var(--primary);display:flex;gap:8px;align-items:baseline}
+.card .tr b{font:500 16px/1.5 var(--font);color:var(--primary)}
+.chev{width:20px;height:20px;flex:none;transition:transform var(--t2)}
+.card.open .chev{transform:rotate(180deg)}
+.chev path{stroke:var(--ink);stroke-width:2;fill:none}
+.card-body{display:none;border-top:1px solid var(--line);background:var(--surface);padding:20px;gap:20px;grid-template-columns:1fr 1fr}
+.card.open .card-body{display:grid}
+.blk h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk h4 em{font-style:normal;border:1px solid var(--primary);border-radius:var(--r-pill);padding:2px 8px;font:400 16px/1.5 var(--font);color:var(--ink);letter-spacing:0}
+.codebox{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.card-body .x{grid-column:1/-1;font-size:16px;color:var(--ink);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-body .x a{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r-pill);padding:2px 10px;font:500 12px/1.6 var(--mono);text-decoration:none;cursor:pointer}
+.card-body .x a:hover{background:var(--surface)}
+.empty{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:32px;text-align:center;color:var(--ink-3)}
+
+/* pemilih tugas */
+.helper{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
+.tasks{display:grid;gap:8px;border:0;margin:0;padding:0}
+.tasks legend{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:12px;padding:0}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px;transition:background var(--t1),border-color var(--t1)}
+.task label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;transition:background var(--t1)}
+.task label:hover{background:var(--surface)}
+.task input:checked+label{border-color:var(--accent);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.rec{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px;position:sticky;top:112px;background:var(--paper);box-shadow:var(--shadow-card)}
+.rec h3{font-size:24px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.seq li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.seq li:last-child{padding-bottom:0}
+.seq li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.seq li:last-child::before{display:none}
+.seq .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1}
+.seq .sk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font:600 13px/1.6 var(--mono);background:var(--paper);cursor:pointer;text-decoration:none}
+.seq .sk.plain{cursor:default;background:var(--surface);border-style:dashed}
+.seq .sk:not(.plain):hover{box-shadow:var(--shadow-card)}
+.seq p{font-size:16px;color:var(--ink);margin-top:4px}
+
+/* skenario */
+.scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.scn-tabs .chip{padding:8px 16px}
+.scn{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.chain{display:grid;gap:0}
+.cnode{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;border:0;background:none;padding:0 0 16px;position:relative}
+.cnode:last-child{padding-bottom:0}
+.cnode::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.cnode:last-child::before{display:none}
+.cnode .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1;transition:background var(--t2)}
+.cnode .bx{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;display:grid;gap:2px;transition:background var(--t1),border-color var(--t1)}
+.cnode .bx b{font:600 16px/1.3 var(--mono)}
+.cnode .bx span{font-size:16px;color:var(--primary)}
+.cnode:hover .bx{box-shadow:var(--shadow-card)}
+.cnode[aria-current="step"] .bx{border-color:var(--ink);background:var(--surface)}
+.cnode[aria-current="step"] .num{background:var(--ink);color:var(--paper)}
+.cnode.past .num{background:var(--p-verify)}
+.scn-detail{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.scn-detail>div:first-child>h4{font-size:24px}
+.out-sketch{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.out-sketch .panel-h{border-radius:0}
+.out-sketch pre{margin:0;padding:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* setup */
+.setup{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding-bottom:32px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:1.5px solid var(--ink)}
+.tl li:last-child::before{display:none}
+.tl .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 16px/1 var(--mono);background:var(--p-define)}
+.tl li.opt .num{background:var(--paper);border-style:dashed}
+.tl h3{margin-bottom:4px}
+.tl p{color:var(--ink);font-size:16px}
+.tl .cmd{margin-top:12px}
+.pit{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.pit h3{margin-bottom:16px}
+.pit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pit li{font-size:16px;color:var(--ink);display:grid;grid-template-columns:20px 1fr;gap:8px}
+.pit li::before{content:"";width:8px;height:8px;margin-top:8px;border:1.5px solid var(--ink);border-radius:2px}
+
+/* tabel cheat */
+.tablewrap{border:1px solid var(--ink);border-radius:var(--r-md);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:640px}
+th,td{padding:8px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent);color:var(--on-primary);font:500 16px/1.5 var(--font);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:500;width:34%}
+td code{white-space:normal;word-break:break-word}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:16px;color:var(--ink)}
+
+footer{padding:64px 0 112px;color:var(--primary);font-size:16px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--accent);color:var(--on-primary);padding:8px 16px;border-radius:var(--r-pill);font-size:16px;opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .hero-grid,.ways,.anat,.helper,.scn,.setup{grid-template-columns:1fr;gap:32px}
+  .rec{position:static}
+  .toolbar{grid-template-columns:1fr;position:static}
+  .facts{grid-template-columns:repeat(2,1fr);gap:24px 48px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding-top:48px}
+  .hero{padding-top:48px}
+  .hero .lead{font-size:17px}
+  .grid{grid-template-columns:1fr}
+  .card-body{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:0}
+  .node{margin-right:0;margin-bottom:24px;min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px}
+  .node:last-child{margin-bottom:0}
+  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:0;height:24px;border-top:0;border-left:1.5px solid var(--ink)}
+  .node:not(:last-child)::before{right:auto;left:calc(50% - 4px);top:auto;bottom:-24px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .anat li{grid-template-columns:24px 1fr}
+  .anat li span{grid-column:2}
+  .diagram{padding:16px}
+  .diagram .hint{display:block}
+  .brand span{display:none}
+  .search kbd{display:none}
+  .fact b{font-size:32px}
+  .card.open{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px}
+  .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
+  #cheat{padding:0}
+  .tablewrap{border-radius:0;overflow:visible}
+  table{min-width:0;font-size:10.5px}
+  thead th{position:static}
+  tr{break-inside:avoid}
+  h2{font-size:22px}
+  footer{padding:12px 0 0}
+}
+
+/* ===== tambahan khusus Emil Kowalski Skills ===== */
+.tool-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tool-panel{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card)}
+.tp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tp-h h3{font-size:24px}
+.tp-row{display:grid;grid-template-columns:168px 1fr;gap:8px 24px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:start}
+.tp-row:last-child{border-bottom:0}
+.tp-row>b{font-weight:500;color:var(--primary)}
+.tp-row p{margin:0}
+.tp-row p+p,.tp-row .cmd+p,.tp-row p+.cmd{margin-top:12px}
+.tp-row .cmd+.cmd{margin-top:12px}
+.tp-row .cmd .lab{font-size:16px}
+.tp-src{font:400 12px/1.5 var(--mono);color:var(--ink-3)}
+.lvl{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font-size:16px}
+.subtle{color:var(--ink-3);font-size:16px}
+.invu,.invm{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.invu{background:var(--p-define)}
+.invm{background:var(--p-build)}
+.hint{font-size:16px;color:var(--primary);margin:8px 0 0}
+.diagram{overflow-x:auto;min-width:0}
+.svg-node.sel rect{stroke-width:3.5}
+.card .tag{max-width:min(100%,16rem);overflow:hidden;text-overflow:ellipsis}
+.matrix{margin-top:48px}
+.matrix h3{margin-bottom:16px}
+.yes,.no,.part{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.yes{background:var(--p-verify)}
+.no{background:var(--paper);color:var(--ink-3);border-style:dashed}
+.part{background:var(--p-define)}
+.cmd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cmd-chips .chip{font:600 16px/1.2 var(--mono)}
+.card-top{flex-wrap:wrap;row-gap:8px}
+.card-top .nm{flex:0 1 auto;word-break:normal;overflow-wrap:anywhere}
+.cmd-box{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;padding:20px 24px;display:grid;gap:16px}
+.cmd-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.cmd-top h3{font:600 24px/1.2 var(--mono)}
+.cmd-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px}
+.cmd-body h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px}
+.cmd-body ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.cmd-body li{display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:s}
+.cmd-body li::before{content:counter(s);width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono)}
+.cmd-body .full{grid-column:1/-1}
+.avail{display:grid;gap:8px}
+.avail div{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.avail div:last-child{border-bottom:0;padding-bottom:0}
+.avail b{font-weight:500}
+.anat2{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.anat2>div,.cmd-body>*,.tp-row>*{min-width:0}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.layer{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;align-content:start}
+.layer b{font-size:16px}
+.layer .k{font:600 12px/1 var(--mono);color:var(--ink-3)}
+.layer code{white-space:normal;word-break:break-word}
+.vs td:first-child,.vs th:first-child{width:22%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.picker>*,.scn>*,.stats>*{min-width:0}
+@media (max-width:960px){
+  .picker,.stats{grid-template-columns:1fr}
+
+  .cmd-body{grid-template-columns:1fr}
+  .layers{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .tp-row{grid-template-columns:1fr}
+  .avail div{grid-template-columns:1fr;gap:2px}
+  .cmd-top{padding:16px}
+  .cmd-body{padding:16px}
+}
+
+.tablewrap{min-width:0;max-width:100%;width:100%}
+.wrap{min-width:0}
+
+p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail code,td code,th code,.lvl{white-space:pre-wrap;word-break:break-word}
+
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.demo-panel{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:12px;min-width:0;background:var(--paper)}
+.demo-panel h3{font-size:16px;font-weight:500}
+.ease-row{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:8px 12px;align-items:center}
+.ease-row b{font:400 12px/1.3 var(--mono);color:var(--primary);word-break:break-word}
+.ease-track{position:relative;height:36px;background:var(--surface);border-radius:var(--r-sm);overflow:hidden;min-width:0}
+.ease-dot{position:absolute;top:6px;left:8px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition-property:left;transition-duration:700ms}
+.demo-on .ease-dot{left:calc(100% - 32px)}
+.ease-in{transition-timing-function:ease-in}
+.ease-out-built{transition-timing-function:ease-out}
+.ease-out-strong{transition-timing-function:cubic-bezier(0.23, 1, 0.32, 1)}
+.ease-inout-strong{transition-timing-function:cubic-bezier(0.77, 0, 0.175, 1)}
+.scale-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end;min-height:120px}
+.scale-box{height:80px;border:1.5px solid var(--ink);border-radius:var(--r-md);display:grid;place-items:center;font:600 12px/1.2 var(--mono);background:var(--p-define);transform-origin:center bottom;opacity:0;transition:transform 400ms cubic-bezier(0.23, 1, 0.32, 1),opacity 400ms cubic-bezier(0.23, 1, 0.32, 1)}
+.scale-zero{transform:scale(0)}
+.scale-ok{transform:scale(0.95)}
+.demo-on .scale-zero,.demo-on .scale-ok{transform:scale(1);opacity:1}
+.drop-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;min-width:0}
+.drop{border:1.5px solid var(--ink);border-radius:var(--r-md);overflow:hidden;min-width:0;background:var(--paper)}
+.drop-h{padding:10px 12px;background:var(--surface);font:500 14px/1.3 var(--font)}
+.drop-b{max-height:0;overflow:hidden;opacity:0;transform:scale(0.95);transform-origin:top center}
+.drop-fast .drop-b{transition:max-height 180ms cubic-bezier(0.23, 1, 0.32, 1),opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),transform 180ms cubic-bezier(0.23, 1, 0.32, 1)}
+.drop-slow .drop-b{transition:max-height 400ms ease-in,opacity 400ms ease-in,transform 400ms ease-in}
+.demo-on .drop-b{max-height:120px;opacity:1;transform:scale(1)}
+.drop-b ul{margin:0;padding:8px 12px 12px;list-style:none;display:grid;gap:6px;font-size:16px}
+@media (prefers-reduced-motion: reduce){
+  .ease-dot,.scale-box,.drop-b{transition-duration:1ms}
+}
+@media (max-width:960px){
+  .demo-grid,.scale-row,.drop-row{grid-template-columns:minmax(0,1fr)}
+  .ease-row{grid-template-columns:minmax(0,1fr)}
+  .demo-grid,.demo-grid>*{min-width:0;max-width:100%}
+}
+.qt table{font-size:16px}
+.rules{margin-top:0}
+
+.demo-grid.qt{grid-template-columns:minmax(0,1fr)}
+.demo-grid.qt table{min-width:0}
+.card .tr b{white-space:nowrap;flex:0 0 auto}
+.card .tr>span{min-width:0}
+.navl a{padding:8px 10px}
+
+</style></head>
+<body>
+<a class="sr" href="#main">Lewati ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      emilkowalski skills
+    </a>
+    <nav class="navl" aria-label="Bagian halaman">
+      <a href="#pasang">Pasang</a>
+      <a href="#nilai">Nilai</a>
+      <a href="#alur">Alur</a>
+      <a href="#muat">Panggil</a>
+      <a href="#skill">21 skill</a>
+      <a href="#pilih">Pilih</a>
+      <a href="#skenario">Skenario</a>
+      <a href="#pustaka">Pustaka</a>
+      <a href="#banding">vs lain</a>
+      <a href="#cheat">Tabel</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Antarmuka yang <mark>terasa benar</mark>, bukan hanya <mark class="m5">berjalan</mark>.</h1>
+      <p class="lead"><b>emilkowalski/skills</b> adalah kumpulan skill untuk desainer dan insinyur, dari pengalaman Emil di perusahaan seperti Vercel dan Linear. Agen sering memilih bahan yang salah: <u>ease-in</u> untuk animasi masuk, atau border padat menggantikan bayangan tembus. Skill ini mendaftar kesalahan kecil itu dan cara memperbaikinya. Jalan pintas menuju antarmuka yang menonjol di antara yang terasa buatan.</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Pasang</a>
+        <a class="btn" href="#nilai">Lihat nilai cepat</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>langkah tercepat</span><span class="subtle">klik Salin</span></div>
+      <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> Pasang ke proyek</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>npx skills@latest add emilkowalski/skills</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> Atau, di Claude Code, pasang sebagai plugin</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>/plugin marketplace add emilkowalski/skills
+/plugin install emil@emilkowalski</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> Jika belum yakin skill mana</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>/emil:ask-emil Aku mau bikin dropdown filter di halaman laporan. Belum tahu harus mulai dari skill mana.</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">21</b><span class="subtle">skill di folder skills/</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">2</b><span class="subtle">cara pasang yang disebut README</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">5</b><span class="subtle">skill hanya jika kamu yang mengetik</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">3</b><span class="subtle">kurva easing kustom di standar</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pasang: <mark class="m2">dua cara</mark> yang ditulis README</h2>
+      <p class="lead">README hanya menyebut <mark>npx skills</mark> dan <mark class="m2">plugin Claude Code</mark>. Aku tidak menambah cara pasang untuk tool lain. Setelah terpasang, skill plugin dipanggil sebagai <code>/emil:animate</code>, <code>/emil:review-animations</code>, dan seterusnya. Claude tetap meraihnya sendiri bila permintaanmu cocok, kecuali lima skill yang memasang <code>disable-model-invocation</code>. Repo ini <b>tidak punya</b> folder <code>commands/</code> atau <code>agents/</code>.</p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih cara pasang"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    <div class="matrix">
+      <h3>Perbandingan satu layar</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Cara</th><th scope="col">Perintah</th><th scope="col">Pembaruan</th><th scope="col">Yang didapat</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nilai">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nilai cepat: <mark>kurva, durasi, spring</mark></h2>
+      <p class="lead">Angka di bawah dikutip dari <code>emil-design-eng</code>, <code>animate</code>, <code>review-animations/STANDARDS.md</code>, <code>apple-design</code>, dan <code>gestures</code>. Bukan kira-kira. Demo dipakai supaya bedanya kelihatan; durasi demo 700ms sengaja lebih panjang dari anggaran UI.</p>
+    </div>
+    <div id="demoStage" class="demo-grid noprint">
+      <div class="demo-panel">
+        <h3>Easing: <u>jangan ease-in</u> untuk UI</h3>
+        <p class="subtle">Skill: ease-out pada 200ms terasa lebih cepat daripada ease-in pada 200ms, karena ease-in menunda gerakan pertama, tepat saat pengguna paling memperhatikan. Kurva bawaan CSS terlalu lemah, pakai yang kustom.</p>
+        <div class="ease-row"><b>ease-in (jangan)</b><div class="ease-track"><i class="ease-dot ease-in"></i></div></div>
+        <div class="ease-row"><b>ease-out bawaan</b><div class="ease-track"><i class="ease-dot ease-out-built"></i></div></div>
+        <div class="ease-row"><b>ease-out kustom</b><div class="ease-track"><i class="ease-dot ease-out-strong"></i></div></div>
+        <div class="ease-row"><b>ease-in-out kustom</b><div class="ease-track"><i class="ease-dot ease-inout-strong"></i></div></div>
+        <div class="cmd"><div class="row"><pre data-copy-src>--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);</pre><button class="copy" type="button">Salin</button></div></div>
+      </div>
+      <div class="demo-panel">
+        <h3>Masuk: <u>jangan scale(0)</u></h3>
+        <p class="subtle">Tidak ada di dunia nyata yang muncul dari ketiadaan. Mulai dari scale(0.95) plus opacity 0. Kiri: scale(0). Kanan: cara yang benar.</p>
+        <div class="scale-row">
+          <div>
+            <div class="scale-box scale-zero">scale(0)</div>
+            <p class="subtle" style="margin-top:8px">Terasa datang dari mana-mana</p>
+          </div>
+          <div>
+            <div class="scale-box scale-ok">scale(0.95)</div>
+            <p class="subtle" style="margin-top:8px">Ada bentuk, lalu membesar</p>
+          </div>
+        </div>
+        <h3 style="margin-top:8px">Durasi: 180ms lawan 400ms</h3>
+        <p class="subtle">Dropdown 180ms terasa lebih tanggap daripada yang 400ms. UI tetap di bawah 300ms. Kiri memakai aturan skill (ease-out kustom, 180ms). Kanan memakai ease-in 400ms, pola yang diblokir review.</p>
+        <div class="drop-row">
+          <div class="drop drop-fast"><div class="drop-h">180ms ease-out</div><div class="drop-b"><ul><li>Saring tanggal</li><li>Saring status</li><li>Saring pemilik</li></ul></div></div>
+          <div class="drop drop-slow"><div class="drop-h">400ms ease-in</div><div class="drop-b"><ul><li>Saring tanggal</li><li>Saring status</li><li>Saring pemilik</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta noprint" style="margin-top:16px">
+      <button class="btn pri" type="button" id="demoPlay">Putar demo</button>
+      <span class="subtle">Tombol yang sama mengulang dari awal.</span>
+    </div>
+
+    <div class="demo-grid qt" style="margin-top:48px">
+      <div>
+        <h3>Kapan boleh bergerak</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Frekuensi</th><th scope="col">Keputusan</th></tr></thead>
+          <tbody>
+            <tr><td>100+ kali sehari (pintasan papan ketik, palet perintah)</td><td><b>Tidak pernah ada animasi.</b></td></tr>
+            <tr><td>Puluhan kali sehari (hover, navigasi daftar)</td><td>Hapus atau kurangi drastis</td></tr>
+            <tr><td>Sesekali (modal, drawer, toast)</td><td>Animasi standar</td></tr>
+            <tr><td>Jarang atau pertama kali (onboarding, perayaan)</td><td>Boleh menambah kesenangan</td></tr>
+          </tbody>
+        </table></div>
+        <h3 style="margin-top:32px">Durasi</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Elemen</th><th scope="col">Durasi</th></tr></thead>
+          <tbody>
+            <tr><td>Umpan tekan tombol</td><td>100 sampai 160ms</td></tr>
+            <tr><td>Tooltip, popover kecil</td><td>125 sampai 200ms</td></tr>
+            <tr><td>Dropdown, select</td><td>150 sampai 250ms</td></tr>
+            <tr><td>Modal, drawer</td><td>200 sampai 500ms</td></tr>
+            <tr><td>Pemasaran atau penjelasan</td><td>Boleh lebih panjang</td></tr>
+          </tbody>
+        </table></div>
+        <p class="lead" style="margin-top:12px;font-size:16px">Aturan: animasi UI di bawah 300ms. Pengecualian yang ditulis: modal, drawer, sheet, dan toast (toast Sonner: 400ms <code>ease</code>).</p>
+      </div>
+      <div>
+        <h3>Spring</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Sumber</th><th scope="col">Nilai</th></tr></thead>
+          <tbody>
+            <tr><td>Motion, gaya Apple (disarankan)</td><td><code>{ type: "spring", duration: 0.5, bounce: 0.2 }</code></td></tr>
+            <tr><td>Fisika tradisional</td><td><code>{ type: "spring", mass: 1, stiffness: 100, damping: 10 }</code></td></tr>
+            <tr><td>Bounce</td><td>0.1 sampai 0.3; hindari di sebagian besar UI</td></tr>
+            <tr><td>Apple, baku UI</td><td>damping 1.0, response 0.3 sampai 0.4</td></tr>
+            <tr><td>Apple, drawer atau sheet</td><td>damping 0.8, response 0.3</td></tr>
+            <tr><td>Reanimated, baku</td><td><code>{ duration: 400, dampingRatio: 1 }</code></td></tr>
+            <tr><td>Reanimated, sheet</td><td><code>{ duration: 300, dampingRatio: 0.8, velocity }</code></td></tr>
+            <tr><td>Umpan tekan</td><td><code>transform: scale(0.97)</code> pada <code>:active</code>, 160ms</td></tr>
+            <tr><td>Stagger produk</td><td>30 sampai 80ms antar item, total di bawah sekitar 300ms</td></tr>
+            <tr><td>Karet gestur</td><td><code>dragElastic</code> sekitar 0.2</td></tr>
+            <tr><td>Kurva sheet iOS (CSS)</td><td><code>cubic-bezier(0.32, 0.72, 0, 1)</code> selama 500ms</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="demo-grid qt" style="margin-top:48px">
+      <div>
+        <h3>Cheatsheet UI (akar repo)</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Masalah</th><th scope="col">Solusi</th></tr></thead>
+          <tbody>
+            <tr><td>Stempel waktu lama terbaca "340 days ago"</td><td>Ganti ke tanggal mutlak setelah seminggu</td></tr>
+            <tr><td>Angka bergeser saat berubah</td><td><code>font-variant-numeric: tabular-nums</code></td></tr>
+            <tr><td>Judul besar terasa longgar</td><td>Tracking lebih rapat, misalnya <code>-0.02em</code></td></tr>
+            <tr><td>Teks tubuh canggung</td><td>Batas sekitar 65 karakter: <code>max-width: 65ch</code></td></tr>
+            <tr><td>Tombol terasa tidak merespons</td><td><code>transform: scale(0.97)</code> pada <code>:active</code></td></tr>
+            <tr><td>Avatar gepeng jadi oval</td><td><code>flex-shrink: 0</code> pada avatar</td></tr>
+            <tr><td>Pudar gradien punya tepi kasatmata</td><td>Gradien dengan pemberhentian mengikuti kurva ease</td></tr>
+            <tr><td>Transisi masih terasa kurang</td><td>Tambah <code>filter: blur(2px)</code> selama transisi, di bawah 20px</td></tr>
+            <tr><td>Dropdown terasa lamban</td><td><code>ease-out</code> di bawah 300ms, jangan <code>ease-in</code></td></tr>
+            <tr><td>Popover membesar dari titik salah</td><td><code>transform-origin</code> di pemicu (modal tetap di pusat)</td></tr>
+            <tr><td>Hitungan terbaca "1 members"</td><td>Jamak dengan <code>Intl.PluralRules</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Cheatsheet performa (akar repo)</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Masalah</th><th scope="col">Solusi</th></tr></thead>
+          <tbody>
+            <tr><td>Animasi tersendat</td><td>Animasikan <code>transform</code> dan <code>opacity</code>, bukan <code>width</code> atau <code>top</code></td></tr>
+            <tr><td>Daftar panjang lambat digulir</td><td>Virtualisasi: render hanya yang kelihatan</td></tr>
+            <tr><td>Blur merusak performa</td><td>Tetap di bawah 20px untuk <code>blur()</code> yang dianimasikan</td></tr>
+            <tr><td>Motion <code>x</code> atau <code>y</code> kehilangan frame</td><td>Naikkan ke <code>motion</code> 14.2 ke atas, atau pakai string <code>transform</code></td></tr>
+            <tr><td>Properti acak ikut beranimasi</td><td>Jangan <code>transition: all</code>, sebut properti yang tepat</td></tr>
+            <tr><td>React merender ulang setiap frame</td><td>Tulis ke <code>ref.current.style</code>, bukan state</td></tr>
+            <tr><td>Elemen bergeser 1px saat gerak mulai</td><td><code>will-change: transform</code>, hanya setelah kamu melihatnya</td></tr>
+          </tbody>
+        </table></div>
+        <h3 style="margin-top:32px">Gejala mobile-native</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Masalah</th><th scope="col">Solusi</th></tr></thead>
+          <tbody>
+            <tr><td>Hover lengket setelah tap</td><td><code>@media (hover: hover) and (pointer: fine)</code></td></tr>
+            <tr><td>Kedip abu-abu atau biru saat tap</td><td>Matikan <code>-webkit-tap-highlight-color</code></td></tr>
+            <tr><td>Tinggi tata letak salah</td><td><code>100dvh</code> (app) atau <code>100svh</code> (hero)</td></tr>
+            <tr><td>Halaman zoom ke input</td><td>Ukuran font input minimal 16px</td></tr>
+            <tr><td>Tap terasa lambat</td><td>Umpan di pointer-down plus <code>touch-action: manipulation</code></td></tr>
+            <tr><td>Pull-to-refresh merampas gulir</td><td><code>overscroll-behavior: none</code> pada <code>html, body</code></td></tr>
+            <tr><td>Konten berhenti di takik</td><td><code>viewport-fit=cover</code> plus <code>env(safe-area-inset-*)</code></td></tr>
+            <tr><td>Tekan lama menyeleksi teks tombol</td><td><code>user-select: none</code></td></tr>
+            <tr><td>Korsel ikut tergulir vertikal</td><td><code>touch-action: pan-y</code> di permukaan gestur</td></tr>
+            <tr><td>Warna bilah status tidak cocok</td><td><code>theme-color</code> per skema warna</td></tr>
+            <tr><td>Benar di Chrome, salah di ponsel</td><td>Uji di perangkat sungguhan</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Alur utama dari ask-emil: <mark class="m3">ide sampai kirim</mark></h2>
+      <p class="lead">Sebagian besar kerja UI menempuh satu alur, dari ide sampai dikirim. <u>Prototipe adalah jalur samping</u>, bukan langkah wajib. Baris bawah adalah perawatan, rujukan, dan Swift: dipicu situasi, bukan urutan. Klik node untuk melihat skillnya. Warna mengikuti kelompok di penjelajah.</p>
+    </div>
+    <div class="diagram panel" style="padding:24px 16px 8px">
+      <svg viewBox="0 0 900 360" role="group" aria-label="Diagram alur utama: prototipe, pustaka, bangun gerak, cek, belajar" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+      </svg>
+      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>Cara skill <u>dipanggil</u></h3>
+        <p class="lead" style="font-size:16px">README: skill plugin di-namespace sebagai <code>/emil:nama</code>, dan Claude tetap meraihnya sendiri bila permintaanmu cocok. Lima skill memasang <mark>disable-model-invocation</mark>, jadi hanya jalan jika kamu yang mengetik.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">HANYA PENGGUNA</span><b>Kamu yang mengetik</b><span><code>ask-emil</code>, <code>prototype</code>, <code>pick-ui-library</code>, <code>review-animations</code>, dan <code>learn-taste</code>. Jika alur membutuhkan salah satunya, agen harus menyuruhmu menjalankannya, bukan memanggilnya sendiri.</span></div>
+          <div class="layer"><span class="k">KAMU ATAU AGEN</span><b>Boleh otomatis</b><span>Enam belas skill lain, termasuk pembangun gerak, rujukan, perawatan, dan <code>write-swift</code>. Deskripsinya memuat pemicu agar auto-invocation jalan.</span></div>
+          <div class="layer"><span class="k">PERUTE</span><b>ask-emil</b><span>Kamu jelaskan situasinya. Ia menunjuk satu skill atau urutan pendek dari peta repo. Ringkasan di dalamnya hanya orientasi: sebelum merekomendasikan, ia membaca SKILL.md skill itu.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram panel" style="padding:24px 16px 8px">
+          <div class="eyebrow">Dari ketikanmu sampai berkas terpasang. Klik node.</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="Diagram: kamu mengetik, skill pengguna, skill model, perute ask-emil, cara pasang" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+          </svg>
+          <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Semua <mark>21</mark> skill, dikelompokkan lima warna</h2>
+      <p class="lead">Skill <code>ask-emil</code> membagi repo jadi <b>empat grup</b>: alur utama, perawatan, rujukan, dan standalone. Di sini alur utama <u>dipecah jadi dua warna</u>, Bangun dan Cek &amp; kirim, supaya cocok dengan lima warna. <code>write-swift</code> tetap standalone. Folder itu ada di <code>skills/</code> dan disebut ask-emil, tetapi tidak masuk daftar Reference di README. Lima skill hanya jalan jika kamu yang mengetik; yang lain boleh meraih agen. Klik kartu untuk contoh input dan output berlabel <b>contoh ilustrasi</b>.</p>
+    </div>
+    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
+      <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
+        <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
+        <label class="sr" for="q">Cari skill</label>
+        <input id="q" type="search" placeholder="Cari: easing, gestur, sonner, sheet, review, swift…" autocomplete="off">
+      </div>
+    </div>
+    <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skill mana untuk <mark class="m2">tugas apa</mark>?</h2>
+      <p class="lead">Pilih situasimu. Kamu mendapat <b>urutan skill</b>, alasan tiap langkah, dan prompt yang bisa disalin. Klik nama skill untuk membuka kartunya.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="subtle" style="margin-bottom:8px">Aku sedang …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Lima skenario dari awal sampai akhir</h2>
+      <p class="lead">Tiap skenario punya <b>alur bertahap</b>, prompt yang bisa disalin, dan sketsa output. Format dan nilai yang dikutip mengikuti SKILL.md; isi spesifiknya adalah <u>contoh ilustrasi</u>.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pustaka">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Daftar kurasi <mark class="m4">pick-ui-library</mark></h2>
+      <p class="lead">Dikutip dari SKILL.md. Agen merekomendasikan <b>satu</b> pustaka dari daftar ini, setelah mengecek <code>package.json</code>. Jangan menukar alternatif di luar daftar kecuali kamu minta, atau tugas memang tidak tercakup.</p>
+    </div>
+    <div class="demo-grid qt">
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">Tugas</th><th scope="col">Pustaka</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" colspan="2">Komponen dan primitif</th></tr>
+          <tr><td>Primitif UI aksesibel (dialog, popover, menu, select)</td><td>base-ui</td></tr>
+          <tr><td>Menu perintah (palet Cmd+K)</td><td>cmdk</td></tr>
+          <tr><td>Toast atau notifikasi</td><td>Sonner</td></tr>
+          <tr><td>Drawer atau bottom sheet</td><td>Base UI Drawer</td></tr>
+          <tr><td>Input OTP atau kode verifikasi</td><td>input-otp</td></tr>
+          <tr><td>Panel kontrol atau GUI yang bisa disesuaikan</td><td>Leva</td></tr>
+          <tr><th scope="row" colspan="2">Gerak dan visual</th></tr>
+          <tr><td>Animasi umum (spring, layout, enter atau exit)</td><td>motion (Framer Motion)</td></tr>
+          <tr><td>Menganimasikan angka</td><td>NumberFlow</td></tr>
+          <tr><td>Komponen teks beranimasi</td><td>torph</td></tr>
+          <tr><td>Globe 3D</td><td>Cobe</td></tr>
+          <tr><td>Gambar OG dinamis (HTML atau CSS ke SVG)</td><td>Satori</td></tr>
+          <tr><td>Penyorotan sintaksis</td><td>shiki</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">Tugas</th><th scope="col">Pustaka</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" colspan="2">Grafik</th></tr>
+          <tr><td>Grafik waktu nyata atau mengalir</td><td>Liveline</td></tr>
+          <tr><td>Grafik umum (dasbor statis atau interaktif)</td><td>recharts</td></tr>
+          <tr><th scope="row" colspan="2">Interaksi dan performa</th></tr>
+          <tr><td>Drag and drop</td><td>dnd kit</td></tr>
+          <tr><td>Virtualisasi (daftar atau tabel panjang)</td><td>Virtuoso</td></tr>
+          <tr><th scope="row" colspan="2">State dan gaya</th></tr>
+          <tr><td>Manajemen state</td><td>zustand</td></tr>
+          <tr><td>Merangkai className bersyarat</td><td>clsx</td></tr>
+          <tr><td>Gaya bervarian, aman tipe, untuk Tailwind</td><td>cva</td></tr>
+          <tr><td>Ganti tema atau mode gelap tanpa kedip</td><td>next-themes</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="lead" style="margin-top:16px">Ketidakcocokan yang harus ditangkap, dari skill yang sama: toast rakitan atau dari pustaka modal harusnya Sonner; dropdown dari <code>div</code> dengan fokus manual harusnya base-ui; menganimasikan angka dengan merender ulang teks harusnya NumberFlow; merender 1.000+ baris langsung harusnya Virtuoso.</p>
+  </div>
+</section>
+
+<section id="banding">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Beda singkat dengan <mark class="m4">empat bundle sebelumnya</mark></h2>
+      <p class="lead">Kolom lain merujuk cheatsheet sebelumnya; kolom ini merujuk README dan SKILL.md repo Emil. Fokusnya selera antarmuka, bukan metodologi pengiriman perangkat lunak.</p>
+    </div>
+    <div class="tablewrap vs">
+      <table>
+        <thead><tr><th scope="col">Hal</th><th scope="col">emilkowalski/skills</th><th scope="col">obra/superpowers</th><th scope="col">mattpocock/skills</th><th scope="col">addyosmani/agent-skills</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fokus</th><td>Desain-rekayasa: animasi, gestur, polesan UI, dan selera. Daftar kesalahan kecil agen dan cara memperbaikinya.</td><td>Metodologi lengkap: tanya dulu, rencana, eksekusi dengan subagen dan review, TDD. Alur wajib, bukan saran.</td><td>Skill kecil yang bisa disusun, kontrol tetap di tanganmu. Grill dulu, baru bangun.</td><td>Siklus rekayasa dari spec sampai ship, tiap fase dengan gerbang bukti.</td></tr>
+          <tr><th scope="row">Jumlah</th><td>21 skill. Tidak ada folder commands atau agents. Satu skill (write-swift) tidak masuk daftar Reference README.</td><td>15 skill. Tidak ada folder commands atau agents.</td><td>27 resmi di plugin, plus 9 beta dan 4 misc beku.</td><td>26 skill (ditambah 5 persona dan 7 checklist).</td></tr>
+          <tr><th scope="row">Cara aktif</th><td>Plugin: <code>/emil:nama</code>. Lima skill hanya jika kamu yang mengetik; 16 boleh otomatis. <code>ask-emil</code> merutekan.</td><td>Bootstrap <code>using-superpowers</code> disuntik tiap sesi; aturan 1 persen.</td><td>Skill pengguna hanya jika kamu mengetik; skill model boleh otomatis.</td><td>Skill dipilih agen dari deskripsinya; command pendek di sebagian harness.</td></tr>
+          <tr><th scope="row">Pasang</th><td><code>npx skills@latest add emilkowalski/skills</code>, atau plugin Claude <code>emil@emilkowalski</code>.</td><td>Plugin atau ekstensi per harness, dipasang terpisah di tiap tool.</td><td>Plugin yang memperbarui diri, atau <code>npx skills add</code>. Jangan keduanya.</td><td><code>npx skills add addyosmani/agent-skills</code>, atau plugin native.</td></tr>
+          <tr><th scope="row">Mulai dari mana</th><td>Tidak ada langkah setup. Jika ragu, ketik <code>/emil:ask-emil</code>. Jika sudah jelas, ketik skillnya atau biarkan agen meraihnya.</td><td>Mulai membangun, dan <code>brainstorming</code> terpicu sendiri.</td><td><code>/setup-matt-pocock-skills</code> sekali per repo, lalu <code>/grill-with-docs</code>.</td><td><code>/spec</code> untuk fitur baru, atau <code>using-agent-skills</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cheat" style="padding-bottom:64px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ringkasan satu halaman</h2>
+      <p class="lead">Kebutuhan, skill, dan hasilnya. Kolom <b>Skill</b> memakai ejaan plugin <code>/emil:nama</code> seperti di README. Lima baris pertama yang hanya dipanggil pengguna harus kamu ketik. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sumber: README, skills/*/SKILL.md, STANDARDS.md, RECIPES.md, performance-cheatsheet.md, ui-cheatsheet.md, dan .claude-plugin/ di emilkowalski/skills (tidak ada tag rilis, commit f2a50de, 2 Des 2026, MIT). Contoh input dan output adalah ilustrasi; nilai kurva, durasi, dan spring dikutip dari repo.</span>
+    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+"use strict";
+/* ===== Kategori: ask-emil membagi 4 grup (alur utama, perawatan, rujukan, standalone);
+   alur utama dipecah jadi Bangun dan Cek & kirim supaya pas 5 pastel ===== */
+var CATS=[
+  {id:"d",name:"Rujukan",mk:"1"},
+  {id:"b",name:"Bangun",mk:"2"},
+  {id:"v",name:"Cek & kirim",mk:"3"},
+  {id:"r",name:"Perawatan",mk:"4"},
+  {id:"s",name:"Swift",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* n nama, c kategori, g sub-tag, inv user|model, d ringkas, t kapan, cmd cara panggil,
+   i contoh input, o contoh output (ilustrasi), s lihat juga, x catatan */
+var SK=[
+/* ===== Rujukan (4) ===== */
+{n:"ask-emil",c:"d",g:"perute",inv:"user",
+ cmd:"Hanya kamu yang mengetik. Frontmatter: disable-model-invocation. Plugin: /emil:ask-emil.",
+ d:"Perute: kamu jelaskan situasinya, ia **menunjuk satu skill atau urutan pendek** plus kenapa, lalu skill berikutnya. ==Tidak merinci seluruh peta== kecuali kamu minta.",
+ t:"Tidak yakin skill mana yang pas, atau ingin urutan dari ide sampai dikirim.",
+ i:"Aku mau bikin dropdown filter di halaman laporan. Belum tahu harus mulai dari skill mana.",
+ o:["Membaca SKILL.md skill yang akan disebut, bukan hanya ringkasan di ask-emil.","Menunjuk /emil:pick-ui-library dulu (tugas ini butuh primitif UI, jangan tulis dropdown sendiri), lalu /emil:animate untuk gerak buka-tutup, lalu /emil:break-ui dan /emil:review-animations sebelum selesai.","Satu kalimat alasan, lalu skill berikutnya: /emil:learn-taste di akhir sesi.","Tidak mengerjakan pekerjaan itu sendiri."],
+ s:["pick-ui-library","animate","prototype","learn-taste"],
+ x:"Ini satu-satunya peta resmi di repo. Ia membagi skill menjadi alur utama (ide sampai kirim), perawatan, rujukan, dan standalone (write-swift). write-swift ada di peta ini, tetapi tidak muncul di daftar Reference README."},
+{n:"emil-design-eng",c:"d",g:"filosofi",inv:"model",
+ cmd:"Rujukan inti. Dipakai otomatis bila permintaan cocok dan tidak ada skill yang lebih sempit. Plugin: /emil:emil-design-eng.",
+ d:"Filosofi desain-rekayasa Emil: **selera dilatih, detail tak terlihat menumpuk**, plus kerangka keputusan animasi, nilai easing dan durasi, spring, dan daftar periksa review.",
+ t:"Membangun atau meninjau polesan komponen (press, hover, asal popover, waktu tooltip, transisi lawan keyframes) dan tidak ada skill yang lebih pas.",
+ i:"Tolong tinjau CSS tombol dan dropdown ini. Aku pakai transition: all 300ms dan scale(0).",
+ o:["Saat dipanggil tanpa pertanyaan: hanya kalimat siap, tidak ada penjelasan lain sampai kamu bertanya.","Review wajib berupa tabel markdown Before | After | Why, bukan daftar Before/After.","Baris contoh: transition: all 300ms menjadi transition: transform 200ms var(--ease-out); scale(0) menjadi scale(0.95) plus opacity: 0; ease-in pada dropdown menjadi ease-out dengan kurva kustom.","Tombol tanpa :active mendapat transform: scale(0.97)."],
+ s:["animate","review-animations","apple-design"],
+ x:"Saat pertama dipanggil tanpa pertanyaan, agen hanya bilang siap dan menunggu. Nilai konkret (kurva, durasi, spring) ada di bagian Nilai cepat di halaman ini, dikutip dari skill ini dan dari STANDARDS.md."},
+{n:"apple-design",c:"d",g:"rujukan",inv:"model",
+ cmd:"Rujukan gerak fisik Apple, diterjemahkan ke web. Plugin: /emil:apple-design.",
+ d:"Prinsip Apple dari pembicaraan desain WWDC: **respons instan, lacak 1:1, bisa dipegang di tengah jalan**, spring (damping dan response), serah kecepatan, dan karet di batas.",
+ t:"Membangun atau meninjau UI yang dikendalikan gestur, spring, drag, swipe, sheet, momentum, atau bahan tembus pandang dan tipografi Apple.",
+ i:"Drawer ini terasa kaku saat kulepas. Buat terasa seperti sheet iOS.",
+ o:["Siap membantu merancang antarmuka yang cair gaya Apple di web, pengetahuan dari pembicaraan desain WWDC Apple.","Spring baku UI: damping 1.0 (tanpa overshoot), response 0.3 sampai 0.4. Gestur yang membawa momentum: damping sekitar 0.8.","Tabel nilai yang Apple kirim: pindah atau PiP damping 1.0 response 0.4; rotasi 0.8 / 0.4; drawer atau sheet 0.8 / 0.3.","Di Motion: bounce: 0, duration: 0.4 sebagai baku; bounce: 0.2 hanya setelah flick."],
+ s:["gestures","animate","emil-design-eng"],
+ x:"Respons harus hidup di pointer-down, bukan di lepas. Feedback di :active memakai scale(0.97) dan transition 100ms ease-out (contoh di skill ini). Jangan kutip nilai damping dari ingatan: pakai tabel di skill."},
+{n:"animation-vocabulary",c:"d",g:"glosarium",inv:"model",
+ cmd:"Glosarium balik: deskripsi kabur menjadi istilah tepat. Plugin: /emil:animation-vocabulary.",
+ d:"Mengubah ucapan seperti **\"yang lentur waktu popover terbuka\"** menjadi istilah yang bisa dipakai di prompt (misalnya Pop in), supaya agen membangun gerak yang kamu maksud.",
+ t:"Kamu bertanya \"itu namanya apa, waktu…\", atau menjelaskan efek gerak dengan kata-kata sehari-hari.",
+ i:"Ada yang lentur waktu popover dibuka, seperti di iOS. Namanya apa, dan bagaimana aku menyebutnya ke agen?",
+ o:["Istilah yang tepat, bukan daftar panjang istilah tetangga.","Satu atau dua kalimat kapan istilah itu dipakai, dan kata yang bisa kamu tempel ke prompt /emil:animate.","Kalau deskripsinya masih kabur, ia bertanya satu hal yang membedakan dua istilah."],
+ s:["animate","ask-emil"],
+ x:"Skill ini soal kata, bukan implementasi. Setelah istilahnya jelas, bangun dengan animate atau choreograph."},
+
+/* ===== Bangun (7) ===== */
+{n:"prototype",c:"b",g:"jalur samping",inv:"user",
+ cmd:"Hanya kamu yang mengetik (disable-model-invocation). Plugin: /emil:prototype.",
+ d:"Membangun **beberapa versi yang benar-benar berbeda** dari potongan UI yang kamu deskripsikan, di belakang pemilih visual, lalu kamu pilih satu untuk dinaikkan ke kode sungguhan.",
+ t:"Pertanyaan desain sulit diselesaikan dengan kata-kata: kamu butuh melihat beberapa arah hidup.",
+ i:"/emil:prototype Beri aku beberapa arah untuk pemilih tanggal di laporan: padat, luas, dan yang terasa seperti kalender asli.",
+ o:["Beberapa varian di belakang pemilih, masing-masing bisa dicapai dan berjalan tanpa galat konsol.","Tabel jujur: kapan varian itu menang, dan biayanya. Tidak memilih favorit di tabel.","Jika dua varian menyatu saat dibangun, satu dipotong: dua arah yang benar-benar berbeda lebih baik daripada tiga yang dipaksa.","Varian yang kamu pilih dinaikkan ke kode sungguhan."],
+ s:["ask-emil","pick-ui-library","animate","learn-taste"],
+ x:"Di alur ask-emil ini adalah jalur samping, bukan langkah wajib. Jangan mengisi pemilih dengan varian yang hampir sama."},
+{n:"pick-ui-library",c:"b",g:"pustaka",inv:"user",
+ cmd:"Hanya kamu yang mengetik (disable-model-invocation). Plugin: /emil:pick-ui-library.",
+ d:"Memilih pustaka dari **daftar kurasi Emil**, bukan merakit toast sendiri atau memasang paket yang sudah ditinggalkan. Satu rekomendasi, bukan menu.",
+ t:"Tugas butuh dependensi: dropdown, dialog, toast, drawer, menu perintah, drag and drop, grafik, dan sejenisnya.",
+ i:"/emil:pick-ui-library Aku butuh toast untuk hasil simpan dan galat unggah.",
+ o:["Cek package.json dulu. Jika proyek sudah memakai pustaka di daftar, pakai itu.","Satu rekomendasi: Sonner untuk toast, karena itulah item di daftar untuk notifikasi.","Kalau tugas tidak tercakup daftar, ia bilang secara terang bahwa ia keluar dari daftar kurasi.","Tidak menawarkan menu alternatif kecuali kamu minta, atau tugas memang tidak ada di daftar."],
+ s:["ask-sonner","animate","gestures"],
+ x:"Daftar lengkap ada di bagian Pustaka di halaman ini, dikutip dari SKILL.md. Contoh pemetaan: primitif UI ke base-ui, drawer ke Base UI Drawer, animasi umum ke motion, daftar panjang ke Virtuoso, state ke zustand."},
+{n:"animate",c:"b",g:"web",inv:"model",
+ cmd:"Pembangun animasi web. Plugin: /emil:animate. Agen juga meraihnya saat kamu minta menganimasikan sesuatu.",
+ d:"Membangun animasi dari nol, dengan keputusan berurutan: ==apakah perlu bergerak==, tujuan, alat, properti, kurva dan durasi atau spring, interupsi, keluar, plus gerak terkurang.",
+ t:"Diminta menganimasikan sesuatu, menambah gerak, membuat komponen terasa hidup, atau membangun transisi di web. Untuk React Native pakai animate-expo.",
+ i:"Animate this dropdown di bilah saring halaman laporan.",
+ o:["Urutan dijalankan dari langkah 1. Jika ini aksi papan ketik atau 100+ kali sehari: tidak ada animasi, dan itu dianggap berhasil.","Dropdown biasa: CSS transition, transform dan opacity, transform-origin di pemicu, ease-out kustom cubic-bezier(0.23, 1, 0.32, 1), durasi 150 sampai 250ms.","Tidak pernah ease-in, tidak scale(0), tidak transition: all. Reduced-motion dan gerbang hover dikirim bersama kodenya.","Keluaran: kode, lalu beberapa baris: hasil gerbang, bahan (alat, properti, kurva, durasi), dan apa yang perlu dirasakan di perangkat."],
+ s:["choreograph","review-animations","animate-expo","pick-ui-library"],
+ x:"Nilai kurva dan durasi tidak boleh dikarang. Pakai token proyek jika ada, atau tabel di skill (lihat Nilai cepat). Resep komponen siap pakai ada di RECIPES.md: tombol, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab, scroll reveal, drag-to-dismiss."},
+{n:"animate-expo",c:"b",g:"Expo",inv:"model",
+ cmd:"Pembangun yang sama untuk React Native dan Expo. Plugin: /emil:animate-expo.",
+ d:"Keputusan yang sama, disesuaikan untuk **Reanimated, Gesture Handler, Expo Router, dan expo-haptics**, plus menjaga gerak di luar thread JS.",
+ t:"Menganimasikan apa pun di aplikasi Expo: gestur, sheet, transisi layar, umpan tekan, haptics, atau gerak yang patah-patah di perangkat.",
+ i:"Sheet filter di aplikasi Expo ini terasa patah saat kugulir. Perbaiki geraknya.",
+ o:["Jika jari sedang menyeret atau melepas: spring, bukan timing. Umpan tekan adalah perubahan state diskrit, jadi timing.","Config spring Reanimated (bentuk Apple, bukan mass/stiffness/damping): baku { duration: 400, dampingRatio: 1 }; setelah drag { duration: 400, dampingRatio: 0.8, velocity }; sheet { duration: 300, dampingRatio: 0.8, velocity }.","Kurva yang sama seperti web, lewat Easing.bezier. Durasi tekan 100 sampai 150ms. Transisi layar: biarkan bawaan platform, jangan ditimpa.","Cek senyap: GestureHandlerRootView harus membungkus aplikasi; Expo Go bukan lingkungan performa, nilai rasa di build rilis."],
+ s:["animate","gestures","apple-design"],
+ x:"Di iPhone ProMotion, animasi pihak ketiga dibatasi 60 fps kecuali CADisableMinimumFrameDurationOnPhone disetel. SDK Expo terbaru menyetelnya; konfirmasi di infoPlist. Anggaran frame lalu 8ms, bukan 16."},
+{n:"choreograph",c:"b",g:"grup",inv:"model",
+ cmd:"Untuk beberapa elemen yang bergerak bersama. Plugin: /emil:choreograph.",
+ d:"Mengatur **hubungan antar animasi**: siapa memimpin, siapa mengikuti, siapa paralel, dan siapa yang tidak boleh bergerak. Satu gelombang, bukan antrean.",
+ t:"Daftar yang muncul bergiliran, masuknya hero, ganti tampilan, atau item yang pergi sementara tetangganya menutup celah.",
+ i:"Judul, subjudul, dan dua tombol di hero ini harus masuk bersama, bukan satu-satu dengan jeda sama rata.",
+ o:["Inventaris elemen, lalu peran: Lead, Support, Decoration, Static. Gerak dihapus dari yang bukan Lead atau Support.","Aturan keras: satu masuk per wadah (kalau panel sudah masuk, isinya sudah ada); jangan stagger di UI yang sering atau lewat papan ketik; jeda seragam dilarang.","Produk: 30 sampai 80ms antar item, total di bawah sekitar 300ms. Daftar panjang: stagger hanya segelintir pertama.","Keluaran wajib: tabel linimasa, daftar yang sengaja tidak digerakkan, dan pemeriksa rasa."],
+ s:["animate","find-animation-opportunities","remove-animations"],
+ x:"Koreografi yang baik justru memotong bagian yang bergerak dan menjalankan sisanya bersamaan. Urutan hanya jika urutan itu membawa makna. Keluar lebih pendek, bersamaan, dan mengikuti arah masuk."},
+{n:"gestures",c:"b",g:"jari",inv:"model",
+ cmd:"Drag, swipe, dan sheet yang mengikuti jari 1:1. Plugin: /emil:gestures.",
+ d:"Saat jari menekan, ==UI adalah jari itu==: tanpa easing, tanpa durasi, tanpa spring. Saat lepas, fisika yang menyelesaikan, dengan kecepatan lepasan.",
+ t:"Membangun atau memperbaiki drawer, sheet, swipe-to-dismiss, drag-to-reorder, pull-to-refresh, hold-to-confirm, atau gestur yang terasa lag, loncat saat lepas, atau tidak bisa ditangkap di tengah jalan.",
+ i:"Drawer ini tidak mengikuti jariku, dan tidak bisa kutahan saat sedang menutup.",
+ o:["Untuk bottom sheet: baku ke Base UI Drawer, atau biarkan Vaul jika sudah terpasang. Jangan merakit sendiri kecuali pustaka tidak mencakup interaksinya.","Fase lacak: posisi 1:1 dari motion value atau tulis transform langsung, bukan spring (spring saat lacak terasa seperti menyeret lewat sirup).","Fase lepas: spring dengan velocity. Dismiss jika jarak sekitar 40 sampai 50 persen, atau flick cepat. Contoh Motion: info.velocity.y > 500.","Kurva sheet iOS murni CSS (Vaul): cubic-bezier(0.32, 0.72, 0, 1) selama 500ms. Drawer kecil mengambang: sekitar 200ms. Saat data-swiping, transition: none."],
+ s:["apple-design","animate","pick-ui-library","animation-performance"],
+ x:"Karet di tepi: dragElastic sekitar 0.2, bukan berhenti mendadak. Bounce 0.1 sampai 0.3 hanya di akhir drag; tombol tutup tanpa bounce. Hold-to-delete: linear saat menahan (waktu berjalan lurus), ease-out cepat saat batal."},
+{n:"ask-sonner",c:"b",g:"toast",inv:"model",
+ cmd:"Panduan Sonner, perpustakaan toast karya Emil. Plugin: /emil:ask-sonner.",
+ d:"Pemasangan, pemanggilan toast() yang tepat, promise dan loading, gaya, tema, posisi, dan perbaikan masalah yang sering muncul.",
+ t:"Bekerja dengan Sonner atau merestuinya: toast tidak muncul, muncul dua kali, kehilangan gaya, mengabaikan kelas Tailwind, tertutup modal, atau tidak mengikuti mode gelap.",
+ i:"Toast sukses tidak muncul setelah server action menyimpan data.",
+ o:["Dua potongan saja: satu <Toaster /> sedekat mungkin ke akar (di Next: layout.tsx), dan toast() dari kode klien.","toast() tidak melakukan apa pun di server: dari server action, kembalikan hasilnya lalu panggil toast() di klien yang menerimanya.","Jangan memasang Toaster per halaman atau bersyarat; Toaster kedua tanpa id menduplikasi setiap toast.","Panggilan: toast.success, toast.promise, atau pola loading lalu toast.success(..., { id })."],
+ s:["pick-ui-library","animate","emil-design-eng"],
+ x:"Tabel prop lengkap ada di API.md. Kohesi Sonner: sedikit lebih lambat dari animasi UI biasa, memakai ease (bukan ease-out) selama 400ms, dan ini pengecualian yang disebut di standar review."},
+
+/* ===== Cek & kirim (6) ===== */
+{n:"break-ui",c:"v",g:"data ekstrem",inv:"model",
+ cmd:"Mencoba merusak UI dengan data kasus terburuk. Plugin: /emil:break-ui.",
+ d:"Memberi data ekstrem (nama panjang, email tak terputus, daftar kosong, angka raksasa, emoji, aksara non-Latin), merendernya di belakang sakelar ==Demo data / Worst case==, lalu melaporkan apa yang rusak.",
+ t:"Sebelum menyebut UI selesai, atau saat ingin melihat bagaimana komponen bertahan pada data jelek.",
+ i:"Coba rusak kartu anggota tim ini dengan data terburuk.",
+ o:["Sakelar Demo data / Worst case terpasang, bukan mengganti data sungguhan secara diam-diam.","Tabel: setiap nilai yang dirender, sumbernya, dan batas atau \"no limit found\".","Temuan dengan file:line dan usulan perbaikan, misalnya line-clamp untuk pratinjau banyak baris agar tinggi kartu tetap terduga.","Tidak merapikan salinan atau merancang ulang, hanya mematahkan dan melaporkan."],
+ s:["review-animations","mobile-native","learn-taste"],
+ x:"Katalog kasus ada di CATALOG.md. Ini langkah \"coba rusak\" di alur ask-emil, sebelum review gerak."},
+{n:"review-animations",c:"v",g:"tinjauan ketat",inv:"user",
+ cmd:"Hanya kamu yang mengetik (disable-model-invocation). Plugin: /emil:review-animations.",
+ d:"Meninjau kode gerak terhadap **sepuluh standar yang tidak bisa ditawar**. Baku: menandai. Persetujuan harus diraih, bukan diasumsikan.",
+ t:"Kamu ingin tahu apakah animasi di diff terasa benar, menurut aturan Emil.",
+ i:"/emil:review-animations Tolong tinjau gerak di diff cabang ini.",
+ o:["Tanpa pertanyaan spesifik: hanya kalimat siap, menunggu.","Tabel Before | After | Why, satu baris per isu, nilai diambil dari STANDARDS.md, bukan dikira-kira.","Vonis berjenjang, lalu keputusan tegas: Block atau Approve. Block jika ada regresi yang merusak rasa, animasi di aksi papan ketik, scale(0) atau ease-in pada UI, atau animasi non-GPU yang mudah dipindah ke GPU.","Kutipan file:line."],
+ s:["animate","animation-performance","emil-design-eng"],
+ x:"Sepuluh standar mencakup: gerak beralasan, sesuai frekuensi, easing responsif, UI di bawah 300ms, asal dan fisik yang benar, bisa diinterupsi, properti GPU, aksesibilitas, enter/exit asimetris, dan (bersama standar 1 sampai 9) bar yang ketat. Hierarki perbaikan dimulai dari menghapus animasi, bukan menambah polesan."},
+{n:"mobile-native",c:"v",g:"ponsel",inv:"model",
+ cmd:"Membuat aplikasi web terasa asli di ponsel. Plugin: /emil:mobile-native.",
+ d:"Perbaikan kecil CSS dan meta yang membedakan **situs di peramban** dari sesuatu yang terasa terpasang: hover yang lengket, kedip tap, bug 100vh, input yang memperbesar halaman, dan area aman.",
+ t:"Berjalan di ponsel sebagai aplikasi web, atau \"di Chrome benar, di ponsel terasa salah\".",
+ i:"Di iPhone, tombol tetap merona setelah kutap, dan papan ketik memperbesar halaman waktu aku isi formulir.",
+ o:["Hover dilindungi @media (hover: hover) and (pointer: fine). Umpan tekan tetap lewat :active.","Font input minimal 16px agar halaman tidak di-zoom. Jangan user-scalable=no atau maximum-scale=1: itu gagal aksesibilitas.","Tinggi: 100dvh untuk app, 100svh untuk hero. Notch: viewport-fit=cover plus env(safe-area-inset-*).","Emulasi perangkat Chrome tidak cukup; uji di perangkat sungguhan lewat IP lokal."],
+ s:["gestures","break-ui","animation-performance"],
+ x:"Tabel gejala lengkap ada di bagian Nilai cepat. Hampir setiap item adalah satu deklarasi, bukan hook JavaScript."},
+{n:"animation-performance",c:"v",g:"frame",inv:"model",
+ cmd:"Menjaga animasi web dalam anggaran frame. Plugin: /emil:animation-performance.",
+ d:"Animasikan hanya properti komposit, jauhkan gerak dari main thread saat halaman sibuk, dan cari sebab saat frame lolos.",
+ t:"Animasi patah, tersendat, atau kehilangan frame; memilih properti; menimbang CSS lawan JS atas dasar performa; atau meraih will-change.",
+ i:"Indikator tab patah waktu halaman berikutnya sedang dimuat.",
+ o:["Hanya transform dan opacity (clip-path dan height terukur untuk accordion adalah pengecualian yang ditulis). width, height, margin, padding, top, left memicu layout.","Jangan menganimasikan lewat setState setiap frame. Tulis ke ref.current.style.","will-change: transform hanya setelah kamu melihat geser 1px saat gerak mulai, bukan dipasang di mana-mana.","Contoh di skill: indikator tab dasbor Vercel patah karena shared layout Motion saat halaman dimuat; memindahnya ke animasi CSS memperbaikinya."],
+ s:["animate","review-animations","fix-layout-shift"],
+ x:"Anggaran: 16.7ms per frame pada 60 Hz. blur() yang dianimasikan di bawah 20px. Shorthand Motion x/y sebelum 14.2 berjalan di main thread; naikkan versi atau pakai string transform. Lihat juga performance-cheatsheet.md di akar repo."},
+{n:"fix-layout-shift",c:"v",g:"lompatan",inv:"model",
+ cmd:"Menemukan dan memperbaiki setiap pergeseran tata letak. Plugin: /emil:fix-layout-shift.",
+ d:"Memuat setiap halaman di koneksi lambat, lebar ponsel dan desktop, merekam setiap lompatan (saat muat dan setelah interaksi), memperbaiki **sebab bukan gejala**, dan menghasilkan video sebelum/sesudah.",
+ t:"Halaman meloncat saat font, gambar, atau data tiba, atau tombol bergeser tepat sebelum diklik.",
+ i:"Tombol Kirim bergeser ke bawah pas aku tap, karena banner baru selesai dimuat.",
+ o:["Setiap halaman dimuat lambat di dua lebar. Pergeseran dicatat, termasuk yang terjadi setelah interaksi, bukan hanya saat load.","Sebab diperbaiki (cadangan ruang, ukuran font, placeholder), bukan gejala (misalnya menyembunyikan lompatan dengan animasi).","Video sebelum dan sesudah untuk setiap perbaikan.","Penyebab di luar kode (embed pihak ketiga, iklan) disebut terpisah, dengan apa yang mengurangi dan apa yang dibutuhkan untuk perbaikan sungguhan."],
+ s:["animation-performance","break-ui","mobile-native"],
+ x:"Ada skrip skills/fix-layout-shift/scripts/shifts.cjs dan katalog di CATALOG.md. Commit f2a50de memperbaiki temuan Snyk pada skill ini."},
+{n:"learn-taste",c:"v",g:"penutup sesi",inv:"user",
+ cmd:"Hanya kamu yang mengetik (disable-model-invocation). Plugin: /emil:learn-taste. Jalankan di sesi yang sama, sebelum clear.",
+ d:"Mengumpulkan setiap koreksi desain di sesi itu, termasuk suntingan yang kamu buat sendiri, dan mengubahnya menjadi **aturan plus alasannya** di DESIGN.md, skill proyek, atau cek lint.",
+ t:"Akhir sesi, agar agen berikutnya tidak mengulang kesalahan yang sama.",
+ i:"/emil:learn-taste Catat koreksi yang kuberikan hari ini, termasuk yang kusunting sendiri di CSS.",
+ o:["Setiap koreksi Fase 1 berakhir sebagai dilewati, ditulis ulang, konflik, calon cek, atau aturan yang digeneralisasi.","Aturan di tingkat kelas, bukan instans terlalu sempit atau universal terlalu luas. Contoh: permukaan terangkat (kartu, popover, menu) dipisah dari latar dengan shadow-raised, bukan border padat.","Alasan memakai katamu jika kamu memberinya; jika disimpulkan, ditandai inferred dan ditanyakan.","Ditulis dengan always atau never, dan nama token dari codebase ini. Kata prefer hanya jika kamu membingkainya sebagai preferensi."],
+ s:["ask-emil","emil-design-eng","review-animations"],
+ x:"Ini langkah penutup alur utama di ask-emil. Jangan menjalankannya di sesi lain: konteks koreksinya sudah hilang."},
+
+/* ===== Perawatan (3) ===== */
+{n:"improve-animations",c:"r",g:"audit",inv:"model",
+ cmd:"Audit gerak di seluruh codebase, hanya-baca. Plugin: /emil:improve-animations.",
+ d:"Menyurvei kode animasi sebagai penasihat senior, lalu menulis **audit berprioritas dan rencana mandiri** yang bisa dijalankan agen lain atau model yang lebih murah. Tidak menerapkan perbaikannya.",
+ t:"Gerak di seluruh aplikasi perlu dikerjakan, atau aplikasi \"terasa kurang pas\", dan kamu punya waktu untuk merawat.",
+ i:"Audit semua animasi di repo ini, lalu tulis rencana yang bisa dikerjakan agen lain.",
+ o:["Hanya-baca pada kode sumber. Temuan dalam satu tabel, diurutkan menurut leverage (dampak bagi usaha).","Varian: quick, standard (UI interaktif, maksimal 4 rencana, tabel penuh), deep (seluruh repo termasuk halaman pemasaran, maksimal 8, plus item polesan rendah).","Sampai 4 kesempatan yang terlewat (tempat yang belum bergerak tetapi seharusnya), terpisah dari koreksi.","README di direktori rencana: tabel rencana, urutan eksekusi, dan ketergantungan."],
+ s:["find-animation-opportunities","remove-animations","review-animations","animate"],
+ x:"Tiga skill perawatan menjawab pertanyaan berbeda. improve: gerak yang sudah ada jelek. find: gerak yang hilang. remove: terlalu banyak gerak. Jika kamu ragu, ask-emil menyuruh agen menanyakan yang mana."},
+{n:"find-animation-opportunities",c:"r",g:"yang hilang",inv:"model",
+ cmd:"Mencari tempat yang seharusnya bergerak, dan menolak yang tidak. Hanya-baca. Plugin: /emil:find-animation-opportunities.",
+ d:"Menyapu antarmuka untuk momen yang benar-benar diuntungkan gerak, dan mengusulkan resep nilai yang tepat. ==Tidak mengimplementasikan==.",
+ t:"Kamu bertanya \"apa yang bisa dianimasikan di sini?\" atau ingin membuat antarmuka terasa lebih hidup.",
+ i:"Apa yang bisa dianimasikan di halaman pengaturan ini, dan apa yang justru jangan digerakkan?",
+ o:["Gerbang frekuensi dan tujuan dipakai dulu: banyak usulan akan ditolak, dan itu berhasil.","Tabel kesempatan: tempat, mengapa, resep (kurva, durasi, properti) dari standar, bukan nilai karangan.","Daftar yang sengaja tidak diusulkan, dengan alasan (aksi papan ketik, data fungsional, permukaan berfrekuensi tinggi).","Kamu yang memilih mana yang dibangun; pembangunan memakai /emil:animate."],
+ s:["animate","remove-animations","improve-animations","choreograph"],
+ x:"Skill ini mengusulkan gerak baru. Ia bukan review (itu review-animations) dan bukan penghapusan (itu remove-animations)."},
+{n:"remove-animations",c:"r",g:"pengurangan",inv:"model",
+ cmd:"Menghapus animasi yang tidak dibutuhkan. Mengedit kode, tetapi hanya untuk mengurangi. Plugin: /emil:remove-animations.",
+ d:"Mencari gerak yang tidak diperlukan antarmuka (aksi papan ketik, permukaan berfrekuensi tinggi, data fungsional, hiasan tanpa tujuan), menghapusnya, dan membersihkan sisa-sisanya. ==Tidak menambah atau menyetel ulang gerak==.",
+ t:"Aplikasi terasa lambat atau terlalu banyak bergerak: gerak di pintasan papan ketik, fade di setiap bagian, jeda di setiap tooltip dalam grup.",
+ i:"Terlalu banyak yang bergerak. Hapus animasi yang tidak dibutuhkan, jangan menambah yang baru.",
+ o:["Gerbang: aksi papan ketik, permukaan yang sering, data yang sedang dibaca atau dipakai, hiasan tanpa tujuan.","Yang lolos gerbang dibiarkan. Yang tidak, dihapus, lalu sisa token, kelas, dan dependensi yang yatim dibersihkan.","Keluaran: apa yang dihapus, apa yang dibiarkan dan mengapa, plus langkah pembersihan.","Tidak menawar untuk \"memperbaiki\" easing di item yang seharusnya hilang."],
+ s:["find-animation-opportunities","improve-animations","animate"],
+ x:"Kebalikan dari find-animation-opportunities. README memakai contoh: gerak di pintasan papan ketik, fade-in di setiap bagian, dan jeda di setiap tooltip dalam grup."},
+
+/* ===== Swift, standalone (1) ===== */
+{n:"write-swift",c:"s",g:"standalone",inv:"model",
+ cmd:"Di luar alur web. Plugin: /emil:write-swift.",
+ d:"Cara menulis Swift modern: tipe nilai, keamanan data-race Swift 6, konkurensi yang bisa didekati, protokol dan generik, desain API, performa dan ARC, Swift Testing, makro, dan fitur bahasa yang sering belum diketahui agen.",
+ t:"Menulis, meninjau, atau memigrasikan Swift, atau memperbaiki galat konkurensi, hang, data race, retain cycle, atau masalah performa.",
+ i:"ViewModel ini sering tembak data-race di Swift 6. Bantu aku merapikan konkurensinya.",
+ o:["Model data dengan tipe nilai. Tetap di satu thread sampai profiling bilang sebaliknya.","Galat data-race dikerjakan menurut daftar di skill, bukan dengan menyebar @unchecked Sendable secara membabi buta.","Swift Testing sebagai baku. Sintaksis modern yang seharusnya sudah dipakai ikut diperiksa.","Referensi cepat di akhir skill untuk migrasi ke Swift 6."],
+ s:["animate-expo","apple-design"],
+ x:"ask-emil menempatkannya di Standalone, sepenuhnya di luar alur web. README tidak menyebutnya di bagian Reference, tetapi foldernya ada di skills/ dan ikut plugin. Di halaman ini ia mendapat warna sendiri agar grup repo tidak digabung diam-diam."}
+];
+
+
+/* ===== Tool: hanya dua cara yang disebut README ===== */
+var TOOLS=[
+{name:"Semua agen (npx skills)",lvl:"cara utama di README",
+ inst:[["Pasang ke proyek","npx skills@latest add emilkowalski/skills"]],
+ inv:"Setelah berkas skill ada di proyek, panggil dengan nama skill-nya. Di Claude Code lewat plugin, ejaan namespaced-nya `/emil:nama`. Lima skill hanya jalan jika kamu yang mengetik: `ask-emil`, `prototype`, `pick-ui-library`, `review-animations`, dan `learn-taste` (frontmatter `disable-model-invocation`). Skill lain boleh meraih agen sendiri bila permintaanmu cocok.",
+ upd:"README tidak menyebut perintah pembaruan. Pasang ulang dengan perintah yang sama untuk menarik revisi terbaru.",
+ note:"Ini satu-satunya perintah pasang yang README tuliskan untuk semua agen. Halaman tiap skill di aiforui.dev/skills memuat kapan dipakai, contoh hasil, dan prompt untuk dicoba. Repo ini tidak punya folder commands atau agents.",
+ src:"README.md · bagian Install",
+ mx:["npx skills@latest add emilkowalski/skills","tidak disebut README","21 skill ke proyek"]},
+{name:"Claude Code (plugin)",lvl:"marketplace repo ini",
+ inst:[["Daftarkan marketplace","/plugin marketplace add emilkowalski/skills"],["Pasang plugin","/plugin install emil@emilkowalski"]],
+ inv:"Skill di-namespace: ketik `/emil:animate`, `/emil:review-animations`, dan seterusnya. README: Claude tetap meraihnya sendiri bila permintaanmu cocok, kecuali lima skill dengan `disable-model-invocation`.",
+ upd:"README tidak menyebut perintah pembaruan plugin.",
+ note:"Manifest `.claude-plugin/marketplace.json` menamai marketplace `emilkowalski` dan plugin `emil` (sumber `./`). `plugin.json` memakai lisensi MIT, beranda aiforui.dev/skills, kata kunci design, animation, motion, ui, design-engineering. Tidak ada nomor versi di manifest, dan repo tidak punya tag rilis.",
+ src:"README.md · .claude-plugin/marketplace.json · .claude-plugin/plugin.json",
+ mx:["/plugin install emil@emilkowalski","tidak disebut README","21 skill, nama /emil:…"]}
+];
+
+/* ===== Diagram alur utama dari ask-emil: ide sampai kirim ===== */
+var LIFE=[
+  {id:"ask",x:16,y:8,w:200,h:44,fill:"#ffffff",dash:1,t:"Masuk: /emil:ask-emil",s:"jika belum yakin skill mana",
+   d:"Skill ask-emil merutekan. Ia membaca SKILL.md yang akan disebut, menunjuk satu skill atau urutan pendek, menjelaskan dalam satu kalimat, dan menamai skill berikutnya. Lima skill hanya jalan jika kamu yang mengetik."},
+  {id:"vocab",x:232,y:8,w:280,h:44,fill:"#ffffff",dash:1,t:"Masuk: /emil:animation-vocabulary",s:"jika yang kurang adalah katanya",
+   d:"Bila masalahnya nama efek (\"yang lentur waktu popover terbuka\"), glosarium ini mengubahnya menjadi istilah tepat. Setelah katanya jelas, kembali ke alur di /emil:animate."},
+  {id:"proto",x:16,y:68,w:132,h:70,fill:"#BCDCF7",t:"PROTOTIPE",s:"jalur samping",
+   d:"Detur di awal alur, bukan langkah wajib. /emil:prototype membangun beberapa versi yang benar-benar berbeda di belakang pemilih hidup, lalu kamu menaikkan yang terasa benar ke kode sungguhan."},
+  {id:"lib",x:164,y:68,w:132,h:70,fill:"#BCDCF7",t:"PUSTAKA",s:"/emil:pick-ui-library",
+   d:"Jika tugas butuh dependensi (dropdown, dialog, toast, drawer, menu perintah, drag and drop, grafik), pilih dari daftar kurasi dulu. Jangan biarkan agen merakit toast sendiri."},
+  {id:"anim",x:312,y:68,w:200,h:70,fill:"#BCDCF7",t:"BANGUN GERAK",s:"animate · choreo · gestur",
+   d:"Pilih pembangun dari yang bergerak: /emil:animate untuk satu animasi web; /emil:choreograph jika beberapa elemen bergerak bersama; /emil:gestures jika jari yang mengemudi; /emil:animate-expo untuk React Native atau Expo; /emil:ask-sonner jika kerjanya toast Sonner."},
+  {id:"check",x:528,y:68,w:200,h:70,fill:"#C3EBD2",t:"CEK",s:"break · review · perf",
+   d:"Sebelum selesai: /emil:break-ui memberi data terburuk; /emil:review-animations meninjau gerak di diff (hanya jika kamu mengetiknya); /emil:mobile-native jika jalan di ponsel sebagai web app; /emil:animation-performance jika ada frame lolos; /emil:fix-layout-shift jika ada yang meloncat."},
+  {id:"learn",x:744,y:68,w:140,h:70,fill:"#C3EBD2",t:"BELAJAR",s:"/emil:learn-taste",
+   d:"Penutup alur, di sesi yang sama sebelum clear. Mengumpulkan setiap koreksi desain, termasuk suntinganmu sendiri, menjadi aturan plus alasannya agar agen berikutnya tidak mengulang kesalahan itu."},
+  {id:"improve",x:16,y:216,w:280,h:56,fill:"#F8CBDC",dash:1,t:"Perawatan: gerak jelek",s:"/emil:improve-animations",
+   d:"Hanya-baca. Mengaudit setiap animasi dan menulis rencana mandiri berprioritas yang bisa dijalankan agen lain atau model yang lebih murah."},
+  {id:"find",x:312,y:216,w:280,h:56,fill:"#F8CBDC",dash:1,t:"Perawatan: gerak hilang",s:"/emil:find-animation-opportunities",
+   d:"Hanya-baca. Mengusulkan gerak dengan nilai tepat, dan menolak semua yang tidak seharusnya bergerak. Yang kamu terima dibangun dengan /emil:animate."},
+  {id:"remove",x:608,y:216,w:276,h:56,fill:"#F8CBDC",dash:1,t:"Perawatan: terlalu banyak",s:"/emil:remove-animations",
+   d:"Mengedit kode, tetapi hanya untuk mengurangi: gerak di aksi papan ketik, permukaan yang sering, hiasan tanpa tujuan. Tidak menambah atau menyetel ulang gerak."},
+  {id:"swift",x:16,y:288,w:280,h:56,fill:"#DCD1F6",dash:1,t:"Standalone: /emil:write-swift",s:"di luar alur web",
+   d:"Swift modern dan konkurensi Swift 6. ask-emil menempatkannya di Standalone. Tidak ada di daftar Reference README, tetapi foldernya ada di skills/ dan ikut terpasang."},
+  {id:"ref",x:312,y:288,w:280,h:56,fill:"#FFE8A3",dash:1,t:"Rujukan di bawah",s:"design-eng · apple-design",
+   d:"Skill yang dipanggil model, tempat skill lain bersandar. /emil:emil-design-eng adalah filosofi inti dan cadangan jika tidak ada skill yang lebih sempit. /emil:apple-design merangkum prinsip gerak Apple untuk web."}
+];
+
+/* ===== Diagram cara panggil: ketik, otomatis, perute ===== */
+var SHIPG=[
+  {id:"human",x:16,y:80,w:150,h:70,fill:"#FFE8A3",t:"Kamu mengetik",s:"/emil:nama",
+   d:"Ejaan plugin Claude Code, seperti di README: /emil:animate, /emil:review-animations, dan seterusnya. Ini satu-satunya cara memicu lima skill yang memasang disable-model-invocation."},
+  {id:"user",x:200,y:16,w:190,h:70,fill:"#FFE8A3",t:"Hanya pengguna",s:"5 skill, kamu yang ketik",
+   d:"ask-emil, prototype, pick-ui-library, review-animations, dan learn-taste punya disable-model-invocation: true. Agen tidak boleh meraihnya sendiri. Jika alur membutuhkan salah satunya, agen harus menyuruhmu mengetiknya."},
+  {id:"model",x:200,y:144,w:190,h:70,fill:"#BCDCF7",t:"Kamu atau agen",s:"16 skill, bisa otomatis",
+   d:"README: Claude tetap meraih skill sendiri bila permintaanmu cocok. Di sinilah animate, gestures, choreograph, rujukan, perawatan, dan write-swift tinggal."},
+  {id:"ask",x:430,y:80,w:180,h:70,fill:"#C3EBD2",t:"ask-emil",s:"perute, kamu yang ketik",
+   d:"Kamu jelaskan situasinya. Ia menunjuk satu skill atau urutan pendek dari peta repo, bukan merinci seluruh daftar. Ringkasan di dalamnya hanya untuk orientasi: sebelum merekomendasikan, ia harus membaca SKILL.md skill itu."},
+  {id:"npx",x:650,y:16,w:230,h:70,fill:"#F8CBDC",t:"npx skills",s:"semua agen",
+   d:"npx skills@latest add emilkowalski/skills. Satu-satunya perintah pasang yang README tuliskan di luar plugin Claude. Pembaruan tidak dijelaskan; pasang ulang untuk menarik revisi."},
+  {id:"plug",x:650,y:144,w:230,h:70,fill:"#DCD1F6",t:"Plugin Claude",s:"emil@emilkowalski",
+   d:"/plugin marketplace add emilkowalski/skills lalu /plugin install emil@emilkowalski. Manifest tidak membawa nomor versi, dan repo tidak punya tag rilis. Commit yang dihitung halaman ini: f2a50de."}
+];
+
+
+/* ===== Pemilih tugas, dari peta ask-emil ===== */
+var TASKS=[
+{id:"dropdown",l:"ingin membuat potongan UI baru, misalnya dropdown",
+ p:"Aku mau bikin dropdown filter di halaman laporan. Pilih pustakanya dulu, lalu animasikan buka-tutupnya dengan kurva dan durasi yang benar.",
+ steps:[
+  {n:"ask-emil",w:"Jika belum yakin urutannya: ketik /emil:ask-emil dan jelaskan situasinya. Ia menunjuk satu urutan, bukan mengerjakan."},
+  {n:"pick-ui-library",w:"Tugas ini butuh primitif UI. Daftar kurasi menunjuk base-ui untuk dropdown, bukan <div> dengan fokus buatan sendiri."},
+  {n:"animate",w:"Gerak buka-tutup: gerbang frekuensi dulu, lalu ease-out kustom, 150 sampai 250ms, origin di pemicu, bukan ease-in atau scale(0)."},
+  {n:"break-ui",w:"Isi dengan label terpanjang, daftar kosong, dan aksara non-Latin di belakang sakelar Worst case."},
+  {n:"review-animations",w:"Kamu yang mengetik skill ini. Tinjauan ketat terhadap standar; persetujuan harus diraih."},
+  {n:"learn-taste",w:"Di akhir sesi yang sama, ubah koreksimu menjadi aturan di DESIGN.md."}]},
+{id:"ragu-bentuk",l:"belum yakin harus seperti apa rasanya",
+ p:"/emil:prototype Beri aku beberapa arah yang benar-benar berbeda untuk pemilih tanggal, lalu aku pilih yang terasa benar.",
+ steps:[
+  {n:"prototype",w:"Beberapa versi hidup di belakang pemilih. Jangan mengisi dengan varian yang hampir sama."},
+  {n:"pick-ui-library",w:"Setelah arah terpilih, pasang pustaka yang tepat dari daftar kurasi jika ada dependensi."},
+  {n:"animate",w:"Bangun gerak versi yang kamu pilih, dengan nilai dari tabel, bukan kira-kira."},
+  {n:"learn-taste",w:"Catat mengapa kamu menolak varian lain, supaya agen berikutnya tidak mengulanginya."}]},
+{id:"gestur",l:"membangun drawer, sheet, atau swipe",
+ p:"Drawer filter harus mengikuti jariku 1:1, bisa kutahan saat sedang menutup, dan terasa seperti sheet iOS waktu kulepas.",
+ steps:[
+  {n:"pick-ui-library",w:"Baku ke Base UI Drawer, atau biarkan Vaul jika sudah terpasang. Jangan merakit sendiri kecuali pustaka tidak mencakupnya."},
+  {n:"gestures",w:"Fase lacak tanpa easing. Fase lepas memakai spring berkecepatan. Dismiss pada jarak atau flick."},
+  {n:"apple-design",w:"Nilai spring Apple: damping 1.0 untuk baku, sekitar 0.8 jika gestur membawa momentum."},
+  {n:"mobile-native",w:"Uji di perangkat sungguhan. Target sentuh minimal 44 kali 44, touch-action di sumbu gestur."},
+  {n:"review-animations",w:"Periksa apakah gestur bisa ditangkap di tengah jalan, dan apakah bounce hanya muncul setelah flick."}]},
+{id:"expo",l:"menganimasikan sesuatu di aplikasi Expo",
+ p:"Sheet filter di aplikasi Expo ini patah saat kugulir. Pakai Reanimated, jangan biarkan gerak jalan di thread JS.",
+ steps:[
+  {n:"animate-expo",w:"Spring untuk seret dan lepas, timing untuk umpan tekan. Jaga kerja di UI thread. Nilai rasa di build rilis, bukan Expo Go."},
+  {n:"gestures",w:"Aturan 1:1 dan interupsi yang sama, dengan API Reanimated dan Gesture Handler."},
+  {n:"animation-performance",w:"Jika masih patah setelah pindah thread, cari properti yang memicu layout atau pekerjaan JS per frame."}]},
+{id:"jank",l:"melihat animasi yang patah atau halaman yang meloncat",
+ p:"Indikator tab patah waktu halaman berikutnya dimuat, dan tombol Kirim bergeser pas kutap.",
+ steps:[
+  {n:"animation-performance",w:"Pindahkan gerak ke transform dan opacity, jauhkan dari main thread saat halaman sibuk."},
+  {n:"fix-layout-shift",w:"Rekam setiap lompatan di koneksi lambat, perbaiki sebabnya, dan simpan video sebelum/sesudah."},
+  {n:"review-animations",w:"Pastikan perbaikan tidak mengorbankan standar rasa (ease-in, scale(0), durasi berlebih)."}]},
+{id:"audit",l:"merawat gerak di aplikasi yang sudah ada",
+ p:"Aplikasi ini terasa kurang pas. Aku belum tahu apakah geraknya jelek, hilang, atau terlalu banyak.",
+ steps:[
+  {n:"ask-emil",w:"Jika ragu, skill ini menanyakan apakah masalahnya gerak jelek, gerak hilang, atau terlalu banyak."},
+  {n:"improve-animations",w:"Jika gerak yang ada jelek: audit hanya-baca plus rencana mandiri berprioritas."},
+  {n:"find-animation-opportunities",w:"Jika terasa kaku: usulan gerak dengan nilai tepat, dan daftar yang tidak boleh bergerak."},
+  {n:"remove-animations",w:"Jika terlalu banyak yang bergerak: hapus yang tidak perlu, jangan menambah."}]},
+{id:"toast",l:"memasang atau merestui toast Sonner",
+ p:"Toast sukses tidak muncul setelah server action menyimpan data. Bantu aku memasang Sonner dengan benar.",
+ steps:[
+  {n:"pick-ui-library",w:"Daftar kurasi menunjuk Sonner untuk toast, bukan modal dan bukan komponen rakitan sendiri."},
+  {n:"ask-sonner",w:"Satu Toaster di akar, toast() hanya di klien. Dari server action, panggil toast di kode yang menerima hasilnya."},
+  {n:"animate",w:"Kalau kamu menyetel gerak sendiri: ingat pengecualian Sonner, 400ms ease, bukan ease-out cepat."}]},
+{id:"selera",l:"ingin agar agen berhenti mengulang kesalahan desain yang sama",
+ p:"/emil:learn-taste Catat koreksi yang kuberikan hari ini, termasuk yang kusunting sendiri, menjadi aturan di DESIGN.md.",
+ steps:[
+  {n:"learn-taste",w:"Generalisasi ke tingkat kelas, dengan alasan, memakai token proyek. Jalankan di sesi yang sama sebelum clear."},
+  {n:"emil-design-eng",w:"Rujukan filosofi di balik banyak koreksi: detail tak terlihat menumpuk, dan selera dilatih."}]},
+{id:"swift",l:"menulis atau merapikan kode Swift",
+ p:"ViewModel ini sering tembak data-race di Swift 6. Rapikan konkurensinya menurut write-swift.",
+ steps:[
+  {n:"write-swift",w:"Tipe nilai, satu thread sampai profiling bilang sebaliknya, daftar kerja untuk galat data-race, Swift Testing sebagai baku."},
+  {n:"animate-expo",w:"Jika kerjaan juga menyentuh gerak di aplikasi Expo atau React Native, pakai skill ini, bukan animate untuk web."}]}
+];
+
+/* ===== Skenario ===== */
+var SCN=[
+{t:"Dropdown filter baru",
+ steps:[
+  {n:"ask-emil",sk:"ask-emil",a:"tunjuk urutan, jangan kerjakan",
+   p:"Aku mau bikin dropdown filter di halaman laporan. Belum tahu harus mulai dari skill mana.",
+   d:"Perute membaca SKILL.md yang akan disebut, lalu menunjuk satu urutan pendek.",
+   o:"Mulai dengan /emil:pick-ui-library (ini primitif UI, jangan dirakit sendiri), lalu /emil:animate untuk buka-tutup, lalu /emil:break-ui dan /emil:review-animations. Di akhir sesi, /emil:learn-taste."},
+  {n:"pick-ui-library",sk:"pick-ui-library",a:"satu pustaka dari daftar kurasi",
+   p:"/emil:pick-ui-library Aku butuh dropdown filter yang aksesibel untuk halaman laporan.",
+   d:"Cek package.json, lalu satu rekomendasi dari daftar. Dropdown adalah tugas primitif UI.",
+   o:"base-ui untuk primitif aksesibel (dialog, popover, menu, select). Jika proyek sudah memakainya, lanjutkan. Jangan ganti dependensi saingan tanpa diminta."},
+  {n:"animate",sk:"animate",a:"kurva, durasi, origin",
+   p:"Animate the open and close of this dropdown. It's opened with the pointer, maybe a few times a day.",
+   d:"Gerbang: bukan aksi papan ketik dan bukan 100+ kali sehari, jadi animasi standar. Masuk atau keluar: ease-out kustom, 150 sampai 250ms, origin di pemicu.",
+   o:"CSS transition pada transform dan opacity. --ease-out: cubic-bezier(0.23, 1, 0.32, 1). Mulai dari scale(0.95) plus opacity: 0, bukan scale(0). transform-origin: var(--transform-origin). Reduced-motion dan gerbang hover ikut dikirim."},
+  {n:"break-ui",sk:"break-ui",a:"data terburuk",
+   p:"Coba rusak dropdown ini dengan label terpanjang, daftar kosong, dan nama non-Latin.",
+   d:"Sakelar Demo data / Worst case, lalu tabel setiap nilai plus batasnya.",
+   o:"Label 80 karakter memotong atau merusak lebar. Daftar kosong tidak punya state kosong. Perbaikan diusulkan dengan file:line."},
+  {n:"review-animations",sk:"review-animations",a:"tinjauan ketat",
+   p:"/emil:review-animations Tinjau gerak dropdown di diff ini.",
+   d:"Tabel Before | After | Why, nilai dari STANDARDS.md, lalu Block atau Approve.",
+   o:"Jika masih ada ease-in atau scale(0): Block. Jika bahan sesuai tabel dan interupsi aman: Approve."},
+  {n:"learn-taste",sk:"learn-taste",a:"aturan untuk sesi berikutnya",
+   p:"/emil:learn-taste Catat koreksi hari ini ke DESIGN.md.",
+   d:"Satu aturan tingkat kelas plus alasan, memakai token proyek.",
+   o:"Misalnya: dropdown dan menu membesar dari pemicunya dengan var(--transform-origin), bukan dari pusat. Alasan: origin di pusat membuatnya terasa datang dari mana-mana."}],
+ out:"Dropdown memakai pustaka yang sudah dikurasi, gerak yang lolos tinjauan ketat, dan satu aturan baru di DESIGN.md supaya kesalahan origin tidak terulang."},
+{t:"Sheet yang mengikuti jari",
+ steps:[
+  {n:"pick-ui-library",sk:"pick-ui-library",a:"jangan merakit drawer sendiri",
+   p:"Aku butuh bottom sheet filter yang bisa diseret dan punya snap point.",
+   d:"Daftar kurasi: Base UI Drawer. Jika Vaul sudah terpasang, tetap pakai.",
+   o:"Rekomendasi: Base UI Drawer, karena swipe-to-dismiss, snap points, dan focus trap sulit dirakit dalam satu sore."},
+  {n:"gestures",sk:"gestures",a:"lacak 1:1, lepas dengan fisika",
+   p:"Sheet harus mengikuti jariku, dan bisa kutahan saat sedang menutup.",
+   d:"Fase lacak tanpa spring. Fase lepas: spring berkecepatan. Saat data-swiping, matikan transition.",
+   o:"transform ditulis di elemen yang diseret. Dismiss jika offset melewati ambang atau velocity.y > 500. Kurva CSS sheet penuh: cubic-bezier(0.32, 0.72, 0, 1) selama 500ms."},
+  {n:"apple-design",sk:"apple-design",a:"nilai spring Apple",
+   p:"Saat kulepas, terasa seperti sheet iOS, bukan animasi berdurasi tetap.",
+   d:"Damping 0.8 dan response 0.3 untuk drawer, hanya karena gestur membawa momentum.",
+   o:"Di Motion: type: spring, bounce: 0.2, duration: 0.4, velocity dari lepasan. Baku tanpa flick tetap bounce: 0."},
+  {n:"mobile-native",sk:"mobile-native",a:"uji di perangkat",
+   p:"Uji di iPhone lewat IP lokal. Di emulasi Chrome terasa benar.",
+   d:"Emulasi tidak mereproduksi hover lengket, kedip tap, atau 100vh. Sumber kebenaran adalah ponsel.",
+   o:"touch-action di sumbu gestur, target 44 kali 44, hover dilindungi media query, umpan tekan di :active."}],
+ out:"Sheet memakai pustaka yang sudah menangani kasus tepi, mengikuti jari tanpa jejak sirup, dan mendarat dengan spring yang mewarisi kecepatan lepasan."},
+{t:"Animasi patah saat halaman sibuk",
+ steps:[
+  {n:"animation-performance",sk:"animation-performance",a:"cari properti dan thread",
+   p:"Indikator tab patah waktu aku pindah halaman, pas data berikutnya sedang dimuat.",
+   d:"Pola yang diwaspadai skill: gerak yang jalan bersamaan dengan kerja berat. Contoh di skill: indikator tab dasbor Vercel.",
+   o:"Shared layout Motion jalan di main thread saat halaman dimuat, lalu frame lolos. Pindah ke animasi CSS pada transform dan opacity, yang jalan di compositor."},
+  {n:"animate",sk:"animate",a:"tulis ulang dengan bahan yang benar",
+   p:"Tulis ulang indikator tab itu supaya tetap halus saat halaman sibuk.",
+   d:"Alat termurah yang mampu: animasi CSS untuk gerak yang sudah ditentukan. Jangan layout animation.",
+   o:"transition atau animation CSS pada transform. Durasi 150 sampai 250ms, ease-out kustom. Tidak ada will-change kecuali geser 1px sudah terlihat."},
+  {n:"fix-layout-shift",sk:"fix-layout-shift",a:"kalau ada yang meloncat",
+   p:"Tombol di bawah tab juga bergeser pas data tiba. Rekam dan perbaiki sebabnya.",
+   d:"Muat lambat di lebar ponsel dan desktop. Perbaiki sebab (ruang cadangan), bukan menyembunyikan lompatan dengan animasi.",
+   o:"Video sebelum dan sesudah. Tinggi cadangan untuk blok data. Tidak ada animasi tinggi sebagai penutup gejala."},
+  {n:"review-animations",sk:"review-animations",a:"lolos bar performa dan rasa",
+   p:"/emil:review-animations Tinjau perbaikan ini.",
+   d:"Properti non-GPU dengan perbaikan GPU yang mudah adalah alasan Block.",
+   o:"Approve jika indikator hanya memakai transform dan opacity, durasi dalam anggaran, dan tidak ada lompatan yang tersisa."}],
+ out:"Gerak pindah ke properti komposit dan tidak lagi berebut main thread dengan muatan halaman. Lompatan tata letak diperbaiki di sebabnya."},
+{t:"Aplikasi terlalu banyak bergerak",
+ steps:[
+  {n:"remove-animations",sk:"remove-animations",a:"hapus yang tidak perlu",
+   p:"Terlalu banyak yang bergerak: palet perintah beranimasi, setiap bagian fade-in, setiap tooltip dalam grup punya jeda.",
+   d:"Gerbang: aksi papan ketik dan 100+ kali sehari tidak pernah beranimasi. Fade di setiap bagian dan jeda di setiap tooltip grup ikut dihapus jika tidak punya tujuan.",
+   o:"Palet perintah kehilangan gerak buka-tutup (contoh Raycast di skill: itu pengalaman yang benar). Tooltip setelah yang pertama sudah instan. Fade bagian dihapus."},
+  {n:"find-animation-opportunities",sk:"find-animation-opportunities",a:"jangan sampai yang perlu ikut hilang",
+   p:"Setelah penghapusan, apa yang masih pantas bergerak di sini?",
+   d:"Hanya-baca. Mengusulkan resep nilai tepat, dan menolak sisanya.",
+   o:"Usulan terbatas pada yang jarang atau sesekali (modal, drawer, toast). Daftar ditolak: pintasan, navigasi daftar, data fungsional."},
+  {n:"improve-animations",sk:"improve-animations",a:"rencana untuk sisa yang jelek",
+   p:"Audit sisa gerak yang masih ada, tulis rencana untuk agen lain.",
+   d:"Hanya-baca, tabel berprioritas, rencana mandiri. Tidak menerapkan sendiri.",
+   o:"Beberapa rencana standard, masing-masing bisa dijalankan terpisah, plus README urutan eksekusi."},
+  {n:"review-animations",sk:"review-animations",a:"cek hasil setelah rencana dijalankan",
+   p:"/emil:review-animations Tinjau diff setelah rencana perawatan dijalankan.",
+   d:"Baku menandai. Persetujuan harus diraih.",
+   o:"Tidak ada gerak di aksi papan ketik. UI yang tersisa di bawah 300ms dengan ease-out kustom."}],
+ out:"Yang tidak perlu hilang, yang hilang tetapi seharusnya ada diusulkan dengan nilai tepat, dan sisa yang jelek punya rencana mandiri."},
+{t:"Toast Sonner dari server action",
+ steps:[
+  {n:"pick-ui-library",sk:"pick-ui-library",a:"Sonner, bukan toast rakitan",
+   p:"Aku butuh toast sukses dan galat setelah menyimpan.",
+   d:"Daftar kurasi punya jawaban tunggal untuk toast.",
+   o:"Sonner. Jika proyek sudah memakainya, jangan ganti. Jika agen mulai merakit <div> toast, itu ketidakcocokan yang harus ditangkap."},
+  {n:"ask-sonner",sk:"ask-sonner",a:"satu Toaster, toast di klien",
+   p:"Toast tidak muncul setelah server action menyimpan data.",
+   d:"toast() tidak melakukan apa pun di server. Panggil di kode klien yang menerima hasil action.",
+   o:"<Toaster /> sekali di layout.tsx. Di klien: toast.success('Tersimpan') setelah action kembali. Tidak ada Toaster kedua."},
+  {n:"ask-sonner",sk:"ask-sonner",a:"loading ke sukses",
+   p:"Unggahan butuh toast loading yang berubah jadi sukses atau galat.",
+   d:"Pakai toast.promise, atau loading lalu toast.success dengan id yang sama.",
+   o:"const id = toast.loading('Mengunggah…');\nlalu toast.success('Terunggah', { id });\natau toast.promise(promise, { loading, success, error })."},
+  {n:"animate",sk:"animate",a:"jangan menimpa kohesi Sonner",
+   p:"Aku tergoda mempercepat toast agar 200ms ease-out, seperti dropdown.",
+   d:"Standar review menyebut pengecualian: toast Sonner memakai 400ms ease, sedikit lebih lambat, supaya selaras dengan watak pustakanya.",
+   o:"Biarkan timing baku Sonner. Jangan menukar ke ease-out 200ms hanya karena itu aturan UI umum."}],
+ out:"Toast terpasang sekali di akar, dipanggil dari klien, dan menjaga kohesi gerak Sonner yang memang sengaja lebih pelan."}
+];
+
+/* ===== Tabel cheat ===== */
+var CHEAT=[
+["d","Tidak yakin skill mana","/emil:ask-emil","Satu skill atau urutan pendek, lalu berhenti"],
+["d","Polesan komponen, tidak ada yang lebih sempit","/emil:emil-design-eng","Filosofi plus tabel Before | After | Why"],
+["d","Ingin rasa gestur Apple di web","/emil:apple-design","Damping, response, serah kecepatan, karet di batas"],
+["d","Tidak tahu nama efeknya","/emil:animation-vocabulary","Istilah tepat untuk prompt"],
+["b","Pertanyaan desain sulit di kata-kata","/emil:prototype","Beberapa versi hidup, kamu yang memilih"],
+["b","Butuh pustaka (toast, drawer, menu)","/emil:pick-ui-library","Satu nama dari daftar kurasi Emil"],
+["b","Membangun satu animasi web","/emil:animate","Kode dengan kurva, durasi, dan gerbang yang benar"],
+["b","Animasi di Expo atau React Native","/emil:animate-expo","Reanimated, UI thread, spring bentuk Apple"],
+["b","Beberapa elemen bergerak bersama","/emil:choreograph","Linimasa: siapa memimpin, siapa diam"],
+["b","Drag, swipe, atau sheet","/emil:gestures","Lacak 1:1, lepas dengan fisika"],
+["b","Kerja toast dengan Sonner","/emil:ask-sonner","Pemasangan, resep, dan perbaikan lazim"],
+["v","Coba rusak dengan data jelek","/emil:break-ui","Sakelar Worst case plus tabel temuan"],
+["v","Tinjau gerak di diff","/emil:review-animations","Tabel temuan, lalu Block atau Approve"],
+["v","Web app terasa salah di ponsel","/emil:mobile-native","Perbaikan CSS dan meta, uji di perangkat"],
+["v","Animasi patah atau kehilangan frame","/emil:animation-performance","Properti komposit, jauh dari main thread"],
+["v","Halaman meloncat waktu muat atau tap","/emil:fix-layout-shift","Sebab diperbaiki, plus video sebelum/sesudah"],
+["v","Tutup sesi, jangan ulang kesalahan","/emil:learn-taste","Aturan plus alasan di DESIGN.md"],
+["r","Gerak di aplikasi sudah jelek","/emil:improve-animations","Audit hanya-baca dan rencana mandiri"],
+["r","Terasa kaku, apa yang perlu bergerak","/emil:find-animation-opportunities","Usulan bernilai tepat, plus yang ditolak"],
+["r","Terlalu banyak yang bergerak","/emil:remove-animations","Yang tidak perlu dihapus, tanpa menambah"],
+["s","Kode Swift atau Swift 6","/emil:write-swift","Tipe nilai, konkurensi, pengujian modern"]
+];
+
+
+/* ===== Util ===== */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s);
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Tersalin";toast("Tersalin ke papan klip");
+    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
+  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+}
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Navigasi aktif: geser nav lewat scrollLeft, tanpa memicu scroll halaman ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+
+/* ===== 01: pasang & panggil per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Pasang</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Pembaruan</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>Cara memanggil skill</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Catatan dari repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Sumber</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== grafik SVG ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    var r=mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
+    if(n.dash)r.setAttribute("stroke-dasharray","6 4");
+    var big=n.h>=60&&!n.dash;
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.dash){ty=n.y+22;sy=n.y+40;}
+    else if(big){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>";
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,function(edge){
+  ["proto","lib","anim","check","learn"].forEach(function(id,i,a){if(i<a.length-1)edge(id,a[i+1]);});
+},function(svg,byId){
+  var l=mk("text",{x:16,y:204,"class":"sub"},svg);l.textContent="PERAWATAN, RUJUKAN, DAN SWIFT: DIPICU SITUASI, BUKAN URUTAN";
+},"anim","ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,function(edge){
+  edge("human","user");edge("human","model");edge("human","ask");
+  edge("user","npx");edge("model","plug");
+},null,"human","ar2");
+
+/* ===== 04: penjelajah skill ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
+    CATS.map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
+  var invlab=s.inv==="user"?'<span class="invu">hanya kamu yang mengetik</span>':'<span class="invm">kamu atau agen</span>';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
+   '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '<span class="tr"><b>Pakai saat</b><span>'+md(s.t)+'</span></span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="Contoh untuk '+esc(s.n)+'">'+
+    '<div class="blk"><h4><span>Contoh input</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div></div>'+
+    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
+    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Cara dipicu</b>'+invlab+'<code>/emil:'+esc(s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">Tidak ada skill yang cocok dengan “'+esc(state.q)+'”. Coba kata kunci lain atau pilih <b>Semua</b>.</div>';
+  resEl.textContent="Menampilkan "+v.length+" dari "+SK.length+" skill";
+  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,Math.max(120,(window.innerHeight-el.offsetHeight)/2));
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),64);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== 05: pemilih tugas ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Prompt contoh (bisa disalin)",t.p)+
+     '<p class="note">Ejaan plugin adalah /emil:nama, seperti di README. Lima skill hanya jalan jika kamu yang mengetik. Skill lain boleh meraih agen sendiri bila permintaanmu cocok.</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== 06: skenario ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">Langkah '+(step+1)+' dari '+s.steps.length+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Prompt contoh",t.p)+
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="langkah "+(step+1)+" dari "+s.steps.length;
+    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
+    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("Prompt pembuka skenario ini",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== 07: tabel cheat + legenda ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+(function(){
+  var stage=$("#demoStage"),btn=$("#demoPlay");
+  if(!stage||!btn)return;
+  function reset(){stage.classList.remove("demo-on");}
+  btn.addEventListener("click",function(){
+    reset();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      stage.classList.add("demo-on");
+    });});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!-- OPSIONAL: bagian "Nilai cepat". Dari cheatsheet Emil Kowalski, dengan salinan Emil diganti placeholder.
+     Sisipkan setelah #pasang, tambah <a href="#nilai">Nilai</a> ke nav, dan tempel optional/quick-reference-demo.css ke extra.css.html.
+     KUTIP angka dari SKILL.md repo target. Jangan mengarang nilai. Nilai kurva dan durasi di demo di bawah (cubic-bezier, 180ms, 400ms) adalah milik Emil: ganti dengan nilai repo target atau hapus. Jika repo tidak punya nilai konkret, jangan pakai bagian ini. -->
+<section id="nilai">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nilai cepat: <mark>kurva, durasi, spring</mark></h2>
+      <p class="lead">Angka di bawah dikutip dari {{FILE_SKILL_SUMBER}}. Bukan kira-kira. Demo dipakai supaya bedanya kelihatan; durasi demo 700ms sengaja lebih panjang dari anggaran UI.</p>
+    </div>
+    <div id="demoStage" class="demo-grid noprint">
+      <div class="demo-panel">
+        <h3>Easing: <u>jangan ease-in</u> untuk UI</h3>
+        <p class="subtle">{{KUTIPAN_ATURAN_DARI_SKILL.md}}</p>
+        <div class="ease-row"><b>ease-in (jangan)</b><div class="ease-track"><i class="ease-dot ease-in"></i></div></div>
+        <div class="ease-row"><b>ease-out bawaan</b><div class="ease-track"><i class="ease-dot ease-out-built"></i></div></div>
+        <div class="ease-row"><b>ease-out kustom</b><div class="ease-track"><i class="ease-dot ease-out-strong"></i></div></div>
+        <div class="ease-row"><b>ease-in-out kustom</b><div class="ease-track"><i class="ease-dot ease-inout-strong"></i></div></div>
+        <div class="cmd"><div class="row"><pre data-copy-src>--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);</pre><button class="copy" type="button">Salin</button></div></div>
+      </div>
+      <div class="demo-panel">
+        <h3>Masuk: <u>jangan scale(0)</u></h3>
+        <p class="subtle">{{KUTIPAN_ATURAN}}</p>
+        <div class="scale-row">
+          <div>
+            <div class="scale-box scale-zero">scale(0)</div>
+            <p class="subtle" style="margin-top:8px">Terasa datang dari mana-mana</p>
+          </div>
+          <div>
+            <div class="scale-box scale-ok">scale(0.95)</div>
+            <p class="subtle" style="margin-top:8px">Ada bentuk, lalu membesar</p>
+          </div>
+        </div>
+        <h3 style="margin-top:8px">Durasi: 180ms lawan 400ms</h3>
+        <p class="subtle">{{KUTIPAN_ATURAN}}</p>
+        <div class="drop-row">
+          <div class="drop drop-fast"><div class="drop-h">180ms ease-out</div><div class="drop-b"><ul><li>Saring tanggal</li><li>Saring status</li><li>Saring pemilik</li></ul></div></div>
+          <div class="drop drop-slow"><div class="drop-h">400ms ease-in</div><div class="drop-b"><ul><li>Saring tanggal</li><li>Saring status</li><li>Saring pemilik</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta noprint" style="margin-top:16px">
+      <button class="btn pri" type="button" id="demoPlay">Putar demo</button>
+      <span class="subtle">Tombol yang sama mengulang dari awal.</span>
+    </div>
+    <div class="demo-grid qt" style="margin-top:48px">
+      <div>
+        <h3>{{JUDUL_TABEL_NILAI}}</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">{{KOLOM_1}}</th><th scope="col">{{KOLOM_2}}</th></tr></thead>
+          <tbody><tr><td>{{NILAI_DIKUTIP_DARI_SKILL.md}}</td><td>{{KEPUTUSAN}}</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
