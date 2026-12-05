@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""Gerbang verifikasi cheatsheet. Tidak pernah mengubah index.html.
+"""Cheatsheet verification gate. Never modifies index.html.
 
-Pemakaian:
-  python3 verify.py --root /workspace/<repo>-cheatsheet --cards 21 [--search sonner] [--config verify.config.json]
+Usage:
+  python3 verify.py --root /workspace/<repo>-cheatsheet --cards 21 [--search sonner] [--lang id] [--config verify.config.json]
 
-Argumen (CLI menimpa config JSON; kunci config memakai nama yang sama dengan underscore):
-  --root DIR            folder berisi index.html (wajib)
-  --cards N             jumlah skill di repo (wajib; sama dengan SK.length)
-  --search TERM         kata kunci uji pencarian (default: nama skill pertama)
-  --search-expect N     jumlah hasil yang diharapkan (opsional)
-  --cheat-rows N        baris tabel cheat yang diharapkan (default = --cards; 0 = lewati)
-  --scenarios N         jumlah skenario yang diharapkan (opsional)
-  --tools N             jumlah tab pasang yang diharapkan (opsional)
-  --tool-contains TXT   teks yang harus ada di panel tool tab ke-2 (opsional)
-  --life-node ID        data-id simpul #lifeSvg yang diklik (default: simpul pertama)
-  --ship-node ID        data-id simpul #shipSvg yang diklik (default: simpul pertama)
-  --max-median MS       batas median frame scroll (default 18.5; target sekitar 16.7)
-  --out DIR             tempat screenshot dan verify-out.json (default = --root)
-  --allow-placeholders  lolos walau masih ada {{PLACEHOLDER}} (untuk menguji template)
+Arguments (the CLI overrides the JSON config; config keys use the same names with underscores):
+  --root DIR            folder holding index.html (required); src/locale.json beside it is used when present
+  --cards N             number of skills in the repo (required; equals SK.length)
+  --lang CODE           expected page language; must equal <html lang> (default: src/locale.json lang if present)
+  --search TERM         search test keyword (default: first skill name)
+  --search-expect N     expected result count (optional)
+  --cheat-rows N        expected cheat table rows (default = --cards; 0 = skip)
+  --scenarios N         expected number of scenarios (optional)
+  --tools N             expected number of install tabs (optional)
+  --tool-contains TXT   text that must appear in the 2nd tool tab panel (optional)
+  --life-node ID        data-id of the #lifeSvg node to click (default: first node)
+  --ship-node ID        data-id of the #shipSvg node to click (default: first node)
+  --max-median MS       scroll frame median limit (default 18.5; target about 16.7)
+  --out DIR             where screenshots and verify-out.json go (default = --root)
+  --allow-placeholders  pass even with {{PLACEHOLDER}} left (to test the template)
   --chrome PATH         default /usr/bin/google-chrome
 
-Gerbang: 0 JS error di 1280x800 dan 390x844 (juga setelah interaksi), overflowX 0, hex hanya daftar izin,
-tanpa scrollIntoView/backdrop-filter, jumlah kartu = --cards, median frame <= --max-median, semua interaksi lulus.
-Keluar dengan kode 0 jika PASS, 1 jika FAIL. Prasyarat: pip install --break-system-packages playwright; Chrome sistem.
+Gate: 0 JS errors at 1280x800 and 390x844 (also after interactions), overflowX 0, hex only from the allow-list,
+no scrollIntoView/backdrop-filter, card count = --cards, frame median <= --max-median, every interaction passes.
+Language: <html lang> equals the chosen language, no {{t:key}} token left, no UI string from another shipped locale
+table in the page, and the agent-written card summaries are not mostly in the wrong language (en/id heuristic).
+Exit 0 on PASS, 1 on FAIL. Requires: pip install --break-system-packages playwright; system Chrome.
 """
-import argparse, json, sys
+import argparse, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -34,6 +37,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--root', required=False)
 ap.add_argument('--config')
+ap.add_argument('--lang')
 ap.add_argument('--cards', type=int)
 ap.add_argument('--search')
 ap.add_argument('--search-expect', type=int)
@@ -63,7 +67,7 @@ def opt(name, default=None):
 ROOT = opt('root')
 CARDS = opt('cards')
 if not ROOT or CARDS is None:
-    sys.exit('--root dan --cards wajib (atau di config JSON). Lihat --help.')
+    sys.exit('--root and --cards are required (or set them in the JSON config). See --help.')
 ROOT = Path(ROOT)
 OUT = Path(opt('out') or ROOT)
 OUT.mkdir(parents=True, exist_ok=True)
@@ -75,19 +79,85 @@ URL = (ROOT / 'index.html').resolve().as_uri()
 static = analyze(html)
 fails = []
 
+# ---- language: expected table, html lang, leftovers, stray strings from other shipped locales
+LOCALES = Path(__file__).resolve().parent.parent / 'assets' / 'locales'
+loc_file = ROOT / 'src' / 'locale.json'
+loc = json.loads(loc_file.read_text(encoding='utf8')) if loc_file.exists() else {}
+LANG = opt('lang') or loc.get('lang')
+m_lang = re.search(r'<html[^>]*\blang="([^"]*)"', html)
+HTML_LANG = m_lang.group(1) if m_lang else ''
+if loc.get('strings'):
+    STR = loc['strings']
+else:
+    shipped = LOCALES / ((LANG or HTML_LANG or 'en').split('-')[0] + '.json')
+    STR = json.loads(shipped.read_text(encoding='utf8')) if shipped.exists() else json.loads((LOCALES / 'en.json').read_text(encoding='utf8'))
+BASE = (LANG or HTML_LANG or 'en').split('-')[0].lower()
+
+
+def frags(v):
+    """Tag-free, placeholder-free pieces of a locale value, long enough to be a reliable leak signal."""
+    return [p.strip() for p in re.split(r'<[^>]*>|\{[^}]*\}|["\u201c\u201d]', v) if len(p.strip()) >= 6]
+
+
+def chrome_text():
+    """The page chrome only: markup and app.js, without <style>, comments, and the data block (data1-3.js), because the data holds
+    agent-written copy and text quoted from the repo, which may legitimately be in another language."""
+    t = re.sub(r'<style[\s\S]*?</style>|<!--[\s\S]*?-->', '', html)
+    a, b = t.find('"use strict";'), t.find('/* ===== Util ===== */')
+    return t[:a] + t[b:] if 0 <= a < b else t
+
+
+def stray_strings():
+    out = []
+    scan = chrome_text()
+    for f in sorted(LOCALES.glob('*.json')):
+        if f.stem == BASE:
+            continue
+        other = json.loads(f.read_text(encoding='utf8'))
+        for k, v in other.items():
+            if k.startswith('_') or k.startswith('d_') or not isinstance(v, str) or v == STR.get(k):
+                continue
+            for fr in frags(v):
+                if re.search(r'(?<![A-Za-z])' + re.escape(fr) + r'(?![A-Za-z])', scan) and not any(fr in mine for mine in STR.values() if isinstance(mine, str)):
+                    out.append('%s:%s' % (f.stem, k))
+                    break
+    return out
+
+
+STOP = {
+    'en': {'the', 'and', 'for', 'with', 'this', 'that', 'you', 'your', 'are', 'from', 'when', 'before', 'after', 'into', 'then', 'each'},
+    'id': {'yang', 'dan', 'untuk', 'dengan', 'tidak', 'atau', 'dari', 'ini', 'itu', 'pada', 'adalah', 'kamu', 'sebelum', 'setelah', 'saat', 'tiap'},
+}
+
+
+def wrong_language(texts):
+    """True when the summaries lean to the other of en/id: at least 4 foreign stopwords and more than native ones."""
+    if BASE not in STOP:
+        return None
+    words = re.findall(r"[a-zA-Z']+", ' '.join(texts).lower())
+    native = sum(1 for w in words if w in STOP[BASE])
+    foreign = sum(1 for w in words if any(w in STOP[o] for o in STOP if o != BASE))
+    return (foreign, native) if foreign >= 4 and foreign > native else None
+
 
 def need(cond, msg):
     if not cond:
         fails.append(msg)
 
 
-need(not static['hex_not_allowed'], 'warna di luar daftar izin: %s' % static['hex_not_allowed'])
-need(static['scrollIntoView'] == 0, 'scrollIntoView muncul %d kali' % static['scrollIntoView'])
-need(static['backdrop_filter'] == 0, 'backdrop-filter muncul %d kali' % static['backdrop_filter'])
-need(static['content_visibility_on_section'] == 0, 'content-visibility pada section')
+need(not static['hex_not_allowed'], 'colors outside the allow-list: %s' % static['hex_not_allowed'])
+need(static['scrollIntoView'] == 0, 'scrollIntoView appears %d times' % static['scrollIntoView'])
+need(static['backdrop_filter'] == 0, 'backdrop-filter appears %d times' % static['backdrop_filter'])
+need(static['content_visibility_on_section'] == 0, 'content-visibility on a section')
 if not opt('allow_placeholders'):
-    need(static['placeholders_left'] == 0, '%d {{PLACEHOLDER}} tersisa' % static['placeholders_left'])
-res = {'static': static}
+    need(static['placeholders_left'] == 0, '%d {{PLACEHOLDER}} left' % static['placeholders_left'])
+need('{{t:' not in html, 'unfilled {{t:key}} UI-string token in index.html (run build.py with a complete src/locale.json)')
+need(bool(HTML_LANG), '<html> has no lang attribute')
+if LANG:
+    need(HTML_LANG.lower() == LANG.lower(), '<html lang="%s"> does not match the chosen language %s' % (HTML_LANG, LANG))
+stray = stray_strings()
+need(not stray, 'UI strings from another language left in the page: %s' % ', '.join(stray[:6]))
+res = {'static': static, 'lang': HTML_LANG, 'stray_strings': stray}
 
 
 def overflow_x(page):
@@ -201,7 +271,7 @@ def interactions(pg, first_skill):
             pg.click('#scnNext')
         txt = pg.inner_text('#scnCnt')
         i['scn%d' % (k + 1)] = [n, txt]
-        if txt != 'langkah %d dari %d' % (n, n):
+        if txt != STR['step_cnt'].replace('{i}', str(n)).replace('{n}', str(n)):
             scn_ok = False
     i['scn_ok'] = scn_ok
     # --- salin
@@ -227,7 +297,8 @@ def run_vp(browser, name, w, h):
     pg.goto(URL, wait_until='load')
     pg.wait_for_timeout(400)
     first_skill = pg.evaluate('(()=>{const e=document.querySelector("#grid .card .nm");return e?e.textContent:""})()')
-    out = {'errors': list(errs), 'overflowX': overflow_x(pg), 'cards': count(pg, '#grid .card'), 'dom': pg.evaluate('document.getElementsByTagName("*").length')}
+    out = {'errors': list(errs), 'overflowX': overflow_x(pg), 'cards': count(pg, '#grid .card'), 'dom': pg.evaluate('document.getElementsByTagName("*").length'),
+           'lang_texts': pg.evaluate('SK.map(function(s){return s.d}).concat(TASKS.map(function(t){return t.l}),CHEAT.map(function(r){return r[1]+" "+r[3]}))')}
     fr = raf_scroll(pg)
     out.update({'frame_median': fr['median'], 'frame_p95': fr['p95'], 'frame_max': fr['max'], 'nframes': fr['n']})
     out['overflow_after_scroll'] = overflow_x(pg)
@@ -263,29 +334,32 @@ for name in ('desktop', 'mobile'):
     d = res[name]
     i = d['interactions']
     t = name + ': '
-    need(not d['errors'] and not i['errors_after'], t + 'JS error %s' % (d['errors'] + i['errors_after']))
+    need(not d['errors'] and not i['errors_after'], t + 'JS errors %s' % (d['errors'] + i['errors_after']))
     need(d['overflowX'] == 0 and d['overflow_after_scroll'] == 0, t + 'overflowX %s / %s' % (d['overflowX'], d['overflow_after_scroll']))
-    need(d['cards'] == CARDS, t + 'kartu %s != %s' % (d['cards'], CARDS))
-    need(d['frame_median'] <= MAX_MEDIAN, t + 'median frame %s > %s' % (d['frame_median'], MAX_MEDIAN))
-    need(i.get('life_detail_ok', False) and i.get('ship_detail_ok', False), t + 'detail diagram kosong')
-    need(i['search_expect_ok'], t + 'hasil pencarian tidak sesuai (%s)' % i['search_count'])
-    need(i['chips_match_counts'] and i['chips_sum_equals_total'], t + 'jumlah chip tidak cocok dengan kartu')
-    need(i['card_open'] and i['out_label'] == 'contoh ilustrasi', t + 'kartu terbuka / label contoh ilustrasi')
-    need(i['open_all'] == CARDS and i['close_all'] == 0, t + 'buka/tutup semua %s/%s' % (i['open_all'], i['close_all']))
-    need(i['picker_ok'], t + 'pemilih')
-    need(i['scn_ok'], t + 'stepper skenario')
-    need(i['copy_btn'] == 'Tersalin', t + 'tombol salin')
+    need(d['cards'] == CARDS, t + 'cards %s != %s' % (d['cards'], CARDS))
+    need(d['frame_median'] <= MAX_MEDIAN, t + 'frame median %s > %s' % (d['frame_median'], MAX_MEDIAN))
+    need(i.get('life_detail_ok', False) and i.get('ship_detail_ok', False), t + 'empty diagram detail')
+    need(i['search_expect_ok'], t + 'search results do not match (%s)' % i['search_count'])
+    need(i['chips_match_counts'] and i['chips_sum_equals_total'], t + 'chip counts do not match the cards')
+    need(i['card_open'] and i['out_label'] == STR['illustrative'], t + 'card open / label %r' % STR['illustrative'])
+    need(i['open_all'] == CARDS and i['close_all'] == 0, t + 'open/close all %s/%s' % (i['open_all'], i['close_all']))
+    need(i['picker_ok'], t + 'picker')
+    need(i['scn_ok'], t + 'scenario stepper')
+    need(i['copy_btn'] == STR['copied'], t + 'copy button')
     if cheat_expect:
-        need(i['cheat_rows'] == cheat_expect, t + 'baris cheat %s != %s' % (i['cheat_rows'], cheat_expect))
+        need(i['cheat_rows'] == cheat_expect, t + 'cheat rows %s != %s' % (i['cheat_rows'], cheat_expect))
     if i['tools'] > 1:
-        need(i.get('tool_arrow_moved', False), t + 'panah keyboard tab pasang')
+        need(i.get('tool_arrow_moved', False), t + 'arrow keys on the install tabs')
         if opt('tool_contains'):
-            need(i.get('tool_contains_ok', False), t + 'panel tool tidak memuat teks yang diharapkan')
+            need(i.get('tool_contains_ok', False), t + 'tool panel lacks the expected text')
     if opt('tools') is not None:
-        need(i['tools'] == int(opt('tools')), t + 'tab pasang %s != %s' % (i['tools'], opt('tools')))
+        need(i['tools'] == int(opt('tools')), t + 'install tabs %s != %s' % (i['tools'], opt('tools')))
     if opt('scenarios') is not None:
-        need(i['scn_count'] == int(opt('scenarios')), t + 'skenario %s != %s' % (i['scn_count'], opt('scenarios')))
+        need(i['scn_count'] == int(opt('scenarios')), t + 'scenarios %s != %s' % (i['scn_count'], opt('scenarios')))
 
+lang_texts = res['desktop']['lang_texts']
+wl = wrong_language(lang_texts)
+need(wl is None, 'card summaries and picker text look like the wrong language for %s (foreign vs native stopwords: %s)' % (BASE, wl))
 res['pass'] = not fails
 res['failures'] = fails
 (OUT / 'verify-out.json').write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding='utf8')

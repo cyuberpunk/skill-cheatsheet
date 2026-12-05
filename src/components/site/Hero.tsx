@@ -2,6 +2,7 @@ import { CopyCmd } from "@/components/site/CopyCmd";
 import { RepoButton } from "@/components/site/GitHub";
 import { buttonVariants } from "@/components/ui/button";
 import { NPX_CMD, STATS } from "@/data";
+import { RotatingWord } from "@/components/site/RotatingWord";
 import { Rich } from "@/i18n/rich";
 import { useT } from "@/i18n";
 
@@ -12,7 +13,13 @@ export function Hero() {
       <div className="mx-auto max-w-[1120px] px-5 md:px-8">
         <p className="mb-5 inline-flex rounded-4xl bg-lilac px-3.5 py-1.5">{t.hero.badge}</p>
         <h1 className="max-w-[20ch] text-[34px] leading-[1.12] font-light tracking-[-0.02em] md:text-[52px]">
-          <Rich text={t.hero.title} />
+          <span className="sr-only">{t.hero.titleFull}</span>
+          <span aria-hidden="true">
+            <Rich text={t.hero.title} />
+            <span className="block whitespace-nowrap">
+              {t.hero.titleIn} <RotatingWord />
+            </span>
+          </span>
         </h1>
         <p className="mt-6 max-w-[58ch] text-lg text-steel">
           <Rich text={t.hero.lead} />

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Cek warna dan pola terlarang pada cheatsheet. Tidak pernah mengubah berkas.
+"""Check colors and banned patterns in a cheatsheet. Never modifies files.
 
-Pemakaian:
-  python3 hex_check.py FILE [FILE...]        cetak peringatan, exit 0 (tambah --strict: exit 1 bila ada)
-  python3 hex_check.py FILE --json           keluaran JSON
-  python3 hex_check.py --hook                mode hook PostToolUse Claude Code (baca JSON dari stdin, tidak pernah memblokir)
+Usage:
+  python3 hex_check.py FILE [FILE...]        print warnings, exit 0 (add --strict: exit 1 if any)
+  python3 hex_check.py FILE --json           JSON output
+  python3 hex_check.py --hook                Claude Code PostToolUse hook mode (reads JSON from stdin, never blocks)
 
-Daftar izin warna: 5 pastel + 5 netral Asana. Pola terlarang: scrollIntoView, backdrop-filter,
-tanda pisah em/en (U+2014, U+2013) di isi halaman, content-visibility pada section, dan sisa {{PLACEHOLDER}}.
+Color allow-list: 5 pastels + 5 Asana neutrals. Banned: scrollIntoView, backdrop-filter,
+em/en dashes (U+2014, U+2013) in page content, content-visibility on a section, and leftover {{PLACEHOLDER}} (including {{t:key}}).
 """
 import json, re, sys
 from pathlib import Path
@@ -32,15 +32,15 @@ def analyze(text):
     }
     warns = []
     if bad_hex:
-        warns.append('warna di luar daftar izin: ' + ', '.join(bad_hex) + ' (periksa juga nomor isu ditulis #123, tulis "isu 123")')
+        warns.append('colors outside the allow-list: ' + ', '.join(bad_hex) + ' (also check issue numbers written as #123; write "issue 123")')
     if res['scrollIntoView']:
-        warns.append('scrollIntoView muncul %d kali (set nav.scrollLeft / window.scrollTo)' % res['scrollIntoView'])
+        warns.append('scrollIntoView appears %d times (set nav.scrollLeft / window.scrollTo)' % res['scrollIntoView'])
     if res['backdrop_filter']:
-        warns.append('backdrop-filter muncul %d kali (dilarang, termasuk di teks)' % res['backdrop_filter'])
+        warns.append('backdrop-filter appears %d times (banned, even in text)' % res['backdrop_filter'])
     if res['em_dash'] or res['en_dash']:
-        warns.append('tanda pisah em/en: %d / %d (hapus dari isi halaman)' % (res['em_dash'], res['en_dash']))
+        warns.append('em/en dashes: %d / %d (remove from page content)' % (res['em_dash'], res['en_dash']))
     if res['content_visibility_on_section']:
-        warns.append('content-visibility pada section merusak elemen sticky (hanya .card)')
+        warns.append('content-visibility on a section breaks sticky elements (use it on .card only)')
     res['warnings'] = warns
     return res
 
@@ -71,9 +71,9 @@ def hook():
         return 0
     res = check_file(fp)
     warns = list(res['warnings'])
-    # sisa placeholder hanya relevan untuk index.html hasil build
+    # leftover placeholders only matter for the built index.html
     if Path(fp).name == 'index.html' and res['placeholders_left']:
-        warns.append('masih ada %d {{PLACEHOLDER}} di index.html' % res['placeholders_left'])
+        warns.append('%d {{PLACEHOLDER}} still in index.html' % res['placeholders_left'])
     if not warns:
         return 0
     msg = 'skill-cheatsheet: %s\n- ' % fp + '\n- '.join(warns)
@@ -98,13 +98,13 @@ def main(argv):
         out[f] = r
         if not as_json:
             if r['warnings']:
-                print('PERINGATAN %s' % f)
+                print('WARNING %s' % f)
                 for w in r['warnings']:
                     print('  - ' + w)
             else:
-                print('OK %s: hanya warna izin, tanpa pola terlarang' % f)
+                print('OK %s: allowed colors only, no banned patterns' % f)
             if r['placeholders_left']:
-                print('  catatan: %d {{PLACEHOLDER}} tersisa' % r['placeholders_left'])
+                print('  note: %d {{PLACEHOLDER}} left' % r['placeholders_left'])
         if r['warnings'] and strict:
             code = 1
     if as_json:

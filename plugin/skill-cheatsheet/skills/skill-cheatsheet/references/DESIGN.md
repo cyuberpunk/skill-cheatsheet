@@ -10,7 +10,7 @@ Pair with `AGENTS.md`. Canonical CSS: `/workspace/emilkowalski-skills-cheatsheet
 
 ## Design read (what we actually built)
 
-A long Bahasa Indonesia reference page, not a marketing landing page. Calm Asana neutrals, five pastel accents, light mode only. TWK Lausanne stacked to Helvetica Neue. No webfont file is bundled; the stack falls back if Lausanne is not installed.
+A long reference page (any language; UI strings come from `assets/locales`), not a marketing landing page. Calm Asana neutrals, five pastel accents, light mode only. TWK Lausanne stacked to Helvetica Neue. No webfont file is bundled; the stack falls back if Lausanne is not installed.
 
 The anti-slop skill's landing-page rules (dark mode mandatory, 20-word hero, bento cells, generated photos) were not applied. This is a dense cheatsheet with tables, cards, and steppers.
 
@@ -201,7 +201,7 @@ From the attached taste skill, only the items the five pages actually followed:
 
 Do
 
-- Declare the design read (Asana neutrals, five pastels, reference page, Bahasa Indonesia) before building.
+- Declare the design read (Asana neutrals, five pastels, reference page, chosen language) before building.
 - Use a real token file, not a generated palette.
 - Keep type to the Lausanne / Helvetica Neue stack. Do not default to Inter.
 - Keep motion at 100 / 200 / 300ms `ease-in-out`. Honor reduced motion.

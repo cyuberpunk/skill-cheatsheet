@@ -1,36 +1,36 @@
 
-/* ===== data3.js: pemilih tugas, skenario, tabel cheat =====
-   Setiap steps[].n dan SCN steps[].sk HARUS nama skill nyata di SK. */
+/* ===== data3.js: task picker, scenarios, cheat table =====
+   Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
 var TASKS=[
-{id:"{{TASK_1_ID}}",l:"{{SITUASI 1 DIAWALI Aku sedang}}",
- p:"{{PROMPT CONTOH DALAM BAHASA PENGGUNA}}",
+{id:"{{TASK_1_ID}}",l:"{{SITUATION 1, finishing the sentence I am ...}}",
+ p:"{{EXAMPLE PROMPT IN THE USER'S LANGUAGE}}",
  steps:[
-  {n:"{{SKILL_1}}",w:"{{ALASAN LANGKAH 1}}"},
-  {n:"{{SKILL_2}}",w:"{{ALASAN LANGKAH 2}}"}
+  {n:"{{SKILL_1}}",w:"{{REASON FOR STEP 1}}"},
+  {n:"{{SKILL_2}}",w:"{{REASON FOR STEP 2}}"}
  ]},
-{id:"{{TASK_2_ID}}",l:"{{SITUASI_2}}",
- p:"{{PROMPT CONTOH}}",
+{id:"{{TASK_2_ID}}",l:"{{SITUATION_2}}",
+ p:"{{EXAMPLE PROMPT}}",
  steps:[
-  {n:"{{SKILL_3}}",w:"{{ALASAN}}"}
+  {n:"{{SKILL_3}}",w:"{{REASON}}"}
  ]}
 ];
 
-/* SCN: t judul, out = sketsa output akhir (ilustrasi). Langkah: n label, sk nama skill, a keterangan singkat,
-   p prompt yang bisa disalin, d penjelasan, o output yang diharapkan (ilustrasi). */
+/* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
+   p copyable prompt, d explanation, o expected output (illustrative). */
 var SCN=[
-{t:"{{JUDUL SKENARIO 1}}",
- out:"{{SKETSA OUTPUT AKHIR}}",
+{t:"{{SCENARIO 1 TITLE}}",
+ out:"{{FINAL OUTPUT SKETCH}}",
  steps:[
-  {n:"{{SKILL_1}}",sk:"{{SKILL_1}}",a:"{{KETERANGAN}}",p:"{{PROMPT}}",d:"{{PENJELASAN}}",o:"{{OUTPUT ILUSTRASI}}"},
-  {n:"{{SKILL_2}}",sk:"{{SKILL_2}}",a:"{{KETERANGAN}}",p:"{{PROMPT}}",d:"{{PENJELASAN}}",o:"{{OUTPUT ILUSTRASI}}"}
+  {n:"{{SKILL_1}}",sk:"{{SKILL_1}}",a:"{{NOTE}}",p:"{{PROMPT}}",d:"{{EXPLANATION}}",o:"{{ILLUSTRATIVE OUTPUT}}"},
+  {n:"{{SKILL_2}}",sk:"{{SKILL_2}}",a:"{{NOTE}}",p:"{{PROMPT}}",d:"{{EXPLANATION}}",o:"{{ILLUSTRATIVE OUTPUT}}"}
  ]}
 ];
 
-/* CHEAT: [kategori, kebutuhan, perintah/skill, hasil]. Satu baris per skill disarankan, urutan sama dengan SK. */
+/* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
 var CHEAT=[
-["d","{{KEBUTUHAN}}","{{CALL_PREFIX}}{{SKILL_1}}","{{HASIL}}"],
-["b","{{KEBUTUHAN}}","{{CALL_PREFIX}}{{SKILL_2}}","{{HASIL}}"],
-["v","{{KEBUTUHAN}}","{{CALL_PREFIX}}{{SKILL_3}}","{{HASIL}}"],
-["r","{{KEBUTUHAN}}","{{CALL_PREFIX}}{{SKILL_4}}","{{HASIL}}"],
-["s","{{KEBUTUHAN}}","{{CALL_PREFIX}}{{SKILL_5}}","{{HASIL}}"]
+["d","{{NEED}}","{{CALL_PREFIX}}{{SKILL_1}}","{{RESULT}}"],
+["b","{{NEED}}","{{CALL_PREFIX}}{{SKILL_2}}","{{RESULT}}"],
+["v","{{NEED}}","{{CALL_PREFIX}}{{SKILL_3}}","{{RESULT}}"],
+["r","{{NEED}}","{{CALL_PREFIX}}{{SKILL_4}}","{{RESULT}}"],
+["s","{{NEED}}","{{CALL_PREFIX}}{{SKILL_5}}","{{RESULT}}"]
 ];

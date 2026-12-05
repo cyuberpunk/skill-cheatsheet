@@ -1,6 +1,6 @@
 {
   "name": "skill-cheatsheet",
-  "description": "Build an interactive Bahasa Indonesia HTML cheatsheet for any agent-skill repo: repo census, starter template, build, and a verification gate.",
+  "description": "Build an interactive HTML cheatsheet for any agent-skill repo, in the language you ask for: repo census, starter template, build, and a verification gate.",
   "version": "0.1.0",
   "author": {
     "name": "yara"
@@ -11,7 +11,7 @@
     "cheatsheet",
     "documentation",
     "html",
-    "bahasa-indonesia"
+    "multilingual"
   ],
   "homepage": "https://cheatsheet.cyuber.work",
   "repository": "https://github.com/cyuberpunk/skill-cheatsheet"

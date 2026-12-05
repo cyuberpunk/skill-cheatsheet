@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Sensus fakta repo skill agent. Hanya membaca; keluaran JSON ke stdout.
+"""Census of an agent-skill repo. Read-only; JSON to stdout.
 
-Pemakaian:
+Usage:
   python3 repo_census.py PATH_LOKAL
-  python3 repo_census.py https://github.com/owner/repo [--keep DIR]   (clone dangkal ke folder sementara)
-  tambahan: --pretty (indent), --out FILE (simpan JSON ke berkas)
+  python3 repo_census.py https://github.com/owner/repo [--keep DIR]   (shallow clone into a temp folder)
+  also: --pretty (indent), --out FILE (save the JSON to a file)
 
-Isi: commit HEAD, jumlah dan daftar SKILL.md (name, description, disable-model-invocation, kunci lain,
-jumlah baris, apakah punya references/scripts/assets), commands, agents, hooks, manifest
-(plugin.json, marketplace.json, package.json, dll), petunjuk pasang dari README, dan selisih README vs folder.
-Selisih adalah petunjuk untuk dicek manual, bukan vonis.
+Contents: HEAD commit, count and list of SKILL.md (name, description, disable-model-invocation, other keys,
+line count, whether it has references/scripts/assets), commands, agents, hooks, manifests
+(plugin.json, marketplace.json, package.json, ...), install hints from the README, and README-vs-folder gaps.
+Gaps are hints to check by hand, not verdicts.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -175,7 +175,7 @@ def census(root):
         not_mentioned = [n for n in names if not re.search(r'(?<![\w-])' + re.escape(n.lower()) + r'(?![\w-])', low)]
         if not_mentioned:
             disc.append({'kind': 'skill_not_in_readme', 'items': not_mentioned,
-                         'note': 'skill ada di folder, README tidak menyebut. Tulis "README tidak menyebut".'})
+                         'note': 'skill is in the folder but the README does not mention it. Say so on the page.'})
         known = set(n.lower() for n in names) | set(s['dir'].lower() for s in skills)
         linked = set(m.group(1).lower() for m in re.finditer(r'skills/([\w.-]+)', readme_text))
         ghost = sorted(x for x in linked if x not in known)
@@ -209,7 +209,7 @@ def census(root):
         disc.append({'kind': 'stray_root_files', 'items': stray, 'note': 'berkas tanpa ekstensi di root, mungkin sisa (mis. "Untitled")'})
     no_manifest = not any(k.startswith('.claude-plugin') or k.startswith('.cursor-plugin') for k in man)
     if no_manifest:
-        disc.append({'kind': 'no_plugin_manifest', 'note': 'tidak ada .claude-plugin: pemasangan lewat npx skills atau salin folder'})
+        disc.append({'kind': 'no_plugin_manifest', 'note': 'no .claude-plugin: install via npx skills or copy the folder'})
     res['discrepancies'] = disc
     res['summary'] = {'skills': len(skills), 'commands': len(res['commands']), 'agents': len(res['agents']),
                       'hooks_files': len(hooks), 'manifests': sorted(man), 'discrepancy_kinds': sorted(set(d['kind'] for d in disc)),
@@ -222,7 +222,7 @@ def main():
     ap.add_argument('target')
     ap.add_argument('--pretty', action='store_true')
     ap.add_argument('--out')
-    ap.add_argument('--keep', help='folder tujuan clone (tidak dihapus)')
+    ap.add_argument('--keep', help='clone destination folder (not deleted)')
     a = ap.parse_args()
     tmp = None
     t = a.target

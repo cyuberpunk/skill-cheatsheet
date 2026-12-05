@@ -1,6 +1,6 @@
 # skill-cheatsheet
 
-Turn a skill repo into an interactive cheatsheet in Indonesian. Give your coding agent one repo URL. It scans the repo, builds one offline `index.html`, and tests it in a browser before it says it is done.
+Turn a skill repo into an interactive cheatsheet in the language you ask for (English and Indonesian ship ready, any other language on request). Give your coding agent one repo URL. It scans the repo, builds one offline `index.html`, and tests it in a browser before it says it is done.
 
 Site: https://cheatsheet.cyuber.work (English at `/`, Indonesian at `/id`)
 
@@ -50,7 +50,7 @@ Pages (English at the root, Indonesian under `/id`):
 | `/how-it-works` | `/id/how-it-works` | 301 to `/how-it-work` and `/id/how-it-work` |
 | `/404` | same | not found page, both languages |
 
-- The cheatsheets inside the iframes are in Indonesian. The English detail pages say so.
+- The seven example cheatsheets inside the iframes were generated in Indonesian. The English detail pages say so. The plugin itself writes in any language.
 - Each detail page has "Open full screen" (`/cheatsheets/<slug>/`, new tab) and "Download index.html" (`/cheatsheets/<slug>-download`, saved as `<slug>-cheatsheet.html`). Cloudflare redirects `/cheatsheets/<slug>/index.html` and `/cheatsheets/<slug>.html`, so neither is used for the download.
 - In `vp dev` and `vp preview`, `/cheatsheets/<slug>` (no trailing slash) redirects to `/cheatsheets/<slug>/`, and the slash, `index.html`, and `-download` forms return 200. This is the `cheatsheet-assets` plugin in `vite.config.ts`.
 - The cheatsheets are unofficial community builds from each owner's public repo. Each detail page links to the official source.

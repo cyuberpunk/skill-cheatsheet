@@ -3,6 +3,29 @@ export const REPO_URL = "https://github.com/cyuberpunk/skill-cheatsheet";
 export const NPX_CMD = "npx skills@latest add cyuberpunk/skill-cheatsheet";
 export const PROMPT_REPO = "https://github.com/owner/repo";
 
+// Rotating word in the hero headline. Each word is written in its own script, with a font matched to it (see .rw-* in styles.css).
+export type WordFont = "latin" | "cyr" | "ja" | "ko" | "zh" | "hi" | "th";
+export const HERO_WORDS: { text: string; lang: string; font: WordFont }[] = [
+  { text: "Bahasa Indonesia", lang: "id", font: "latin" },
+  { text: "English", lang: "en", font: "latin" },
+  { text: "日本語", lang: "ja", font: "ja" },
+  { text: "한국어", lang: "ko", font: "ko" },
+  { text: "中文", lang: "zh-Hans", font: "zh" },
+  { text: "Русский", lang: "ru", font: "cyr" },
+  { text: "Español", lang: "es", font: "latin" },
+  { text: "Français", lang: "fr", font: "latin" },
+  { text: "हिन्दी", lang: "hi", font: "hi" },
+  { text: "ไทย", lang: "th", font: "th" },
+];
+// The first word's font is preloaded so the first paint does not swap fonts (no layout shift).
+export const HERO_FONT_PRELOAD = {
+  rel: "preload",
+  href: "/fonts/instrument-serif-italic.woff2",
+  as: "font",
+  type: "font/woff2",
+  crossOrigin: "anonymous",
+} as const;
+
 export type NavKey = "home" | "catalog" | "how";
 export const NAV: { href: string; key: NavKey }[] = [
   { href: "/", key: "home" },

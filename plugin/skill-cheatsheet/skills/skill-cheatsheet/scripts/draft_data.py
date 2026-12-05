@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Draf otomatis dari census: mengisi bagian mekanis template, sisanya ditandai {{TODO-ID: ...}}.
+"""Auto-draft from the census: fills the mechanical parts of the template, marks the rest {{TODO-TEXT: ...}}.
 
-Pemakaian:
+Usage:
   python3 repo_census.py REPO --out census.json
-  python3 draft_data.py --census census.json --repo REPO --out OUTDIR [--slug owner/repo]
+  python3 draft_data.py --census census.json --repo REPO --out OUTDIR --lang CODE [--slug owner/repo]
 
-Hasil:
-  OUTDIR/src/        salinan template: data1.js data2.js data3.js body.html head.css.html terisi sebagian
-  OUTDIR/census.json baseline untuk census_diff.py (mode pembaruan)
-Footer halaman memuat commit (atribut data-commit) supaya pembaruan tahu versi sumbernya.
+--lang CODE is the language of the generated page (en, id, ja, pt-BR, ...). Decide it first: an explicit request
+("in Japanese"), else the language the user writes in, else en. en and id ship fully (assets/locales/*.json).
+For any other code the page is drafted from the English table and src/locale.json lists "untranslated" keys:
+translate every value in src/locale.json (keep keys, HTML tags and {placeholders}), then set "untranslated": [].
 
-Yang diisi otomatis: nama skill, deskripsi asli (dikutip), disable-model-invocation, path, jumlah, perintah pasang
-dari README, versi, commit, tanggal WIB, lisensi, usulan lima kategori, daftar skill saling rujuk, kolom cara panggil.
-Yang butuh penilaian atau prosa Indonesia: {{TODO-ID: ...}} (tidak berisi tanda kurung kurawal tutup, jadi
-verify.py tetap GAGAL sampai semuanya diganti). Gunakan --allow-placeholders hanya untuk menguji render draf.
+Output:
+  OUTDIR/src/        template copy: data1.js data2.js data3.js body.html head.css.html partly filled, plus locale.json
+  OUTDIR/census.json baseline for census_diff.py (update mode)
+The footer carries the commit (data-commit attribute) so updates know their source version.
+
+Filled automatically: skill names, original descriptions (quoted), disable-model-invocation, paths, counts, install commands
+from the README, version, commit, date (WIB), license, a proposal of five categories, the cross-reference list, the call column.
+Anything needing judgment or prose in the page language: {{TODO-TEXT: ...}} (no closing braces inside, so verify.py
+FAILS until every one is replaced). Use --allow-placeholders only to test-render a draft.
 """
 import argparse, json, re, shutil, subprocess, sys
 from datetime import datetime, timezone, timedelta
@@ -21,14 +26,38 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE.parent / 'assets' / 'template' / 'src'
-BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+LOCALES = HERE.parent / 'assets' / 'locales'
+S = {}
 GENERIC_DIRS = {'skills', '.claude', '.agents', '.cursor', '.codex', 'plugins', 'plugin', '.github', 'src', ''}
 PASTEL = ['#FFE8A3', '#BCDCF7', '#C3EBD2', '#F8CBDC', '#DCD1F6']
 IDS = ['d', 'b', 'v', 'r', 's']
 
 
+def load_locale(lang, locale_file=None):
+    """Fill S with the full string table for lang: --locale-file if given, else the shipped assets/locales/<lang>.json.
+    Every key of en.json must be present; a language with no table stops here so it is translated first, not half-English."""
+    S.clear()
+    en = json.loads((LOCALES / 'en.json').read_text(encoding='utf8'))
+    f = Path(locale_file) if locale_file else next((LOCALES / (c + '.json') for c in (lang, lang.split('-')[0]) if (LOCALES / (c + '.json')).exists()), None)
+    if f is None:
+        shipped = sorted(p.stem for p in LOCALES.glob('*.json'))
+        raise SystemExit("no locale table for '%s' (shipped: %s). Copy %s, translate every value (keep keys, HTML tags and {placeholders}), "
+                         "then pass it with --locale-file." % (lang, ', '.join(shipped), LOCALES / 'en.json'))
+    tab = json.loads(f.read_text(encoding='utf8'))
+    miss = [k for k in en if k not in tab]
+    if miss:
+        raise SystemExit('%s lacks %d keys: %s' % (f, len(miss), ', '.join(miss[:8]) + (' ...' if len(miss) > 8 else '')))
+    S.update(tab)
+    S['_lang'] = lang
+
+
+def T(key, **kw):
+    v = S[key]
+    return v.format(**kw) if kw else v
+
+
 def todo(label):
-    return '{{TODO-ID: %s}}' % label.replace('}', ')').replace('{', '(')
+    return '{{TODO-TEXT: %s}}' % label.replace('}', ')').replace('{', '(')
 
 
 def clean(s):
@@ -66,13 +95,13 @@ def rd(p):
         return ''
 
 
-# ---------- fakta ----------
+# ---------- facts ----------
 def wib(iso):
     try:
         d = datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(timezone(timedelta(hours=7)))
-        return '%d %s %d %02d.%02d WIB' % (d.day, BULAN[d.month - 1], d.year, d.hour, d.minute)
+        return '%d %s %d %02d.%02d WIB' % (d.day, T('d_months').split(',')[d.month - 1], d.year, d.hour, d.minute)
     except Exception:
-        return 'tanggal tidak tersedia'
+        return T('d_no_date')
 
 
 def find_license(repo, census):
@@ -86,11 +115,11 @@ def find_license(repo, census):
             cp = re.search(r'^\s*Copyright.*$', t, re.M | re.I)
             if name:
                 return name + (', ' + clean(cp.group(0)) if cp else '')
-            return 'lisensi di berkas ' + n
+            return T('d_lic_file', n=n)
     for m in (census.get('manifests') or {}).values():
         if isinstance(m, dict) and m.get('license'):
-            return str(m['license']) + ' (dari manifest)'
-    return 'lisensi tidak ditemukan'
+            return T('d_lic_manifest', l=str(m['license']))
+    return T('d_no_license')
 
 
 def slug_of(census, given):
@@ -105,7 +134,7 @@ CMD_RX = re.compile(r'^(npx|npm|pnpm|yarn|bunx|pip3?|pipx|uvx|brew|git clone|cp|
 
 
 def readme_commands(readme, census):
-    """[(perintah, judul bagian, nomor baris)] dari blok kode README; cadangan: install_hints census."""
+    """[(command, section title, line number)] from README code blocks; fallback: census install_hints."""
     out, head, infence = [], '', False
     for i, ln in enumerate(readme.split('\n'), 1):
         if ln.strip().startswith('```'):
@@ -139,23 +168,23 @@ def classify(c):
     if c.startswith('npx') or c.startswith('openskills'):
         return 'npx skills' if 'skills' in c else 'npx'
     if re.match(r'^(npm|pnpm|yarn|bunx|pip3?|pipx|uvx|brew)\b', c):
-        return 'Paket'
+        return T('d_pkg')
     if re.match(r'^(git clone|cp|curl)\b', c):
-        return 'Salin manual'
-    return 'Lainnya'
+        return T('d_manual')
+    return T('d_other')
 
 
 def label_for(c, n):
     if c.startswith('/plugin marketplace add') or c.startswith('claude plugin marketplace add'):
-        return 'Daftarkan marketplace'
+        return T('d_l_market')
     if '/plugin install' in c or 'plugin install' in c:
-        return 'Pasang plugin'
+        return T('d_l_plugin')
     if c.startswith('npx'):
-        return 'Pasang lewat npx'
-    return 'Perintah %d' % n
+        return T('d_l_npx')
+    return T('d_l_cmd', n=n)
 
 
-# ---------- kategori ----------
+# ---------- categories ----------
 def pretty(d):
     return re.sub(r'[-_]+', ' ', d).strip().capitalize()
 
@@ -197,35 +226,34 @@ def propose(skills, readme):
     fg = folder_groups(skills)
     if len(fg) >= 2 and sum(len(v) for v in fg.values()) >= 0.7 * n:
         groups = {pretty(k): v for k, v in fg.items()}
-        src = 'folder induk skill di repo'
+        src = T('d_src_folder')
     else:
         rg = readme_groups(readme, skills)
         if len(rg) >= 2 and sum(len(v) for v in rg.values()) >= 0.6 * n:
-            groups, src = rg, 'judul bagian di README'
+            groups, src = rg, T('d_src_readme')
     if not groups:
         k = min(5, max(1, n))
         q, r = divmod(n, k)
         groups, pos = {}, 0
         for j in range(k):
             sz = q + (1 if j < r else 0)
-            groups[todo('nama grup %d' % (j + 1))] = list(range(pos, pos + sz))
+            groups[todo('group name %d' % (j + 1))] = list(range(pos, pos + sz))
             pos += sz
-        return finish(groups, skills, 'tidak ada pengelompokan di repo; dipotong rata menurut urutan folder',
-                      'repo tidak punya grup sendiri; nama dan batas grup perlu dinilai')
+        return finish(groups, skills, T('d_src_none'), T('d_flag_none'))
     assigned = {i for v in groups.values() for i in v}
     rest = [i for i in range(n) if i not in assigned]
     if rest:
-        groups['Lainnya'] = rest
+        groups[T('d_other')] = rest
     flag = None
     if len(groups) > 5:
         keep = sorted(groups, key=lambda k: -len(groups[k]))[:4]
         merged = [k for k in groups if k not in keep]
         groups2 = {k: groups[k] for k in groups if k in keep}
-        groups2['Lainnya'] = [i for k in merged for i in groups[k]]
-        flag = 'grup repo digabung: %s menjadi Lainnya' % ', '.join(merged)
+        groups2[T('d_other')] = [i for k in merged for i in groups[k]]
+        flag = T('d_flag_merged', names=', '.join(merged))
         groups = groups2
     elif len(groups) < 5:
-        flag = 'repo punya %d grup; slot warna sisanya kosong' % len(groups)
+        flag = T('d_flag_few', k=len(groups))
     return finish(groups, skills, src, flag)
 
 
@@ -236,7 +264,7 @@ def finish(groups, skills, src, flag):
         if j < len(items):
             cats.append({'id': IDS[j], 'name': items[j][0], 'idx': items[j][1]})
         else:
-            cats.append({'id': IDS[j], 'name': todo('nama grup kosong %d' % (j + 1)), 'idx': []})
+            cats.append({'id': IDS[j], 'name': todo('name for empty group %d' % (j + 1)), 'idx': []})
     return cats, src, flag
 
 
@@ -274,18 +302,17 @@ def build_sk(census, repo, cats, prefix):
         user = bool(s.get('disable_model_invocation'))
         desc = clean(s.get('description'))
         m = TRIG.search(desc)
-        t = 'Kutipan SKILL.md: "%s"' % cap(m.group(1).rstrip('.'), 200) if m else todo('kapan dipakai: %s' % n)
+        t = T('d_quote', q=cap(m.group(1).rstrip('.'), 200)) if m else todo('when to use: %s' % n)
         other = [k for k in (s.get('other_frontmatter') or {})]
-        x = 'Deskripsi asli: "%s" Berkas: %s.' % (cap(desc, 420), s['path'])
+        x = T('d_orig', d=cap(desc, 420), p=s['path'])
         if other:
-            x += ' Frontmatter lain: %s.' % ', '.join(sorted(other))
+            x += ' ' + T('d_fm', k=', '.join(sorted(other)))
         raw = rd(Path(repo) / s['path'])
-        cmd = ('Hanya kamu yang mengetik (frontmatter disable-model-invocation: true).' if user
-               else 'Bisa terpicu otomatis (tidak ada disable-model-invocation).')
+        cmd = T('d_cmd_user') if user else T('d_cmd_auto')
         rows.append({
             'n': n, 'c': catof[i]['id'], 'g': pretty(sub[i]) if i in sub else '', 'inv': 'user' if user else 'model',
-            'cmd': cmd, 'd': todo('ringkas 1 kalimat: %s' % n), 't': t, 'i': todo('contoh input: %s' % n),
-            'o': [todo('contoh output: %s' % n)], 's': crossrefs(raw, n, names), 'x': x})
+            'cmd': cmd, 'd': todo('one-sentence summary: %s' % n), 't': t, 'i': todo('example input: %s' % n),
+            'o': [todo('example output: %s' % n)], 's': crossrefs(raw, n, names), 'x': x})
     return rows
 
 
@@ -319,25 +346,24 @@ def build_tools(cmds, census, n_user, n_skills, prefix, readme_name):
     for name, items in groups.items():
         inst = [[label_for(c, k + 1), c] for k, (c, h, i) in enumerate(items)]
         upds = [c for c, h, i in items if upd_rx.search(c)]
-        upd = 'README menyebut: %s' % upds[0] if upds else 'README tidak menyebut perintah pembaruan.'
+        upd = T('d_upd_readme', c=upds[0]) if upds else T('d_upd_none')
         heads = sorted({h for c, h, i in items if h})
         lines = ', '.join(str(i) for c, h, i in items[:3])
         src = '%s baris %s%s' % (readme_name, lines, ' · ' + heads[0] if heads else '')
-        inv = ('Setelah terpasang, panggil dengan nama skill%s. %d dari %d skill hanya jalan jika kamu yang mengetik.'
-               % (' (awalan %s)' % prefix if prefix else '', n_user, n_skills))
-        note = 'Perintah dikutip apa adanya dari README.'
+        inv = T('d_inv', pfx=T('d_inv_pfx', p=prefix) if prefix else '', u=n_user, n=n_skills)
+        note = T('d_note_cmds')
         if name == 'Claude Code (plugin)':
             ms = [v.get('name') for v in (census.get('manifests') or {}).values() if isinstance(v, dict) and v.get('name')]
             if ms:
-                note = 'Manifest .claude-plugin memakai nama: %s. Perintah dikutip dari README.' % ', '.join(ms)
-        tools.append({'name': name, 'lvl': '%d perintah di README' % len(items), 'inst': inst, 'inv': inv, 'upd': upd,
-                      'note': note, 'src': src, 'mx': [items[0][0], 'tidak disebut README' if not upds else upds[0], '%d skill' % n_skills]})
+                note = T('d_note_manifest', names=', '.join(ms))
+        tools.append({'name': name, 'lvl': T('d_lvl', k=len(items)), 'inst': inst, 'inv': inv, 'upd': upd,
+                      'note': note, 'src': src, 'mx': [items[0][0], T('d_mx_none') if not upds else upds[0], T('d_n_skills', n=n_skills)]})
     if not tools:
-        tools.append({'name': todo('cara pasang dari README'), 'lvl': 'README tidak menyebut perintah pasang',
-                      'inst': [['Perintah', todo('perintah pasang, atau tulis README tidak menyebut')]],
-                      'inv': 'Panggil dengan nama skill.', 'upd': 'README tidak menyebut perintah pembaruan.',
-                      'note': 'Tidak ada perintah pasang yang terdeteksi di README.', 'src': readme_name,
-                      'mx': ['tidak disebut README', 'tidak disebut README', '%d skill' % n_skills]})
+        tools.append({'name': todo('install method from the README'), 'lvl': T('d_lvl_none'),
+                      'inst': [[T('d_inst_cmd'), todo('install command, or say the README does not mention one')]],
+                      'inv': T('d_inv_plain'), 'upd': T('d_upd_none'),
+                      'note': T('d_note_nocmd'), 'src': readme_name,
+                      'mx': [T('d_mx_none'), T('d_mx_none'), T('d_n_skills', n=n_skills)]})
     return tools
 
 
@@ -351,7 +377,7 @@ def tools_js(tools):
 
 def names_list(rows, k=10):
     ns = [r['n'] for r in rows]
-    return ', '.join(ns[:k]) + (' dan %d lainnya' % (len(ns) - k) if len(ns) > k else '')
+    return ', '.join(ns[:k]) + (T('d_and_more', k=len(ns) - k) if len(ns) > k else '')
 
 
 def build_life(cats, rows):
@@ -361,8 +387,8 @@ def build_life(cats, rows):
         if not mem:
             continue
         nodes.append({'id': 'g_' + c['id'], 'x': 16 + k * 176, 'y': 68, 'w': 156, 'h': 70, 'fill': PASTEL[IDS.index(c['id'])],
-                      't': cap(re.sub(r'\{\{TODO-ID: ?|\}\}', '', c['name']), 18), 's': '%d skill' % len(mem),
-                      'd': 'Skill di grup ini: %s.' % names_list(mem), 'to': []})
+                      't': cap(re.sub(r'\{\{TODO-TEXT: ?|\}\}', '', c['name']), 18), 's': T('d_n_skills', n=len(mem)),
+                      'd': T('d_group_skills', names=names_list(mem)), 'to': []})
         k += 1
     return nodes
 
@@ -370,18 +396,19 @@ def build_life(cats, rows):
 def build_ship(rows, prefix):
     user = [r for r in rows if r['inv'] == 'user']
     model = [r for r in rows if r['inv'] != 'user']
-    nodes = [{'id': 'kamu', 'x': 16, 'y': 80, 'w': 170, 'h': 70, 'fill': '#FFE8A3', 't': 'Kamu mengetik', 's': prefix + 'nama-skill' if prefix else 'nama skill',
-              'd': 'Ejaan panggil: %s. Awalan dari README: %s.' % ((prefix + 'nama-skill') if prefix else 'nama skill', prefix or 'README tidak menyebut awalan'),
+    sname = T('d_skill_name')
+    nodes = [{'id': 'kamu', 'x': 16, 'y': 80, 'w': 170, 'h': 70, 'fill': '#FFE8A3', 't': T('d_you_type'), 's': prefix + sname if prefix else sname,
+              'd': T('d_spell', s=(prefix + sname) if prefix else sname, p=prefix or T('d_no_prefix')),
               'to': []}]
     if user:
         nodes[0]['to'] = ['hanya']
-        nodes.append({'id': 'hanya', 'x': 260, 'y': 16, 'w': 200, 'h': 70, 'fill': '#BCDCF7', 't': 'Hanya pengguna',
-                      's': '%d skill' % len(user), 'd': 'disable-model-invocation: true pada %s.' % names_list(user), 'to': []})
+        nodes.append({'id': 'hanya', 'x': 260, 'y': 16, 'w': 200, 'h': 70, 'fill': '#BCDCF7', 't': T('d_user_only'),
+                      's': T('d_n_skills', n=len(user)), 'd': T('d_user_only_d', names=names_list(user)), 'to': []})
     if model:
         nodes[0]['to'] = nodes[0]['to'] + ['otomatis']
         nodes.append({'id': 'otomatis', 'x': 260, 'y': 144 if user else 80, 'w': 200, 'h': 70, 'fill': '#DCD1F6',
-                      't': 'Kamu atau agen', 's': '%d skill' % len(model),
-                      'd': 'Tidak ada disable-model-invocation pada %s.' % names_list(model), 'to': []})
+                      't': T('d_you_or_agent'), 's': T('d_n_skills', n=len(model)),
+                      'd': T('d_none_dmi', names=names_list(model)), 'to': []})
     return nodes
 
 
@@ -390,17 +417,17 @@ def node_js(n):
     return '  {' + ','.join('%s:%s' % (k, js(n[k])) for k in keys) + '}'
 
 
-# ---------- tulis ----------
+# ---------- write ----------
 def sub1(text, old, new, label):
     if old not in text:
-        raise SystemExit('template berubah: tidak menemukan %s' % label)
+        raise SystemExit('template changed: %s not found' % label)
     return text.replace(old, new, 1)
 
 
 def rx1(text, pattern, repl, label, flags=re.S):
     new, k = re.subn(pattern, lambda m: repl, text, count=1, flags=flags)
     if not k:
-        raise SystemExit('template berubah: tidak menemukan %s' % label)
+        raise SystemExit('template changed: %s not found' % label)
     return new
 
 
@@ -409,19 +436,22 @@ def main():
     ap.add_argument('--census', required=True)
     ap.add_argument('--repo', help='folder repo (default: root di census)')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--slug', help='owner/repo untuk teks halaman')
+    ap.add_argument('--slug', help='owner/repo for the page text')
+    ap.add_argument('--lang', default='en', help='page language code (en, id, ja, ...); default en')
+    ap.add_argument('--locale-file', help='full translated copy of assets/locales/en.json, for a language with no shipped table')
     a = ap.parse_args()
+    load_locale(a.lang, a.locale_file)
     census = json.loads(Path(a.census).read_text(encoding='utf8'))
     repo = Path(a.repo or census['root'])
     if not repo.is_dir():
-        raise SystemExit('folder repo tidak ada: %s (beri --repo)' % repo)
+        raise SystemExit('repo folder not found: %s (pass --repo)' % repo)
     skills = census['skills']
     if not skills:
-        raise SystemExit('census tidak memuat skill')
+        raise SystemExit('census contains no skills')
     out = Path(a.out)
     src = out / 'src'
     if src.exists():
-        raise SystemExit('%s sudah ada; hapus dulu atau pilih folder lain (agar edit manual tidak tertimpa)' % src)
+        raise SystemExit('%s already exists; delete it or pick another folder (so manual edits are not overwritten)' % src)
     out.mkdir(parents=True, exist_ok=True)
     shutil.copytree(TEMPLATE, src)
     (out / 'census.json').write_text(json.dumps(census, ensure_ascii=False, indent=1), encoding='utf8')
@@ -432,8 +462,8 @@ def main():
     git = census.get('git') or {}
     commit = (git.get('head') or '')[:7]
     tag = sh(repo, 'describe', '--tags', '--abbrev=0')
-    ver = tag or 'tidak ada tag rilis'
-    date = wib(git['date']) if git.get('date') else 'tanggal tidak tersedia'
+    ver = tag or T('d_no_tag')
+    date = wib(git['date']) if git.get('date') else T('d_no_date')
     lic = find_license(repo, census)
     prefix = call_prefix(readme, census)
     n = len(skills)
@@ -450,9 +480,9 @@ def main():
     d1 = (src / 'data1.js').read_text(encoding='utf8')
     cats_js = 'var CATS=[\n' + ',\n'.join('  {id:%s,name:%s,mk:%s}' % (js(c['id']), js(c['name']), js(str(j + 1))) for j, c in enumerate(cats)) + '\n];'
     d1 = rx1(d1, r'var CATS=\[.*?\n\];', cats_js, 'CATS')
-    d1 = rx1(d1, r'var INV=\{.*?\n\};', 'var INV={\n  user:{t:"hanya kamu yang mengetik",c:"invu"},\n  model:{t:"bisa otomatis",c:"invm"}\n};', 'INV')
+    d1 = rx1(d1, r'var INV=\{.*?\n\};', 'var INV={\n  user:{t:%s,c:"invu"},\n  model:{t:%s,c:"invm"}\n};' % (js(T('d_inv_user')), js(T('d_inv_model'))), 'INV')
     d1 = rx1(d1, r'var CALL_PREFIX="[^"]*";', 'var CALL_PREFIX=%s;' % js(prefix), 'CALL_PREFIX')
-    d1 = rx1(d1, r'var PICKER_NOTE="[^"]*";', 'var PICKER_NOTE=%s;' % js('Urutan dan alasan adalah **contoh ilustrasi**; periksa SKILL.md tiap skill sebelum dipakai.'), 'PICKER_NOTE')
+    d1 = rx1(d1, r'var PICKER_NOTE="[^"]*";', 'var PICKER_NOTE=%s;' % js(T('d_picker_note')), 'PICKER_NOTE')
     d1 = rx1(d1, r'var SK=\[.*\n\];', 'var SK=' + sk_js(rows) + ';', 'SK')
     (src / 'data1.js').write_text(d1, encoding='utf8')
 
@@ -469,22 +499,22 @@ def main():
     d3 = (src / 'data3.js').read_text(encoding='utf8')
     s1, s2 = rows[0]['n'], rows[min(1, n - 1)]['n']
     tasks = 'var TASKS=[\n{id:"tugas-1",l:%s,\n p:%s,\n steps:[\n  {n:%s,w:%s}\n ]}\n];' % (
-        js(todo('situasi 1, diawali Aku sedang')), js(todo('prompt contoh')), js(s1), js(todo('alasan langkah')))
+        js(todo('situation 1 (continues the sentence in locale key pick_intro/rec_h3)')), js(todo('example prompt')), js(s1), js(todo('reason for the step')))
     d3 = rx1(d3, r'var TASKS=\[.*?\n\];', tasks, 'TASKS')
     stp = [(s1,)] + ([(s2,)] if s2 != s1 else [])
     steps = ',\n'.join('  {n:%s,sk:%s,a:%s,p:%s,d:%s,o:%s}' % (js(x[0]), js(x[0]), js(next(r['g'] or next(c['name'] for c in cats if c['id'] == r['c']) for r in rows if r['n'] == x[0])),
-                                                           js(todo('prompt')), js(todo('penjelasan')), js(todo('output ilustrasi'))) for x in stp)
-    scn = 'var SCN=[\n{t:%s,\n out:%s,\n steps:[\n%s\n ]}\n];' % (js(todo('judul skenario 1')), js(todo('sketsa output akhir')), steps)
+                                                           js(todo('prompt')), js(todo('explanation')), js(todo('illustrative output'))) for x in stp)
+    scn = 'var SCN=[\n{t:%s,\n out:%s,\n steps:[\n%s\n ]}\n];' % (js(todo('scenario 1 title')), js(todo('final output sketch')), steps)
     d3 = rx1(d3, r'var SCN=\[.*?\n\];', scn, 'SCN')
-    cheat = 'var CHEAT=[\n' + ',\n'.join('[%s,%s,%s,%s]' % (js(r['c']), js(todo('kebutuhan: %s' % r['n'])), js(prefix + r['n']), js(todo('hasil: %s' % r['n']))) for r in rows) + '\n];'
+    cheat = 'var CHEAT=[\n' + ',\n'.join('[%s,%s,%s,%s]' % (js(r['c']), js(todo('need: %s' % r['n'])), js(prefix + r['n']), js(todo('result: %s' % r['n']))) for r in rows) + '\n];'
     d3 = rx1(d3, r'var CHEAT=\[.*?\n\];', cheat, 'CHEAT')
     (src / 'data3.js').write_text(d3, encoding='utf8')
 
     # --- head.css.html
     hd = (src / 'head.css.html').read_text(encoding='utf8')
-    plain = lambda s: re.sub(r'\{\{TODO-ID: ?|\}\}', '', s)
-    hd = rx1(hd, r'<title>.*?</title>', '<title>Cheatsheet %s: %d skill, %s</title>' % (slug, n, todo('tagline judul')), 'title')
-    hd = rx1(hd, r'<meta name="description" content="[^"]*">', '<meta name="description" content="Cheatsheet interaktif Bahasa Indonesia untuk %s: cara pasang, %d skill, alur, pemilih skill, skenario, dan tabel ringkas.">' % (slug, n), 'meta')
+    plain = lambda s: re.sub(r'\{\{TODO-TEXT: ?|\}\}', '', s)
+    hd = sub1(hd, '{{TITLE_TEXT}}', T('d_title', slug=slug, n=n, tag=todo('title tagline')), 'title')
+    hd = sub1(hd, '{{META_DESCRIPTION}}', T('d_meta_desc', slug=slug, n=n), 'meta')
     hd = sub1(hd, '{{GROUPING NOTE}}', ('%s (%s)' % (msrc, flag)) if flag else msrc, 'GROUPING NOTE')
     for c in cats:
         hd = sub1(hd, '{{CAT_%s_NAME}}' % c['id'].upper(), plain(c['name']), 'CAT slot ' + c['id'])
@@ -492,98 +522,100 @@ def main():
 
     # --- body.html
     b = (src / 'body.html').read_text(encoding='utf8')
+    params = {}
     b = sub1(b, '{{BRAND_NAME}}', esc(slug.split('/')[-1]), 'BRAND_NAME')
-    b = sub1(b, '<a href="#skill">{{N_SKILLS}} skill</a>', '<a href="#skill">%d skill</a>' % n, 'nav skill')
-    b = rx1(b, r'<h1>.*?</h1>', '<h1>%s</h1>' % todo('judul hero Indonesia; boleh pakai mark'), 'h1')
-    b = rx1(b, r'<p class="lead"><b>\{\{REPO_SLUG\}\}</b>[^\n]*</p>', '<p class="lead"><b>%s</b> %s</p>' % (esc(slug), todo('lead 2 sampai 3 kalimat Indonesia')), 'lead')
+    params['skills'] = n
+    b = rx1(b, r'<h1>.*?</h1>', '<h1>%s</h1>' % todo('hero title in the page language; marks allowed'), 'h1')
+    b = rx1(b, r'<p class="lead"><b>\{\{REPO_SLUG\}\}</b>[^\n]*</p>', '<p class="lead"><b>%s</b> %s</p>' % (esc(slug), todo('lead, 2 to 3 sentences')), 'lead')
+    btn = '<button class="copy" type="button">{{t:copy}}</button>'
+    row = ('<li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">%d.</span> %s</b>\n'
+           '          <div class="cmd"><div class="row"><pre data-copy-src>%s</pre>' + btn + '</div></div>\n        </li>')
     steps_html = []
     picks = [c for c, h, i in cmds][:2]
-    labels = ['Pasang dari README', 'Atau cara kedua di README']
+    labels = [T('d_inst1'), T('d_inst2')]
     for k, c in enumerate(picks):
-        steps_html.append(('<li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">%d.</span> %s</b>\n'
-                           '          <div class="cmd"><div class="row"><pre data-copy-src>%s</pre><button class="copy" type="button">Salin</button></div></div>\n        </li>')
-                          % (k + 1, labels[k], esc(c)))
+        steps_html.append(row % (k + 1, labels[k], esc(c)))
     if not picks:
-        steps_html.append('<li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> README tidak menyebut perintah pasang</b>\n'
-                          '          <div class="cmd"><div class="row"><pre data-copy-src>%s</pre><button class="copy" type="button">Salin</button></div></div>\n        </li>' % todo('perintah pasang atau hapus langkah ini'))
-    k = len(steps_html) + 1
-    steps_html.append('<li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">%d.</span> %s</b>\n'
-                      '          <div class="cmd"><div class="row"><pre data-copy-src>%s</pre><button class="copy" type="button">Salin</button></div></div>\n        </li>'
-                      % (k, todo('langkah pertama pakai'), todo('prompt pertama')))
+        steps_html.append(row % (1, T('d_no_install'), todo('install command, or delete this step')))
+    steps_html.append(row % (len(steps_html) + 1, todo('first use step'), todo('first prompt')))
     b = re.sub(r'(<ol class="steps"[^>]*>\n).*?(\n      </ol>)', lambda m: m.group(1) + '        ' + '\n        '.join(steps_html) + m.group(2), b, count=1, flags=re.S)
     sd = sorted({str(Path(s['path']).parent.parent) for s in skills})
-    skills_dir = (sd[0] + '/') if len(sd) == 1 else 'skills/ dan lainnya'
+    skills_dir = (sd[0] + '/') if len(sd) == 1 else T('d_dir_more')
     big = 'font-size:32px;font-weight:300;letter-spacing:-.04em;display:block'
     stat = lambda v, lab: '<div><b style="%s">%s</b><span class="subtle">%s</span></div>' % (big, v, lab)
-    stats = '\n      '.join([stat(n, 'skill di folder %s' % esc(skills_dir)), stat(nc, 'command'), stat(na, 'agent'), stat(nh, 'file hook')])
+    stats = '\n      '.join([stat(n, T('d_stat_dir', dir=esc(skills_dir))), stat(nc, T('d_stat_cmd')), stat(na, T('d_stat_agent')), stat(nh, T('d_stat_hook'))])
     b = re.sub(r'(<div class="stats">\n      ).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + stats + m.group(2), b, count=1, flags=re.S)
-    b = sub1(b, '{{JUDUL_PASANG}}', ('%d cara di README' % len(tools)) if cmds else 'README tidak menyebut perintah pasang', 'JUDUL_PASANG')
+    b = sub1(b, '{{INSTALL_TITLE}}', T('d_install_title', k=len(tools)) if cmds else T('d_no_install'), 'INSTALL_TITLE')
     tnames = ', '.join(t['name'] for t in tools) if cmds else ''
-    lp = ('README menyebut <b>%d cara</b> pasang: %s. ' % (len(tools), esc(tnames))) if cmds else ''
-    lp += 'Repo ini punya %d command, %d agent, dan %d file hook menurut census. %s' % (nc, na, nh, todo('periksa tool yang disebut README tanpa langkah'))
-    b = rx1(b, r'<p class="lead">\{\{PARAGRAF_PASANG[^\n]*</p>', '<p class="lead">%s</p>' % lp, 'PARAGRAF_PASANG')
-    b = rx1(b, r'<h2>\{\{JUDUL_ALUR\}\}:[^\n]*</h2>', '<h2>%s</h2>' % todo('judul alur: frasa sorot'), 'h2 alur')
-    b = rx1(b, r'<p class="lead">\{\{PARAGRAF_ALUR[^\n]*</p>', '<p class="lead">Satu simpul per grup warna. Panah tidak digambar karena urutan resmi repo perlu dinilai. %s</p>' % todo('paragraf alur: peta resmi repo, klik node'), 'PARAGRAF_ALUR')
-    b = sub1(b, 'Diagram alur: {{RINGKAS URUTAN}}', 'Diagram alur: ' + ', '.join(plain(c['name']) for c in cats if c['idx']), 'RINGKAS URUTAN')
-    cp = ('Awalan panggil dari README: <code>%s</code>. ' % esc(prefix)) if prefix else 'README tidak menyebut awalan panggil. '
-    b = rx1(b, r'<p class="lead" style="font-size:16px">\{\{PARAGRAF_CARA_PANGGIL[^\n]*</p>',
-            '<p class="lead" style="font-size:16px">%s%d dari %d skill memakai <code>disable-model-invocation: true</code>, jadi hanya kamu yang boleh memicunya.</p>' % (cp, n_user, n), 'cara panggil')
-    layers = [('AWALAN', 'Ejaan panggil', (esc(prefix) + 'nama-skill') if prefix else 'Ketik nama skill; README tidak menyebut awalan.'),
-              ('PENGGUNA', 'Hanya kamu', '%d skill: %s.' % (n_user, esc(names_list([r for r in rows if r['inv'] == 'user']))) if n_user else 'Tidak ada skill yang membatasi pemicu.'),
-              ('OTOMATIS', 'Kamu atau agen', '%d skill tanpa disable-model-invocation.' % (n - n_user))]
+    lp = T('d_install_lead', k=len(tools), names=esc(tnames)) if cmds else ''
+    lp += T('d_repo_has', c=nc, a=na, h=nh) + todo('check tools the README names without steps')
+    b = rx1(b, r'<p class="lead">\{\{INSTALL_PARAGRAPH[^\n]*</p>', '<p class="lead">%s</p>' % lp, 'INSTALL_PARAGRAPH')
+    b = rx1(b, r'<h2>\{\{FLOW_TITLE\}\}:[^\n]*</h2>', '<h2>%s</h2>' % todo('flow title: highlighted phrase'), 'h2 flow')
+    b = rx1(b, r'<p class="lead">\{\{FLOW_PARAGRAPH[^\n]*</p>', '<p class="lead">%s%s</p>' % (T('d_flow_lead'), todo("flow paragraph: the repo's official map, click a node")), 'FLOW_PARAGRAPH')
+    b = sub1(b, '{{FLOW_SUMMARY}}', ', '.join(plain(c['name']) for c in cats if c['idx']), 'FLOW_SUMMARY')
+    cp = T('d_prefix_readme', p=esc(prefix)) if prefix else T('d_prefix_none')
+    b = rx1(b, r'<p class="lead" style="font-size:16px">\{\{INVOKE_PARAGRAPH[^\n]*</p>',
+            '<p class="lead" style="font-size:16px">%s%s</p>' % (cp, T('d_dmi_count', u=n_user, n=n)), 'invoke paragraph')
+    layers = [(T('d_L_prefix'), T('d_spell_t'), (esc(prefix) + T('d_skill_name')) if prefix else T('d_type_name')),
+              (T('d_L_user'), T('d_only_you'), T('d_users_list', u=n_user, names=esc(names_list([r for r in rows if r['inv'] == 'user']))) if n_user else T('d_no_limit')),
+              (T('d_L_auto'), T('d_you_or_agent'), T('d_auto_n', k=n - n_user))]
     lay = '\n          '.join('<div class="layer"><span class="k">%s</span><b>%s</b><span>%s</span></div>' % l for l in layers)
     b = re.sub(r'(<div class="layers">\n          ).*?(\n        </div>)', lambda m: m.group(1) + lay + m.group(2), b, count=1, flags=re.S)
-    b = sub1(b, '<div class="eyebrow">{{KALIMAT PENGANTAR DIAGRAM}}</div>', '<div class="eyebrow">%s</div>' % todo('kalimat pengantar diagram'), 'eyebrow')
-    b = sub1(b, 'Semua <mark>{{N_SKILLS}}</mark> skill', 'Semua <mark>%d</mark> skill' % n, 'h2 skill')
+    b = sub1(b, '<div class="eyebrow">{{DIAGRAM INTRO SENTENCE}}</div>', '<div class="eyebrow">%s</div>' % todo('diagram intro sentence'), 'eyebrow')
     marks = ', '.join('<mark%s>%s</mark> (%d)' % ('' if j == 0 else ' class="m%d"' % (j + 1), esc(plain(c['name'])), len(c['idx'])) for j, c in enumerate(cats) if c['idx'])
-    pet = 'Pemetaan lima warna: %s. Sumber: %s.' % (marks, esc(msrc))
+    pet = T('d_map', marks=marks, src=esc(msrc))
     if flag:
-        pet += ' ' + todo('konfirmasi pemetaan: ' + flag)
+        pet += ' ' + todo('confirm the mapping: ' + flag)
     for dsc in census.get('discrepancies') or []:
-        pet += ' %s: %s.' % ('README tidak menyebut' if dsc.get('kind') == 'skill_not_in_readme' else esc(dsc.get('kind', 'selisih')), esc(', '.join(map(str, dsc.get('items', [])))))
-    pet += ' Label <u>contoh ilustrasi</u> menandai contoh, bukan transkrip.'
-    b = rx1(b, r'<p class="lead">\{\{PARAGRAF_PEMETAAN_WARNA[^\n]*</p>', '<p class="lead">%s</p>' % pet, 'pemetaan')
+        pet += ' %s: %s.' % (T('d_not_in_readme') if dsc.get('kind') == 'skill_not_in_readme' else esc(dsc.get('kind', T('d_diff'))), esc(', '.join(map(str, dsc.get('items', [])))))
+    pet += T('d_ill_label')
+    b = rx1(b, r'<p class="lead">\{\{COLOR_MAP_PARAGRAPH[^\n]*</p>', '<p class="lead">%s</p>' % pet, 'color map')
     kw = [r['n'] for r in rows[:3]] + [rows[0]['n']] * 3
-    b = sub1(b, 'Cari: {{KATA_KUNCI_1}}, {{KATA_KUNCI_2}}, {{KATA_KUNCI_3}}…', 'Cari: %s, %s, %s…' % tuple(kw[:3]), 'kata kunci')
-    b = sub1(b, '<h2>{{JUMLAH}} skenario', '<h2>%s skenario' % todo('jumlah'), 'JUMLAH')
-    b = rx1(b, r'<p class="lead">\{\{PARAGRAF: kolom lain[^\n]*</p>', '<p class="lead">Kolom ini merujuk README dan SKILL.md repo. %s</p>' % todo('pembanding dari cheatsheet sebelumnya'), 'banding lead')
-    vs_rows = [('Fokus', todo('fokus %s' % slug.split('/')[-1]), todo('fokus pembanding')),
-               ('Jumlah', '%d skill, %d command, %d agent, %d hook.' % (n, nc, na, nh), todo('jumlah pembanding')),
-               ('Cara aktif', '%d skill hanya pengguna, %d otomatis.' % (n_user, n - n_user), todo('cara aktif pembanding')),
-               ('Pasang', esc(tools[0]['mx'][0]) if cmds else 'README tidak menyebut', todo('pasang pembanding'))]
+    params.update({'k1': esc(kw[0]), 'k2': esc(kw[1]), 'k3': esc(kw[2])})
+    b = sub1(b, '<h2>{{COUNT}} ', '<h2>%s ' % todo('scenario count'), 'COUNT')
+    b = rx1(b, r'<p class="lead">\{\{PARAGRAPH: the other columns[^\n]*</p>', '<p class="lead">%s%s</p>' % (T('d_vs_lead'), todo('comparator notes from the earlier cheatsheet')), 'compare lead')
+    vs_rows = [('{{t:r_focus}}', todo('focus of %s' % slug.split('/')[-1]), todo('comparator focus')),
+               ('{{t:r_count}}', T('d_vs_count', n=n, c=nc, a=na, h=nh), todo('comparator count')),
+               ('{{t:r_active}}', T('d_vs_active', u=n_user, a=n - n_user), todo('comparator activation')),
+               ('{{t:r_install}}', esc(tools[0]['mx'][0]) if cmds else T('d_not_in_readme'), todo('comparator install'))]
     tb = '\n          '.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % r for r in vs_rows)
-    b = re.sub(r'<thead><tr><th scope="col">Hal</th>.*?</thead>\n        <tbody>.*?</tbody>',
-               lambda m: '<thead><tr><th scope="col">Hal</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>\n        <tbody>\n          %s\n        </tbody>' % (esc(slug), todo('nama pembanding'), tb), b, count=1, flags=re.S)
-    b = sub1(b, '{{CATATAN EJAAN PANGGIL}}', ('Ejaan panggil memakai awalan <code>%s</code>.' % esc(prefix)) if prefix else 'README tidak menyebut awalan panggil.', 'CATATAN EJAAN')
-    files = 'README.md' if (census.get('readme') or {}).get('files') else 'README'
+    b = re.sub(r'<thead><tr><th scope="col">\{\{t:th_aspect\}\}</th>.*?</thead>\n        <tbody>.*?</tbody>',
+               lambda m: '<thead><tr><th scope="col">{{t:th_aspect}}</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>\n        <tbody>\n          %s\n        </tbody>' % (esc(slug), todo('comparator name'), tb), b, count=1, flags=re.S)
+    b = sub1(b, '{{CALL_SPELLING_NOTE}}', T('d_note_spell', p=esc(prefix)) if prefix else T('d_note_nospell'), 'CALL_SPELLING_NOTE')
     foot = '<footer data-commit="%s" data-census="census.json">' % esc(git.get('head') or '')
     b = sub1(b, '<footer>', foot, 'footer tag')
-    b = rx1(b, r'<span>Sumber: \{\{DAFTAR FILE REPO\}\}[^\n]*</span>',
-            '<span>Sumber: README.md dan %d berkas SKILL.md di %s (%s, commit %s, %s, %s). Contoh input dan output adalah ilustrasi; deskripsi yang dikutip mengikuti SKILL.md asli.</span>' % (n, esc(slug), esc(ver), commit or 'tidak ada', date, esc(lic)), 'footer span')
+    b = rx1(b, r'<span>\{\{t:foot_src\}\}[^\n]*</span>',
+            '<span>%s</span>' % T('foot_full', n=n, slug=esc(slug), ver=esc(ver), commit=commit or T('d_no_commit'), date=date, lic=esc(lic)), 'footer span')
+    S['_params'] = params
     (src / 'body.html').write_text(b, encoding='utf8')
 
     for f in src.iterdir():
         if f.suffix in ('.html', '.js') and '{{PLACEHOLDER}}' in f.read_text(encoding='utf8'):
-            f.write_text(f.read_text(encoding='utf8').replace('{{PLACEHOLDER}}', 'TODO-ID'), encoding='utf8')
+            f.write_text(f.read_text(encoding='utf8').replace('{{PLACEHOLDER}}', 'TODO-TEXT'), encoding='utf8')
 
-    # --- pemeriksaan: tidak boleh ada placeholder biasa, hanya TODO-ID
+    # --- locale.json: the UI strings build.py fills into the {{t:key}} tokens (d_* keys were consumed above)
+    loc = {'lang': a.lang, 'strings': {k: v for k, v in S.items() if not k.startswith('d_') and k != '_params'}, 'params': S.pop('_params')}
+    (src / 'locale.json').write_text(json.dumps(loc, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+
+    # --- check: no plain placeholders may remain, only TODO-TEXT
     total, per = 0, {}
     for f in sorted(src.iterdir()):
         if f.suffix in ('.html', '.js'):
             t = f.read_text(encoding='utf8')
             allph = re.findall(r'\{\{[^}]+\}\}', t)
-            bad = [p for p in allph if not p.startswith('{{TODO-ID:')]
+            allph = [p for p in allph if not p.startswith('{{t:')]
+            bad = [p for p in allph if not p.startswith('{{TODO-TEXT:')]
             if bad:
-                raise SystemExit('bug draft_data: placeholder tidak tertangani di %s: %s' % (f.name, bad[:3]))
+                raise SystemExit('draft_data bug: unhandled placeholder in %s: %s' % (f.name, bad[:3]))
             per[f.name] = len(allph)
             total += len(allph)
-    print('draf ditulis ke %s' % src)
-    print('census.json disimpan di %s (baseline pembaruan; commit %s)' % (out / 'census.json', commit or '-'))
-    print('skill %d (pengguna saja: %d) | command %d | agent %d | hook %d | cara pasang %d' % (n, n_user, nc, na, nh, len(tools)))
-    print('kategori: %s' % '; '.join('%s=%d' % (plain(c['name']), len(c['idx'])) for c in cats))
-    print('sumber pemetaan: %s%s' % (msrc, ' [TANDAI: %s]' % flag if flag else ''))
-    print('TODO-ID tersisa: %d  (%s)' % (total, ', '.join('%s %d' % kv for kv in per.items() if kv[1])))
-    print('lanjut: ganti semua TODO-ID (grep -rn "TODO-ID" %s), build.py, verify.py' % src)
+    print('draft written to %s (lang %s)' % (src, a.lang))
+    print('census.json saved at %s (update baseline; commit %s)' % (out / 'census.json', commit or '-'))
+    print('skills %d (user-only: %d) | commands %d | agents %d | hooks %d | install methods %d' % (n, n_user, nc, na, nh, len(tools)))
+    print('categories: %s' % '; '.join('%s=%d' % (plain(c['name']), len(c['idx'])) for c in cats))
+    print('mapping source: %s%s' % (msrc, ' [FLAG: %s]' % flag if flag else ''))
+    print('TODO-TEXT left: %d  (%s)' % (total, ', '.join('%s %d' % kv for kv in per.items() if kv[1])))
+    print('next: replace every TODO-TEXT in the page language (grep -rn "TODO-TEXT" %s), then build.py, verify.py' % src)
 
 
 if __name__ == '__main__':

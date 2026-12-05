@@ -1,25 +1,26 @@
 </style></head>
 <body>
-<!-- body.html: kerangka bagian halaman. Ganti {{PLACEHOLDER}}. ID elemen dipakai app.js dan verify.py: jangan diubah.
-     Urutan wajib: hero, stats, pasang, alur, muat, skill, pilih, skenario, banding, cheat, footer.
-     Bagian OPSIONAL (hanya jika repo punya isinya): nilai cepat, pustaka, aturan, command. Lihat references/AGENTS.md.
-     Satu <a> nav per section yang ada. -->
-<a class="sr" href="#main">Lewati ke isi</a>
+<!-- body.html: page skeleton. Replace every {{PLACEHOLDER}}; t:key tokens (double braces) are UI strings that build.py fills from locale.json.
+     Element IDs are used by app.js and verify.py: do not change them.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, compare, cheat, footer.
+     OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
+     One nav <a> per section that exists. -->
+<a class="sr" href="#main">{{t:skip}}</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">
       <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
       {{BRAND_NAME}}
     </a>
-    <nav class="navl" aria-label="Bagian halaman">
-      <a href="#pasang">Pasang</a>
-      <a href="#alur">Alur</a>
-      <a href="#muat">Panggil</a>
-      <a href="#skill">{{N_SKILLS}} skill</a>
-      <a href="#pilih">Pilih</a>
-      <a href="#skenario">Skenario</a>
-      <a href="#banding">vs lain</a>
-      <a href="#cheat">Tabel</a>
+    <nav class="navl" aria-label="{{t:nav_aria}}">
+      <a href="#pasang">{{t:nav_install}}</a>
+      <a href="#alur">{{t:nav_flow}}</a>
+      <a href="#muat">{{t:nav_invoke}}</a>
+      <a href="#skill">{{t:nav_skills}}</a>
+      <a href="#pilih">{{t:nav_pick}}</a>
+      <a href="#skenario">{{t:nav_scn}}</a>
+      <a href="#banding">{{t:nav_vs}}</a>
+      <a href="#cheat">{{t:nav_table}}</a>
     </nav>
   </div>
 </header>
@@ -27,24 +28,24 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>{{JUDUL: awal}} <mark>{{FRASA: sorot}}</mark>, {{JUDUL: lanjutan}} <mark class="m5">{{FRASA: sorot 2}}</mark>.</h1>
-      <p class="lead"><b>{{REPO_SLUG}}</b> {{LEAD: 2 sampai 3 kalimat Bahasa Indonesia}}</p>
+      <h1>{{TITLE: start}} <mark>{{PHRASE: highlight}}</mark>, {{TITLE: continuation}} <mark class="m5">{{PHRASE: highlight 2}}</mark>.</h1>
+      <p class="lead"><b>{{REPO_SLUG}}</b> {{LEAD: 2 to 3 sentences in the page language}}</p>
       <div class="cta">
-        <a class="btn pri" href="#pasang">Pasang</a>
-        <a class="btn" href="#skill">Lihat semua skill</a>
+        <a class="btn pri" href="#pasang">{{t:btn_install}}</a>
+        <a class="btn" href="#skill">{{t:btn_all}}</a>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-h"><span>langkah tercepat</span><span class="subtle">klik Salin</span></div>
+      <div class="panel-h"><span>{{t:panel_fast}}</span><span class="subtle">{{t:panel_click}}</span></div>
       <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> {{LANGKAH PASANG 1}}</b>
-          <div class="cmd"><div class="row"><pre data-copy-src>{{PERINTAH PASANG DARI README}}</pre><button class="copy" type="button">Salin</button></div></div>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> {{INSTALL STEP 1}}</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>{{INSTALL COMMAND FROM README}}</pre><button class="copy" type="button">{{t:copy}}</button></div></div>
         </li>
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> {{LANGKAH PASANG 2 ATAU HAPUS}}</b>
-          <div class="cmd"><div class="row"><pre data-copy-src>{{PERINTAH PASANG 2}}</pre><button class="copy" type="button">Salin</button></div></div>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> {{INSTALL STEP 2 OR DELETE}}</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>{{INSTALL COMMAND 2}}</pre><button class="copy" type="button">{{t:copy}}</button></div></div>
         </li>
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> {{LANGKAH PERTAMA PAKAI}}</b>
-          <div class="cmd"><div class="row"><pre data-copy-src>{{PROMPT PERTAMA}}</pre><button class="copy" type="button">Salin</button></div></div>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> {{FIRST USE STEP}}</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>{{FIRST PROMPT}}</pre><button class="copy" type="button">{{t:copy}}</button></div></div>
         </li>
       </ol>
     </div>
@@ -54,7 +55,7 @@
 <section>
   <div class="wrap">
     <div class="stats">
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{N_SKILLS}}</b><span class="subtle">skill di folder {{SKILLS_DIR}}</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{N_SKILLS}}</b><span class="subtle">{{STAT_1_LABEL}}</span></div>
       <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{STAT_2}}</b><span class="subtle">{{LABEL_STAT_2}}</span></div>
       <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{STAT_3}}</b><span class="subtle">{{LABEL_STAT_3}}</span></div>
       <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{STAT_4}}</b><span class="subtle">{{LABEL_STAT_4}}</span></div>
@@ -65,16 +66,16 @@
 <section id="pasang">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Pasang: <mark class="m2">{{JUDUL_PASANG}}</mark></h2>
-      <p class="lead">{{PARAGRAF_PASANG: hanya cara yang README tulis; sebut apa yang README TIDAK sebut; sebut jika repo tidak punya commands/ atau agents/}}</p>
+      <h2>{{t:install_h}} <mark class="m2">{{INSTALL_TITLE}}</mark></h2>
+      <p class="lead">{{INSTALL_PARAGRAPH: only the ways the README gives; say what the README does NOT mention; say if the repo has no commands/ or agents/}}</p>
     </div>
-    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih cara pasang"></div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="{{t:tools_aria}}"></div>
     <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
     <div class="matrix">
-      <h3>Perbandingan satu layar</h3>
+      <h3>{{t:matrix_h}}</h3>
       <div class="tablewrap">
         <table>
-          <thead><tr><th scope="col">Cara</th><th scope="col">Perintah</th><th scope="col">Pembaruan</th><th scope="col">Yang didapat</th></tr></thead>
+          <thead><tr><th scope="col">{{t:th_method}}</th><th scope="col">{{t:th_cmd}}</th><th scope="col">{{t:th_update}}</th><th scope="col">{{t:th_gets}}</th></tr></thead>
           <tbody id="matrixBody"></tbody>
         </table>
       </div>
@@ -82,21 +83,21 @@
   </div>
 </section>
 
-<!-- OPSIONAL <section id="nilai">: nilai cepat (kurva, durasi, spring) dengan demo kecil.
-     Hanya jika SKILL.md memuat nilai konkret. Lihat optional/quick-reference-demo.css dan
-     optional/quick-reference-section.example.html. Tambah <a href="#nilai"> ke nav. -->
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs) with a small demo.
+     Only if SKILL.md has concrete values. See optional/quick-reference-demo.css and
+     optional/quick-reference-section.example.html. Add <a href="#nilai"> to the nav. -->
 
 <section id="alur">
   <div class="wrap">
     <div class="sec-head">
-      <h2>{{JUDUL_ALUR}}: <mark class="m3">{{FRASA}}</mark></h2>
-      <p class="lead">{{PARAGRAF_ALUR: sebut peta resmi repo; jalur samping bukan langkah wajib; klik node untuk melihat skillnya}}</p>
+      <h2>{{FLOW_TITLE}}: <mark class="m3">{{PHRASE}}</mark></h2>
+      <p class="lead">{{FLOW_PARAGRAPH: name the repo's official map; side paths are not required steps; click a node to see its skill}}</p>
     </div>
     <div class="diagram panel" style="padding:24px 16px 8px">
-      <svg viewBox="0 0 900 360" role="group" aria-label="Diagram alur: {{RINGKAS URUTAN}}" id="lifeSvg">
+      <svg viewBox="0 0 900 360" role="group" aria-label="{{t:aria_flow}}: {{FLOW_SUMMARY}}" id="lifeSvg">
         <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
       </svg>
-      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+      <p class="hint">{{t:hint_scroll}}</p>
     </div>
     <div class="detail" id="lifeDetail" aria-live="polite"></div>
   </div>
@@ -106,21 +107,21 @@
   <div class="wrap">
     <div class="anat2">
       <div>
-        <h3>Cara skill <u>dipanggil</u></h3>
-        <p class="lead" style="font-size:16px">{{PARAGRAF_CARA_PANGGIL: awalan plugin, frontmatter disable-model-invocation, siapa yang boleh memicu}}</p>
+        <h3>{{t:invoke_h3}}</h3>
+        <p class="lead" style="font-size:16px">{{INVOKE_PARAGRAPH: plugin prefix, disable-model-invocation frontmatter, who may trigger}}</p>
         <div class="layers">
-          <div class="layer"><span class="k">{{LABEL 1 HURUF BESAR}}</span><b>{{JUDUL}}</b><span>{{ISI}}</span></div>
-          <div class="layer"><span class="k">{{LABEL_2}}</span><b>{{JUDUL}}</b><span>{{ISI}}</span></div>
-          <div class="layer"><span class="k">{{LABEL_3}}</span><b>{{JUDUL}}</b><span>{{ISI}}</span></div>
+          <div class="layer"><span class="k">{{LABEL 1 UPPERCASE}}</span><b>{{TITLE}}</b><span>{{TEXT}}</span></div>
+          <div class="layer"><span class="k">{{LABEL 2}}</span><b>{{TITLE}}</b><span>{{TEXT}}</span></div>
+          <div class="layer"><span class="k">{{LABEL 3}}</span><b>{{TITLE}}</b><span>{{TEXT}}</span></div>
         </div>
       </div>
       <div>
         <div class="diagram panel" style="padding:24px 16px 8px">
-          <div class="eyebrow">{{KALIMAT PENGANTAR DIAGRAM}}</div>
-          <svg viewBox="-8 -8 916 256" role="group" aria-label="Diagram cara dipanggil" id="shipSvg">
+          <div class="eyebrow">{{DIAGRAM INTRO SENTENCE}}</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="{{t:aria_ship}}" id="shipSvg">
             <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
           </svg>
-          <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+          <p class="hint">{{t:hint_scroll}}</p>
         </div>
         <div class="detail" id="shipDetail" aria-live="polite"></div>
       </div>
@@ -131,18 +132,18 @@
 <section id="skill">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Semua <mark>{{N_SKILLS}}</mark> skill, dikelompokkan lima warna</h2>
-      <p class="lead">{{PARAGRAF_PEMETAAN_WARNA: sebut grup asli repo dan bagian mana yang DIPECAH atau DIGABUNG supaya jadi lima; sebut selisih README dan folder; jelaskan label contoh ilustrasi}}</p>
+      <h2>{{t:skills_h2}}</h2>
+      <p class="lead">{{COLOR_MAP_PARAGRAPH: name the repo's own groups and which were SPLIT or MERGED to make five; name README vs folder differences; explain the illustrative-example label}}</p>
     </div>
     <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
       <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
         <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
-        <label class="sr" for="q">Cari skill</label>
-        <input id="q" type="search" placeholder="Cari: {{KATA_KUNCI_1}}, {{KATA_KUNCI_2}}, {{KATA_KUNCI_3}}…" autocomplete="off">
+        <label class="sr" for="q">{{t:search_label}}</label>
+        <input id="q" type="search" placeholder="{{t:search_ph}}" autocomplete="off">
       </div>
     </div>
     <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
-    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">{{t:toggle_open}}</button></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -150,12 +151,12 @@
 <section id="pilih">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Skill mana untuk <mark class="m2">tugas apa</mark>?</h2>
-      <p class="lead">Pilih situasimu. Kamu mendapat <b>urutan skill</b>, alasan tiap langkah, dan prompt yang bisa disalin. Klik nama skill untuk membuka kartunya.</p>
+      <h2>{{t:pick_h2}}</h2>
+      <p class="lead">{{t:pick_lead}}</p>
     </div>
     <div class="picker">
       <div>
-        <p class="subtle" style="margin-bottom:8px">Aku sedang …</p>
+        <p class="subtle" style="margin-bottom:8px">{{t:pick_intro}}</p>
         <div class="tasks" id="tasks"></div>
       </div>
       <div class="rec" id="rec" aria-live="polite"></div>
@@ -166,10 +167,10 @@
 <section id="skenario">
   <div class="wrap">
     <div class="sec-head">
-      <h2>{{JUMLAH}} skenario dari awal sampai akhir</h2>
-      <p class="lead">Tiap skenario punya <b>alur bertahap</b>, prompt yang bisa disalin, dan sketsa output. Format dan nilai yang dikutip mengikuti SKILL.md; isi spesifiknya adalah <u>contoh ilustrasi</u>.</p>
+      <h2>{{COUNT}} {{t:scn_h2}}</h2>
+      <p class="lead">{{t:scn_lead}}</p>
     </div>
-    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="{{t:scn_aria}}"></div>
     <div class="scn">
       <div>
         <div class="chain" id="scnChain"></div>
@@ -177,8 +178,8 @@
       <div>
         <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
         <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
-          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <button class="btn sm" type="button" id="scnPrev">{{t:scn_prev}}</button>
+          <button class="btn sm pri" type="button" id="scnNext">{{t:scn_next}}</button>
           <span class="subtle" id="scnCnt"></span>
         </div>
         <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
@@ -190,17 +191,17 @@
 <section id="banding">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Beda singkat dengan <mark class="m4">bundle sebelumnya</mark></h2>
-      <p class="lead">{{PARAGRAF: kolom lain merujuk cheatsheet sebelumnya dan TIDAK dicek ulang di run ini; kolom ini merujuk README dan SKILL.md repo}}</p>
+      <h2>{{t:vs_h2}}</h2>
+      <p class="lead">{{PARAGRAPH: the other columns refer to earlier cheatsheets and were NOT rechecked in this run; this column refers to the repo's README and SKILL.md}}</p>
     </div>
     <div class="tablewrap vs">
       <table>
-        <thead><tr><th scope="col">Hal</th><th scope="col">{{REPO_SLUG}}</th><th scope="col">{{PEMBANDING_1}}</th><th scope="col">{{PEMBANDING_2}}</th></tr></thead>
+        <thead><tr><th scope="col">{{t:th_aspect}}</th><th scope="col">{{REPO_SLUG}}</th><th scope="col">{{COMPARE_1}}</th><th scope="col">{{COMPARE_2}}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Fokus</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-          <tr><th scope="row">Jumlah</th><td>{{N_SKILLS}} skill. {{COMMANDS AGENTS HOOKS ATAU TIDAK ADA}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-          <tr><th scope="row">Cara aktif</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-          <tr><th scope="row">Pasang</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
+          <tr><th scope="row">{{t:r_focus}}</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
+          <tr><th scope="row">{{t:r_count}}</th><td>{{COUNTS: skills, commands, agents, hooks}}</td><td>{{...}}</td><td>{{...}}</td></tr>
+          <tr><th scope="row">{{t:r_active}}</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
+          <tr><th scope="row">{{t:r_install}}</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
         </tbody>
       </table>
     </div>
@@ -210,12 +211,12 @@
 <section id="cheat" style="padding-bottom:64px">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Ringkasan satu halaman</h2>
-      <p class="lead">Kebutuhan, skill, dan hasilnya. {{CATATAN EJAAN PANGGIL}} Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
-      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+      <h2>{{t:cheat_h2}}</h2>
+      <p class="lead">{{t:cheat_lead1}} {{CALL_SPELLING_NOTE}} {{t:cheat_lead2}}</p>
+      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">{{t:print_btn}}</button></div>
     </div>
     <div class="tablewrap"><table>
-      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
+      <thead><tr><th scope="col">{{t:th_need}}</th><th scope="col">{{t:th_skill}}</th><th scope="col">{{t:th_result}}</th></tr></thead>
       <tbody id="cheatBody"></tbody>
     </table></div>
     <div class="legend" id="legend"></div>
@@ -225,8 +226,8 @@
 
 <footer>
   <div class="wrap">
-    <span>Sumber: {{DAFTAR FILE REPO}} di {{REPO_SLUG}} ({{VERSI_ATAU_tidak ada tag rilis}}, commit {{COMMIT PENDEK}}, {{TANGGAL_WIB}}, {{LISENSI}}). Contoh input dan output adalah ilustrasi; {{NILAI YANG DIKUTIP JIKA ADA}}.</span>
-    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+    <span>{{t:foot_src}} {{REPO_FILES}} / {{REPO_SLUG}} ({{VERSION}}, commit {{COMMIT}}, {{DATE}}, {{LICENSE}}). {{t:foot_ill}} {{QUOTED_VALUES_IF_ANY}}.</span>
+    <span class="noprint">{{t:foot_hint}}</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -108,9 +108,11 @@
 html.dark {
   --paper: #0d0d0d;
   --surface: #0d0e10;
-  --ink: #f3f3f3;
+  --ink: #ffffff;
   --ink-2: #ffffff;
-  --steel: #646f79;
+  /* #646f79 is only 3.8:1 on #0d0d0d, so it stays out of dark text. Muted text uses #f3f3f3 (17:1);
+     hierarchy comes from size and weight, not from a dimmer gray. */
+  --steel: #f3f3f3;
   --background: #0d0d0d;
   --foreground: #f3f3f3;
   --card: #0d0e10;
@@ -122,7 +124,7 @@ html.dark {
   --secondary: #0d0e10;
   --secondary-foreground: #f3f3f3;
   --muted: #0d0e10;
-  --muted-foreground: #646f79;
+  --muted-foreground: #f3f3f3;
   --accent: #ffe8a3;
   --accent-foreground: #0d0d0d;
   --destructive: #f8cbdc;
@@ -209,16 +211,6 @@ html.dark {
     text-underline-offset: 3px;
     text-decoration-color: var(--color-ink);
   }
-
-  /* Pastel tetap isi aksen: teks di atasnya gelap, di light dan dark. */
-  html.dark :is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac),
-  html.dark :is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac) :is(.text-ink, .text-ink-2, .text-steel),
-  html.dark :is(.hover\:bg-sun:hover, .hover\:bg-sky:hover, .hover\:bg-mint:hover, .hover\:bg-rose:hover, .hover\:bg-lilac:hover) {
-    color: #0d0d0d;
-  }
-  html.dark :is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac) u {
-    text-decoration-color: #0d0d0d;
-  }
 }
 
 /* kartu contoh: render ditunda sampai mendekati layar (bukan di section) */
@@ -226,3 +218,67 @@ html.dark {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
 }
+
+/*
+  Text on a pastel fill is #0d0d0d in light and dark, and code chips on a pastel are white with #0d0d0d text.
+  Unlayered on purpose: a rule inside @layer base loses to Tailwind utilities like .text-ink and .text-steel,
+  which is why dark mode showed near-white labels on pastel cards and black-on-black code chips.
+*/
+:is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac) {
+  color: #0d0d0d;
+}
+:is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac)
+  :is(.text-ink, .text-ink-2, .text-steel, .text-foreground, .text-muted-foreground):not(.bg-paper, .bg-surface) {
+  color: #0d0d0d;
+}
+:is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac) code {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0d0d0d;
+}
+:is(.bg-sun, .bg-sky, .bg-mint, .bg-rose, .bg-lilac) u {
+  text-decoration-color: #0d0d0d;
+}
+
+/* ---- Hero rotating language word: self-hosted subsets (OFL), one small file per script, font-display swap ---- */
+@font-face { font-family: "RW Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/instrument-serif-italic.woff2") format("woff2"); }
+@font-face { font-family: "RW Playfair"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/playfair-italic-cyr.woff2") format("woff2"); }
+@font-face { font-family: "RW Noto Serif JP"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-jp.woff2") format("woff2"); }
+@font-face { font-family: "RW Noto Serif KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-kr.woff2") format("woff2"); }
+@font-face { font-family: "RW Noto Serif SC"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-sc.woff2") format("woff2"); }
+@font-face { font-family: "RW Tiro Devanagari"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/tiro-devanagari-italic.woff2") format("woff2"); }
+@font-face { font-family: "RW Noto Serif Thai"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/noto-serif-thai.woff2") format("woff2"); }
+
+.rw {
+  position: relative;
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: start;
+  vertical-align: baseline;
+  white-space: nowrap;
+  /* words have line-height 0 so no script can change the h1 line height; the clip window is sized in em instead */
+  clip-path: inset(-0.8em -0.3em -0.5em -0.1em);
+  transition: width 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rw-wrap { position: relative; display: inline-block; vertical-align: baseline; white-space: nowrap; }
+.rw-dot { position: absolute; left: 0; margin-left: -0.09em; transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rw > .rw-word { grid-area: 1 / 1; }
+.rw-ruler {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.rw-ruler > .rw-word { display: inline-block; }
+.rw-word { display: inline-block; padding-right: 0.1em; font-weight: 400; letter-spacing: 0; line-height: 0; }
+.rw-latin { font-family: "RW Instrument Serif", "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.1em; }
+.rw-cyr { font-family: "RW Playfair", Georgia, "Times New Roman", serif; font-style: italic; font-size: 0.96em; }
+.rw-ja { font-family: "RW Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-style: oblique 8deg; font-size: 0.92em; }
+.rw-ko { font-family: "RW Noto Serif KR", "AppleMyungjo", "Noto Serif CJK KR", serif; font-style: oblique 8deg; font-size: 0.92em; }
+.rw-zh { font-family: "RW Noto Serif SC", "Songti SC", "Noto Serif CJK SC", serif; font-style: oblique 8deg; font-size: 0.92em; }
+.rw-hi { font-family: "RW Tiro Devanagari", "Kohinoor Devanagari", "Noto Serif Devanagari", serif; font-style: italic; font-size: 1.02em; }
+.rw-th { font-family: "RW Noto Serif Thai", "Thonburi", "Noto Serif Thai", serif; font-style: oblique 8deg; font-size: 0.92em; }

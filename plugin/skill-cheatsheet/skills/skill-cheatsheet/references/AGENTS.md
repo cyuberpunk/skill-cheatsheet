@@ -24,14 +24,14 @@ Build a mature, interactive HTML cheatsheet that teaches how to install and use 
 - Do not invent install commands, harness steps, easing values, durations, springs, or tool support the README or skill files do not state.
 - Do not pad a small repo. If the repo is small, keep the page small. Optional sections exist only when the repo has that content.
 - Do not add colors outside the allow-list in `DESIGN.md`.
-- Do not guess. Write `?` or `README tidak menyebut` and say so on the page.
+- Do not guess. Write `?` or `README does not mention` and say so on the page.
 - Do not write exploits, send messages, or install the skills into a user's tools.
 
 ## Page copy
 
-- All user-visible copy is **Bahasa Indonesia**. This file is English so another agent can follow it.
+- All user-visible copy is in **one chosen language**: the language named in the request, else the language the user writes in, else English. `en` and `id` ship complete tables in `assets/locales/`; for another language translate a copy of `en.json` and pass `--locale-file`. This file is English so any agent can follow it.
 - Emphasis uses highlight (`<mark>` / `==...==`), bold (`<b>` / `**...**`), and underline (`<u>` / `__...__`). See `DESIGN.md`.
-- Card examples are labeled **contoh ilustrasi**. They illustrate a real skill; they are not captured transcripts.
+- Card examples carry the locale's `illustrative` label (**illustrative example** / **contoh ilustrasi**). They illustrate a real skill; they are not captured transcripts.
 - No em dashes or en dashes in page content.
 - Do not write GitHub issue numbers as `#445`. That string is a hex false positive in `verify.py` / `hex_check.py`. Write `isu 445`.
 - Do not put the string `backdrop-filter` anywhere in the HTML, even as a quoted CSS property. Verify greps the whole file.
@@ -54,7 +54,7 @@ function md(s,mc){
 1. Repo URL.
 2. Shallow-clone to `/tmp/<short-name>` and treat that clone as read-only source of truth.
 3. Record, and print in the footer:
-   - latest release tag, or `tidak ada tag rilis` if none
+   - latest release tag, or the locale's "no release tag" text if none
    - full and short commit hash
    - commit time converted to Asia/Jakarta (UTC+7), labeled WIB
    - license and copyright as in the repo
@@ -68,15 +68,15 @@ Count from the tree, not from marketing copy.
 - `commands/` and `agents/` (or subagents). If missing, say the repo has none.
 - Hooks, if the repo ships them.
 - Frontmatter, especially `disable-model-invocation`. Record which skills are user-typed only and which may auto-invoke. Record the plugin namespace (`/emil:nama`, `superpowers:nama`, and so on) exactly as the README states.
-- Install methods **per tool**, only as the README (or official plugin manifest the README points to) states. If a harness is named but not documented, write `README tidak menyebut` — Superpowers did this for six tools, including Cursor and Grok Build. Do not invent `npx` or marketplace lines for other harnesses.
+- Install methods **per tool**, only as the README (or official plugin manifest the README points to) states. If a harness is named but not documented, write `README does not mention` — Superpowers did this for six tools, including Cursor and Grok Build. Do not invent `npx` or marketplace lines for other harnesses.
 - Official maps, workflows, and skill-to-skill links (for example `ask-emil`, `using-superpowers`).
 - README-versus-folder discrepancies (Emil's README Reference lists 20 skills and omits `write-swift`; the page covered all 21 and footnoted it).
 - Leftover non-skill files. Mention them only in the report, not as cards (`skills/fix-layout-shift/Untitled` in Emil).
-- Concrete numeric rules in SKILL.md or cheatsheets (easing, duration, spring). Quote them. Do not invent values. If the repo has none, do not add a "nilai cepat" demo.
+- Concrete numeric rules in SKILL.md or cheatsheets (easing, duration, spring). Quote them. Do not invent values. If the repo has none, do not add a quick-values demo.
 
 ## Draft and update
 
-- Draft: `python3 ../scripts/repo_census.py <repo> --out <out>/census.json`, then `python3 ../scripts/draft_data.py --census <out>/census.json --repo <repo> --out <out>` (refuses to overwrite an existing `<out>/src`). Mechanical facts are filled from the census and README; judgment and Indonesian prose are `{{TODO-ID: ...}}`. `grep -rn TODO-ID <out>/src` is the work list, and verify fails until it is empty (`--allow-placeholders` only to test rendering). The proposed five-color mapping comes from the repo's own folder groups, then README headings; otherwise it is cut evenly and flagged. Confirm or redo it by judgment, and explain splits and merges on the page.
+- Draft: `python3 ../scripts/repo_census.py <repo> --out <out>/census.json`, then `python3 ../scripts/draft_data.py --census <out>/census.json --repo <repo> --out <out> --lang <code>` (refuses to overwrite an existing `<out>/src`). Mechanical facts are filled from the census and README; judgment and Indonesian prose are `{{TODO-TEXT: ...}}`. `grep -rn TODO-TEXT <out>/src` is the work list, and verify fails until it is empty (`--allow-placeholders` only to test rendering). The proposed five-color mapping comes from the repo's own folder groups, then README headings; otherwise it is cut evenly and flagged. Confirm or redo it by judgment, and explain splits and merges on the page.
 - The draft draws one LIFE node per color group and no arrows (the official order is a judgment call), one sample task and scenario, and one `CHEAT` row per skill; extend them by hand.
 - Update: `python3 ../scripts/census_diff.py <out>/census.json <new census.json | repo path | git URL> [--json]`. It reports skills added, removed and renamed, changed descriptions, `disable-model-invocation`, other frontmatter, commands, agents, hooks, README install lines, manifests, version and commit. Exit 0 no change, 1 changed, 2 error. Patch only the named cards and data, replace `<out>/census.json`, rebuild, verify with the new `--cards`, and report the diff. The footer's `data-commit` holds the commit the page was built from.
 
@@ -119,7 +119,7 @@ Required interactive contracts, already wired in `app.js` (keep these element ID
 
 `toolChips`, `toolPanel`, `matrixBody`, `lifeSvg`, `lifeDetail`, `shipSvg`, `shipDetail`, `q`, `chips`, `resCount`, `toggleAll`, `grid`, `tasks`, `rec`, `scnTabs`, `scnChain`, `scnDetail`, `scnPrev`, `scnNext`, `scnCnt`, `scnOut`, `cheatBody`, `legend`, `printBtn`, `toast`.
 
-Copy buttons say Salin and, on success, Tersalin, with a toast.
+Copy buttons say Copy (locale key `copy`) and, on success, Copied (`copied`), with a toast.
 
 ## Data shapes
 
@@ -135,7 +135,7 @@ Copy buttons say Salin and, on success, Tersalin, with a toast.
 | `d` | one-line description (may use `md()` markup) |
 | `t` | "Pakai saat" |
 | `i` | example input |
-| `o` | array of expected-output lines (labeled contoh ilustrasi) |
+| `o` | array of expected-output lines (labeled with the `illustrative` string) |
 | `s` | see-also skill names (must exist in `SK`) |
 | `x` | notes |
 
@@ -157,7 +157,7 @@ Validate before build: `SK.length` equals the repo skill count; every see-also a
 Canonical concat, implemented by `../scripts/build.py` (a copy already sits in the template `src/`):
 
 ```
-head.css.html     doctype, <html lang="id">, <head>, <style>, tokens, shared CSS
+head.css.html     doctype, <html lang="{{t:_lang}}"> (filled from locale.json), <head>, <style>, tokens, shared CSS
 extra.css.html    repo-specific CSS only (continues the same <style>)
 body.html         starts with </style></head><body> … sections …
 data1.js          starts with <script>
@@ -174,7 +174,7 @@ pstack was assembled from `part1.html`–`part4.html` instead. Do not go back to
 
 `app.js` navigation: IntersectionObserver sets `aria-current` and `nav.scrollLeft` (center the active link). `jumpTo` uses `window.scrollTo`, never `scrollIntoView`.
 
-If nav items do not fit on one line at 1280, shorten labels (Emil: "Nilai cepat" → "Nilai", "Tabel cheat" → "Tabel"). A clipped first item usually means `scrollLeft` is compensating for overflow.
+If nav items do not fit on one line at 1280, shorten labels (for example "Quick values" to "Values"). A clipped first item usually means `scrollLeft` is compensating for overflow.
 
 ## Performance rules (from the pstack lag incident)
 
@@ -214,7 +214,7 @@ Gates that must pass:
 - `scrollIntoView` count is 0, `backdrop-filter` count is 0
 - `#grid .card` count equals the repo skill count
 - rAF scroll test: frame-time median about 16.7ms
-- Interactions: tool tabs and arrow keys, both diagrams, search, a category chip, open one card, `contoh ilustrasi` label, open-all / close-all, picker, every scenario stepper, a copy button, cheat-row count, nav current after a scroll to `#alur`
+- Interactions: tool tabs and arrow keys, both diagrams, search, a category chip, open one card, `illustrative` label, open-all / close-all, picker, every scenario stepper, a copy button, cheat-row count, nav current after a scroll to `#alur`
 - Screenshots: a real viewport shot of the explorer (full-page `content-visibility:auto` cards go blank). Then inject `.card{content-visibility:visible!important}` and write `shot-desktop.png` / `shot-mobile.png`. Look at the shots, including a viewport crop of the diagram. Do not trust a full-page PNG unseen.
 
 ## Report back

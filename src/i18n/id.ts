@@ -42,7 +42,9 @@ export const id: Dict = {
   },
   hero: {
     badge: "Plugin untuk agen coding. Lisensi MIT.",
-    title: "Ubah repo skill jadi <m>cheatsheet interaktif</m> berbahasa Indonesia.",
+    title: "Ubah repo skill jadi <m>cheatsheet interaktif</m>",
+    titleIn: "dalam",
+    titleFull: "Ubah repo skill jadi cheatsheet interaktif dalam bahasamu.",
     lead:
       "Kasih agen coding-mu satu URL repo skill. Ia memindai repo, menyusun <b>satu index.html</b> yang jalan luring, lalu <u>mengujinya di browser</u> sebelum bilang selesai.",
     install: "Pasang skill-nya",
@@ -79,8 +81,8 @@ export const id: Dict = {
       },
       draft: {
         label: "Draft data",
-        text: "Mengisi data dari hasil census: nama, kutipan deskripsi, jumlah, versi, commit, tanggal WIB, lisensi, dan usulan campuran lima warna. Sisanya diberi tanda TODO-ID untuk ditulis agen setelah membaca tiap SKILL.md.",
-        out: "draft data + tanda TODO-ID",
+        text: "Mengisi data dari hasil census: nama, kutipan deskripsi, jumlah, versi, commit, tanggal WIB, lisensi, dan usulan campuran lima warna. Sisanya diberi tanda TODO-TEXT untuk ditulis agen, dalam bahasa yang kamu pilih, setelah membaca tiap SKILL.md.",
+        out: "draft data + tanda TODO-TEXT",
       },
       build: {
         label: "Build",
@@ -166,7 +168,7 @@ export const id: Dict = {
       scroll: { k: "18,5", t: "ms batas median gulir", d: "Median waktu frame saat digulir harus di bawah batas ini. Targetnya sekitar 16,7 ms." },
       interactions: { k: "10+", t: "Interaksi diuji", d: "Detail diagram, pencarian, chip, kartu terbuka, buka dan tutup semua, pemilih tugas, stepper skenario, tombol salin, baris cheat, dan panah keyboard di tab pasang." },
       banned: { k: "3", t: "Pola terlarang", d: "Tidak ada scroll into view, backdrop filter, atau content-visibility pada section. Hook juga memperingatkan tanda pisah em dan en." },
-      todo: { k: "0", t: "TODO-ID tersisa", d: "Verify gagal selama masih ada tanda TODO-ID atau placeholder dari draft." },
+      todo: { k: "0", t: "TODO-TEXT tersisa", d: "Verify gagal selama masih ada tanda TODO-TEXT atau placeholder dari draft." },
     },
     paletteTitle: "Sepuluh warna, tidak lebih",
     paletteHint: "Arahkan atau fokus ke sebuah kotak untuk melihat nama dan hex-nya.",
@@ -261,7 +263,8 @@ export const id: Dict = {
     eyebrow: "FAQ",
     title: "<m4>Pertanyaan</m4> yang umum",
     items: [
-      { q: "Apa yang dihasilkan?", a: "Satu index.html yang jalan luring: kartu per skill, diagram, pemilih tugas, skenario, dan tabel cheat. Isinya berbahasa Indonesia." },
+      { q: "Apa yang dihasilkan?", a: "Satu index.html yang jalan luring: kartu per skill, diagram, pemilih tugas, skenario, dan tabel cheat. Ditulis dalam bahasa yang kamu minta." },
+      { q: "Bahasa apa saja yang bisa ditulis?", a: "Apa saja. Sebut satu di permintaanmu (misalnya \"dalam bahasa Jepang\"). Kalau tidak, ia memakai bahasa yang kamu pakai menulis, dan kembali ke English kalau tidak jelas. English dan Indonesia sudah siap pakai; untuk bahasa lain agen menerjemahkan tabel antarmuka dulu, lalu menulis tiap kartu dalam bahasa itu. Nama perintah dan kode tidak diterjemahkan." },
       { q: "Butuh apa di komputer?", a: "python3 dan git. Tahap verify juga perlu Playwright dan Chrome sistem (pip install playwright). Tanpa itu halaman tetap bisa dibuat, tapi gerbang mutu tidak bisa dijalankan." },
       { q: "Di mana kodenya?", a: "github.com/cyuberpunk/skill-cheatsheet, berlisensi MIT. Repo itu memuat plugin dan kode situs ini." },
       { q: "Apakah plugin ini sudah dicek dengan claude plugin validate?", a: "Sudah. Perintahnya lolos untuk plugin dan untuk manifest marketplace (Claude Code 2.1.332). Ia hanya memberi peringatan bahwa ikon belum diatur. Skrip build dan verify di kit juga sudah jalan pada lima repo contoh di atas." },

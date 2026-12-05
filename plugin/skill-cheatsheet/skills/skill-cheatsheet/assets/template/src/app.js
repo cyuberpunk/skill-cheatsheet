@@ -28,12 +28,12 @@ document.addEventListener("click",function(e){
   var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
   var txt=src?src.textContent:"";
   copyText(txt).then(function(){
-    b.dataset.done="1";b.textContent="Tersalin";toast("Tersalin ke papan klip");
-    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
-  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+    b.dataset.done="1";b.textContent="{{t:copied}}";toast("{{t:toast_copied}}");
+    setTimeout(function(){b.dataset.done="";b.textContent="{{t:copy}}";},1400);
+  },function(){toast("{{t:toast_fail}}");});
 });
 function cmdBlock(label,text){
-  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">{{t:copy}}</button></div></div>';
 }
 function wireTabs(box,sel,onPick){
   box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
@@ -47,7 +47,7 @@ function wireTabs(box,sel,onPick){
   });
 }
 
-/* ===== Navigasi aktif: geser nav lewat scrollLeft, tanpa memicu scroll halaman ===== */
+/* ===== Active nav: shift the nav with scrollLeft, without triggering page scroll ===== */
 (function(){
   var links=$$(".navl a"),map={};
   links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
@@ -64,18 +64,18 @@ function wireTabs(box,sel,onPick){
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 })();
 
-/* ===== 01: pasang & panggil per tool ===== */
+/* ===== 01: install and invoke per tool ===== */
 (function(){
   var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
   chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
   function render(){
     var t=TOOLS[cur];
     $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
-    var rows='<div class="tp-row"><b>Pasang</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
-      '<div class="tp-row"><b>Pembaruan</b><p>'+md(t.upd,3)+'</p></div>'+
-      '<div class="tp-row"><b>Cara memanggil skill</b><p>'+md(t.inv,2)+'</p></div>'+
-      (t.note?'<div class="tp-row"><b>Catatan dari repo</b><p>'+md(t.note,5)+'</p></div>':'');
-    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Sumber</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+    var rows='<div class="tp-row"><b>{{t:tp_install}}</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>{{t:tp_update}}</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>{{t:tp_invoke}}</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>{{t:tp_note}}</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>{{t:tp_source}}</b><span class="tp-src">'+esc(t.src)+'</span></div>';
   }
   wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
   cur=0;render();
@@ -84,7 +84,7 @@ function wireTabs(box,sel,onPick){
   }).join("");
 })();
 
-/* ===== grafik SVG ===== */
+/* ===== SVG graphs ===== */
 var SVGNS="http://www.w3.org/2000/svg";
 function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
@@ -134,7 +134,7 @@ var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=
 function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
 function renderChips(){
   var c=counts();
-  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">{{t:all}} <span class="n">'+c.all+'</span></button>'+
     CATS.map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
 }
 function hay(s){return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
@@ -153,22 +153,22 @@ function cardHtml(s){
    '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
    '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
    '<span class="d">'+md(s.d,+c.mk)+'</span>'+
-   '<span class="tr"><b>Pakai saat</b><span>'+md(s.t)+'</span></span>'+
+   '<span class="tr"><b>{{t:use_when}}</b><span>'+md(s.t)+'</span></span>'+
    '</button></h3>'+
-   '<div class="card-body" id="'+id+'-b" role="region" aria-label="Contoh untuk '+esc(s.n)+'">'+
-    '<div class="blk"><h4><span>Contoh input</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div></div>'+
-    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
-    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Cara dipicu</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("{{t:card_aria}}".replace("{name}",s.n))+'">'+
+    '<div class="blk"><h4><span>{{t:ex_input}}</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">{{t:copy}}</button></div></div></div></div>'+
+    '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
+    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">{{t:how_triggered}}</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
     (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
-    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">{{t:see_also}}</b>'+also+'</div>':'')+
    '</div></article>';
 }
 function render(){
   var v=visible();
-  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">Tidak ada skill yang cocok dengan “'+esc(state.q)+'”. Coba kata kunci lain atau pilih <b>Semua</b>.</div>';
-  resEl.textContent="Menampilkan "+v.length+" dari "+SK.length+" skill";
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"{{t:empty}}".replace("{q}",esc(state.q))+'</div>';
+  resEl.textContent="{{t:counter}}".replace("{shown}",v.length).replace("{total}",SK.length);
   var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
-  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  togAll.textContent=allOpen?"{{t:toggle_close}}":"{{t:toggle_open}}";
   renderChips();
 }
 chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
@@ -178,7 +178,7 @@ grid.addEventListener("click",function(e){
   var b=e.target.closest(".card-btn");if(!b)return;
   var n=b.dataset.n;state.open[n]=!state.open[n];
   var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
-  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"{{t:toggle_close}}":"{{t:toggle_open}}";
 });
 grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
 togAll.addEventListener("click",function(){
@@ -207,11 +207,11 @@ render();
   fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
   function show(i){
     var t=TASKS[i];
-    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+    rec.innerHTML='<div><div class="eyebrow">{{t:rec_eyebrow}}</div><h3>{{t:rec_h3}} '+esc(t.l)+'</h3></div>'+
      '<ol class="seq">'+t.steps.map(function(s,j){
        var c=chipFor(s.n);
        return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
-     cmdBlock("Prompt contoh (bisa disalin)",t.p)+
+     cmdBlock("{{t:rec_prompt}}",t.p)+
      '<p class="note">'+md(PICKER_NOTE)+'</p>';
   }
   fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
@@ -230,13 +230,13 @@ render();
     $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
     chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
     var c=chipFor(t.sk);
-    det.innerHTML='<div><div class="eyebrow">Langkah '+(step+1)+' dari '+s.steps.length+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+    det.innerHTML='<div><div class="eyebrow">'+"{{t:step_eyebrow}}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
      '<p>'+md(t.d)+'</p>'+
-     cmdBlock("Prompt contoh",t.p)+
-     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
-    cnt.textContent="langkah "+(step+1)+" dari "+s.steps.length;
+     cmdBlock("{{t:scn_prompt}}",t.p)+
+     '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="{{t:step_cnt}}".replace("{i}",step+1).replace("{n}",s.steps.length);
     var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
-    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("Prompt pembuka skenario ini",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+    out.innerHTML='<div class="panel-h"><span>{{t:scn_out_head}}</span><span>{{t:illustrative}}</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("{{t:scn_open_prompt}}",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
   }
   wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
   chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
@@ -245,7 +245,7 @@ render();
   render();
 })();
 
-/* ===== 07: tabel cheat + legenda ===== */
+/* ===== 07: cheat table and legend ===== */
 $("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
 $("#legend").innerHTML=CATS.map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
 $("#printBtn").addEventListener("click",function(){window.print();});

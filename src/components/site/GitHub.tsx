@@ -49,7 +49,7 @@ export function RepoButton({
     >
       <GitHubMark />
       {text}
-      <ArrowUpRight size={16} aria-hidden="true" />
+      <ArrowUpRight size={16} aria-hidden="true" className={iconOnlyOnMobile ? "max-sm:hidden" : undefined} />
     </a>
   );
 }

@@ -8,7 +8,7 @@
     {
       "name": "skill-cheatsheet",
       "source": "./plugin/skill-cheatsheet",
-      "description": "Build an interactive Bahasa Indonesia HTML cheatsheet for any agent-skill repo: repo census, starter template, build, and a verification gate.",
+      "description": "Build an interactive HTML cheatsheet for any agent-skill repo, in the language you ask for: repo census, starter template, build, and a verification gate.",
       "homepage": "https://cheatsheet.cyuber.work",
       "repository": "https://github.com/cyuberpunk/skill-cheatsheet"
     }

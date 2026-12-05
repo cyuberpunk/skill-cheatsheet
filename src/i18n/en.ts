@@ -48,7 +48,9 @@ export const en = {
   },
   hero: {
     badge: "Plugin for coding agents. MIT license.",
-    title: "Turn a skill repo into an <m>interactive cheatsheet</m> in Indonesian.",
+    title: "Turn a skill repo into an <m>interactive cheatsheet</m>",
+    titleIn: "in",
+    titleFull: "Turn a skill repo into an interactive cheatsheet in your language.",
     lead:
       "Give your coding agent one skill repo URL. It scans the repo, builds <b>one index.html</b> that works offline, and <u>tests it in a browser</u> before it says it is done.",
     install: "Install the skill",
@@ -85,8 +87,8 @@ export const en = {
       },
       draft: {
         label: "Draft data",
-        text: "Fills in data from the census: name, description quote, counts, version, commit, date (WIB), license, and a proposed mix of the five colors. Everything else gets a TODO-ID marker for the agent to write after reading each SKILL.md.",
-        out: "draft data + TODO-ID markers",
+        text: "Fills in data from the census: name, description quote, counts, version, commit, date (WIB), license, and a proposed mix of the five colors. Everything else gets a TODO-TEXT marker for the agent to write, in the language you chose, after reading each SKILL.md.",
+        out: "draft data + TODO-TEXT markers",
       },
       build: {
         label: "Build",
@@ -172,7 +174,7 @@ export const en = {
       scroll: { k: "18.5", t: "ms median scroll limit", d: "The median frame time while scrolling must stay under this limit. The target is about 16.7 ms." },
       interactions: { k: "10+", t: "Interactions tested", d: "Diagram detail, search, chips, open cards, expand and collapse all, task picker, scenario stepper, copy button, cheat rows, and arrow keys in the install tabs." },
       banned: { k: "3", t: "Banned patterns", d: "No scroll into view, backdrop filter, or content-visibility on sections. The hook also warns about em and en dashes." },
-      todo: { k: "0", t: "Leftover TODO-ID", d: "Verify fails while any TODO-ID marker or draft placeholder remains." },
+      todo: { k: "0", t: "Leftover TODO-TEXT", d: "Verify fails while any TODO-TEXT marker or draft placeholder remains." },
     } satisfies Record<GateId, { k: string; t: string; d: string }>,
     paletteTitle: "Ten colors, no more",
     paletteHint: "Hover or focus a swatch to see its name and hex.",
@@ -267,7 +269,8 @@ export const en = {
     eyebrow: "FAQ",
     title: "Common <m4>questions</m4>",
     items: [
-      { q: "What does it produce?", a: "One index.html that works offline: a card per skill, diagrams, a task picker, scenarios, and cheat tables. The content is in Indonesian." },
+      { q: "What does it produce?", a: "One index.html that works offline: a card per skill, diagrams, a task picker, scenarios, and cheat tables. It is written in the language you ask for." },
+      { q: "Which languages can it write?", a: "Any. Name one in your request (for example \"in Japanese\"). If you do not, it uses the language you write in, and falls back to English. English and Indonesian ship ready; for any other language the agent translates the interface table first, then writes every card in that language. Command names and code are never translated." },
       { q: "What do I need installed?", a: "python3 and git. The verify step also needs Playwright and system Chrome (pip install playwright). Without them the page still builds, but the quality gates cannot run." },
       { q: "Where is the source?", a: "github.com/cyuberpunk/skill-cheatsheet, under the MIT license. The repo holds the plugin and the code of this site." },
       { q: "Was the plugin checked with claude plugin validate?", a: "Yes. The command passes for the plugin and for the marketplace manifest (Claude Code 2.1.332). It only warns that no icon is set. The kit's build and verify scripts also ran on the five example repos above." },

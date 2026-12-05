@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Bandingkan census lama (baseline di folder cheatsheet) dengan census baru. Mode pembaruan.
+"""Compare the old census (baseline in the cheatsheet folder) with a new one. Update mode.
 
-Pemakaian:
+Usage:
   python3 census_diff.py OUT/census.json NEW [--json]
-  NEW = berkas census JSON, folder repo lokal (census dijalankan di tempat), atau URL git (clone dangkal).
+  NEW = a census JSON file, a local repo folder (census runs in place), or a git URL (shallow clone).
 
-Melaporkan: skill ditambah, dihapus, diganti nama; deskripsi dan flag (disable-model-invocation, frontmatter lain, path)
-yang berubah; command, agent, hook; metode pasang di README; manifest; versi dan commit.
-Keluar: 0 tidak ada perubahan, 1 ada perubahan, 2 galat.
+Reports: skills added, removed, renamed; changed descriptions and flags (disable-model-invocation, other frontmatter, path);
+commands, agents, hooks; README install methods; manifests; version and commit.
+Exit: 0 no changes, 1 changes, 2 error.
 """
 import argparse, json, sys
 from pathlib import Path
@@ -92,7 +92,7 @@ def compare(old, new):
     mch = []
     for p in sorted(set(om) | set(nm)):
         if p not in om or p not in nm:
-            mch.append({'path': p, 'changes': {'berkas': ['ada' if p in om else 'tidak ada', 'ada' if p in nm else 'tidak ada']}})
+            mch.append({'path': p, 'changes': {'file': ['present' if p in om else 'absent', 'present' if p in nm else 'absent']}})
             continue
         d = {f: [om[p].get(f), nm[p].get(f)] for f in ('name', 'version', 'description', 'license', 'homepage', 'repository') if om[p].get(f) != nm[p].get(f)}
         if d:
@@ -116,7 +116,7 @@ def short(v, n=140):
 
 
 def around(a, b, w=70):
-    """Potongan a dan b di sekitar titik beda pertama (supaya perubahan di ujung teks panjang tetap terlihat)."""
+    """Slices of a and b around the first difference (so a change at the end of long text stays visible)."""
     a, b = a or '', b or ''
     i = next((k for k in range(min(len(a), len(b))) if a[k] != b[k]), min(len(a), len(b)))
     s = max(0, i - 25)
@@ -127,20 +127,20 @@ def around(a, b, w=70):
 def render(r):
     L = []
     s = r['skills']
-    L.append('Skill: %d -> %d' % (s['before'], s['after']))
+    L.append('Skills: %d -> %d' % (s['before'], s['after']))
     for k in s['added']:
-        L.append('  + ditambah: %s' % k)
+        L.append('  + added: %s' % k)
     for k in s['removed']:
-        L.append('  - dihapus: %s' % k)
+        L.append('  - removed: %s' % k)
     for x in s['renamed']:
-        L.append('  ~ diganti nama: %s -> %s' % (x['from'], x['to']))
+        L.append('  ~ renamed: %s -> %s' % (x['from'], x['to']))
     for c in s['changed']:
         for f, (a, b) in c['changes'].items():
             if isinstance(a, str) and isinstance(b, str):
                 a, b = around(a, b)
             else:
                 a, b = short(a), short(b)
-            L.append('  * %s: %s berubah\n      lama: %s\n      baru: %s' % (c['skill'], f, a, b))
+            L.append('  * %s: %s changed\n      old: %s\n      new: %s' % (c['skill'], f, a, b))
     for name in ('commands', 'agents', 'hooks'):
         d = r[name]
         for p in d['added']:
@@ -150,15 +150,15 @@ def render(r):
         for c in d['changed']:
             L.append('%s * %s: %s' % (name, c['path'], ', '.join(c['changes'])))
     for t in r['install']['added']:
-        L.append('Pasang + %s' % short(t))
+        L.append('Install + %s' % short(t))
     for t in r['install']['removed']:
-        L.append('Pasang - %s' % short(t))
+        L.append('Install - %s' % short(t))
     for m in r['manifests']:
         for f, (a, b) in m['changes'].items():
             L.append('Manifest %s: %s %s -> %s' % (m['path'], f, short(a, 60), short(b, 60)))
     for f, (a, b) in r['git'].items():
         L.append('Git %s: %s -> %s' % (f, (a or '-')[:12] if f == 'head' else a, (b or '-')[:12] if f == 'head' else b))
-    return '\n'.join(L) if len(L) > 1 or changed_any(r) else 'Skill: %d -> %d\nTidak ada perubahan.' % (s['before'], s['after'])
+    return '\n'.join(L) if len(L) > 1 or changed_any(r) else 'Skills: %d -> %d\nNo changes.' % (s['before'], s['after'])
 
 
 def main():
