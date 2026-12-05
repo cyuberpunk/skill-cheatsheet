@@ -18,7 +18,7 @@ export function Quality() {
               >
                 {g.k}
               </span>
-              <h3 className="text-base font-medium">{g.t}</h3>
+              <h3 className="text-[18px] leading-[1.35] font-medium">{g.t}</h3>
               <p className="text-steel">{g.d}</p>
             </li>
           );
@@ -26,8 +26,7 @@ export function Quality() {
       </ul>
 
       <div className="mt-10 rounded-md bg-surface p-6">
-        <h3 className="mb-1 text-lg font-medium">{t.quality.paletteTitle}</h3>
-        <p className="mb-5 text-steel">{t.quality.paletteHint}</p>
+        <h3 className="mb-4 text-[18px] leading-[1.35] font-medium">{t.quality.paletteTitle}</h3>
         <TooltipProvider>
           <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
             {PALETTE.map((c) => (

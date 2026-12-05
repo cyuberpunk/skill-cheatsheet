@@ -10,9 +10,9 @@ export function HowTeaser() {
     <Section id="how" eyebrow={t.how.eyebrow} title={<Rich text={t.how.title} />} lead={t.how.teaserLead}>
       <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {FLOW_NEW.map((n, i) => (
-          <li key={n.id} className={`flex flex-col gap-2 rounded-md border-[1.5px] border-ink-2 p-4 ${TONE_BG[n.tone]}`}>
+          <li key={n.id} className={`flex flex-col gap-2 rounded-md border-[1.5px] border-ink-2 p-5 ${TONE_BG[n.tone]}`}>
             <span className="text-steel">{i + 1}</span>
-            <b className="text-lg font-medium">{t.how.flow[n.id].label}</b>
+            <b className="text-[18px] leading-[1.35] font-medium">{t.how.flow[n.id].label}</b>
             <code className="w-fit bg-paper">{n.code}</code>
           </li>
         ))}

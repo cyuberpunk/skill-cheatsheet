@@ -41,12 +41,11 @@ export const id: Dict = {
     detailDescription: "Cheatsheet tidak resmi untuk {repo}. {count}, dibuat dari {from}.",
   },
   hero: {
-    badge: "Plugin untuk agen coding. Lisensi MIT.",
     title: "Ubah repo skill jadi <m>cheatsheet interaktif</m>",
     titleIn: "dalam",
     titleFull: "Ubah repo skill jadi cheatsheet interaktif dalam bahasamu.",
     lead:
-      "Kasih agen coding-mu satu URL repo skill. Ia memindai repo, menyusun <b>satu index.html</b> yang jalan luring, lalu <u>mengujinya di browser</u> sebelum bilang selesai.",
+      "Kasih agenmu satu URL repo skill. Ia membaca repo, menulis <b>satu index.html</b> yang jalan luring, lalu <u>memeriksa halaman itu di browser</u>.",
     install: "Pasang skill-nya",
     installLabel: "Pasang dengan npx skills",
     note:
@@ -171,7 +170,6 @@ export const id: Dict = {
       todo: { k: "0", t: "TODO-TEXT tersisa", d: "Verify gagal selama masih ada tanda TODO-TEXT atau placeholder dari draft." },
     },
     paletteTitle: "Sepuluh warna, tidak lebih",
-    paletteHint: "Arahkan atau fokus ke sebuah kotak untuk melihat nama dan hex-nya.",
     palette: {
       yellow: "Kuning pastel",
       blue: "Biru pastel",
@@ -255,9 +253,9 @@ export const id: Dict = {
     home: "Kembali ke beranda",
   },
   footer: {
-    about: "Plugin untuk membuat cheatsheet interaktif dari repo skill. Lisensi MIT, hak cipta 2026 yara.",
+    about: "Plugin untuk membuat cheatsheet interaktif dari repo skill.",
+    legal: "MIT. Copyright 2026 cyuberpunk",
     code: "Kode: {link}.",
-    built: "Dibuat dengan Vite+, TanStack Start (prerender statis), Tailwind v4, dan shadcn/ui di atas Base UI.",
   },
   faq: {
     eyebrow: "FAQ",

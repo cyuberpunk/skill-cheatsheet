@@ -29,7 +29,7 @@ export function Install() {
         </Tabs>
 
         <div className="grid content-start gap-4 rounded-md bg-surface p-5 md:p-6 [&_code]:bg-paper">
-          <h3 className="text-lg font-medium">{t.install.askTitle}</h3>
+          <h3 className="text-[18px] leading-[1.35] font-medium">{t.install.askTitle}</h3>
           <CopyCmd cmd={t.install.prompt.replace("{url}", PROMPT_REPO)} onSurface />
           <p>
             <Rich text={t.install.askText} />

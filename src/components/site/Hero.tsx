@@ -9,10 +9,9 @@ import { useT } from "@/i18n";
 export function Hero() {
   const { t } = useT();
   return (
-    <section id="top" className="pt-12 md:pt-20">
+    <section id="top" className="pt-10 md:pt-16">
       <div className="mx-auto max-w-[1120px] px-5 md:px-8">
-        <p className="mb-5 inline-flex rounded-4xl bg-lilac px-3.5 py-1.5">{t.hero.badge}</p>
-        <h1 className="max-w-[20ch] text-[34px] leading-[1.12] font-light tracking-[-0.02em] md:text-[52px]">
+        <h1 className="max-w-[20ch] text-[32px] leading-[1.15] font-light tracking-[-0.02em] md:text-[44px]">
           <span className="sr-only">{t.hero.titleFull}</span>
           <span aria-hidden="true">
             <Rich text={t.hero.title} />
@@ -21,11 +20,11 @@ export function Hero() {
             </span>
           </span>
         </h1>
-        <p className="mt-6 max-w-[58ch] text-lg text-steel">
+        <p className="mt-5 max-w-[65ch] text-[18px] leading-[1.45] text-steel">
           <Rich text={t.hero.lead} />
         </p>
 
-        <div className="mt-8 max-w-[640px]">
+        <div className="mt-7 max-w-[640px]">
           <div className="flex flex-wrap items-center gap-3" data-hero-cta>
             <a href="#install" data-cta="install" className={buttonVariants({ variant: "default" })}>
               {t.hero.install}
@@ -41,19 +40,19 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[1120px] px-5 md:px-8">
+      <div className="mx-auto mt-10 max-w-[1120px] px-5 md:px-8 md:mt-12">
         <dl className="m-0 grid grid-cols-2 gap-3 md:grid-cols-4">
           {STATS.map((s, i) => (
             <div
               key={s.key}
-              className={`flex flex-col-reverse gap-1 rounded-md px-5 py-4 ${["bg-sun", "bg-sky", "bg-mint", "bg-rose"][i]}`}
+              className={`flex flex-col-reverse gap-1 rounded-md px-4 py-3.5 md:px-5 md:py-4 ${["bg-sun", "bg-sky", "bg-mint", "bg-rose"][i]}`}
             >
               <dt className="order-2 text-ink">{t.hero.stats[s.key]}</dt>
-              <dd className="m-0 text-[34px] leading-none font-light tabular-nums">{s.n}</dd>
+              <dd className="m-0 text-[32px] leading-none font-light tabular-nums md:text-[40px]">{s.n}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-steel">{t.hero.statsCaption}</p>
+        <p className="mt-3 text-[14px] leading-[1.45] text-steel">{t.hero.statsCaption}</p>
       </div>
     </section>
   );

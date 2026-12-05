@@ -13,7 +13,7 @@ export function NotFound() {
         <Brand />
       </a>
       <section lang="en" className="grid gap-4">
-        <h1 className="text-[34px] leading-tight font-light tracking-[-0.02em] md:text-[48px]">
+        <h1 className="text-[32px] leading-[1.15] font-light tracking-[-0.02em] md:text-[44px]">
           <Rich text={en.title} />
         </h1>
         <p className="text-steel">{en.text}</p>
@@ -24,7 +24,7 @@ export function NotFound() {
         </div>
       </section>
       <section lang="id" className="grid gap-4 border-t border-surface pt-8">
-        <h2 className="text-[24px] leading-tight font-light tracking-[-0.01em]">
+        <h2 className="text-[26px] leading-[1.2] font-light tracking-[-0.015em]">
           <Rich text={id.title} />
         </h2>
         <p className="text-steel">{id.text}</p>

@@ -24,7 +24,7 @@ function Card({ item }: { item: CatalogItem }) {
       </a>
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="min-w-0 truncate text-lg font-medium">{item.name}</h3>
+          <h3 className="min-w-0 truncate text-[18px] leading-[1.35] font-medium">{item.name}</h3>
           <span className={`shrink-0 rounded-4xl px-3 py-0.5 tabular-nums ${TONE_BG[item.tone]}`}>{text.countLabel}</span>
         </div>
         <p className="font-medium">

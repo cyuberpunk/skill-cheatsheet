@@ -13,7 +13,7 @@ export function Brand() {
           <i key={c} className={`block w-1.5 rounded-xs border border-ink-2 ${c}`} />
         ))}
       </span>
-      <b className="text-[17px] font-semibold tracking-[-0.01em]">skill-cheatsheet</b>
+      <b className="text-[16px] font-semibold tracking-[-0.01em]">skill-cheatsheet</b>
     </span>
   );
 }

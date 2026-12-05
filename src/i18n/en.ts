@@ -47,12 +47,11 @@ export const en = {
     detailDescription: "Unofficial cheatsheet for {repo}. {count}, built from {from}. The cheatsheet content is in Indonesian.",
   },
   hero: {
-    badge: "Plugin for coding agents. MIT license.",
     title: "Turn a skill repo into an <m>interactive cheatsheet</m>",
     titleIn: "in",
     titleFull: "Turn a skill repo into an interactive cheatsheet in your language.",
     lead:
-      "Give your coding agent one skill repo URL. It scans the repo, builds <b>one index.html</b> that works offline, and <u>tests it in a browser</u> before it says it is done.",
+      "Give your agent a skill repo URL. It reads the repo, writes <b>one index.html</b> that works offline, and <u>checks that page in a browser</u>.",
     install: "Install the skill",
     installLabel: "Install with npx skills",
     note:
@@ -177,7 +176,6 @@ export const en = {
       todo: { k: "0", t: "Leftover TODO-TEXT", d: "Verify fails while any TODO-TEXT marker or draft placeholder remains." },
     } satisfies Record<GateId, { k: string; t: string; d: string }>,
     paletteTitle: "Ten colors, no more",
-    paletteHint: "Hover or focus a swatch to see its name and hex.",
     palette: {
       yellow: "Yellow pastel",
       blue: "Blue pastel",
@@ -261,9 +259,9 @@ export const en = {
     home: "Back to home",
   },
   footer: {
-    about: "A plugin that builds interactive cheatsheets from skill repos. MIT license, copyright 2026 yara.",
+    about: "A plugin that builds interactive cheatsheets from skill repos.",
+    legal: "MIT. Copyright 2026 cyuberpunk",
     code: "Source: {link}.",
-    built: "Built with Vite+, TanStack Start (static prerender), Tailwind v4, and shadcn/ui on Base UI.",
   },
   faq: {
     eyebrow: "FAQ",

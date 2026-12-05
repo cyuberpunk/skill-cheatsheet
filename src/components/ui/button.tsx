@@ -15,7 +15,7 @@ const buttonVariants = cva(
         link: "border-transparent bg-transparent text-ink underline decoration-2 underline-offset-4 hover:bg-sun",
       },
       size: {
-        default: "min-h-12 px-6 py-2.5",
+        default: "min-h-11 px-5 py-2",
         sm: "min-h-9 px-4 py-1.5",
         lg: "min-h-14 px-8 py-3",
         icon: "size-10",
