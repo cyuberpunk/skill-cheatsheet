@@ -38,6 +38,7 @@ Vite+ (`vp`), React 19, TanStack Start (static prerender, every route), Tailwind
 - Fixed ASCII wave background on every page, reacts to the pointer and clicks, off for reduced motion.
 - Generator: single-skill repos get a 5-node flow, 6 to 10 scenarios, options and edge cases. Multi-skill repos stay compact: 4 to 6 flow nodes, 3 to 5 scenarios, one example per card, extras folded. Every point cites a source file. verify fails on stray code and empty options.
 - Four new catalog entries: Nutlope/hallmark (1 skill), pbakaus/impeccable (1), miqdadbadjuber/anti-slop (7), jakubkrehel/skills (16). Catalog now has 9 cheatsheets plus 2 meta.
+- Generator writing: `references/COPY.md` plus `scripts/copy_lint.py` (EN and ID slop phrases, drawn from antislop-copywriting and better-writing). `verify.py --slop-fail` turns hits into a failure. Existing catalog pages are not mass-rewritten yet.
 
 ## Deploy
 
@@ -71,7 +72,7 @@ wrangler must already be logged in on the machine. Do not put tokens in the repo
 
 - Palette only: pastels `#FFE8A3 #BCDCF7 #C3EBD2 #F8CBDC #DCD1F6`, neutrals `#ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79`.
 - No em or en dashes, no backdrop-filter, no scrollIntoView.
-- Copy follows the antislop rules: plain, specific, no filler.
+- Copy follows the writing rules in `plugin/skill-cheatsheet/skills/skill-cheatsheet/references/COPY.md`: plain, specific, no filler. New pages also run `copy_lint.py`.
 - Cheatsheet content is Indonesian in the catalog. Site copy is bilingual.
 
 ## Known caveats

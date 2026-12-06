@@ -33,6 +33,7 @@ Build a mature, interactive HTML cheatsheet that teaches how to install and use 
 - Emphasis uses highlight (`<mark>` / `==...==`), bold (`<b>` / `**...**`), and underline (`<u>` / `__...__`). See `DESIGN.md`.
 - Card examples carry the locale's `illustrative` label (**illustrative example** / **contoh ilustrasi**). They illustrate a real skill; they are not captured transcripts.
 - No em dashes or en dashes in page content.
+- Writing rules for agent-authored sentences are in `COPY.md`. Prefer plain verbs and facts from the docs. Avoid the AI-slop phrases listed there (English and Indonesian). Check with `../scripts/copy_lint.py`; pass `--slop-fail` to `verify.py` on new pages. Do not rewrite a phrase quoted from the repo.
 - Do not write GitHub issue numbers as `#445`. That string is a hex false positive in `verify.py` / `hex_check.py`. Write `isu 445`.
 - Do not put the string `backdrop-filter` anywhere in the HTML, even as a quoted CSS property. Verify greps the whole file.
 

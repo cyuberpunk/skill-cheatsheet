@@ -11,3 +11,4 @@ dist
 .dev.vars.*
 *.log
 src/routeTree.gen.ts
+__pycache__/

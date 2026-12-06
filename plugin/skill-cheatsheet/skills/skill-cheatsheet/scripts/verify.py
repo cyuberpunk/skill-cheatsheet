@@ -20,6 +20,7 @@ Arguments (the CLI overrides the JSON config; config keys use the same names wit
   --out DIR             where screenshots and verify-out.json go (default = --root)
   --allow-placeholders  pass even with {{PLACEHOLDER}} left (to test the template)
   --chrome PATH         default /usr/bin/google-chrome
+  --slop-fail           fail when copy_lint.py finds an AI-slop phrase (default: record hits only)
 
 Gate: 0 JS errors at 1280x800 and 390x844 (also after interactions), overflowX 0, hex only from the allow-list,
 no scrollIntoView/backdrop-filter, card count = --cards, frame median <= --max-median, every interaction passes.
@@ -36,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hex_check import analyze  # noqa: E402
+from copy_lint import lint_html  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -55,6 +57,7 @@ ap.add_argument('--max-median', type=float)
 ap.add_argument('--out')
 ap.add_argument('--allow-placeholders', action='store_true')
 ap.add_argument('--chrome')
+ap.add_argument('--slop-fail', action='store_true')
 args = ap.parse_args()
 cfg = {}
 if args.config:
@@ -421,6 +424,10 @@ if census_file.exists() and srcs:
         bad = [s for s in srcs if 'TODO-TEXT' not in s and src_file(s) not in allowed and s not in allowed]
         need(not bad, 'src paths not in census source_files: %s' % ', '.join(bad[:6]))
 res['flow_budget'] = {'mode': mode, 'life_nodes': life_n, 'scenarios': scn_n, 'src_count': len(srcs)}
+copy_hits = lint_html(html)
+res['copy_lint'] = {'count': len(copy_hits), 'hits': copy_hits[:30]}
+if opt('slop_fail'):
+    need(not copy_hits, 'copy lint: ' + '; '.join('%s (%s)' % (h['phrase'], h['where']) for h in copy_hits[:6]))
 
 lang_texts = res['desktop']['lang_texts']
 wl = wrong_language(lang_texts)
@@ -428,7 +435,7 @@ need(wl is None, 'card summaries and picker text look like the wrong language fo
 res['pass'] = not fails
 res['failures'] = fails
 (OUT / 'verify-out.json').write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding='utf8')
-print(json.dumps({'pass': res['pass'], 'failures': fails, 'hex': static['hex_found'],
+print(json.dumps({'pass': res['pass'], 'failures': fails, 'hex': static['hex_found'], 'copy_lint': res['copy_lint']['count'],
                   'cards': {'desktop': res['desktop']['cards'], 'mobile': res['mobile']['cards']},
                   'frame_median': {'desktop': res['desktop']['frame_median'], 'mobile': res['mobile']['frame_median']},
                   'overflowX': {'desktop': res['desktop']['overflowX'], 'mobile': res['mobile']['overflowX']},
