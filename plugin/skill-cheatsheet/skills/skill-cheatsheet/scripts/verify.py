@@ -191,6 +191,8 @@ def count(pg, sel):
 def interactions(pg, first_skill):
     i = {}
     i['mode'] = pg.evaluate('(()=>{try{return typeof MODE==="undefined"?"multi-skill":MODE;}catch(e){return "multi-skill";}})()')
+    i['stray_code'] = pg.evaluate('(()=>{const s=document.body.innerText;return /innerHTML|\\.join\\(|function\\s*\\(/.test(s);})()')
+    i['opts_filled'] = pg.evaluate('(()=>{const a=document.getElementById("optsFlags"),b=document.getElementById("optsEdges");return [a?a.innerHTML.length:-1,b?b.innerHTML.length:-1];})()')
     i['closed_cards'] = pg.evaluate('''() => [...document.querySelectorAll("#grid .card")].map(c => {
       const d = ((c.querySelector(".d")||{}).textContent || "").trim();
       const prompts = [...c.querySelectorAll(":scope > .card-prompt pre")].map(p => p.textContent);
@@ -389,6 +391,10 @@ if mode == 'single-skill':
 else:
     need(4 <= life_n <= 6, 'multi-skill flow has %s nodes, need 4 to 6' % life_n)
     need(3 <= scn_n <= 5, 'multi-skill scenarios %s, need 3 to 5' % scn_n)
+need(not res['desktop']['interactions'].get('stray_code'), 'script text is visible in the page body (code outside the script tag)')
+if mode == 'single-skill':
+    of = res['desktop']['interactions'].get('opts_filled') or [-1, -1]
+    need(of[0] > 0 and of[1] > 0, 'single-skill options and edge-case blocks are empty (%s)' % of)
 closed = res['desktop']['interactions'].get('closed_cards') or []
 need(len(closed) == CARDS, 'closed-card count %s != %s' % (len(closed), CARDS))
 max_extra = 6 if mode == 'single-skill' else 3

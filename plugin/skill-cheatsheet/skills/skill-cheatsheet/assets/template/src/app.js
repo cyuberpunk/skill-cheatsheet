@@ -276,9 +276,6 @@ $("#printBtn").addEventListener("click",function(){window.print();});
     });});
   });
 })();
-</script>
-</body>
-</html>
 
 /* ===== options and edge cases (single-skill page section) ===== */
 (function(){
@@ -297,3 +294,6 @@ $("#printBtn").addEventListener("click",function(){window.print();});
       :'<p class="subtle">{{t:opts_none_edges}}</p>')+'</div>';
   }
 })();
+</script>
+</body>
+</html>
