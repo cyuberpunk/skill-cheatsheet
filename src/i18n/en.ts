@@ -5,7 +5,7 @@ import type { FlowId, GateId, InsideId, InstallKey, NavKey } from "@/data";
 // jadi kunci yang kurang atau berlebih gagal saat typecheck.
 // Tag sederhana di dalam string: <m>..</m> stabilo, <m2>..<m5>, <b>, <u>, <c> kode (lihat rich.tsx).
 
-type CatalogText = { countLabel: string; builtFrom: string; blurb: string; official: string[] };
+type CatalogText = { countLabel: string; countBadge?: string; builtFrom: string; blurb: string; official: string[] };
 
 export const en = {
   htmlLang: "en",
@@ -231,7 +231,7 @@ export const en = {
     metaTitle: "About cyuberpunk's <m>plugins and tools</m>",
     metaLead:
       "Kept apart from the five above, because these are cheatsheets for the skill-cheatsheet plugin and for inisiasi, not for other people's skill bundles.",
-    openCheatsheet: "Open cheatsheet",
+    openCheatsheet: "OPEN",
     shotAlt: "Screenshot of the {name} cheatsheet: top of the page",
   },
   detail: {
@@ -279,31 +279,31 @@ export const en = {
       countLabel: "59 skills",
       builtFrom: "v0.15.50, MIT, Lauren Tan. The commit is not recorded in the finished cheatsheet.",
       blurb:
-        "The pstack plugin that lives in the cursor/plugins repo. This cheatsheet was built from the pstack folder there, not from poteto/pstack (that address returns 404).",
+        "The pstack plugin from the cursor/plugins repo. This cheatsheet was built from that pstack folder, not from poteto/pstack, which returns 404.",
       official: ["GitHub (cursor/plugins, pstack folder)"],
     },
     "addyosmani-agent-skills": {
       countLabel: "26 skills",
       builtFrom: "plugin v0.6.19, commit 57d90c8, MIT",
-      blurb: "Also ships 10 commands, 5 agents, and 7 hook files. Built from the public addyosmani/agent-skills repo.",
+      blurb: "Also ships 10 commands, 5 agents, and 7 hook files, from the public addyosmani/agent-skills repo.",
       official: ["GitHub (addyosmani/agent-skills)"],
     },
     "mattpocock-skills": {
       countLabel: "40 skills",
       builtFrom: "plugin v1.3.2, commit 58af1d7, MIT",
-      blurb: "27 official, 9 beta, 4 other. Built from the public mattpocock/skills repo.",
+      blurb: "27 official, 9 beta, 4 other, from the public mattpocock/skills repo.",
       official: ["GitHub (mattpocock/skills)", "AI Hero newsletter (README link)"],
     },
     "obra-superpowers": {
       countLabel: "15 skills",
       builtFrom: "v7.0.2, commit 22f0b46, MIT",
-      blurb: "Install tabs for 16 platforms. Built from the public obra/superpowers repo.",
+      blurb: "Install tabs for 16 platforms, from the public obra/superpowers repo.",
       official: ["GitHub (obra/superpowers)"],
     },
     "emilkowalski-skills": {
       countLabel: "21 skills",
       builtFrom: "no release tags, commit f2a50de, 2 Dec 2026, MIT",
-      blurb: "5 of them can only be called by the user. Built from the public emilkowalski/skills repo.",
+      blurb: "5 of them can only be called by the user, from the public emilkowalski/skills repo.",
       official: ["GitHub (emilkowalski/skills)", "Official homepage (aiforui.dev/skills)"],
     },
     "cyuberpunk-skill-cheatsheet": {
@@ -317,8 +317,9 @@ export const en = {
       countLabel: "12 cards (2 skills, 10 MCP tools)",
       builtFrom:
         "mcp/package.json 0.1.1, no release tags, commit 097d58f, 29 Nov 2026, GPL-3.0-or-later. Published npm package: 0.1.0",
+      countBadge: "12 cards",
       blurb:
-        "A hybrid of 2 skills (inisiasi, selera) and a local MCP server with 10 tools. The 439-skill catalog and 56 SoT files are data the tools read, not skills the repo ships. License GPL-3.0-or-later.",
+        "A hybrid of 2 skills (inisiasi, selera) and a local MCP server with 10 tools. The 439-skill catalog and 56 SoT files are data the tools read, not skills the repo ships.",
       official: ["GitHub (cyuberpunk/inisiasi)", "inisiasi package on npm"],
     },
   } satisfies Record<CatalogSlug, CatalogText>,

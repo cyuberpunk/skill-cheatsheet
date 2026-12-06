@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "reicon-react";
+import { ArrowUpRight, Globe } from "reicon-react";
 import type { OfficialLink } from "@/catalog";
 import { buttonVariants } from "@/components/ui/button";
 import { REPO_URL } from "@/data";
@@ -64,19 +64,29 @@ export function OfficialButton({
 }: {
   link: OfficialLink;
   label: string;
-  as?: "button" | "text" | "icon";
+  as?: "button" | "text" | "icon" | "plain";
   ariaLabel?: string;
   className?: string;
 }) {
   const isGithub = link.kind === "github";
-  const icon = isGithub ? <GitHubMark size={16} /> : <ArrowUpRight size={16} aria-hidden="true" />;
+  const icon =
+    isGithub ? (
+      <GitHubMark size={as === "plain" ? 20 : 16} />
+    ) : as === "plain" ? (
+      <Globe size={20} aria-hidden="true" />
+    ) : (
+      <ArrowUpRight size={16} aria-hidden="true" />
+    );
   const base =
-    as === "icon"
-      ? buttonVariants({ variant: "outline", size: "icon" })
-      : as === "button"
-        ? buttonVariants({ variant: "outline", size: "sm" })
-        : "inline-flex items-center gap-1.5 text-ink underline decoration-2 underline-offset-4";
+    as === "plain"
+      ? "inline-flex size-11 items-center justify-center text-ink"
+      : as === "icon"
+        ? buttonVariants({ variant: "outline", size: "icon" })
+        : as === "button"
+          ? buttonVariants({ variant: "outline", size: "sm" })
+          : "inline-flex items-center gap-1.5 text-ink underline decoration-2 underline-offset-4";
   const name = ariaLabel ?? label;
+  const iconOnly = as === "icon" || as === "plain";
   return (
     <a
       href={link.href}
@@ -84,10 +94,10 @@ export function OfficialButton({
       rel="noreferrer"
       data-official={link.kind}
       className={cn(base, className)}
-      {...(as === "icon" ? { "aria-label": name, title: name } : {})}
+      {...(iconOnly ? { "aria-label": name, title: name } : {})}
     >
       {icon}
-      {as === "icon" ? null : label}
+      {iconOnly ? null : label}
     </a>
   );
 }

@@ -225,7 +225,7 @@ export const id: Dict = {
     metaTitle: "Tentang <m>plugin dan alat</m> cyuberpunk",
     metaLead:
       "Dipisah dari lima di atas, karena ini cheatsheet untuk plugin skill-cheatsheet dan inisiasi, bukan untuk bundle skill milik orang lain.",
-    openCheatsheet: "Buka cheatsheet",
+    openCheatsheet: "OPEN",
     shotAlt: "Tangkapan layar cheatsheet {name}: bagian atas halaman",
   },
   detail: {
@@ -273,31 +273,31 @@ export const id: Dict = {
       countLabel: "59 skill",
       builtFrom: "v0.15.50, MIT, Lauren Tan. Commit tidak tercatat di cheatsheet yang sudah jadi.",
       blurb:
-        "Plugin pstack yang ada di repo cursor/plugins. Cheatsheet ini dibuat dari folder pstack di repo itu, bukan dari poteto/pstack (alamat itu mengembalikan 404).",
+        "Plugin pstack dari repo cursor/plugins. Cheatsheet ini dibuat dari folder pstack di repo itu, bukan dari poteto/pstack, yang mengembalikan 404.",
       official: ["GitHub (cursor/plugins, folder pstack)"],
     },
     "addyosmani-agent-skills": {
       countLabel: "26 skill",
       builtFrom: "plugin v0.6.19, commit 57d90c8, MIT",
-      blurb: "Juga memuat 10 perintah, 5 agent, dan 7 berkas hook. Dibuat dari repo publik addyosmani/agent-skills.",
+      blurb: "Juga memuat 10 perintah, 5 agent, dan 7 berkas hook, dari repo publik addyosmani/agent-skills.",
       official: ["GitHub (addyosmani/agent-skills)"],
     },
     "mattpocock-skills": {
       countLabel: "40 skill",
       builtFrom: "plugin v1.3.2, commit 58af1d7, MIT",
-      blurb: "27 resmi, 9 beta, 4 lain-lain. Dibuat dari repo publik mattpocock/skills.",
+      blurb: "27 resmi, 9 beta, 4 lain-lain, dari repo publik mattpocock/skills.",
       official: ["GitHub (mattpocock/skills)", "Buletin AI Hero (tautan README)"],
     },
     "obra-superpowers": {
       countLabel: "15 skill",
       builtFrom: "v7.0.2, commit 22f0b46, MIT",
-      blurb: "Tab pasang untuk 16 platform. Dibuat dari repo publik obra/superpowers.",
+      blurb: "Tab pasang untuk 16 platform, dari repo publik obra/superpowers.",
       official: ["GitHub (obra/superpowers)"],
     },
     "emilkowalski-skills": {
       countLabel: "21 skill",
       builtFrom: "tidak ada tag rilis, commit f2a50de, 2 Des 2026, MIT",
-      blurb: "5 di antaranya khusus dipanggil pengguna. Dibuat dari repo publik emilkowalski/skills.",
+      blurb: "5 di antaranya khusus dipanggil pengguna, dari repo publik emilkowalski/skills.",
       official: ["GitHub (emilkowalski/skills)", "Beranda resmi (aiforui.dev/skills)"],
     },
     "cyuberpunk-skill-cheatsheet": {
@@ -311,8 +311,9 @@ export const id: Dict = {
       countLabel: "12 kartu (2 skill, 10 tool MCP)",
       builtFrom:
         "berkas mcp/package.json 0.1.1, tidak ada tag rilis, commit 097d58f, 29 Nov 2026, GPL-3.0-or-later. Paket npm yang terbit: 0.1.0",
+      countBadge: "12 kartu",
       blurb:
-        "Hibrida 2 skill (inisiasi, selera) plus MCP server lokal dengan 10 tool. Katalog 439 skill dan 56 file SoT adalah data yang dibaca tool, bukan skill yang dikirim repo. Lisensi GPL-3.0-or-later.",
+        "Hibrida 2 skill (inisiasi, selera) plus MCP server lokal dengan 10 tool. Katalog 439 skill dan 56 file SoT adalah data yang dibaca tool, bukan skill yang dikirim repo.",
       official: ["GitHub (cyuberpunk/inisiasi)", "Paket npm inisiasi"],
     },
   },
