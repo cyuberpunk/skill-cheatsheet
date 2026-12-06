@@ -24,3 +24,5 @@ Steps:
 7. You may run `draft_data.py` only if asked; it writes a draft `src/` folder, so state the output path and never point it at an existing `src/`.
 
 Rules: do not write or edit any cheatsheet HTML, CSS, or JS. Do not send messages or install the skills. Finish with the path of `facts.md` and a five-line summary.
+
+Also record `mode` (single-skill vs multi-skill) and the `source_files` list in citation order (README, docs/, other markdown, examples/, skill files). If the user names a subfolder, pass `--under` to the census.

@@ -19,8 +19,14 @@ Filled automatically: skill names, original descriptions (quoted), disable-model
 from the README, version, commit, date (WIB), license, a proposal of five categories, the cross-reference list, the call column.
 Anything needing judgment or prose in the page language: {{TODO-TEXT: ...}} (no closing braces inside, so verify.py
 FAILS until every one is replaced). Use --allow-placeholders only to test-render a draft.
+
+When the census mode is single-skill, the draft also fills a 5-step flow (trigger to verify), 6 to 10 sourced
+scenarios, and a page section for options and edge cases. For multi-skill it fills a 4 to 6 step overall flow and
+3 to 5 cross-skill scenarios; each card shows one-line purpose plus one prompt, with up to 3 extra examples in the
+collapsed detail. Every extracted item cites a source file path. Nothing is invented.
 """
 import argparse, json, re, shutil, subprocess, sys
+from sourced_flow import draft as sourced_draft
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -319,9 +325,18 @@ def build_sk(census, repo, cats, prefix):
 def sk_js(rows):
     out = []
     for r in rows:
-        out.append('{n:%s,c:%s,g:%s,inv:%s,\n cmd:%s,\n d:%s,\n t:%s,\n i:%s,\n o:%s,\n s:%s,\n x:%s}' % (
+        extra = ''
+        if r.get('ex'):
+            extra += ',\n ex:%s' % js(r['ex'])
+        if r.get('src'):
+            extra += ',\n src:%s' % js(r['src'])
+        if r.get('opts'):
+            extra += ',\n opts:%s' % js(r['opts'])
+        if r.get('edges'):
+            extra += ',\n edges:%s' % js(r['edges'])
+        out.append('{n:%s,c:%s,g:%s,inv:%s,\n cmd:%s,\n d:%s,\n t:%s,\n i:%s,\n o:%s,\n s:%s,\n x:%s%s}' % (
             js(r['n']), js(r['c']), js(r['g']), js(r['inv']), js(r['cmd']), js(r['d']), js(r['t']), js(r['i']),
-            js(r['o']), js(r['s']), js(r['x'])))
+            js(r['o']), js(r['s']), js(r['x']), extra))
     return '[\n' + ',\n'.join(out) + '\n]'
 
 
@@ -349,7 +364,7 @@ def build_tools(cmds, census, n_user, n_skills, prefix, readme_name):
         upd = T('d_upd_readme', c=upds[0]) if upds else T('d_upd_none')
         heads = sorted({h for c, h, i in items if h})
         lines = ', '.join(str(i) for c, h, i in items[:3])
-        src = '%s baris %s%s' % (readme_name, lines, ' · ' + heads[0] if heads else '')
+        src = '%s line %s%s' % (readme_name, lines, ' · ' + heads[0] if heads else '')
         inv = T('d_inv', pfx=T('d_inv_pfx', p=prefix) if prefix else '', u=n_user, n=n_skills)
         note = T('d_note_cmds')
         if name == 'Claude Code (plugin)':
@@ -414,7 +429,32 @@ def build_ship(rows, prefix):
 
 def node_js(n):
     keys = ['id', 'x', 'y', 'w', 'h', 'fill', 't', 's', 'd', 'to']
-    return '  {' + ','.join('%s:%s' % (k, js(n[k])) for k in keys) + '}'
+    extra = []
+    if n.get('dash'):
+        extra.append('dash:%s' % js(n['dash']))
+    if n.get('src'):
+        extra.append('src:%s' % js(n['src']))
+    return '  {' + ','.join('%s:%s' % (k, js(n[k])) for k in keys) + ((',' + ','.join(extra)) if extra else '') + '}'
+
+
+def tasks_js(tasks):
+    out = []
+    for tk in tasks:
+        steps = ',\n  '.join('{n:%s,w:%s}' % (js(s['n']), js(s['w'])) for s in tk['steps'])
+        extra = ',src:%s' % js(tk['src']) if tk.get('src') else ''
+        out.append('{id:%s,l:%s,\n p:%s,\n steps:[\n  %s\n ]%s}' % (js(tk['id']), js(tk['l']), js(tk['p']), steps, extra))
+    return '[\n' + ',\n'.join(out) + '\n]'
+
+
+def scn_js(scn):
+    out = []
+    for s in scn:
+        steps = ',\n'.join('  {n:%s,sk:%s,a:%s,p:%s,d:%s,o:%s%s}' % (
+            js(st['n']), js(st['sk']), js(st['a']), js(st['p']), js(st['d']), js(st['o']),
+            (',src:%s' % js(st['src'])) if st.get('src') else '') for st in s['steps'])
+        extra = ',\n src:%s' % js(s['src']) if s.get('src') else ''
+        out.append('{t:%s,\n out:%s%s,\n steps:[\n%s\n ]}' % (js(s['t']), js(s['out']), extra, steps))
+    return '[\n' + ',\n'.join(out) + '\n]'
 
 
 # ---------- write ----------
@@ -475,6 +515,20 @@ def main():
     cmds = readme_commands(readme, census)
     tools = build_tools(cmds, census, n_user, n, prefix, rname[0])
     life, ship = build_life(cats, rows), build_ship(rows, prefix)
+    sourced = sourced_draft(repo, census, [r['n'] for r in rows], T, todo, cap, rows=rows)
+    mode = sourced['mode']
+    if mode == 'single-skill':
+        cats[0]['name'] = rows[0]['n']
+        for c in cats[1:]:
+            if not c['idx']:
+                c['name'] = c['id']
+    if sourced.get('life'):
+        life = sourced['life']
+    if sourced.get('rows'):
+        rows = sourced['rows']
+    sourced_tasks, sourced_scn = sourced.get('tasks') or [], sourced.get('scn') or []
+    sourced_opts, sourced_edges = sourced.get('opts') or [], sourced.get('edges') or []
+    source_list = sourced.get('source_list') or rname[0]
 
     # --- data1.js
     d1 = (src / 'data1.js').read_text(encoding='utf8')
@@ -483,6 +537,10 @@ def main():
     d1 = rx1(d1, r'var INV=\{.*?\n\};', 'var INV={\n  user:{t:%s,c:"invu"},\n  model:{t:%s,c:"invm"}\n};' % (js(T('d_inv_user')), js(T('d_inv_model'))), 'INV')
     d1 = rx1(d1, r'var CALL_PREFIX="[^"]*";', 'var CALL_PREFIX=%s;' % js(prefix), 'CALL_PREFIX')
     d1 = rx1(d1, r'var PICKER_NOTE="[^"]*";', 'var PICKER_NOTE=%s;' % js(T('d_picker_note')), 'PICKER_NOTE')
+    if 'var MODE=' in d1:
+        d1 = rx1(d1, r'var MODE="[^"]*";', 'var MODE=%s;' % js(mode), 'MODE')
+    else:
+        d1 = d1.replace('var CALL_PREFIX=', 'var MODE=%s;\nvar CALL_PREFIX=' % js(mode), 1)
     d1 = rx1(d1, r'var SK=\[.*\n\];', 'var SK=' + sk_js(rows) + ';', 'SK')
     (src / 'data1.js').write_text(d1, encoding='utf8')
 
@@ -497,24 +555,37 @@ def main():
 
     # --- data3.js
     d3 = (src / 'data3.js').read_text(encoding='utf8')
-    s1, s2 = rows[0]['n'], rows[min(1, n - 1)]['n']
-    tasks = 'var TASKS=[\n{id:"tugas-1",l:%s,\n p:%s,\n steps:[\n  {n:%s,w:%s}\n ]}\n];' % (
-        js(todo('situation 1 (continues the sentence in locale key pick_intro/rec_h3)')), js(todo('example prompt')), js(s1), js(todo('reason for the step')))
+    if sourced_tasks:
+        tasks = 'var TASKS=' + tasks_js(sourced_tasks) + ';'
+    else:
+        s1 = rows[0]['n']
+        tasks = 'var TASKS=[\n{id:"tugas-1",l:%s,\n p:%s,\n steps:[\n  {n:%s,w:%s}\n ]}\n];' % (
+            js(todo('situation 1 (continues the sentence in locale key pick_intro/rec_h3)')), js(todo('example prompt')), js(s1), js(todo('reason for the step')))
     d3 = rx1(d3, r'var TASKS=\[.*?\n\];', tasks, 'TASKS')
-    stp = [(s1,)] + ([(s2,)] if s2 != s1 else [])
-    steps = ',\n'.join('  {n:%s,sk:%s,a:%s,p:%s,d:%s,o:%s}' % (js(x[0]), js(x[0]), js(next(r['g'] or next(c['name'] for c in cats if c['id'] == r['c']) for r in rows if r['n'] == x[0])),
+    if sourced_scn:
+        scn = 'var SCN=' + scn_js(sourced_scn) + ';'
+    else:
+        s1, s2 = rows[0]['n'], rows[min(1, n - 1)]['n']
+        stp = [(s1,)] + ([(s2,)] if s2 != s1 else [])
+        steps = ',\n'.join('  {n:%s,sk:%s,a:%s,p:%s,d:%s,o:%s}' % (js(x[0]), js(x[0]), js(next(r['g'] or next(c['name'] for c in cats if c['id'] == r['c']) for r in rows if r['n'] == x[0])),
                                                            js(todo('prompt')), js(todo('explanation')), js(todo('illustrative output'))) for x in stp)
-    scn = 'var SCN=[\n{t:%s,\n out:%s,\n steps:[\n%s\n ]}\n];' % (js(todo('scenario 1 title')), js(todo('final output sketch')), steps)
+        scn = 'var SCN=[\n{t:%s,\n out:%s,\n steps:[\n%s\n ]}\n];' % (js(todo('scenario 1 title')), js(todo('final output sketch')), steps)
     d3 = rx1(d3, r'var SCN=\[.*?\n\];', scn, 'SCN')
     cheat = 'var CHEAT=[\n' + ',\n'.join('[%s,%s,%s,%s]' % (js(r['c']), js(todo('need: %s' % r['n'])), js(prefix + r['n']), js(todo('result: %s' % r['n']))) for r in rows) + '\n];'
     d3 = rx1(d3, r'var CHEAT=\[.*?\n\];', cheat, 'CHEAT')
+    opts_decl = 'var OPTS=%s;\nvar EDGES=%s;' % (js(sourced_opts), js(sourced_edges))
+    if re.search(r'var OPTS=', d3):
+        d3 = re.sub(r'var OPTS=\[.*?\];\s*var EDGES=\[.*?\];', opts_decl, d3, count=1, flags=re.S)
+    else:
+        d3 = d3.rstrip() + '\n' + opts_decl + '\n'
+
     (src / 'data3.js').write_text(d3, encoding='utf8')
 
     # --- head.css.html
     hd = (src / 'head.css.html').read_text(encoding='utf8')
     plain = lambda s: re.sub(r'\{\{TODO-TEXT: ?|\}\}', '', s)
-    hd = sub1(hd, '{{TITLE_TEXT}}', T('d_title', slug=slug, n=n, tag=todo('title tagline')), 'title')
-    hd = sub1(hd, '{{META_DESCRIPTION}}', T('d_meta_desc', slug=slug, n=n), 'meta')
+    hd = sub1(hd, '{{TITLE_TEXT}}', (T('d_title_single', slug=slug, name=rows[0]['n'], tag=todo('title tagline')) if mode=='single-skill' else T('d_title', slug=slug, n=n, tag=todo('title tagline'))), 'title')
+    hd = sub1(hd, '{{META_DESCRIPTION}}', (T('d_meta_desc_single', slug=slug, name=rows[0]['n']) if mode=='single-skill' else T('d_meta_desc', slug=slug, n=n)), 'meta')
     hd = sub1(hd, '{{GROUPING NOTE}}', ('%s (%s)' % (msrc, flag)) if flag else msrc, 'GROUPING NOTE')
     for c in cats:
         hd = sub1(hd, '{{CAT_%s_NAME}}' % c['id'].upper(), plain(c['name']), 'CAT slot ' + c['id'])
@@ -551,7 +622,7 @@ def main():
     lp += T('d_repo_has', c=nc, a=na, h=nh) + todo('check tools the README names without steps')
     b = rx1(b, r'<p class="lead">\{\{INSTALL_PARAGRAPH[^\n]*</p>', '<p class="lead">%s</p>' % lp, 'INSTALL_PARAGRAPH')
     b = rx1(b, r'<h2>\{\{FLOW_TITLE\}\}:[^\n]*</h2>', '<h2>%s</h2>' % todo('flow title: highlighted phrase'), 'h2 flow')
-    b = rx1(b, r'<p class="lead">\{\{FLOW_PARAGRAPH[^\n]*</p>', '<p class="lead">%s%s</p>' % (T('d_flow_lead'), todo("flow paragraph: the repo's official map, click a node")), 'FLOW_PARAGRAPH')
+    b = rx1(b, r'<p class="lead">\{\{FLOW_PARAGRAPH[^\n]*</p>', '<p class="lead">%s%s</p>' % ((T('d_flow_lead_single') if mode=='single-skill' else T('d_flow_lead_multi')), todo("flow paragraph: click a node to read the cited excerpt")), 'FLOW_PARAGRAPH')
     b = sub1(b, '{{FLOW_SUMMARY}}', ', '.join(plain(c['name']) for c in cats if c['idx']), 'FLOW_SUMMARY')
     cp = T('d_prefix_readme', p=esc(prefix)) if prefix else T('d_prefix_none')
     b = rx1(b, r'<p class="lead" style="font-size:16px">\{\{INVOKE_PARAGRAPH[^\n]*</p>',
@@ -563,16 +634,43 @@ def main():
     b = re.sub(r'(<div class="layers">\n          ).*?(\n        </div>)', lambda m: m.group(1) + lay + m.group(2), b, count=1, flags=re.S)
     b = sub1(b, '<div class="eyebrow">{{DIAGRAM INTRO SENTENCE}}</div>', '<div class="eyebrow">%s</div>' % todo('diagram intro sentence'), 'eyebrow')
     marks = ', '.join('<mark%s>%s</mark> (%d)' % ('' if j == 0 else ' class="m%d"' % (j + 1), esc(plain(c['name'])), len(c['idx'])) for j, c in enumerate(cats) if c['idx'])
-    pet = T('d_map', marks=marks, src=esc(msrc))
+    pet = T('d_map_single', name=esc(rows[0]['n']), src=esc(source_list)) if mode=='single-skill' else T('d_map', marks=marks, src=esc(msrc))
     if flag:
         pet += ' ' + todo('confirm the mapping: ' + flag)
     for dsc in census.get('discrepancies') or []:
+        if dsc.get('kind') == 'skill_copies_collapsed':
+            pet += ' ' + T('d_src_cite', p='%d identical skill copies collapsed' % len(dsc.get('items') or []))
+            continue
         pet += ' %s: %s.' % (T('d_not_in_readme') if dsc.get('kind') == 'skill_not_in_readme' else esc(dsc.get('kind', T('d_diff'))), esc(', '.join(map(str, dsc.get('items', [])))))
     pet += T('d_ill_label')
     b = rx1(b, r'<p class="lead">\{\{COLOR_MAP_PARAGRAPH[^\n]*</p>', '<p class="lead">%s</p>' % pet, 'color map')
     kw = [r['n'] for r in rows[:3]] + [rows[0]['n']] * 3
     params.update({'k1': esc(kw[0]), 'k2': esc(kw[1]), 'k3': esc(kw[2])})
     b = sub1(b, '<h2>{{COUNT}} ', '<h2>%s ' % todo('scenario count'), 'COUNT')
+
+    if mode == 'single-skill':
+        b = b.replace('{{t:skills_h2}}', T('skills_h2_single', name=esc(rows[0]['n'])), 1)
+        b = b.replace('{{t:btn_all}}', '{{t:btn_all_single}}')
+        b = b.replace('{{t:pick_h2}}', '{{t:pick_h2_single}}')
+        b = b.replace('{{t:pick_lead}}', '{{t:pick_lead_single}}')
+        b = b.replace('{{t:scn_lead}}', '{{t:scn_lead_single}}')
+    else:
+        b = b.replace('{{t:scn_lead}}', '{{t:scn_lead_multi}}')
+    if mode == 'single-skill':
+        if 'href="#opsi"' not in b:
+            b = b.replace('      <a href="#skenario">{{t:nav_scn}}</a>\n',
+                          '      <a href="#skenario">{{t:nav_scn}}</a>\n      <a href="#opsi">{{t:nav_opts}}</a>\n', 1)
+        if 'id="opsi"' not in b:
+            opsi = (
+                '<section id="opsi">\n  <div class="wrap">\n    <div class="sec-head">\n'
+                '      <h2>{{t:opts_h2}}</h2>\n      <p class="lead">{{t:opts_lead}}</p>\n    </div>\n'
+                '    <div id="optsFlags"></div>\n    <div id="optsEdges"></div>\n  </div>\n</section>\n'
+            )
+            b = b.replace('<section id="skenario">', opsi + '<section id="skenario">', 1)
+    else:
+        b = b.replace('      <a href="#opsi">{{t:nav_opts}}</a>\n', '')
+        import re as _re
+        b = _re.sub(r'<section id="opsi">.*?</section>\n', '', b, count=1, flags=_re.S)
     b = rx1(b, r'<p class="lead">\{\{PARAGRAPH: the other columns[^\n]*</p>', '<p class="lead">%s%s</p>' % (T('d_vs_lead'), todo('comparator notes from the earlier cheatsheet')), 'compare lead')
     vs_rows = [('{{t:r_focus}}', todo('focus of %s' % slug.split('/')[-1]), todo('comparator focus')),
                ('{{t:r_count}}', T('d_vs_count', n=n, c=nc, a=na, h=nh), todo('comparator count')),
@@ -609,11 +707,12 @@ def main():
                 raise SystemExit('draft_data bug: unhandled placeholder in %s: %s' % (f.name, bad[:3]))
             per[f.name] = len(allph)
             total += len(allph)
-    print('draft written to %s (lang %s)' % (src, a.lang))
+    print('draft written to %s (lang %s, mode %s)' % (src, a.lang, mode))
     print('census.json saved at %s (update baseline; commit %s)' % (out / 'census.json', commit or '-'))
     print('skills %d (user-only: %d) | commands %d | agents %d | hooks %d | install methods %d' % (n, n_user, nc, na, nh, len(tools)))
     print('categories: %s' % '; '.join('%s=%d' % (plain(c['name']), len(c['idx'])) for c in cats))
     print('mapping source: %s%s' % (msrc, ' [FLAG: %s]' % flag if flag else ''))
+    print('sourced flow nodes %d | scenarios %d | opts %d | edges %d' % (len(life), len(sourced_scn), len(sourced_opts), len(sourced_edges)))
     print('TODO-TEXT left: %d  (%s)' % (total, ', '.join('%s %d' % kv for kv in per.items() if kv[1])))
     print('next: replace every TODO-TEXT in the page language (grep -rn "TODO-TEXT" %s), then build.py, verify.py' % src)
 

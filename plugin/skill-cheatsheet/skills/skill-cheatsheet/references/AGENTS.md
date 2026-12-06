@@ -22,7 +22,7 @@ Build a mature, interactive HTML cheatsheet that teaches how to install and use 
 ## Anti-jobs
 
 - Do not invent install commands, harness steps, easing values, durations, springs, or tool support the README or skill files do not state.
-- Do not pad a small repo. If the repo is small, keep the page small. Optional sections exist only when the repo has that content.
+- Do not pad a small repo with invented skills or sections. Optional sections exist only when the repo has that content. A single-skill repo still gets a full sourced flow and 6 to 10 cases; a multi-skill repo gets a short overall flow and a few scenarios, within the budgets in "Sourced flow and examples".
 - Do not add colors outside the allow-list in `DESIGN.md`.
 - Do not guess. Write `?` or `README does not mention` and say so on the page.
 - Do not write exploits, send messages, or install the skills into a user's tools.
@@ -73,6 +73,19 @@ Count from the tree, not from marketing copy.
 - README-versus-folder discrepancies (Emil's README Reference lists 20 skills and omits `write-swift`; the page covered all 21 and footnoted it).
 - Leftover non-skill files. Mention them only in the report, not as cards (`skills/fix-layout-shift/Untitled` in Emil).
 - Concrete numeric rules in SKILL.md or cheatsheets (easing, duration, spring). Quote them. Do not invent values. If the repo has none, do not add a quick-values demo.
+
+## Sourced flow and examples
+
+Go deep on flow and examples for every repo, not only single-skill ones, but keep the page scannable.
+
+- Single-skill: 5-step flow from trigger to verify, 6 to 10 sourced cases with the exact prompt, plus options and edge cases on the page.
+- Multi-skill: 4 to 6 overall flow steps (how the skills chain), 3 to 5 cross-skill scenarios with exact prompts. Closed cards show one-line purpose plus one prompt. Extra examples (up to 3), options, and edge cases stay in the collapsed card detail.
+
+Cite every extracted item with its file path. README first, then `docs/`, other markdown, `examples/`, then SKILL.md. If the docs do not state a step or prompt, leave `{{TODO-TEXT}}` that names the file to read, or write that the README does not mention it. Do not invent.
+
+`repo_census.py` records `mode` and `source_files`. Identical skill copies in tool-specific folders are collapsed to one card. `--under DIR` limits which SKILL.md files count, when the user points at a subfolder. Test and fixture directories are skipped.
+
+`verify.py` enforces the budgets above, the visible-text cap on closed cards, and source traceability.
 
 ## Draft and update
 

@@ -34,3 +34,7 @@ var CHEAT=[
 ["r","{{NEED}}","{{CALL_PREFIX}}{{SKILL_4}}","{{RESULT}}"],
 ["s","{{NEED}}","{{CALL_PREFIX}}{{SKILL_5}}","{{RESULT}}"]
 ];
+
+/* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
+var OPTS=[];
+var EDGES=[];

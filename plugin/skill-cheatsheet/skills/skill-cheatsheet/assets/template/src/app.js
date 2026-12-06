@@ -35,6 +35,11 @@ document.addEventListener("click",function(e){
 function cmdBlock(label,text){
   return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">{{t:copy}}</button></div></div>';
 }
+function srcLine(src){
+  if(!src)return "";
+  return '<p class="src-line">{{t:source}}: <code>'+esc(src)+'</code></p>';
+}
+var MODE=typeof MODE==="undefined"?"multi-skill":MODE;
 function wireTabs(box,sel,onPick){
   box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
   box.addEventListener("keydown",function(e){
@@ -116,7 +121,7 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
   function select(id){
     els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
     var n=byId[id];
-    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>";
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
   }
   svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
   svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
@@ -135,9 +140,9 @@ function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filt
 function renderChips(){
   var c=counts();
   chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">{{t:all}} <span class="n">'+c.all+'</span></button>'+
-    CATS.map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
 }
-function hay(s){return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
 function visible(){
   var q=state.q.trim().toLowerCase();
   return SK.filter(function(s){
@@ -149,15 +154,24 @@ function cardHtml(s){
   var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
   var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
   var iv=INV[s.inv]||INV.model,invlab='<span class="'+iv.c+'">'+esc(iv.t)+'</span>';
+  var extras=(s.ex||[]).map(function(e){
+    return '<div class="ex-extra">'+cmdBlock("{{t:more_ex}}",e.i||"")+
+      (e.o&&e.o.length?'<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
+      srcLine(e.src)+'</div>';
+  }).join("");
+  var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>{{t:opts_in_card}}</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>{{t:edges_in_card}}</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
   return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
    '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
    '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
    '<span class="d">'+md(s.d,+c.mk)+'</span>'+
-   '<span class="tr"><b>{{t:use_when}}</b><span>'+md(s.t)+'</span></span>'+
    '</button></h3>'+
+   (s.i?'<div class="card-prompt"><div class="lab">{{t:card_prompt}}</div><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">{{t:copy}}</button></div></div></div>'+srcLine(s.src)+'</div>':'')+
    '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("{{t:card_aria}}".replace("{name}",s.n))+'">'+
-    '<div class="blk"><h4><span>{{t:ex_input}}</span></h4><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">{{t:copy}}</button></div></div></div></div>'+
-    '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>'+
+    (s.t?'<div class="tr" style="grid-column:1/-1"><b>{{t:use_when}}</b><span>'+md(s.t)+'</span></div>':'')+
+    '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc((s.o||[]).join("\n"))+'</pre></div>'+
+    extras+
+    optHtml+edgeHtml+
     '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">{{t:how_triggered}}</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
     (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
     (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">{{t:see_also}}</b>'+also+'</div>':'')+
@@ -212,6 +226,7 @@ render();
        var c=chipFor(s.n);
        return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
      cmdBlock("{{t:rec_prompt}}",t.p)+
+     srcLine(t.src)+
      '<p class="note">'+md(PICKER_NOTE)+'</p>';
   }
   fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
@@ -233,6 +248,7 @@ render();
     det.innerHTML='<div><div class="eyebrow">'+"{{t:step_eyebrow}}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
      '<p>'+md(t.d)+'</p>'+
      cmdBlock("{{t:scn_prompt}}",t.p)+
+     srcLine(t.src||s.src)+
      '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
     cnt.textContent="{{t:step_cnt}}".replace("{i}",step+1).replace("{n}",s.steps.length);
     var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
@@ -247,7 +263,7 @@ render();
 
 /* ===== 07: cheat table and legend ===== */
 $("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
-$("#legend").innerHTML=CATS.map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
 $("#printBtn").addEventListener("click",function(){window.print();});
 (function(){
   var stage=$("#demoStage"),btn=$("#demoPlay");
@@ -263,3 +279,21 @@ $("#printBtn").addEventListener("click",function(){window.print();});
 </script>
 </body>
 </html>
+
+/* ===== options and edge cases (single-skill page section) ===== */
+(function(){
+  var flags=$("#optsFlags"),edges=$("#optsEdges");
+  if(!flags&&!edges)return;
+  var O=typeof OPTS==="undefined"?[]:OPTS;
+  var E=typeof EDGES==="undefined"?[]:EDGES;
+  if(flags){
+    flags.innerHTML='<div class="opts-block"><h3>{{t:opts_flags}}</h3>'+(O.length
+      ?'<ul>'+O.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">{{t:opts_none_flags}}</p>')+'</div>';
+  }
+  if(edges){
+    edges.innerHTML='<div class="edges-block"><h3>{{t:opts_edges}}</h3>'+(E.length
+      ?'<ul>'+E.map(function(o){return '<li>'+esc(o.t||o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">{{t:opts_none_edges}}</p>')+'</div>';
+  }
+})();

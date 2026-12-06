@@ -14,7 +14,7 @@ Gaps are hints to check by hand, not verdicts.
 import argparse, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-SKIP = {'.git', 'node_modules', '.venv', '__pycache__', 'dist', 'build'}
+SKIP = {'.git', 'node_modules', '.venv', '__pycache__', 'dist', 'build', 'tests', 'testdata', 'fixtures', '__tests__', 'vendor', 'coverage'}
 
 
 def walk(root):
@@ -86,9 +86,10 @@ def git(root, *a):
         return ''
 
 
-def census(root):
+def census(root, under=None):
     root = Path(root).resolve()
     rel = lambda p: str(Path(p).relative_to(root))
+    under_path = Path(under).as_posix().strip('/') if under else ''
     res = {'root': str(root), 'name': root.name, 'git': {}}
     res['git'] = {'head': git(root, 'rev-parse', 'HEAD'), 'remote': git(root, 'remote', 'get-url', 'origin'),
                   'date': git(root, 'log', '-1', '--format=%cI')}
@@ -96,7 +97,11 @@ def census(root):
 
     # ---- skills
     skills = []
-    for p in sorted(f for f in files if f.name == 'SKILL.md'):
+    def allowed(p):
+        if not under_path:
+            return True
+        return rel(p) == under_path or rel(p).startswith(under_path + '/')
+    for p in sorted(f for f in files if f.name == 'SKILL.md' and allowed(f)):
         text = read(p)
         fm, has = frontmatter(text)
         d = p.parent
@@ -111,8 +116,43 @@ def census(root):
             'has_assets': (d / 'assets').is_dir(),
             'extra_files': sorted(rel(f) for f in d.rglob('*') if f.is_file() and f.name != 'SKILL.md' and not (set(f.parts) & SKIP))[:12],
         })
+    # collapse identical copies (the same skill mirrored into .cursor/, .claude/, plugin/, ...)
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for s in skills:
+        groups[(s.get('name') or s['dir']).lower()].append(s)
+
+    def copy_score(s):
+        parts = Path(s['path']).parts
+        hidden = sum(1 for x in parts if x.startswith('.'))
+        pref = 0
+        if parts[:2] == ('plugin', 'skills') or (parts and parts[0] == 'skills'):
+            pref = -10
+        elif parts and parts[0] == 'plugin':
+            pref = -8
+        return (hidden, pref, len(parts), s['path'])
+
+    kept, copies = [], []
+    for key, items in groups.items():
+        if len(items) == 1:
+            kept.append(items[0])
+            continue
+        descs = {(i.get('description') or '')[:240] for i in items}
+        same_dir = len({i['dir'] for i in items}) == 1
+        if len(descs) == 1 or same_dir:
+            items = sorted(items, key=copy_score)
+            kept.append(items[0])
+            copies.append({'name': key, 'kept': items[0]['path'], 'dropped': [i['path'] for i in items[1:]]})
+        else:
+            kept.extend(items)
+    if copies:
+        disc_copies = copies  # attached after discrepancies is created
+    else:
+        disc_copies = []
+    skills = kept
     res['skill_count'] = len(skills)
     res['skills'] = skills
+    res['collapsed_copies'] = copies
 
     # ---- commands, agents, hooks
     def md_list(dirnames):
@@ -167,6 +207,78 @@ def census(root):
                 hints.append({'file': r.name, 'line': n, 'text': ln.strip()[:200]})
     res['readme'] = {'files': [r.name for r in readmes], 'install_hints': hints[:40]}
 
+    # ---- source files, in citation priority: README, docs/, other markdown, examples/, the skill files
+    SKIP_SRC = {'license', 'licence', 'copying', 'notice', 'codeowners', 'makefile'}
+    SRC_EXT = {'.md', '.mdx', '.txt', '.rst'}
+    DOC_DIRS = {'docs', 'doc', 'documentation'}
+    EXAMPLE_DIRS = {'examples', 'example', 'samples', 'sample', 'demos', 'demo'}
+    seen_src, source_files = set(), []
+
+    def add_src(p, kind):
+        if not p.is_file():
+            return
+        name = p.name.lower()
+        if name in ('license.md', 'licence.md', 'copying.md', 'notice.md') or p.stem.lower() in SKIP_SRC:
+            return
+        if p.suffix.lower() not in SRC_EXT and not (kind == 'readme' and name.startswith('readme')):
+            return
+        try:
+            if p.stat().st_size > 400000:
+                return
+        except Exception:
+            return
+        relp = rel(p)
+        if relp in seen_src:
+            return
+        seen_src.add(relp)
+        source_files.append({'path': relp, 'kind': kind, 'lines': read(p).count('\n') + 1})
+
+    readmes = sorted(readmes, key=lambda p: (0 if p.name.lower() in ('readme.md', 'readme') else 1, p.name.lower()))
+    for r in readmes:
+        add_src(r, 'readme')
+    for f in files:
+        parts = set(Path(rel(f)).parts)
+        if parts & DOC_DIRS:
+            add_src(f, 'docs')
+    for f in files:
+        if f.suffix.lower() in {'.md', '.mdx'} and f.name != 'SKILL.md':
+            add_src(f, 'markdown')
+    for f in files:
+        if set(Path(rel(f)).parts) & EXAMPLE_DIRS:
+            add_src(f, 'examples')
+    for s in skills:
+        add_src(root / s['path'], 'skill')
+        d = (root / s['path']).parent
+        for f in d.rglob('*'):
+            if f.is_file() and f.name != 'SKILL.md' and not (set(f.parts) & SKIP):
+                add_src(f, 'skill')
+    # keep the citation order, but cap so a large monorepo cannot flood the draft
+    def take(kind, pred=None):
+        return [x for x in source_files if x['kind'] == kind and (pred(x) if pred else True)]
+    trimmed = []
+    seen_t = set()
+    def add_all(items):
+        for x in items:
+            if x['path'] in seen_t:
+                continue
+            seen_t.add(x['path'])
+            trimmed.append(x)
+    add_all(take('readme'))
+    def docs_ok(x):
+        parts = Path(x['path']).parts
+        if 'images' in parts or 'picks' in parts:
+            return False
+        return len(parts) <= 3
+    add_all(take('docs', docs_ok)[:40])
+    md = take('markdown')
+    md.sort(key=lambda x: (x['path'].count('/'), x['path']))
+    add_all(md[:24])
+    add_all(take('examples')[:20])
+    add_all(take('skill'))
+    source_files = trimmed
+    res['source_files'] = source_files
+    res['mode'] = 'single-skill' if len(skills) == 1 else 'multi-skill'
+
     # ---- discrepancies
     disc = []
     names = [s['name'] or s['dir'] for s in skills]
@@ -210,10 +322,14 @@ def census(root):
     no_manifest = not any(k.startswith('.claude-plugin') or k.startswith('.cursor-plugin') for k in man)
     if no_manifest:
         disc.append({'kind': 'no_plugin_manifest', 'note': 'no .claude-plugin: install via npx skills or copy the folder'})
+    if disc_copies:
+        disc.append({'kind': 'skill_copies_collapsed', 'items': disc_copies,
+                     'note': 'identical skill copies in tool folders were collapsed to one card'})
     res['discrepancies'] = disc
     res['summary'] = {'skills': len(skills), 'commands': len(res['commands']), 'agents': len(res['agents']),
                       'hooks_files': len(hooks), 'manifests': sorted(man), 'discrepancy_kinds': sorted(set(d['kind'] for d in disc)),
-                      'disable_model_invocation_true': [s['name'] or s['dir'] for s in skills if s['disable_model_invocation'] is True]}
+                      'disable_model_invocation_true': [s['name'] or s['dir'] for s in skills if s['disable_model_invocation'] is True],
+                      'mode': res['mode'], 'source_files': len(source_files)}
     return res
 
 
@@ -223,6 +339,7 @@ def main():
     ap.add_argument('--pretty', action='store_true')
     ap.add_argument('--out')
     ap.add_argument('--keep', help='clone destination folder (not deleted)')
+    ap.add_argument('--under', help='only count SKILL.md under this relative directory (README and docs/ at the repo root are still sourced)')
     a = ap.parse_args()
     tmp = None
     t = a.target
@@ -239,7 +356,7 @@ def main():
         if not root.is_dir():
             sys.exit('bukan folder: %s' % t)
     try:
-        res = census(root)
+        res = census(root, under=a.under)
     finally:
         if tmp:
             shutil.rmtree(tmp, ignore_errors=True)

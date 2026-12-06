@@ -20,12 +20,23 @@ Codes `en` and `id` ship complete tables in `assets/locales/`. For any other lan
 - Needed in the footer: latest release tag (or the locale's "no release tag" text), commit short and full hash, commit time in Asia/Jakarta labeled WIB, license and copyright as in the repo.
 
 ## Steps
-1. **Census.** `python3 $SKILL/scripts/repo_census.py <url-or-path> --out <out>/census.json` (pass `--pretty` to read it). It lists SKILL.md files, frontmatter (`disable-model-invocation`), commands, agents, hooks, manifests, README install lines, and README-versus-folder gaps. The folder count is the card count. (Subagent `repo-reader` can do this and write a facts sheet.)
+1. **Census.** `python3 $SKILL/scripts/repo_census.py <url-or-path> --out <out>/census.json` (pass `--pretty` to read it; pass `--under DIR` to count only SKILL.md under that folder). It lists SKILL.md files, frontmatter (`disable-model-invocation`), commands, agents, hooks, manifests, README install lines, and README-versus-folder gaps. The folder count is the card count. (Subagent `repo-reader` can do this and write a facts sheet.)
 2. **Read.** Open the README and enough SKILL.md files to quote real rules. Install methods only as the README states; otherwise say, in the page language, that the README does not mention it. Quote numeric values verbatim; if the repo has none, skip the optional quick-reference section.
 3. **Draft.** `python3 $SKILL/scripts/draft_data.py --census <out>/census.json --repo <repo> --out <out> --lang <code> [--locale-file <table.json>]`. It writes `<out>/src/` with every mechanical fact filled in the chosen language (names, quoted descriptions, flags, paths, counts, README install lines, version, commit, WIB date, license, a proposed five-color mapping), writes `src/locale.json` (the UI strings), and leaves `{{TODO-TEXT: ...}}` for anything needing judgment or prose. Find them with `grep -rn TODO-TEXT <out>/src` and replace each in the chosen language (data is in `data1.js` `data3.js` and `body.html`; no changes to `app.js`). Check the proposed grouping: exactly five categories d,b,v,r,s (pastels); split or merge as needed and say so on the page. Verify fails while any `TODO-TEXT` remains.
 4. **Build.** `python3 <out>/src/build.py` fills the `{{t:key}}` UI tokens from `src/locale.json` and writes `<out>/index.html` with `<html lang="<code>">`.
 5. **Verify.** `python3 $SKILL/scripts/verify.py --root <out> --cards <N> --search <term> --search-expect <k> --tools <t> --tool-contains "<install cmd>" --life-node <id> --ship-node <id> --lang <code>`. Fix and rebuild until exit code 0. (Subagent `cheatsheet-verifier` runs it read-only.)
 6. **Look.** Open `verify-out/shot-viewport-*.png` (and `shot-*.png`) and check them by eye. Report path, counts, commit, verify numbers, and every `?` or un-rechecked figure.
+
+
+## Sourced flow and examples (single-skill and multi-skill)
+The census sets `mode` to `single-skill` when there is exactly one SKILL.md (identical copies in `.cursor/` or `.claude/` folders are collapsed to one card) and `multi-skill` otherwise. It also writes `source_files` in citation order: README first, then `docs/`, other markdown, `examples/`, then the skill files. Pass `--under DIR` to count only SKILL.md under that relative directory (use this when the user points at a subfolder such as `skills/hallmark`); the root README and `docs/` are still sourced.
+
+`draft_data.py` then fills a sourced flow and sourced scenarios, and leaves `{{TODO-TEXT}}` only when the docs do not supply a fact. Every extracted item has a `src` file path. Do not invent prompts, flags, or steps. Prefer the README, then the other docs, then SKILL.md.
+
+- **Single-skill.** A 5-step flow (trigger, inputs, phases, outputs, verify), 6 to 10 cases with the exact prompt to type, and a page section for options, flags, and edge cases.
+- **Multi-skill.** One overall flow near the top (how the skills chain, 4 to 6 steps) and 3 to 5 cross-skill scenarios with exact prompts. Each closed card shows a one-line purpose and one example prompt. Up to 3 extra examples, plus options and edge cases, go in the existing card detail, which stays collapsed until opened.
+
+`verify.py` checks these budgets: `#alur` is present, the flow and scenario counts sit in the ranges above, each closed card shows at most one example and stays within the visible-text cap, extras stay inside the cap, and every `src` points at a census `source_files` path.
 
 ## Update an existing cheatsheet
 Each `<out>/` keeps `census.json` (baseline) and `src/locale.json` (its language), and the footer carries `data-commit`. Patch in the page's existing language unless the user asks for another one (then regenerate with `--lang`).

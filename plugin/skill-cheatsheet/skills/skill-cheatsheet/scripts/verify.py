@@ -25,6 +25,10 @@ Gate: 0 JS errors at 1280x800 and 390x844 (also after interactions), overflowX 0
 no scrollIntoView/backdrop-filter, card count = --cards, frame median <= --max-median, every interaction passes.
 Language: <html lang> equals the chosen language, no {{t:key}} token left, no UI string from another shipped locale
 table in the page, and the agent-written card summaries are not mostly in the wrong language (en/id heuristic).
+Sourced-flow budgets: a #alur flow section; single-skill pages have 5 flow nodes and 6 to 10 scenarios;
+multi-skill pages have 4 to 6 flow nodes and 3 to 5 scenarios; each closed card shows at most one example prompt
+and stays within the visible-text cap; extra examples are in the collapsed card body (up to 3 multi, 6 single);
+every extracted example and flow node cites a source file path.
 Exit 0 on PASS, 1 on FAIL. Requires: pip install --break-system-packages playwright; system Chrome.
 """
 import argparse, json, re, sys
@@ -186,6 +190,13 @@ def count(pg, sel):
 
 def interactions(pg, first_skill):
     i = {}
+    i['mode'] = pg.evaluate('(()=>{try{return typeof MODE==="undefined"?"multi-skill":MODE;}catch(e){return "multi-skill";}})()')
+    i['closed_cards'] = pg.evaluate('''() => [...document.querySelectorAll("#grid .card")].map(c => {
+      const d = ((c.querySelector(".d")||{}).textContent || "").trim();
+      const prompts = [...c.querySelectorAll(":scope > .card-prompt pre")].map(p => p.textContent);
+      const extras = c.querySelectorAll(".card-body .ex-extra").length;
+      return {d: d.length, prompts: prompts.length, extras: extras, vis: d.length + prompts.join("").length};
+    })''')
     # --- tab pasang
     n_tools = count(pg, '#toolChips .chip')
     i['tools'] = n_tools
@@ -243,10 +254,16 @@ def interactions(pg, first_skill):
     pg.click('#grid .card:nth-child(1) .card-btn')
     i['card_open'] = pg.evaluate('document.querySelector("#grid .card").classList.contains("open")')
     i['out_label'] = pg.evaluate('(()=>{const e=document.querySelector("#grid .card.open em");return e?e.textContent.trim():""})()')
-    pg.click('#toggleAll')
-    i['open_all'] = count(pg, '#grid .card.open')
-    pg.click('#toggleAll')
-    i['close_all'] = count(pg, '#grid .card.open')
+    already = count(pg, '#grid .card.open')
+    if already == CARDS:
+        i['open_all'] = already
+        pg.click('#toggleAll')
+        i['close_all'] = count(pg, '#grid .card.open')
+    else:
+        pg.click('#toggleAll')
+        i['open_all'] = count(pg, '#grid .card.open')
+        pg.click('#toggleAll')
+        i['close_all'] = count(pg, '#grid .card.open')
     # --- pemilih
     ntask = count(pg, '#tasks .task')
     i['tasks'] = ntask
@@ -356,6 +373,48 @@ for name in ('desktop', 'mobile'):
         need(i['tools'] == int(opt('tools')), t + 'install tabs %s != %s' % (i['tools'], opt('tools')))
     if opt('scenarios') is not None:
         need(i['scn_count'] == int(opt('scenarios')), t + 'scenarios %s != %s' % (i['scn_count'], opt('scenarios')))
+
+# ---- sourced-flow budgets (single-skill vs multi-skill)
+def field_srcs(blob):
+    return re.findall(r'(?:\bsrc:|"src"\s*:)\s*"((?:\\.|[^"\\])*)"', blob or '')
+
+mode = (res['desktop']['interactions'] or {}).get('mode') or ('single-skill' if CARDS == 1 else 'multi-skill')
+res['mode'] = mode
+need('id="alur"' in html, 'flow section #alur is missing')
+life_n = res['desktop']['interactions'].get('life_nodes') or 0
+scn_n = res['desktop']['interactions'].get('scn_count') or 0
+if mode == 'single-skill':
+    need(life_n >= 5, 'single-skill flow has %s nodes, need at least 5' % life_n)
+    need(6 <= scn_n <= 10, 'single-skill scenarios %s, need 6 to 10' % scn_n)
+else:
+    need(4 <= life_n <= 6, 'multi-skill flow has %s nodes, need 4 to 6' % life_n)
+    need(3 <= scn_n <= 5, 'multi-skill scenarios %s, need 3 to 5' % scn_n)
+closed = res['desktop']['interactions'].get('closed_cards') or []
+need(len(closed) == CARDS, 'closed-card count %s != %s' % (len(closed), CARDS))
+max_extra = 6 if mode == 'single-skill' else 3
+vis_cap = 320
+for n, c in enumerate(closed, 1):
+    need(c.get('prompts', 0) <= 1, 'card %s shows %s example prompts when closed (max 1)' % (n, c.get('prompts')))
+    need(c.get('extras', 0) <= max_extra, 'card %s has %s extra examples, cap is %s' % (n, c.get('extras'), max_extra))
+    need(c.get('vis', 0) <= vis_cap, 'card %s closed visible text is %s characters (cap %s)' % (n, c.get('vis'), vis_cap))
+srcs = field_srcs(html)
+todo_src = [s for s in srcs if 'TODO-TEXT' in s or s.strip() == '']
+need(not todo_src, '%d src fields are empty or still TODO-TEXT' % len(todo_src))
+census_file = ROOT / 'census.json'
+if census_file.exists() and srcs:
+    allowed = set()
+    try:
+        cen = json.loads(census_file.read_text(encoding='utf8'))
+        allowed = {x.get('path') for x in (cen.get('source_files') or []) if x.get('path')}
+    except Exception:
+        allowed = set()
+    if allowed:
+        def src_file(s):
+            m = re.match(r'([\w./-]+\.[A-Za-z][A-Za-z0-9]*)', s.strip())
+            return m.group(1) if m else s
+        bad = [s for s in srcs if 'TODO-TEXT' not in s and src_file(s) not in allowed and s not in allowed]
+        need(not bad, 'src paths not in census source_files: %s' % ', '.join(bad[:6]))
+res['flow_budget'] = {'mode': mode, 'life_nodes': life_n, 'scenarios': scn_n, 'src_count': len(srcs)}
 
 lang_texts = res['desktop']['lang_texts']
 wl = wrong_language(lang_texts)

@@ -20,6 +20,7 @@ var INV={
   model:{t:"{{INV MODEL LABEL}}",c:"invm"}
 };
 /* call prefix, e.g. "/name:" for a Claude plugin, or "" if none */
+var MODE="multi-skill"; /* single-skill when the census finds exactly one skill */
 var CALL_PREFIX="{{CALL_PREFIX}}";
 /* note under the order in the Picker (md markup allowed) */
 var PICKER_NOTE="{{PICKER_NOTE}}";
