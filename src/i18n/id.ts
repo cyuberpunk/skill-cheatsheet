@@ -29,7 +29,7 @@ export const id: Dict = {
     catalog: {
       title: "Katalog cheatsheet | skill-cheatsheet",
       description:
-        "Lima cheatsheet interaktif dari repo skill publik, plus bagian Meta untuk plugin skill-cheatsheet dan inisiasi.",
+        "Sembilan cheatsheet interaktif dari repo skill publik, plus bagian Meta untuk plugin skill-cheatsheet dan inisiasi.",
     },
     how: {
       title: "Cara kerja | skill-cheatsheet",
@@ -209,7 +209,7 @@ export const id: Dict = {
   },
   catalogTeaser: {
     eyebrow: "Katalog",
-    title: "Lima cheatsheet <m3>yang sudah dibuat</m3>",
+    title: "Sembilan cheatsheet <m3>yang sudah dibuat</m3>",
     lead:
       "Ini hasil lokal dari repo publik masing-masing pemilik, bukan situs resmi mereka. Katalog memuat daftar lengkapnya dan membuka tiap cheatsheet.",
     metaNote: "Katalog juga punya bagian Meta untuk {names}.",
@@ -218,7 +218,7 @@ export const id: Dict = {
   },
   catalog: {
     eyebrow: "Katalog",
-    title: "Lima cheatsheet dari <m3>repo publik</m3>",
+    title: "Sembilan cheatsheet dari <m3>repo publik</m3>",
     lead:
       "Semua halaman di sini hasil lokal dari kit skill-cheatsheet. Tidak ada yang situs resmi pemilik repo. Tautan GitHub atau beranda resmi pemiliknya ada di tiap kartu dan di tiap halaman cheatsheet.",
     metaEyebrow: "Meta",
@@ -299,6 +299,34 @@ export const id: Dict = {
       builtFrom: "tidak ada tag rilis, commit f2a50de, 2 Des 2026, MIT",
       blurb: "5 di antaranya khusus dipanggil pengguna, dari repo publik emilkowalski/skills.",
       official: ["GitHub (emilkowalski/skills)", "Beranda resmi (aiforui.dev/skills)"],
+    },
+    "nutlope-hallmark": {
+      countLabel: "1 skill",
+      builtFrom: "plugin v2.0.0, tidak ada tag rilis, commit 04977e1, 11 Nov 2026, MIT",
+      blurb:
+        "Satu skill untuk mendesain halaman yang tidak terlihat buatan AI, dari repo publik Nutlope/hallmark (hanya folder skills/hallmark). 9 skenario, diambil dari README dan SKILL.md.",
+      official: ["GitHub (Nutlope/hallmark, folder skills/hallmark)", "Homepage resmi (usehallmark.com)"],
+    },
+    "pbakaus-impeccable": {
+      countLabel: "1 skill",
+      builtFrom: "paket v4.13.1, tidak ada tag rilis, commit 2c8eadf, 6 Des 2026, Apache-2.0",
+      blurb:
+        "Satu skill dengan 24 perintah plus CLI detect, dari repo publik pbakaus/impeccable. 35 berkas agen dan 7 hook adalah salinan skill yang sama per tool.",
+      official: ["GitHub (pbakaus/impeccable)", "Homepage resmi (impeccable.style)"],
+    },
+    "miqdadbadjuber-anti-slop": {
+      countLabel: "7 skill",
+      builtFrom: "paket v4.0.2, tag v4.0.2, commit 80ff9f6, 4 Des 2026, MIT",
+      blurb:
+        "Dimuat sebagai tujuh skill dan ditutup laporan Delivery Gate, dari repo publik miqdadbadjuber/anti-slop. Lima kelompok di halaman adalah pengelompokan kami sendiri.",
+      official: ["GitHub (miqdadbadjuber/anti-slop)"],
+    },
+    "jakubkrehel-skills": {
+      countLabel: "16 skill",
+      builtFrom: "plugin v1.23.0, tidak ada tag rilis, commit 672ae44, 19 Nov 2026, MIT",
+      blurb:
+        "16 skill untuk antarmuka produk, dari repo publik jakubkrehel/skills. Lima kelompok di halaman adalah pengelompokan kami sendiri.",
+      official: ["GitHub (jakubkrehel/skills)", "Homepage resmi (interfaces.dev)"],
     },
     "cyuberpunk-skill-cheatsheet": {
       countLabel: "1 skill",

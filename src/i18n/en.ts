@@ -35,7 +35,7 @@ export const en = {
     catalog: {
       title: "Cheatsheet catalog | skill-cheatsheet",
       description:
-        "Five interactive cheatsheets built from public skill repos, plus a Meta section for the skill-cheatsheet plugin and inisiasi.",
+        "Nine interactive cheatsheets built from public skill repos, plus a Meta section for the skill-cheatsheet plugin and inisiasi.",
     },
     how: {
       title: "How it works | skill-cheatsheet",
@@ -215,7 +215,7 @@ export const en = {
   },
   catalogTeaser: {
     eyebrow: "Catalog",
-    title: "Five cheatsheets <m3>already built</m3>",
+    title: "Nine cheatsheets <m3>already built</m3>",
     lead:
       "These are local builds from each owner's public repo, not the owners' own sites. The catalog lists them all and opens each cheatsheet.",
     metaNote: "The catalog also has a Meta section for {names}.",
@@ -224,7 +224,7 @@ export const en = {
   },
   catalog: {
     eyebrow: "Catalog",
-    title: "Five cheatsheets from <m3>public repos</m3>",
+    title: "Nine cheatsheets from <m3>public repos</m3>",
     lead:
       "Every page here is a local build from the skill-cheatsheet kit. None is an official site of the repo owner. The owner's GitHub or homepage is linked on each card and on each cheatsheet page. The cheatsheet content itself is in Indonesian.",
     metaEyebrow: "Meta",
@@ -305,6 +305,34 @@ export const en = {
       builtFrom: "no release tags, commit f2a50de, 2 Dec 2026, MIT",
       blurb: "5 of them can only be called by the user, from the public emilkowalski/skills repo.",
       official: ["GitHub (emilkowalski/skills)", "Official homepage (aiforui.dev/skills)"],
+    },
+    "nutlope-hallmark": {
+      countLabel: "1 skill",
+      builtFrom: "plugin v2.0.0, no release tags, commit 04977e1, 11 Nov 2026, MIT",
+      blurb:
+        "One skill for designing pages that do not look AI-generated, from the public Nutlope/hallmark repo (the skills/hallmark folder only). 9 scenarios, taken from the README and SKILL.md.",
+      official: ["GitHub (Nutlope/hallmark, skills/hallmark folder)", "Official homepage (usehallmark.com)"],
+    },
+    "pbakaus-impeccable": {
+      countLabel: "1 skill",
+      builtFrom: "package v4.13.1, no release tags, commit 2c8eadf, 6 Dec 2026, Apache-2.0",
+      blurb:
+        "One skill with 24 commands plus a detect CLI, from the public pbakaus/impeccable repo. The 35 agent files and 7 hooks are per-tool copies of the same skill.",
+      official: ["GitHub (pbakaus/impeccable)", "Official homepage (impeccable.style)"],
+    },
+    "miqdadbadjuber-anti-slop": {
+      countLabel: "7 skills",
+      builtFrom: "package v4.0.2, tag v4.0.2, commit 80ff9f6, 4 Dec 2026, MIT",
+      blurb:
+        "Loads as seven skills and ends with a Delivery Gate report, from the public miqdadbadjuber/anti-slop repo. The five groups on the page are our own grouping.",
+      official: ["GitHub (miqdadbadjuber/anti-slop)"],
+    },
+    "jakubkrehel-skills": {
+      countLabel: "16 skills",
+      builtFrom: "plugin v1.23.0, no release tags, commit 672ae44, 19 Nov 2026, MIT",
+      blurb:
+        "16 skills for product interfaces, from the public jakubkrehel/skills repo. The five groups on the page are our own grouping.",
+      official: ["GitHub (jakubkrehel/skills)", "Official homepage (interfaces.dev)"],
     },
     "cyuberpunk-skill-cheatsheet": {
       countLabel: "1 skill",

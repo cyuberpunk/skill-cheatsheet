@@ -14,6 +14,10 @@ const slugs = [
   "mattpocock-skills",
   "obra-superpowers",
   "emilkowalski-skills",
+  "nutlope-hallmark",
+  "pbakaus-impeccable",
+  "miqdadbadjuber-anti-slop",
+  "jakubkrehel-skills",
   "cyuberpunk-skill-cheatsheet",
   "cyuberpunk-inisiasi",
 ];

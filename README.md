@@ -44,7 +44,7 @@ Pages (English at the root, Indonesian under `/id`):
 | English | Indonesian | Content |
 | --- | --- | --- |
 | `/` | `/id` | home |
-| `/catalog` | `/id/catalog` | five cheatsheets, plus a Meta section (skill-cheatsheet and inisiasi) |
+| `/catalog` | `/id/catalog` | nine cheatsheets, plus a Meta section (skill-cheatsheet and inisiasi) |
 | `/catalog/<owner-skill>` | `/id/catalog/<owner-skill>` | the full cheatsheet in an iframe, with links to the official source |
 | `/how-it-work` | `/id/how-it-work` | the full flow: census, draft, build, verify, update mode |
 | `/how-it-works` | `/id/how-it-works` | 301 to `/how-it-work` and `/id/how-it-work` |

@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet Nutlope/hallmark: skill hallmark, satu skill, alur lengkap, 9 skenario</title>
+<meta name="description" content="Cheatsheet interaktif untuk Nutlope/hallmark: pasang, alur skill hallmark, contoh, skenario, opsi, dan tabel ringkas.">
+<style>
+/* 5 pastel: tidak ada pengelompokan di repo; dipotong rata menurut urutan folder (repo tidak punya grup sendiri; nama dan batas grup perlu dinilai)
+   Write here which repo groups were split or merged to fit five colors (say it on the page too).
+   Netral = token Asana: surface dan border #f3f3f3, teks tubuh #0d0d0d, aksen #0d0e10, primary #646f79.
+   Radius: tombol/chip/pill = 64px; kartu dan diagram = 8px; panel besar = 20px; kode/tag kecil = 4px. */
+:root{
+  --p-define:#FFE8A3;   /* slot d */
+  --p-build:#BCDCF7;    /* slot b */
+  --p-verify:#C3EBD2;   /* slot v */
+  --p-review:#F8CBDC;   /* slot r */
+  --p-ship:#DCD1F6;     /* slot s */
+
+  --paper:#ffffff;
+  --surface:#f3f3f3;
+  --line:#f3f3f3;
+  --ink:#0d0d0d;
+  --accent:#0d0e10;
+  --primary:#646f79;
+  --on-primary:#ffffff;
+  --ink-2:#0d0e10;
+  --ink-3:#646f79;
+  --line-2:#646f79;
+
+  --r-xs:4px; --r-md:8px; --r-lg:20px; --r-pill:64px;
+  --shadow-card:rgba(0, 0, 0, 0.15) 0px 2px 8px 0px;
+  --t1:100ms ease-in-out; --t2:200ms ease-in-out; --t3:300ms ease-in-out;
+  --font:"TWK Lausanne","Helvetica Neue",Helvetica,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:300;line-height:1.1;letter-spacing:-1.08px;padding-bottom:4px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:400;line-height:1.2}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{margin:0}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* penekanan: highlight, tebal, garis bawah */
+mark{background:var(--p-define);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+b,strong{font-weight:600}
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--ink)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-flex;gap:2px}
+.brand i s{display:block;width:6px;height:16px;border-radius:2px;border:1px solid var(--ink)}
+.navl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navl::-webkit-scrollbar{display:none}
+.navl a{white-space:nowrap;text-decoration:none;font-size:16px;padding:8px 12px;border-radius:var(--r-pill);color:var(--ink);transition:background var(--t1)}
+.navl a:hover{background:var(--surface)}
+.navl a[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+
+section{padding:64px 0 0}
+.eyebrow{font:400 16px/1.5 var(--font);color:var(--primary);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink);max-width:65ch;margin-top:16px}
+.sec-head{margin-bottom:32px}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--paper);border-radius:var(--r-pill);padding:12px 24px;min-height:48px;font-size:16px;font-weight:400;text-decoration:none;transition:background var(--t1),box-shadow var(--t2),color var(--t1),border-color var(--t1)}
+.btn:hover{background:var(--surface)}
+.btn.pri{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.pri:hover{background:var(--accent);border-color:var(--accent)}
+.btn.sm{padding:8px 16px;min-height:48px;font-size:16px}
+.copy{border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1)}
+.copy:hover{background:var(--surface)}
+.copy[data-done="1"]{background:var(--p-verify);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.hero h1 mark{padding:0 8px}
+.hero .lead{font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.fact b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-1.08px}
+.fact span{font-size:16px;color:var(--primary)}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow-card);overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);font:400 16px/1.5 var(--font);color:var(--primary)}
+.panel-b{padding:20px;display:grid;gap:16px}
+.cmd{display:grid;gap:8px}
+.cmd .lab{font-size:16px;color:var(--primary)}
+.cmd .row{display:flex;gap:8px;align-items:flex-start}
+.cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.cmd .row .copy{flex:none;margin-top:4px}
+
+/* cara memanggil */
+.ways{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;transition:background var(--t1),border-color var(--t1)}
+.tab:hover{box-shadow:var(--shadow-card)}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--surface)}
+.tab .k{font:600 12px/1 var(--mono);display:flex;gap:8px;align-items:center}
+.tab .k s{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;text-decoration:none;font-size:11px}
+.tab[aria-selected="true"] .k s{background:var(--ink);color:var(--paper)}
+.tab .t{font-weight:600}
+.tab .d{font-size:16px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;position:relative}
+.node{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r-md);padding:12px 8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:background var(--t2),opacity var(--t2);margin-right:24px}
+.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:24px;height:0;border-top:1.5px solid var(--ink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;z-index:1;transform:translateX(0)}
+.node small{font:400 12px/1.2 var(--mono);color:var(--primary)}
+.node.on{background:var(--p-define);box-shadow:var(--shadow-card)}
+.node.done{background:var(--surface)}
+.node.dim{opacity:.55}
+.step-box{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;min-height:176px;display:grid;gap:12px;align-content:start}
+.step-box h4{font-size:24px;font-weight:500}
+.step-box p{color:var(--ink)}
+.stepper-ctl{display:flex;gap:8px;align-items:center;margin-top:16px}
+.stepper-ctl .cnt{margin-left:auto;font:400 16px/1.5 var(--font);color:var(--primary)}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;font-size:16px;color:var(--ink);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* anatomi prompt */
+.anat{margin-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.anat li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}
+.anat li:last-child{border-bottom:0}
+.anat li i{font:600 12px/1 var(--mono);font-style:normal;color:var(--ink-3)}
+.anat li span{color:var(--ink-2)}
+.ex-prompt{margin-top:16px}
+
+/* diagram routing */
+.diagram{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--paper);overflow-x:auto}
+.diagram svg{display:block;min-width:720px;width:100%;height:auto}
+.diagram .hint{display:none;font-size:16px;color:var(--primary);margin-top:8px}
+
+.svg-node{cursor:pointer}
+.svg-node:hover rect,.svg-node:focus-visible rect{stroke-width:2.5}
+.svg-node.sel rect{stroke-width:3.5}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke-width:3;stroke-dasharray:0}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .sub{font-size:11.5px;fill:var(--ink-3)}
+svg .ttl{font-size:13.5px;font-weight:600}
+svg .edge{fill:none;stroke:var(--ink);stroke-width:1.25}
+svg .edge.soft{stroke:var(--line-2)}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:4px;background:var(--surface)}
+.detail b{font-size:16px}
+
+/* explorer */
+.toolbar{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:16px 24px;align-items:center;position:sticky;top:64px;z-index:10;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 48px;border:1px solid var(--primary);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);transition:border-color var(--t2),box-shadow var(--t2);min-height:48px}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;border:1px solid var(--line-2);border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-3);background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1),border-color var(--t1),color var(--t1)}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+.chip .n{font:400 16px/1 var(--font);color:var(--primary)}
+.chip:hover{background:var(--surface)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.chip[aria-pressed="true"] .n,.chip[aria-selected="true"] .n{color:var(--paper)}
+.chip[aria-pressed="true"] i,.chip[aria-selected="true"] i{border-color:var(--paper)}
+.c-d{background:var(--p-define)!important} .c-b{background:var(--p-build)!important} .c-v{background:var(--p-verify)!important} .c-r{background:var(--p-review)!important} .c-s{background:var(--p-ship)!important}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0;font-size:16px;color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);overflow:hidden}
+.card:hover{box-shadow:var(--shadow-card)}
+.card.open{border-color:var(--ink);grid-column:1/-1}
+.card-btn{width:100%;text-align:left;background:none;border:0;padding:16px 16px 16px 20px;display:grid;gap:8px;position:relative}
+.card-btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-right:1px solid var(--ink)}
+.card[data-c="d"] .card-btn::before{background:var(--p-define)} .card[data-c="b"] .card-btn::before{background:var(--p-build)} .card[data-c="v"] .card-btn::before{background:var(--p-verify)} .card[data-c="r"] .card-btn::before{background:var(--p-review)} .card[data-c="s"] .card-btn::before{background:var(--p-ship)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font:600 16px/1.2 var(--mono);word-break:break-word}
+.tag{font-size:16px;font-weight:400;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
+.card .d{font-size:16px;color:var(--ink)}
+.card .tr{font-size:16px;color:var(--primary);display:flex;gap:8px;align-items:baseline}
+.card-prompt{margin:12px 20px 16px;padding:0}
+.card-prompt .lab{font:500 12px/1.4 var(--font);color:var(--primary);margin:0 0 6px}
+.card-prompt pre{font-size:14px;line-height:1.5;margin:0;white-space:pre-wrap;word-break:break-word;max-height:4.5em;overflow:hidden}
+.card-body .ex-extra,.card-body .opts-list,.card-body .edges-list{grid-column:1/-1}
+.card-body .opts-list li,.card-body .edges-list li{margin:0 0 8px}
+.opts-block,.edges-block{margin:0 0 24px}
+.opts-block h3,.edges-block h3{font:500 18px/1.3 var(--font);margin:0 0 8px}
+.opts-block ul,.edges-block ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.opts-block li,.edges-block li{font-size:16px}
+.src-line{font-size:14px;color:var(--primary);margin:8px 0 0}
+
+.card .tr b{font:500 16px/1.5 var(--font);color:var(--primary)}
+.chev{width:20px;height:20px;flex:none;transition:transform var(--t2)}
+.card.open .chev{transform:rotate(180deg)}
+.chev path{stroke:var(--ink);stroke-width:2;fill:none}
+.card-body{display:none;border-top:1px solid var(--line);background:var(--surface);padding:20px;gap:20px;grid-template-columns:1fr 1fr}
+.card.open .card-body{display:grid}
+.blk h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk h4 em{font-style:normal;border:1px solid var(--primary);border-radius:var(--r-pill);padding:2px 8px;font:400 16px/1.5 var(--font);color:var(--ink);letter-spacing:0}
+.codebox{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.card-body .x{grid-column:1/-1;font-size:16px;color:var(--ink);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-body .x a{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r-pill);padding:2px 10px;font:500 12px/1.6 var(--mono);text-decoration:none;cursor:pointer}
+.card-body .x a:hover{background:var(--surface)}
+.empty{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:32px;text-align:center;color:var(--ink-3)}
+
+/* pemilih tugas */
+.helper{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
+.tasks{display:grid;gap:8px;border:0;margin:0;padding:0}
+.tasks legend{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:12px;padding:0}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px;transition:background var(--t1),border-color var(--t1)}
+.task label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;transition:background var(--t1)}
+.task label:hover{background:var(--surface)}
+.task input:checked+label{border-color:var(--accent);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.rec{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px;position:sticky;top:112px;background:var(--paper);box-shadow:var(--shadow-card)}
+.rec h3{font-size:24px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.seq li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.seq li:last-child{padding-bottom:0}
+.seq li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.seq li:last-child::before{display:none}
+.seq .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1}
+.seq .sk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font:600 13px/1.6 var(--mono);background:var(--paper);cursor:pointer;text-decoration:none}
+.seq .sk.plain{cursor:default;background:var(--surface);border-style:dashed}
+.seq .sk:not(.plain):hover{box-shadow:var(--shadow-card)}
+.seq p{font-size:16px;color:var(--ink);margin-top:4px}
+
+/* skenario */
+.scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.scn-tabs .chip{padding:8px 16px}
+.scn{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.chain{display:grid;gap:0}
+.cnode{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;border:0;background:none;padding:0 0 16px;position:relative}
+.cnode:last-child{padding-bottom:0}
+.cnode::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
+.cnode:last-child::before{display:none}
+.cnode .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1;transition:background var(--t2)}
+.cnode .bx{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;display:grid;gap:2px;transition:background var(--t1),border-color var(--t1)}
+.cnode .bx b{font:600 16px/1.3 var(--mono)}
+.cnode .bx span{font-size:16px;color:var(--primary)}
+.cnode:hover .bx{box-shadow:var(--shadow-card)}
+.cnode[aria-current="step"] .bx{border-color:var(--ink);background:var(--surface)}
+.cnode[aria-current="step"] .num{background:var(--ink);color:var(--paper)}
+.cnode.past .num{background:var(--p-verify)}
+.scn-detail{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.scn-detail>div:first-child>h4{font-size:24px}
+.out-sketch{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.out-sketch .panel-h{border-radius:0}
+.out-sketch pre{margin:0;padding:20px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* setup */
+.setup{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding-bottom:32px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:1.5px solid var(--ink)}
+.tl li:last-child::before{display:none}
+.tl .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 16px/1 var(--mono);background:var(--p-define)}
+.tl li.opt .num{background:var(--paper);border-style:dashed}
+.tl h3{margin-bottom:4px}
+.tl p{color:var(--ink);font-size:16px}
+.tl .cmd{margin-top:12px}
+.pit{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.pit h3{margin-bottom:16px}
+.pit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pit li{font-size:16px;color:var(--ink);display:grid;grid-template-columns:20px 1fr;gap:8px}
+.pit li::before{content:"";width:8px;height:8px;margin-top:8px;border:1.5px solid var(--ink);border-radius:2px}
+
+/* tabel cheat */
+.tablewrap{border:1px solid var(--ink);border-radius:var(--r-md);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:640px}
+th,td{padding:8px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent);color:var(--on-primary);font:500 16px/1.5 var(--font);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:500;width:34%}
+td code{white-space:normal;word-break:break-word}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:16px;color:var(--ink)}
+
+footer{padding:64px 0 112px;color:var(--primary);font-size:16px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--accent);color:var(--on-primary);padding:8px 16px;border-radius:var(--r-pill);font-size:16px;opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .hero-grid,.ways,.anat,.helper,.scn,.setup{grid-template-columns:1fr;gap:32px}
+  .rec{position:static}
+  .toolbar{grid-template-columns:1fr;position:static}
+  .facts{grid-template-columns:repeat(2,1fr);gap:24px 48px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding-top:48px}
+  .hero{padding-top:48px}
+  .hero .lead{font-size:17px}
+  .grid{grid-template-columns:1fr}
+  .card-body{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:0}
+  .node{margin-right:0;margin-bottom:24px;min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px}
+  .node:last-child{margin-bottom:0}
+  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:0;height:24px;border-top:0;border-left:1.5px solid var(--ink)}
+  .node:not(:last-child)::before{right:auto;left:calc(50% - 4px);top:auto;bottom:-24px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .anat li{grid-template-columns:24px 1fr}
+  .anat li span{grid-column:2}
+  .diagram{padding:16px}
+  .diagram .hint{display:block}
+  .brand span{display:none}
+  .search kbd{display:none}
+  .fact b{font-size:32px}
+  .card.open{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px}
+  .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
+  #cheat{padding:0}
+  .tablewrap{border-radius:0;overflow:visible}
+  table{min-width:0;font-size:10.5px}
+  thead th{position:static}
+  tr{break-inside:avoid}
+  h2{font-size:22px}
+  footer{padding:12px 0 0}
+}
+
+/* ===== CSS tambahan (tool panel, kotak perintah, diagram cara panggil, pemilih, statistik) ===== */
+.tool-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tool-panel{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card)}
+.tp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tp-h h3{font-size:24px}
+.tp-row{display:grid;grid-template-columns:168px 1fr;gap:8px 24px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:start}
+.tp-row:last-child{border-bottom:0}
+.tp-row>b{font-weight:500;color:var(--primary)}
+.tp-row p{margin:0}
+.tp-row p+p,.tp-row .cmd+p,.tp-row p+.cmd{margin-top:12px}
+.tp-row .cmd+.cmd{margin-top:12px}
+.tp-row .cmd .lab{font-size:16px}
+.tp-src{font:400 12px/1.5 var(--mono);color:var(--ink-3)}
+.lvl{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font-size:16px}
+.subtle{color:var(--ink-3);font-size:16px}
+.invu,.invm{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.invu{background:var(--p-define)}
+.invm{background:var(--p-build)}
+.hint{font-size:16px;color:var(--primary);margin:8px 0 0}
+.diagram{overflow-x:auto;min-width:0}
+.svg-node.sel rect{stroke-width:3.5}
+.card .tag{max-width:min(100%,16rem);overflow:hidden;text-overflow:ellipsis}
+.matrix{margin-top:48px}
+.matrix h3{margin-bottom:16px}
+.yes,.no,.part{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
+.yes{background:var(--p-verify)}
+.no{background:var(--paper);color:var(--ink-3);border-style:dashed}
+.part{background:var(--p-define)}
+.cmd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cmd-chips .chip{font:600 16px/1.2 var(--mono)}
+.card-top{flex-wrap:wrap;row-gap:8px}
+.card-top .nm{flex:0 1 auto;word-break:normal;overflow-wrap:anywhere}
+.cmd-box{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;padding:20px 24px;display:grid;gap:16px}
+.cmd-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.cmd-top h3{font:600 24px/1.2 var(--mono)}
+.cmd-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px}
+.cmd-body h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px}
+.cmd-body ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.cmd-body li{display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:s}
+.cmd-body li::before{content:counter(s);width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono)}
+.cmd-body .full{grid-column:1/-1}
+.avail{display:grid;gap:8px}
+.avail div{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.avail div:last-child{border-bottom:0;padding-bottom:0}
+.avail b{font-weight:500}
+.anat2{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.anat2>div,.cmd-body>*,.tp-row>*{min-width:0}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.layer{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;align-content:start}
+.layer b{font-size:16px}
+.layer .k{font:600 12px/1 var(--mono);color:var(--ink-3)}
+.layer code{white-space:normal;word-break:break-word}
+.vs td:first-child,.vs th:first-child{width:22%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.picker>*,.scn>*,.stats>*{min-width:0}
+@media (max-width:960px){
+  .picker,.stats{grid-template-columns:1fr}
+
+  .cmd-body{grid-template-columns:1fr}
+  .layers{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .tp-row{grid-template-columns:1fr}
+  .avail div{grid-template-columns:1fr;gap:2px}
+  .cmd-top{padding:16px}
+  .cmd-body{padding:16px}
+}
+
+.tablewrap{min-width:0;max-width:100%;width:100%}
+.wrap{min-width:0}
+
+p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail code,td code,th code,.lvl{white-space:pre-wrap;word-break:break-word}
+
+.card .tr b{white-space:nowrap;flex:0 0 auto}
+.card .tr>span{min-width:0}
+.navl a{padding:8px 10px}
+
+/* Two-column layout for the rules / quick values section (no motion demo). */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.demo-grid,.demo-grid>*{min-width:0;max-width:100%}
+.demo-grid table{min-width:0}
+@media (max-width:720px){
+  .demo-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+</style></head>
+<body>
+<!-- body.html: page skeleton. Fill every marker; t:key tokens (double braces) are UI strings that build.py fills from locale.json.
+     Element IDs are used by app.js and verify.py: do not change them.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, compare, cheat, footer.
+     OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
+     One nav <a> per section that exists. -->
+<a class="sr" href="#main">Lewati ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      hallmark
+    </a>
+    <nav class="navl" aria-label="Bagian halaman">
+      <a href="#pasang">Pasang</a>
+      <a href="#alur">Alur</a>
+      <a href="#muat">Panggil</a>
+      <a href="#skill">1 skill</a>
+      <a href="#pilih">Pilih</a>
+      <a href="#skenario">Skenario</a>
+      <a href="#opsi">Opsi</a>
+      <a href="#banding">vs lain</a>
+      <a href="#cheat">Tabel</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Bikin halaman yang <mark>terlihat didesain</mark>, bukan <mark class="m2">dihasilkan</mark>.</h1>
+      <p class="lead"><b>Nutlope/hallmark</b> adalah skill desain untuk Claude Code, Codex, Cursor, dan OpenCode. Ia menahan batas minimal terhadap tampilan bawaan model, membagikan tiga tema dari lima puluh, lalu memeriksa hasilnya di browser asli. Repo ini punya satu skill, jadi seluruh alurnya dijelaskan di sini.</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Pasang</a>
+        <a class="btn" href="#skill">Lihat skill-nya</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>langkah tercepat</span><span class="subtle">klik Salin</span></div>
+      <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> Pasang dari README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>npx skills add nutlope/hallmark -g</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> Minta halaman baru</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>/hallmark &lt;prompt&gt;</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">1</b><span class="subtle">skill di folder skills/</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">0</b><span class="subtle">command</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">0</b><span class="subtle">agent</span></div>
+      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">0</b><span class="subtle">file hook</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pasang: <mark class="m2">3 cara di README</mark></h2>
+      <p class="lead">README menyebut <b>2 cara</b> pasang: npx skills dan plugin Claude Code, plus pasang dari klon. Tidak ada command, agent, atau file hook di repo ini menurut census.</p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih cara pasang"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    <div class="matrix">
+      <h3>Perbandingan satu layar</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Cara</th><th scope="col">Perintah</th><th scope="col">Pembaruan</th><th scope="col">Yang didapat</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs) with a small demo.
+     Only if SKILL.md has concrete values. See optional/quick-reference-demo.css and
+     optional/quick-reference-section.example.html. Add <a href="#nilai"> to the nav. -->
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Dari permintaan sampai <mark class="m3">halaman yang lolos periksa</mark></h2>
+      <p class="lead">Alur resmi skill ini, dari pemicu sampai cara memeriksa hasilnya. Tiap simpul dikutip dari berkas di repo. Klik simpul untuk membaca kutipan yang dirujuk.</p>
+    </div>
+    <div class="diagram panel" style="padding:24px 16px 8px">
+      <svg viewBox="0 0 900 180" role="group" aria-label="Diagram alur: hallmark" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+      </svg>
+      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>Cara skill <u>dipanggil</u></h3>
+        <p class="lead" style="font-size:16px">Hallmark bisa terpicu sendiri saat kamu minta membangun sesuatu yang baru, dan bisa kamu panggil lewat nama. Claude Code, Cursor, dan OpenCode memakai <code>/hallmark</code>. Codex CLI memakai <code>$hallmark</code>. Sebagai plugin Claude Code ia dipanggil <code>/hallmark:hallmark</code>.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">AWALAN</span><b>Ejaan panggil</b><span>/hallmark atau $hallmark di Codex; plugin: /hallmark:hallmark.</span></div>
+          <div class="layer"><span class="k">PENGGUNA</span><b>Kata kerja</b><span>redesign dan audit hanya jalan kalau kamu menyebut Hallmark.</span></div>
+          <div class="layer"><span class="k">OTOMATIS</span><b>Otomatis</b><span>Permintaan membangun halaman baru bisa memicunya.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram panel" style="padding:24px 16px 8px">
+          <div class="eyebrow">dua cara skill ini mulai</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="Diagram cara dipanggil" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+          </svg>
+          <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skill <mark>hallmark</mark>, dari pemicu sampai hasil</h2>
+      <p class="lead">Repo ini hanya punya satu skill. Kartu, alur, skenario, dan opsi di bawah membahas hallmark secara lengkap, dikutip dari README.md dan skills/hallmark/SKILL.md. Label <u>contoh ilustrasi</u> menandai contoh, bukan transkrip.</p>
+    </div>
+    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
+      <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
+        <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
+        <label class="sr" for="q">Cari skill</label>
+        <input id="q" type="search" placeholder="Cari: hallmark…" autocomplete="off">
+      </div>
+    </div>
+    <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kasus mana yang mau dimulai?</h2>
+      <p class="lead">Pilih situasinya. Kamu dapat <b>prompt yang bisa disalin</b> dan alasan singkatnya, keduanya dikutip dari README atau docs.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="subtle" style="margin-bottom:8px">Aku sedang …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="opsi">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Opsi, flag, dan kasus tepi</h2>
+      <p class="lead">Diambil dari README dan docs di repo. Setiap butir mencantumkan berkas sumbernya.</p>
+    </div>
+    <div id="optsFlags"></div>
+    <div id="optsEdges"></div>
+  </div>
+</section>
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>9 skenario dari awal sampai akhir</h2>
+      <p class="lead">Tiap skenario punya <b>prompt yang bisa diketik apa adanya</b> dan sketsa hasil. Kutipan mengikuti README dan docs; berkas sumbernya ada di tiap skenario.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banding">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Beda singkat dengan <mark class="m4">bundle sebelumnya</mark></h2>
+      <p class="lead">Pembanding: pbakaus/impeccable, skill satu-skill lain di katalog ini. README Hallmark menyebutnya sebagai salah satu inspirasi (bagian Inspired by).</p>
+    </div>
+    <div class="tablewrap vs">
+      <table>
+        <thead><tr><th scope="col">Hal</th><th scope="col">Nutlope/hallmark</th><th scope="col">pbakaus/impeccable</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fokus</th><td>Membangun halaman baru yang tidak terlihat buatan AI: Floor tetap, tiga tema dari lima puluh, dan pemeriksaan sloplint di browser.</td><td>Memperbaiki dan membuat antarmuka lewat 24 perintah, ditambah peninjau (critique, audit) dan pendeteksi 62 aturan.</td></tr>
+          <tr><th scope="row">Jumlah</th><td>1 skill, 0 command, 0 agent, 0 hook.</td><td>1 skill, 24 perintah (README).</td></tr>
+          <tr><th scope="row">Cara aktif</th><td>0 skill hanya pengguna, 1 otomatis.</td><td>Dipanggil dengan /impeccable diikuti perintah dan target.</td></tr>
+          <tr><th scope="row">Pasang</th><td>npx skills add nutlope/hallmark -g</td><td>npx impeccable install</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cheat" style="padding-bottom:64px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ringkasan satu halaman</h2>
+      <p class="lead">Kebutuhan, skill, dan hasilnya. Perintah dan prompt dari README Hallmark. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer data-commit="04977e15f3dfd6ee4b74c887dac3eb52665d6c92" data-census="census.json">
+  <div class="wrap">
+    <span>Sumber: README.md dan 1 berkas SKILL.md di Nutlope/hallmark (tidak ada tag rilis, commit 04977e1, 11 Nov 2026 18.56 WIB, MIT, Copyright (c) 2026 Hallmark contributors). Contoh input dan output adalah ilustrasi; deskripsi yang dikutip mengikuti SKILL.md asli.</span>
+    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+"use strict";
+/* ===== data1.js: categories + all skills =====
+   Fill every marker. All page copy is in the chosen language (see locale.json _lang).
+   Categories: use the repo's own groups; split or merge to exactly five, then explain it on the page.
+   Category ids stay d b v r s (color slots in the CSS). mk = the mark.mN number for highlights on cards. */
+var CATS=[
+  {"id": "d", "name": "hallmark", "mk": "1"},
+  {"id": "b", "name": "b", "mk": "2"},
+  {"id": "v", "name": "v", "mk": "3"},
+  {"id": "r", "name": "r", "mk": "4"},
+  {"id": "s", "name": "s", "mk": "5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* How a skill is triggered. Key = the s.inv value. c = CSS class (invu yellow, invm blue).
+   Add other keys if the repo has them (e.g. boot). t = badge text. */
+var INV={
+  user:{t:"hanya kamu yang mengetik",c:"invu"},
+  model:{t:"bisa otomatis",c:"invm"}
+};
+/* call prefix, e.g. "/name:" for a Claude plugin, or "" if none */
+var MODE="single-skill"; /* single-skill when the census finds exactly one skill */
+var CALL_PREFIX="/hallmark";
+/* note under the order in the Picker (md markup allowed) */
+var PICKER_NOTE="Prompt dikutip dari README Hallmark. Ganti `<prompt>` dan `<path>` dengan milikmu.";
+
+/* n skill folder name, c category, g sub-tag, inv INV key, d summary, t when to use, cmd how to call,
+   i example input, o example output (illustrative, array of lines), s see also (names must exist in SK), x note.
+   Markup inside strings: **bold**  `code`  __underline__  ==highlight==
+   SK.length must equal the number of skill folders in the repo (verify --cards). The rows below are only a mold. */
+var SK=[
+{"n": "hallmark", "c": "d", "g": "desain", "inv": "model", "cmd": "`/hallmark <prompt>`, atau sebut Hallmark. Di Codex: `$hallmark <prompt>`.", "d": "Skill desain untuk situs dan halaman baru yang terlihat didesain, bukan dihasilkan.", "t": "Saat kamu minta membangun atau mendesain sesuatu yang baru, atau menyebut Hallmark. Di desain yang sudah ada ia hanya jalan kalau kamu menyebutnya, misalnya `/hallmark redesign <path>`.", "i": "/hallmark redesign ./src/app", "o": ["Redesign penuh: isi dan wiring dipertahankan, sistem dan layout berganti.", "`sloplint --kept` gagal kalau ada tautan, field, handler, atau judul yang hilang.", "Serah terima berupa perbandingan sebelum dan sesudah, berdampingan."], "s": [], "x": "Deskripsi asli: \"Design skill for websites and new pages that look designed, not generated.\" Berkas: skills/hallmark/SKILL.md, versi 2.0.0. Argumen: `<prompt> | redesign <path> | audit <path>`. Dibuat oleh Together AI, lisensi MIT.", "ex": [{"i": "/hallmark audit ./index.html", "o": ["Hanya laporan temuan. Tidak ada berkas yang diubah."], "src": "README.md"}, {"i": "custom", "o": ["Tema dilepas: Hallmark mendesain dari prompt-mu saja, tetap di bawah Floor dan gerbang yang sama."], "src": "README.md"}, {"i": "lock the system", "o": ["Menulis `design.md`: sistem desain halaman yang bisa dipakai ulang di proyek lain."], "src": "skills/hallmark/references/design-md.md"}, {"i": "use hallmark to build ...", "o": ["Dipakai kalau skill tidak terpicu sendiri: sebut namanya."], "src": "README.md"}], "src": "skills/hallmark/SKILL.md"}
+];
+
+
+/* ===== data2.js: install methods per tool + two diagrams =====
+   TOOLS: only the ways the README gives. A tool named without steps: write "README does not mention it".
+   inst = [[label, command], ...]. mx = [short command, update, what you get] for the comparison table. */
+var TOOLS=[
+{"name": "npx skills", "lvl": "1 perintah di README", "inst": [["Pasang untuk semua proyek", "npx skills add nutlope/hallmark -g"], ["Satu harness saja", "npx skills add nutlope/hallmark -g --agent claude-code"]], "inv": "Claude Code, Cursor, OpenCode: `/hallmark <prompt>`. Codex CLI: `$hallmark <prompt>`.", "upd": "README tidak menyebut perintah pembaruan.", "note": "Perlu Node 18 atau lebih baru. Tanpa -g, terpasang ke proyek saat ini.", "src": "README.md · Install", "mx": ["npx skills add nutlope/hallmark -g", "tidak disebut README", "1 skill"]},
+{"name": "Plugin Claude Code", "lvl": "2 perintah di README", "inst": [["Daftarkan marketplace", "/plugin marketplace add nutlope/hallmark"], ["Pasang plugin", "/plugin install hallmark@hallmark"]], "inv": "Dipanggil sebagai `/hallmark:hallmark`.", "upd": "README tidak menyebut perintah pembaruan.", "note": "Perintah dikutip apa adanya dari README.", "src": "README.md · Install", "mx": ["/plugin install hallmark@hallmark", "tidak disebut README", "1 skill"]},
+{"name": "Dari klon", "lvl": "1 perintah di README", "inst": [["Pasang dari klon", "node skills/hallmark/scripts/install.mjs"]], "inv": "Sama seperti pasang lewat npx.", "upd": "README tidak menyebut perintah pembaruan.", "note": "Memvalidasi setiap tema dan referensi sebelum menyalin. `install-hook.mjs` menambah pemeriksaan Floor saat edit untuk Claude Code.", "src": "README.md · Install", "mx": ["node skills/hallmark/scripts/install.mjs", "tidak disebut README", "1 skill"]}
+];
+
+/* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
+   t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
+var LIFE_META={first:"trigger",caption:"",captionY:204};
+var LIFE=[
+  {"id": "trigger", "x": 17, "y": 55, "w": 160, "h": 70, "fill": "#FFE8A3", "t": "Pemicu", "s": "Bangun, atau sebut nama", "d": "Hallmark terpicu saat kamu minta membangun atau mendesain sesuatu yang baru, atau menyebut namanya. Di desain yang sudah ada ia tidak jalan, kecuali kamu memanggilnya: /hallmark redesign <path> atau /hallmark audit <path>.", "to": ["inputs"], "src": "skills/hallmark/SKILL.md"},
+  {"id": "inputs", "x": 193, "y": 55, "w": 160, "h": 70, "fill": "#BCDCF7", "t": "Input", "s": "Pre-flight, tanya sekali", "d": "Pre-flight membaca proyek dulu: font, palet, framework, dan design.md yang terkunci. Lalu ia bertanya sekali: material, audiens, penggunaan, nada. Kolom yang kamu lewati dianggap opt-out: ditebak, disebut dalam satu baris di atas balasan, tanpa pertanyaan lanjutan. Fakta tidak pernah ditebak: angka, kutipan, atau logo yang tidak kamu beri dianggap tidak ada.", "to": ["phases"], "src": "skills/hallmark/SKILL.md"},
+  {"id": "phases", "x": 369, "y": 55, "w": 160, "h": 70, "fill": "#C3EBD2", "t": "Tahapan", "s": "Bentuk, arah, bangun", "d": "theme.mjs deal menawarkan tiga tema yang cocok dari lima puluh, dan draw membagikan anatomi halaman dari tugasnya. Kalau kamu minta custom, tema dilepas. Hero dibuat sendirian, dirender, dan ditinjau dingin sebelum sisa halaman ada. Setelah itu halaman, tokens.css, dan log.", "to": ["outputs"], "src": "README.md"},
+  {"id": "outputs", "x": 545, "y": 55, "w": 160, "h": 70, "fill": "#F8CBDC", "t": "Output", "s": "HTML dan CSS mandiri", "d": "Tiap halaman berupa HTML dan CSS mandiri. Komentar CSS pertamanya memuat stempel Hallmark yang mencatat keputusan yang diambil, disusul baris kritik dan pengecualian kalau ada.", "to": ["verify"], "src": "README.md"},
+  {"id": "verify", "x": 721, "y": 55, "w": 160, "h": 70, "fill": "#DCD1F6", "t": "Periksa", "s": "sloplint, lalu peninjau", "d": "scripts/sloplint.mjs --render memeriksa halaman di delapan lebar layar. Setiap FAIL harus diperbaiki, REFLEX diperbaiki atau diizinkan dengan alasan tercatat. Gerbang punya tiga tingkat: Floor tidak pernah lolos kalau gagal, Reflex bisa diabaikan dengan alasan, Finish tidak pernah memblokir. Lalu subagen berkonteks baru meninjau, dan ia yang menentukan terakhir.", "to": [], "src": "README.md"}
+];
+
+/* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
+var SHIP_META={first:"kamu"};
+var SHIPG=[
+  {"id": "kamu", "x": 16, "y": 80, "w": 190, "h": 70, "fill": "#FFE8A3", "t": "Kamu mengetik", "s": "/hallmark <prompt>", "d": "Di Claude Code, Cursor, dan OpenCode: /hallmark <prompt>. Di Codex CLI: $hallmark <prompt>. Sebagai plugin Claude Code: /hallmark:hallmark. Semua dari tabel Install di README.", "to": ["jalan"]},
+  {"id": "jalan", "x": 280, "y": 80, "w": 200, "h": 70, "fill": "#DCD1F6", "t": "Hallmark jalan", "s": "pre-flight dulu", "d": "Skill ini juga bisa terpicu tanpa kamu mengetik apa pun, selama permintaanmu membangun atau mendesain sesuatu yang baru. Kalau tidak terpicu, sebut namanya: use hallmark to build ... (README).", "to": []}
+];
+
+
+/* ===== data3.js: task picker, scenarios, cheat table =====
+   Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
+var TASKS=[
+{"id": "t-new", "l": "Bangun halaman baru", "steps": [{"n": "hallmark", "w": "Pre-flight, satu kali tanya, lalu hero dibangun sendirian."}], "p": "/hallmark <prompt>", "src": "README.md"},
+{"id": "t-redo", "l": "Ganti desain halaman yang ada", "steps": [{"n": "hallmark", "w": "Redesign penuh; isi dan wiring dijaga oleh sloplint --before dan --kept."}], "p": "/hallmark redesign ./src/app", "src": "README.md"},
+{"id": "t-audit", "l": "Cek halaman tanpa mengubahnya", "steps": [{"n": "hallmark", "w": "Hanya laporan temuan."}], "p": "/hallmark audit ./index.html", "src": "README.md"},
+{"id": "t-custom", "l": "Mau tampilan yang bukan dari katalog tema", "steps": [{"n": "hallmark", "w": "Tema dilepas; hanya Floor, gerbang, dan direction.md yang berlaku."}], "p": "custom", "src": "README.md"},
+{"id": "t-lock", "l": "Bawa sistem desain ke proyek lain", "steps": [{"n": "hallmark", "w": "Menulis design.md yang bisa dikunci dan diekspor."}], "p": "lock the system", "src": "skills/hallmark/references/design-md.md"},
+{"id": "t-name", "l": "Skill tidak muncul sendiri", "steps": [{"n": "hallmark", "w": "Sebut namanya supaya skill dimuat."}], "p": "use hallmark to build ...", "src": "README.md"}
+];
+
+/* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
+   p copyable prompt, d explanation, o expected output (illustrative). */
+var SCN=[
+{"t": "Pasang untuk semua proyek", "out": "Skill hallmark terpasang global. Node 18 atau lebih baru dipakai installer.", "src": "README.md", "steps": [{"n": "Pasang", "sk": "hallmark", "a": "npx skills add", "p": "npx skills add nutlope/hallmark -g", "d": "`-g` memasang untuk setiap proyek; tanpa `-g`, hanya ke proyek saat ini. Perlu Node 18 atau lebih baru.", "o": "Folder skill tersalin ke ~/.claude/skills/hallmark dan ~/.agents/skills/hallmark (tabel Install di README).", "src": "README.md"}]},
+{"t": "Pasang untuk satu harness", "out": "Hallmark hanya terpasang untuk agen yang kamu pilih.", "src": "README.md", "steps": [{"n": "Pilih agen", "sk": "hallmark", "a": "--agent", "p": "npx skills add nutlope/hallmark -g --agent claude-code", "d": "Ganti `claude-code` dengan `codex`, `opencode`, `cursor`, atau `github-copilot`.", "o": "Hanya satu harness yang dapat salinan skill.", "src": "README.md"}]},
+{"t": "Pasang sebagai plugin Claude Code", "out": "Plugin hallmark aktif, dipanggil sebagai /hallmark:hallmark.", "src": "README.md", "steps": [{"n": "Daftarkan", "sk": "hallmark", "a": "marketplace", "p": "/plugin marketplace add nutlope/hallmark", "d": "Langkah pertama: tambahkan marketplace Hallmark.", "o": "Marketplace terdaftar di Claude Code.", "src": "README.md"}, {"n": "Pasang", "sk": "hallmark", "a": "plugin install", "p": "/plugin install hallmark@hallmark", "d": "Langkah kedua: pasang pluginnya. Setelahnya ia dipanggil sebagai `/hallmark:hallmark`.", "o": "Plugin hallmark terpasang.", "src": "README.md"}]},
+{"t": "Bangun halaman baru", "out": "Satu halaman HTML dan CSS mandiri, berstempel Hallmark, sudah lolos sloplint.", "src": "README.md", "steps": [{"n": "Minta halaman", "sk": "hallmark", "a": "/hallmark", "p": "/hallmark <prompt>", "d": "Ganti `<prompt>` dengan deskripsi halamanmu. Hallmark membaca proyek, bertanya sekali soal material, audiens, penggunaan, dan nada, lalu membangun hero lebih dulu. Di Codex: `$hallmark <prompt>`.", "o": "Halaman mandiri; komentar CSS pertamanya memuat stempel keputusan.", "src": "README.md"}, {"n": "Lint ulang", "sk": "hallmark", "a": "sloplint --render", "p": "node skills/hallmark/scripts/sloplint.mjs <file-or-dir> --render", "d": "README: lint halaman apa pun dengan perintah ini. Pemeriksaan browser butuh `npm i -g puppeteer-core` dan Chrome; tanpa itu hanya pemeriksaan statis yang jalan.", "o": "FAIL, REFLEX, dan temuan Finish per halaman.", "src": "README.md"}]},
+{"t": "Redesign halaman yang ada", "out": "Halaman diganti sistem dan layoutnya, isi dan wiring utuh.", "src": "README.md", "steps": [{"n": "Redesign", "sk": "hallmark", "a": "redesign", "p": "/hallmark redesign ./src/app", "d": "Hallmark tidak menyentuh desain yang sudah ada kecuali kamu menyebutnya. Redesign penuh mempertahankan isi dan wiring.", "o": "Sebelum mulai, `sloplint --before` merekam setiap tautan, field, handler, dan judul.", "src": "README.md"}, {"n": "Batasi", "sk": "hallmark", "a": "keep the layout", "p": "keep the layout", "d": "Ucapkan *keep the layout* untuk restyle saja, atau *polish* untuk hanya membenahi tanda-tanda buatan AI.", "o": "Layout tetap; hanya sistem visual yang berganti.", "src": "README.md"}]},
+{"t": "Audit tanpa mengubah", "out": "Laporan temuan. Tidak ada berkas yang berubah.", "src": "README.md", "steps": [{"n": "Audit", "sk": "hallmark", "a": "audit", "p": "/hallmark audit ./index.html", "d": "`audit` hanya melapor. Sebut path halaman atau folder yang mau diperiksa.", "o": "Daftar temuan menurut gerbang Floor, Reflex, dan Finish.", "src": "README.md"}]},
+{"t": "Desain bebas tanpa tema", "out": "Halaman dari satu ide milik klien itu sendiri.", "src": "README.md", "steps": [{"n": "Minta custom", "sk": "hallmark", "a": "custom", "p": "custom", "d": "Sebut custom dan Hallmark melepas tema, komponen, dan resep palet. Yang tersisa: Floor, gerbang, dan arahan pendek di `references/direction.md` untuk menemukan satu ide yang hanya dimiliki klien ini. SKILL.md menyebut pemicu lain: derive it, bespoke, no theme, a world of its own.", "o": "Halaman yang dirancang dari prompt-mu sendiri, dengan pemeriksaan yang sama.", "src": "README.md"}]},
+{"t": "Kunci sistem desain", "out": "Satu berkas design.md yang bisa dibawa ke proyek lain.", "src": "skills/hallmark/references/design-md.md", "steps": [{"n": "Kunci", "sk": "hallmark", "a": "design.md", "p": "lock the system", "d": "Pemicu lain di `design-md.md`: *lock the design system*, *give me a design.md*, *export this as a design.md*, *extract the tokens*, *make this portable*.", "o": "design.md yang dikunci; halaman berikutnya memakainya dan tidak mengulang pilihan tema.", "src": "skills/hallmark/references/design-md.md"}]},
+{"t": "Skill tidak terpicu", "out": "Hallmark ikut jalan setelah kamu menyebut namanya.", "src": "README.md", "steps": [{"n": "Sebut nama", "sk": "hallmark", "a": "use hallmark", "p": "use hallmark to build ...", "d": "README: kalau skill tidak terpicu sendiri, sebut namanya di permintaanmu.", "o": "Hallmark memuat dirinya dan memulai pre-flight.", "src": "README.md"}]}
+];
+
+/* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
+var CHEAT=[
+["d", "Pasang untuk semua proyek", "npx skills add nutlope/hallmark -g", "Skill hallmark terpasang global."],
+["d", "Bangun halaman baru", "/hallmark <prompt>", "Halaman HTML dan CSS mandiri berstempel."],
+["d", "Redesign halaman yang ada", "/hallmark redesign <path>", "Sistem dan layout baru, isi dan wiring dijaga."],
+["d", "Audit saja", "/hallmark audit <path>", "Laporan temuan tanpa perubahan."],
+["d", "Tanpa tema", "custom", "Desain dari prompt sendiri."],
+["d", "Kunci sistem desain", "lock the system", "Berkas design.md."],
+["d", "Lint halaman apa pun", "node skills/hallmark/scripts/sloplint.mjs <file-or-dir> --render", "FAIL, REFLEX, dan temuan Finish."]
+];
+
+/* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
+var OPTS=[{"n": "redesign <path>", "d": "Redesign penuh: isi dan wiring tetap, sistem dan layout berganti. Hanya jalan kalau kamu menyebut Hallmark.", "src": "README.md"}, {"n": "audit <path>", "d": "Hanya melapor. Tidak ada berkas yang diubah.", "src": "README.md"}, {"n": "keep the layout / polish", "d": "Dua pembatas untuk redesign: restyle saja, atau hanya membenahi tanda-tanda buatan AI.", "src": "README.md"}, {"n": "custom", "d": "Lepas dari lima puluh tema. Tinggal Floor, gerbang, dan arahan di direction.md.", "src": "README.md"}, {"n": "sloplint --render", "d": "Memeriksa halaman di delapan lebar layar sebelum subagen meninjaunya.", "src": "README.md"}, {"n": "sloplint --before / --kept", "d": "--before merekam setiap tautan, field, handler, dan judul. --kept menggagalkan redesign kalau ada yang hilang.", "src": "README.md"}, {"n": "-g", "d": "Pasang untuk semua proyek. Tanpa -g, ke proyek saat ini.", "src": "README.md"}, {"n": "--agent <nama>", "d": "Pasang untuk satu harness: claude-code, codex, opencode, cursor, atau github-copilot.", "src": "README.md"}];
+var EDGES=[{"src": "skills/hallmark/SKILL.md", "t": "Desain lama tidak disentuh. Hallmark tidak mulai di desain yang sudah ada kecuali kamu menyebutnya. Perubahan lain pada desain lama bukan run Hallmark."}, {"src": "skills/hallmark/SKILL.md", "t": "Fakta tidak dikarang. Angka, kutipan, atau logo yang tidak kamu beri dianggap tidak ada. Gambar yang tidak diberi jadi stand-in di slotnya."}, {"src": "skills/hallmark/SKILL.md", "t": "Tidak bertanya kalau sudah jelas. Kalau prompt sudah menjawab keempat hal, atau tidak ada yang bisa menjawab (run headless atau batch), Hallmark tidak bertanya."}, {"src": "README.md", "t": "Tanpa Node atau Chrome. Butuh Node 18 atau lebih baru. Tanpa puppeteer-core dan Chrome, pemeriksaan browser dilewati dan yang statis tetap jalan."}, {"src": "README.md", "t": "Foto berlisensi. Pustaka foto hanya menyimpan tautan ke Wikimedia Commons. Hallmark mencantumkan kredit tiap foto di halaman dan tidak memakai situs stok seperti Unsplash."}];
+
+
+/* ===== Util ===== */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s);
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Tersalin";toast("Tersalin ke papan klip");
+    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
+  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+}
+function srcLine(src){
+  if(!src)return "";
+  return '<p class="src-line">Sumber: <code>'+esc(src)+'</code></p>';
+}
+var MODE=typeof MODE==="undefined"?"multi-skill":MODE;
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Active nav: shift the nav with scrollLeft, without triggering page scroll ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+
+/* ===== 01: install and invoke per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Pasang</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Pembaruan</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>Cara memanggil skill</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Catatan dari repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Sumber</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== SVG graphs ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    var r=mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
+    if(n.dash)r.setAttribute("stroke-dasharray","6 4");
+    var big=n.h>=60&&!n.dash;
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.dash){ty=n.y+22;sy=n.y+40;}
+    else if(big){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+}
+function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"sub"},svg);l.textContent=LIFE_META.caption;}
+},LIFE_META.first,"ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
+
+/* ===== 04: penjelajah skill ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model,invlab='<span class="'+iv.c+'">'+esc(iv.t)+'</span>';
+  var extras=(s.ex||[]).map(function(e){
+    return '<div class="ex-extra">'+cmdBlock("Contoh lain",e.i||"")+
+      (e.o&&e.o.length?'<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
+      srcLine(e.src)+'</div>';
+  }).join("");
+  var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>Opsi dan flag</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>Kasus tepi</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
+   '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '</button></h3>'+
+   (s.i?'<div class="card-prompt"><div class="lab">Contoh prompt</div><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div>'+srcLine(s.src)+'</div>':'')+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("Contoh untuk {name}".replace("{name}",s.n))+'">'+
+    (s.t?'<div class="tr" style="grid-column:1/-1"><b>Pakai saat</b><span>'+md(s.t)+'</span></div>':'')+
+    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc((s.o||[]).join("\n"))+'</pre></div>'+
+    extras+
+    optHtml+edgeHtml+
+    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Cara dipicu</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"Tidak ada skill yang cocok dengan “{q}”. Coba kata kunci lain atau pilih <b>Semua<\/b>.".replace("{q}",esc(state.q))+'</div>';
+  resEl.textContent="Menampilkan {shown} dari {total} skill".replace("{shown}",v.length).replace("{total}",SK.length);
+  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,Math.max(120,(window.innerHeight-el.offsetHeight)/2));
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),64);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== 05: pemilih tugas ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Prompt contoh (bisa disalin)",t.p)+
+     srcLine(t.src)+
+     '<p class="note">'+md(PICKER_NOTE)+'</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== 06: skenario ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">'+"Langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Prompt contoh",t.p)+
+     srcLine(t.src||s.src)+
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length);
+    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
+    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("Prompt pembuka skenario ini",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== 07: cheat table and legend ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+(function(){
+  var stage=$("#demoStage"),btn=$("#demoPlay");
+  if(!stage||!btn)return;
+  function reset(){stage.classList.remove("demo-on");}
+  btn.addEventListener("click",function(){
+    reset();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      stage.classList.add("demo-on");
+    });});
+  });
+})();
+
+/* ===== options and edge cases (single-skill page section) ===== */
+(function(){
+  var flags=$("#optsFlags"),edges=$("#optsEdges");
+  if(!flags&&!edges)return;
+  var O=typeof OPTS==="undefined"?[]:OPTS;
+  var E=typeof EDGES==="undefined"?[]:EDGES;
+  if(flags){
+    flags.innerHTML='<div class="opts-block"><h3>Opsi dan flag</h3>'+(O.length
+      ?'<ul>'+O.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README dan docs tidak menyebut opsi atau flag.</p>')+'</div>';
+  }
+  if(edges){
+    edges.innerHTML='<div class="edges-block"><h3>Kasus tepi</h3>'+(E.length
+      ?'<ul>'+E.map(function(o){return '<li>'+esc(o.t||o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README dan docs tidak menyebut kasus tepi.</p>')+'</div>';
+  }
+})();
+</script>
+</body>
+</html>

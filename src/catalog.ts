@@ -6,6 +6,10 @@ export type CatalogSlug =
   | "mattpocock-skills"
   | "obra-superpowers"
   | "emilkowalski-skills"
+  | "nutlope-hallmark"
+  | "pbakaus-impeccable"
+  | "miqdadbadjuber-anti-slop"
+  | "jakubkrehel-skills"
   | "cyuberpunk-skill-cheatsheet"
   | "cyuberpunk-inisiasi";
 
@@ -29,7 +33,7 @@ export type CatalogItem = {
 
 // Satu sumber data struktural untuk /catalog dan /catalog/<slug>, dipakai kedua bahasa.
 // Teks (jumlah, asal versi, blurb, label tautan) ada di kamus: src/i18n/en.ts dan id.ts.
-// Isi: 5 cheatsheet yang sudah dibuat. Entri meta dipisah, bukan bagian dari 5 itu.
+// Isi: 9 cheatsheet yang sudah dibuat. Entri meta dipisah, bukan bagian dari 9 itu.
 export const CATALOG: CatalogItem[] = [
   {
     slug: "cursor-pstack",
@@ -96,6 +100,65 @@ export const CATALOG: CatalogItem[] = [
     ],
     asset: "/cheatsheets/emilkowalski-skills/",
     shot: "/shots/emilkowalski-skills.webp",
+  },
+  {
+    slug: "nutlope-hallmark",
+    group: "cheatsheet",
+    owner: "Nutlope",
+    repo: "hallmark",
+    name: "hallmark",
+    count: 1,
+    tone: "sun",
+    official: [
+      { href: "https://github.com/Nutlope/hallmark/tree/main/skills/hallmark", kind: "github" },
+      { href: "https://www.usehallmark.com", kind: "home" },
+    ],
+    asset: "/cheatsheets/nutlope-hallmark/",
+    shot: "/shots/hallmark.webp",
+  },
+  {
+    slug: "pbakaus-impeccable",
+    group: "cheatsheet",
+    owner: "pbakaus",
+    repo: "impeccable",
+    name: "impeccable",
+    count: 1,
+    tone: "sky",
+    official: [
+      { href: "https://github.com/pbakaus/impeccable", kind: "github" },
+      { href: "https://impeccable.style", kind: "home" },
+    ],
+    asset: "/cheatsheets/pbakaus-impeccable/",
+    shot: "/shots/impeccable.webp",
+  },
+  {
+    slug: "miqdadbadjuber-anti-slop",
+    group: "cheatsheet",
+    owner: "miqdadbadjuber",
+    repo: "anti-slop",
+    name: "anti-slop",
+    count: 7,
+    tone: "mint",
+    official: [
+      { href: "https://github.com/miqdadbadjuber/anti-slop", kind: "github" },
+    ],
+    asset: "/cheatsheets/miqdadbadjuber-anti-slop/",
+    shot: "/shots/anti-slop.webp",
+  },
+  {
+    slug: "jakubkrehel-skills",
+    group: "cheatsheet",
+    owner: "jakubkrehel",
+    repo: "skills",
+    name: "jakubkrehel-skills",
+    count: 16,
+    tone: "rose",
+    official: [
+      { href: "https://github.com/jakubkrehel/skills", kind: "github" },
+      { href: "https://interfaces.dev/", kind: "home" },
+    ],
+    asset: "/cheatsheets/jakubkrehel-skills/",
+    shot: "/shots/jakubkrehel-skills.webp",
   },
   {
     slug: "cyuberpunk-skill-cheatsheet",
