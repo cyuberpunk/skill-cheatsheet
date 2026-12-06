@@ -9,7 +9,7 @@ import { SiteShell } from "@/components/site/SiteShell";
 
 export function HomePage() {
   return (
-    <SiteShell>
+    <SiteShell heroWave>
       <main id="main">
         <Hero />
         <HowTeaser />

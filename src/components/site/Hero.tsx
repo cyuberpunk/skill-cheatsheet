@@ -1,5 +1,4 @@
 import { CopyCmd } from "@/components/site/CopyCmd";
-import { AsciiWave } from "@/components/site/AsciiWave";
 import { RepoButton } from "@/components/site/GitHub";
 import { buttonVariants } from "@/components/ui/button";
 import { NPX_CMD, STATS } from "@/data";
@@ -11,10 +10,8 @@ export function Hero() {
   const { t } = useT();
   return (
     <section id="top" className="pt-10 md:pt-16">
-      <div className="relative">
-        <AsciiWave className="absolute inset-0 [mask-image:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0.55))] md:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.16)_34%,rgba(0,0,0,0.7)_62%,#000_100%)]" />
-        <div className="relative mx-auto max-w-[1120px] px-5 md:px-8">
-          <div>
+      <div className="mx-auto max-w-[1120px] px-5 md:px-8">
+        <div>
             <h1 className="max-w-[20ch] text-[32px] leading-[1.15] font-light tracking-[-0.02em] md:text-[44px]">
               <span className="sr-only">{t.hero.titleFull}</span>
               <span aria-hidden="true">
@@ -42,7 +39,6 @@ export function Hero() {
             <p className="mt-3 text-[14px] leading-[1.45] text-steel md:whitespace-nowrap">
               <Rich text={t.hero.note} />
             </p>
-          </div>
         </div>
       </div>
 
