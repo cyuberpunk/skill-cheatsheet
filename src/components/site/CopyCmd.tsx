@@ -50,7 +50,7 @@ export function CopyCmd({
       <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
         <pre
           data-cmd
-          className={`m-0 w-full min-w-0 flex-1 overflow-x-auto rounded-md ${onSurface ? "bg-paper" : "bg-surface"} px-4 py-3 text-[15px] leading-6 whitespace-pre-wrap break-words`}
+          className={`m-0 w-full min-w-0 flex-1 overflow-x-auto rounded-md ${onSurface ? "bg-paper" : "bg-surface"} px-4 py-3 text-[14px] leading-[1.5] whitespace-pre-wrap break-words`}
         >
           {cmd}
         </pre>
