@@ -6,8 +6,7 @@ import { useEffect, useRef } from "react";
 
 const GLYPHS = " .:;~-=+*#%";
 const PASTELS = ["#ffe8a3", "#bcdcf7", "#c3ebd2", "#f8cbdc", "#dcd1f6"];
-const FPS_IDLE = 20;
-const FPS_LIVE = 30;
+const FPS = 30;
 const RIPPLE_LIFE = 0.85;
 const RIPPLE_SPEED = 340;
 const POINTER_R = 110;
@@ -51,9 +50,8 @@ function draw(
   ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
   ctx.textBaseline = "top";
   const ink = dark ? "#f3f3f3" : "#646f79";
-  const a0 = dark ? 0.12 : 0.14;
-  const a1 = dark ? 0.34 : 0.38;
-  const wide = w >= 640;
+  const a0 = dark ? 0.08 : 0.1;
+  const a1 = dark ? 0.22 : 0.24;
 
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
@@ -95,14 +93,11 @@ function draw(
         }
       }
 
-      let vis = wide ? 0.55 + 0.45 * (cx / w) : 0.72 + 0.28 * (cx / w);
-      if (cy > h * 0.86) vis *= Math.max(0, 1 - (cy - h * 0.86) / (h * 0.14));
-      if (vis <= 0) continue;
       if (v < 0.36) continue;
       const gi = Math.min(GLYPHS.length - 1, Math.floor(((v - 0.36) / 0.64) * (GLYPHS.length - 1)));
       const chs = GLYPHS[gi];
       if (chs === " ") continue;
-      const a = (a0 + (a1 - a0) * Math.min(1, v)) * vis;
+      const a = a0 + (a1 - a0) * Math.min(1, v);
       const pastel = (hash(x, y) & 255) < 7 && v > 0.58;
       if (pastel) {
         ctx.globalAlpha = Math.min(0.48, a + 0.12);
@@ -117,13 +112,7 @@ function draw(
   ctx.globalAlpha = 1;
 }
 
-export function AsciiWave({
-  className = "",
-  interactive = false,
-}: {
-  className?: string;
-  interactive?: boolean;
-}) {
+export function AsciiWave({ className = "" }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -145,7 +134,7 @@ export function AsciiWave({
     let target: Ptr | null = null;
     let cur: Ptr & { s: number } = { x: 0, y: 0, s: 0 };
     const ripples: Ripple[] = [];
-    const frameMs = interactive ? 1000 / FPS_LIVE : 1000 / FPS_IDLE;
+    const frameMs = 1000 / FPS;
 
     const local = (e: PointerEvent): Ptr => {
       const r = wrap.getBoundingClientRect();
@@ -222,12 +211,12 @@ export function AsciiWave({
     };
 
     const onMove = (e: PointerEvent) => {
-      if (reduce || !interactive) return;
+      if (reduce) return;
       if (inside(e)) target = local(e);
       else target = null;
     };
     const onDown = (e: PointerEvent) => {
-      if (reduce || !interactive || !inside(e)) return;
+      if (reduce || !inside(e)) return;
       const p = local(e);
       target = p;
       const t0 = (performance.now() - start) / 1000;
@@ -271,10 +260,8 @@ export function AsciiWave({
 
     document.addEventListener("visibilitychange", onVis);
     reduceMq.addEventListener("change", onReduce);
-    if (interactive) {
-      window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("pointerdown", onDown, { passive: true });
-    }
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
 
     paintStatic();
     if (!reduce) play();
@@ -286,12 +273,10 @@ export function AsciiWave({
       mo.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       reduceMq.removeEventListener("change", onReduce);
-      if (interactive) {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerdown", onDown);
-      }
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
     };
-  }, [interactive]);
+  }, []);
 
   return (
     <div

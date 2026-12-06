@@ -1,6 +1,7 @@
 import { HeadContent, ScriptOnce, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
+import { AsciiWave } from "@/components/site/AsciiWave";
 import { NotFound } from "@/components/site/NotFound";
 import { localeOfPath } from "@/i18n";
 import { SITE_FONT_PRELOAD } from "@/data";
@@ -42,7 +43,8 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <AsciiWave className="fixed inset-0 z-0" />
+        <div className="relative z-10">{children}</div>
         {isNotFoundPage ? null : <Scripts />}
       </body>
     </html>
