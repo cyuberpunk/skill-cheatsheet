@@ -69,18 +69,6 @@ pnpm run preview:cf   # build, then wrangler dev (Cloudflare locally)
 pnpm run typecheck
 ```
 
-## Deploy
-
-The site is a Cloudflare Workers static assets deploy (no Worker code) on the custom domain `cheatsheet.cyuber.work`, set in `wrangler.jsonc`.
-
-```bash
-npx wrangler login     # once
-pnpm run deploy:dry    # test without publishing
-pnpm run deploy        # vp build && wrangler deploy
-```
-
-Use `pnpm run deploy`. Plain `pnpm deploy` is a different built-in pnpm command.
-
 ## License
 
 MIT, copyright 2026 yara.
