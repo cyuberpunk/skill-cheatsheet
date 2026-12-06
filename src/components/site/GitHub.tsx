@@ -59,21 +59,35 @@ export function OfficialButton({
   link,
   label,
   as = "button",
+  ariaLabel,
+  className,
 }: {
   link: OfficialLink;
   label: string;
-  as?: "button" | "text";
+  as?: "button" | "text" | "icon";
+  ariaLabel?: string;
+  className?: string;
 }) {
   const isGithub = link.kind === "github";
   const icon = isGithub ? <GitHubMark size={16} /> : <ArrowUpRight size={16} aria-hidden="true" />;
   const base =
-    as === "button"
-      ? buttonVariants({ variant: "outline", size: "sm" })
-      : "inline-flex items-center gap-1.5 text-ink underline decoration-2 underline-offset-4";
+    as === "icon"
+      ? buttonVariants({ variant: "outline", size: "icon" })
+      : as === "button"
+        ? buttonVariants({ variant: "outline", size: "sm" })
+        : "inline-flex items-center gap-1.5 text-ink underline decoration-2 underline-offset-4";
+  const name = ariaLabel ?? label;
   return (
-    <a href={link.href} target="_blank" rel="noreferrer" data-official={link.kind} className={base}>
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noreferrer"
+      data-official={link.kind}
+      className={cn(base, className)}
+      {...(as === "icon" ? { "aria-label": name, title: name } : {})}
+    >
       {icon}
-      {label}
+      {as === "icon" ? null : label}
     </a>
   );
 }
