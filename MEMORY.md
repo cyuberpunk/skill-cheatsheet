@@ -1,0 +1,83 @@
+# MEMORY.md
+
+Short project memory for people and agents picking this repo up. Keep it current when something big changes.
+
+## What this is
+
+skill-cheatsheet turns a skill repo into one offline, browser-tested `index.html` cheatsheet, in the language the user asks for. The repo holds the plugin and the marketing/catalog site for it.
+
+- Live: https://cheatsheet.cyuber.work (English at `/`, Indonesian at `/id`)
+- Repo: https://github.com/cyuberpunk/skill-cheatsheet
+
+## Stack
+
+Vite+ (`vp`), React 19, TanStack Start (static prerender, every route), Tailwind v4, shadcn on Base UI, Reicon icons, Motion for the hero word, Cloudflare Workers static assets.
+
+## Layout
+
+- `plugin/skill-cheatsheet/`: the plugin (1 skill, 2 agents, 1 hook, Python scripts).
+  - `skills/skill-cheatsheet/assets/template/src/`: the kit (body.html, data1-3.js, app.js, css, locale.json, build.py).
+  - `assets/locales/en.json`, `id.json`: UI strings filled through `{{t:key}}` tokens.
+  - `scripts/`: repo_census, draft_data, sourced_flow, build, verify, hex_check.
+- `src/`: the site. `catalog.ts` is the structural catalog, `i18n/en.ts` and `id.ts` hold all copy, `pages/` and `routes/` (+ `routes/id/`) are the pages.
+- `public/cheatsheets/<owner>-<repo>/index.html`: generated cheatsheets, committed here. One file each, the kit sources are not stored.
+- `public/shots/<name>.webp`: catalog previews, 960x600, light theme, top of the page at 1280x800.
+- `vite.config.ts`: has a `slugs` list for prerender. `wrangler.jsonc`: worker config.
+
+## Changelog
+
+- Plugin and bilingual site first release.
+- Light and dark mode, no flash, follows the system by default, stored in localStorage key `theme`.
+- Skill output language follows the request (explicit, then the user's language, else English).
+- Contrast fixes in both themes (audit: 0 failures, minimum 4.63:1).
+- Rotating hero language word: Motion, per-script handwritten fonts, Inclusive Sans site-wide, no clipping, CLS 0.
+- Typography scale (16px base, 1.25 ratio), trimmed marketing copy.
+- Catalog detail page: compact icon-only toolbar, cheatsheet in a rounded frame, fullscreen and download icons.
+- Catalog cards: no license row, text max 4 lines, bold OPEN, icon links, equal height.
+- Command blocks are 14px, in the site, the cheatsheets and the template.
+- Fixed ASCII wave background on every page, reacts to the pointer and clicks, off for reduced motion.
+- Generator: single-skill repos get a 5-node flow, 6 to 10 scenarios, options and edge cases. Multi-skill repos stay compact: 4 to 6 flow nodes, 3 to 5 scenarios, one example per card, extras folded. Every point cites a source file. verify fails on stray code and empty options.
+- Four new catalog entries: Nutlope/hallmark (1 skill), pbakaus/impeccable (1), miqdadbadjuber/anti-slop (7), jakubkrehel/skills (16). Catalog now has 9 cheatsheets plus 2 meta.
+
+## Deploy
+
+Needs the owner's explicit yes each time. Never push or deploy on your own.
+
+1. `vp build` (typecheck with `pnpm typecheck` first).
+2. `git push origin main`.
+3. `pnpm run deploy` (runs `vp build && wrangler deploy`). Worker name `skill-cheatsheet`, custom domain route `cheatsheet.cyuber.work` in `wrangler.jsonc`.
+4. Verify the live routes: `/`, `/catalog`, every `/catalog/<slug>`, `/how-it-work`, plus the `/id` versions. Check status 200, 0 JS errors, no horizontal overflow.
+
+wrangler must already be logged in on the machine. Do not put tokens in the repo.
+
+## Add a cheatsheet to the catalog
+
+1. Generate it with the skill (`--lang id` to match the catalog), fill every TODO from cited docs, and make `verify.py` PASS.
+2. Copy `index.html` to `public/cheatsheets/<owner>-<repo>/`.
+3. Make a 960x600 webp preview in `public/shots/`.
+4. Add the slug to `CatalogSlug` and `CATALOG` in `src/catalog.ts` (owner, repo, count, tone, official links, asset, shot).
+5. Add `catalogItems[slug]` in both `src/i18n/en.ts` and `id.ts` (countLabel, builtFrom with version, commit, date, license, blurb, official labels).
+6. Add the slug to `slugs` in `vite.config.ts`. Update any "N cheatsheets" copy in the i18n files and README.
+7. `pnpm typecheck`, `vp build`, run the gates, commit.
+
+## Gates before any push
+
+- Routes: every slug, EN and ID, desktop (1280) and mobile (390): 0 JS errors, overflowX 0, CLS 0, iframe loads.
+- Contrast audit over all pages, both themes.
+- Theme gate: no flash, follows system, persists, light and dark pages.
+- Each cheatsheet: `verify.py` PASS.
+
+## House rules
+
+- Palette only: pastels `#FFE8A3 #BCDCF7 #C3EBD2 #F8CBDC #DCD1F6`, neutrals `#ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79`.
+- No em or en dashes, no backdrop-filter, no scrollIntoView.
+- Copy follows the antislop rules: plain, specific, no filler.
+- Cheatsheet content is Indonesian in the catalog. Site copy is bilingual.
+
+## Known caveats
+
+- The 7 older cheatsheets were not regenerated with the newest generator, and the stock verify selectors do not fit their page structure.
+- `assets/template/optional/` is still the Indonesian example.
+- The contrast audit can flag the install tabs mid-transition. Settled colors pass.
+- Impeccable counts (35 agent files, 7 hooks) are per-tool copies of one skill. The groupings on anti-slop and jakubkrehel pages are our own, and the pages say so.
+- Hero: CJK and Thai render upright, the period sits tight after "Indonesia".
