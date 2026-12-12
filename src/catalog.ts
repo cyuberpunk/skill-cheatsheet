@@ -41,7 +41,7 @@ export const CATALOG: CatalogItem[] = [
     owner: "cursor",
     repo: "plugins/pstack",
     name: "pstack",
-    count: 59,
+    count: 63,
     tone: "sun",
     official: [{ href: "https://github.com/cursor/plugins/tree/main/pstack", kind: "github" }],
     asset: "/cheatsheets/cursor-pstack/",

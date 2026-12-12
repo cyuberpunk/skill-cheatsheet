@@ -276,8 +276,8 @@ export const en = {
   },
   catalogItems: {
     "cursor-pstack": {
-      countLabel: "59 skills",
-      builtFrom: "v0.15.50, MIT, Lauren Tan. The commit is not recorded in the finished cheatsheet.",
+      countLabel: "63 skills",
+      builtFrom: "v0.15.51, commit c6a1d76, 11 Dec 2026, MIT, Lauren Tan",
       blurb:
         "The pstack plugin from the cursor/plugins repo. This cheatsheet was built from that pstack folder, not from poteto/pstack, which returns 404.",
       official: ["GitHub (cursor/plugins, pstack folder)"],
@@ -297,7 +297,7 @@ export const en = {
     "obra-superpowers": {
       countLabel: "15 skills",
       builtFrom: "v7.0.2, commit 22f0b46, MIT",
-      blurb: "Install tabs for 16 platforms, from the public obra/superpowers repo.",
+      blurb: "15 skills from plan to merge, from the public obra/superpowers repo.",
       official: ["GitHub (obra/superpowers)"],
     },
     "emilkowalski-skills": {

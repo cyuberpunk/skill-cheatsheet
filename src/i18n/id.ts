@@ -270,8 +270,8 @@ export const id: Dict = {
   },
   catalogItems: {
     "cursor-pstack": {
-      countLabel: "59 skill",
-      builtFrom: "v0.15.50, MIT, Lauren Tan. Commit tidak tercatat di cheatsheet yang sudah jadi.",
+      countLabel: "63 skill",
+      builtFrom: "v0.15.51, commit c6a1d76, 11 Des 2026, MIT, Lauren Tan",
       blurb:
         "Plugin pstack dari repo cursor/plugins. Cheatsheet ini dibuat dari folder pstack di repo itu, bukan dari poteto/pstack, yang mengembalikan 404.",
       official: ["GitHub (cursor/plugins, folder pstack)"],
@@ -291,7 +291,7 @@ export const id: Dict = {
     "obra-superpowers": {
       countLabel: "15 skill",
       builtFrom: "v7.0.2, commit 22f0b46, MIT",
-      blurb: "Tab pasang untuk 16 platform, dari repo publik obra/superpowers.",
+      blurb: "15 skill dari rencana sampai merge, dari repo publik obra/superpowers.",
       official: ["GitHub (obra/superpowers)"],
     },
     "emilkowalski-skills": {
