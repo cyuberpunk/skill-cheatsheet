@@ -30,6 +30,12 @@ Sourced-flow budgets: a #alur flow section; single-skill pages have 5 flow nodes
 multi-skill pages have 4 to 6 flow nodes and 3 to 5 scenarios; each closed card shows at most one example prompt
 and stays within the visible-text cap; extra examples are in the collapsed card body (up to 3 multi, 6 single);
 every extracted example and flow node cites a source file path.
+Bilingual and theme gate (v2): the page mounts in --lang (default: first of src/langs.json, en) and in dark theme;
+the EN/ID switch changes <html lang> and the visible text, every language keeps --cards rows, the theme switch
+reaches light, and text contrast is at least 4.5:1 (3:1 for large text) in dark and light. Skills are one column
+of accordion rows; opening every row grows the list and no open row or its children clip content
+(scrollHeight <= clientHeight with overflow hidden). Compact type: body <= 14px, h1 <= 28px, h2 <= 18px, code <= 13px.
+Viewports: 1053x760 (the catalog iframe on desktop), 390x844, and an overflow check at 347px (iframe on a phone).
 Exit 0 on PASS, 1 on FAIL. Requires: pip install --break-system-packages playwright; system Chrome.
 """
 import argparse, json, re, sys
@@ -90,7 +96,15 @@ fails = []
 LOCALES = Path(__file__).resolve().parent.parent / 'assets' / 'locales'
 loc_file = ROOT / 'src' / 'locale.json'
 loc = json.loads(loc_file.read_text(encoding='utf8')) if loc_file.exists() else {}
-LANG = opt('lang') or loc.get('lang')
+PAGE_LANGS = re.findall(r'<template id="L-([A-Za-z-]+)">', re.sub(r'<!--[\s\S]*?-->', '', html))
+LOCS = {}
+for _l in PAGE_LANGS:
+    _f = ROOT / 'src' / _l / 'locale.json'
+    if _f.exists():
+        LOCS[_l] = json.loads(_f.read_text(encoding='utf8'))
+if PAGE_LANGS and not loc:
+    loc = LOCS.get(PAGE_LANGS[0], {})
+LANG = opt('lang') or (PAGE_LANGS[0] if PAGE_LANGS else loc.get('lang'))
 m_lang = re.search(r'<html[^>]*\blang="([^"]*)"', html)
 HTML_LANG = m_lang.group(1) if m_lang else ''
 if loc.get('strings'):
@@ -106,26 +120,35 @@ def frags(v):
     return [p.strip() for p in re.split(r'<[^>]*>|\{[^}]*\}|["\u201c\u201d]', v) if len(p.strip()) >= 6]
 
 
-def chrome_text():
+def chrome_text(code=None):
     """The page chrome only: markup and app.js, without <style>, comments, and the data block (data1-3.js), because the data holds
     agent-written copy and text quoted from the repo, which may legitimately be in another language."""
     t = re.sub(r'<style[\s\S]*?</style>|<!--[\s\S]*?-->', '', html)
+    if code:
+        tm = re.search(r'<template id="L-%s">([\s\S]*?)</template>' % re.escape(code), t)
+        sm = re.search(r'<script id="app-%s">([\s\S]*?)</' 'script>' % re.escape(code), t)
+        js = sm.group(1) if sm else ''
+        a, b = js.find('"use strict";'), js.find('/* ===== Util ===== */')
+        js = js[:a] + js[b:] if 0 <= a < b else js
+        return (tm.group(1) if tm else '') + js
     a, b = t.find('"use strict";'), t.find('/* ===== Util ===== */')
     return t[:a] + t[b:] if 0 <= a < b else t
 
 
-def stray_strings():
+def stray_strings(code=None, base=None, mine_tab=None):
     out = []
-    scan = chrome_text()
+    base = base or BASE
+    mine_tab = mine_tab or STR
+    scan = chrome_text(code)
     for f in sorted(LOCALES.glob('*.json')):
-        if f.stem == BASE:
+        if f.stem == base:
             continue
         other = json.loads(f.read_text(encoding='utf8'))
         for k, v in other.items():
-            if k.startswith('_') or k.startswith('d_') or not isinstance(v, str) or v == STR.get(k):
+            if k.startswith('_') or k.startswith('d_') or not isinstance(v, str) or v == mine_tab.get(k):
                 continue
             for fr in frags(v):
-                if re.search(r'(?<![A-Za-z])' + re.escape(fr) + r'(?![A-Za-z])', scan) and not any(fr in mine for mine in STR.values() if isinstance(mine, str)):
+                if re.search(r'(?<![A-Za-z])' + re.escape(fr) + r'(?![A-Za-z])', scan) and not any(fr in mine for mine in mine_tab.values() if isinstance(mine, str)):
                     out.append('%s:%s' % (f.stem, k))
                     break
     return out
@@ -137,13 +160,14 @@ STOP = {
 }
 
 
-def wrong_language(texts):
+def wrong_language(texts, base=None):
     """True when the summaries lean to the other of en/id: at least 4 foreign stopwords and more than native ones."""
-    if BASE not in STOP:
+    base = base or BASE
+    if base not in STOP:
         return None
     words = re.findall(r"[a-zA-Z']+", ' '.join(texts).lower())
-    native = sum(1 for w in words if w in STOP[BASE])
-    foreign = sum(1 for w in words if any(w in STOP[o] for o in STOP if o != BASE))
+    native = sum(1 for w in words if w in STOP[base])
+    foreign = sum(1 for w in words if any(w in STOP[o] for o in STOP if o != base))
     return (foreign, native) if foreign >= 4 and foreign > native else None
 
 
@@ -162,7 +186,13 @@ need('{{t:' not in html, 'unfilled {{t:key}} UI-string token in index.html (run 
 need(bool(HTML_LANG), '<html> has no lang attribute')
 if LANG:
     need(HTML_LANG.lower() == LANG.lower(), '<html lang="%s"> does not match the chosen language %s' % (HTML_LANG, LANG))
-stray = stray_strings()
+if PAGE_LANGS:
+    stray = []
+    for _l in PAGE_LANGS:
+        _tab = (LOCS.get(_l) or {}).get('strings') or STR
+        stray += ['%s page: %s' % (_l, x) for x in stray_strings(_l, _l.split('-')[0].lower(), _tab)]
+else:
+    stray = stray_strings()
 need(not stray, 'UI strings from another language left in the page: %s' % ', '.join(stray[:6]))
 res = {'static': static, 'lang': HTML_LANG, 'stray_strings': stray}
 
@@ -310,6 +340,104 @@ def interactions(pg, first_skill):
     return i
 
 
+
+CONTRAST_JS = """() => {
+  const p=c=>{const m=c.match(/[\\d.]+/g)||[0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1];};
+  const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};
+  const lum=c=>.2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]);
+  const blend=(t,b)=>[0,1,2].map(i=>t[i]*t[3]+b[i]*(1-t[3]));
+  function bg(el){const L=[];let e=el;while(e&&e.nodeType===1){const c=p(getComputedStyle(e).backgroundColor);if(c[3]>0)L.push(c);if(c[3]>=1)break;e=e.parentElement;}
+    let b=[255,255,255];for(let i=L.length-1;i>=0;i--)b=blend(L[i],b);return b;}
+  const bad=[];let n=0;
+  for(const el of document.querySelectorAll('#app *')){
+    if(el.closest('svg,.sr,[hidden]')||el.disabled)continue;
+    if(![...el.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()))continue;
+    const r=el.getClientRects();if(!r.length)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
+    const b=bg(el),fg=blend(p(cs.color),b);const a=lum(fg),c=lum(b);const ratio=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);
+    const size=parseFloat(cs.fontSize),big=size>=24||(size>=18.66&&+cs.fontWeight>=700);n++;
+    if(ratio<(big?3:4.5))bad.push(el.tagName.toLowerCase()+'.'+(el.className&&el.className.baseVal===undefined?el.className:'')+' '+ratio.toFixed(2)+' "'+el.textContent.trim().slice(0,30)+'"');
+  }
+  return {checked:n,bad:bad.slice(0,10),nbad:bad.length};
+}"""
+
+LAYOUT_JS = """() => {
+  const g=document.getElementById('grid'),cards=[...g.querySelectorAll('.card')];
+  const lefts=new Set(cards.map(c=>Math.round(c.getBoundingClientRect().left))),widths=new Set(cards.map(c=>Math.round(c.getBoundingClientRect().width)));
+  const cs=getComputedStyle(g);const cols=cs.display.includes('grid')?cs.gridTemplateColumns.split(' ').length:1;
+  const px=s=>parseFloat(getComputedStyle(document.querySelector(s)||document.body).fontSize);
+  return {single:lefts.size<=1&&widths.size<=1&&cols<=1&&(cs.display!=='flex'||cs.flexDirection==='column'),cols:cols,lefts:lefts.size,
+    font:{body:px('body'),h1:px('h1'),h2:px('h2'),d:px('#grid .card .d'),pre:px('.cmd pre'),nm:px('#grid .card .nm')}};
+}"""
+
+CLIP_JS = """() => {
+  const cards=[...document.querySelectorAll('#grid .card')];const out=[];
+  for(const c of cards){
+    const body=c.querySelector('.card-body');if(!c.classList.contains('open')||!body){out.push(c.id+' not open');continue;}
+    if(body.getBoundingClientRect().height<4)out.push(c.id+' body empty');
+    for(const el of [c,body,...body.querySelectorAll('*')]){
+      const cs=getComputedStyle(el);const hid=/hidden|clip/.test(cs.overflowY+cs.overflowX);
+      if(hid&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1))out.push(c.id+' clips at '+el.tagName.toLowerCase()+'.'+el.className);
+      if(/^\\d/.test(cs.maxHeight)&&el.scrollHeight>el.clientHeight+1)out.push(c.id+' max-height cut at '+el.tagName.toLowerCase());
+    }
+  }
+  return out.slice(0,10);
+}"""
+
+
+def v2_checks(pg, name):
+    v = {}
+    v['default_theme'] = pg.evaluate('document.documentElement.dataset.theme')
+    v['default_lang'] = pg.evaluate('document.documentElement.lang')
+    pg.evaluate('scrollTo(0,0)')
+    pg.wait_for_timeout(150)
+    if name == 'desktop':
+        pg.screenshot(path=str(OUT / 'shot-desktop-dark.png'))
+    lay = pg.evaluate(LAYOUT_JS)
+    v['layout'] = lay
+    closed_h = pg.evaluate('document.getElementById("grid").getBoundingClientRect().height')
+    if pg.inner_text('#toggleAll').strip() != STR['toggle_open']:
+        pg.click('#toggleAll')
+    pg.click('#toggleAll')
+    pg.wait_for_timeout(150)
+    v['open_rows'] = count(pg, '#grid .card.open')
+    v['grew'] = pg.evaluate('document.getElementById("grid").getBoundingClientRect().height') > closed_h
+    pg.add_style_tag(content='.card{content-visibility:visible!important}')
+    v['clip'] = pg.evaluate(CLIP_JS)
+    v['contrast_dark'] = pg.evaluate(CONTRAST_JS)
+    if name == 'desktop':
+        pg.evaluate('window.scrollTo({top:document.getElementById("grid").getBoundingClientRect().top+scrollY-60,behavior:"instant"})')
+        pg.wait_for_timeout(150)
+        pg.screenshot(path=str(OUT / 'shot-desktop-accordion.png'))
+    pg.click('[data-set-theme="light"]')
+    pg.wait_for_timeout(150)
+    v['light_theme'] = pg.evaluate('document.documentElement.dataset.theme')
+    pg.add_style_tag(content='.card{content-visibility:visible!important}')
+    v['contrast_light'] = pg.evaluate(CONTRAST_JS)
+    pg.evaluate('scrollTo(0,0)')
+    pg.wait_for_timeout(150)
+    pg.screenshot(path=str(OUT / ('shot-%s-light.png' % name)))
+    pg.click('[data-set-theme="dark"]')
+    langs = PAGE_LANGS or [LANG]
+    v['langs'] = {}
+    nav0 = pg.inner_text('.navl')
+    for l in langs[1:]:
+        pg.click('[data-set-lang="%s"]' % l)
+        pg.wait_for_timeout(250)
+        pg.evaluate('scrollTo(0,0)')
+        pg.wait_for_timeout(150)
+        texts = pg.evaluate('SK.map(function(s){return s.d}).concat(TASKS.map(function(t){return t.l}),CHEAT.map(function(r){return r[1]+" "+r[3]}))')
+        v['langs'][l] = {'html_lang': pg.evaluate('document.documentElement.lang'), 'cards': count(pg, '#grid .card'),
+                         'nav_changed': pg.inner_text('.navl') != nav0, 'theme': pg.evaluate('document.documentElement.dataset.theme'),
+                         'overflowX': overflow_x(pg), 'wrong_language': wrong_language(texts, l.split('-')[0].lower())}
+        pg.screenshot(path=str(OUT / ('shot-%s-%s.png' % (name, l))))
+        pg.click('#grid .card:nth-child(1) .card-btn')
+        v['langs'][l]['row_opens'] = pg.evaluate('document.querySelector("#grid .card").classList.contains("open")')
+        pg.click('[data-set-lang="%s"]' % langs[0])
+        pg.wait_for_timeout(250)
+    v['back_lang'] = pg.evaluate('document.documentElement.lang')
+    return v
+
+
 def run_vp(browser, name, w, h):
     errs = []
     ctx = browser.new_context(viewport={'width': w, 'height': h})
@@ -325,6 +453,9 @@ def run_vp(browser, name, w, h):
     out.update({'frame_median': fr['median'], 'frame_p95': fr['p95'], 'frame_max': fr['max'], 'nframes': fr['n']})
     out['overflow_after_scroll'] = overflow_x(pg)
     i = interactions(pg, first_skill)
+    pg.reload()
+    pg.wait_for_timeout(400)
+    out['v2'] = v2_checks(pg, name)
     i['errors_after'] = list(errs)
     out['interactions'] = i
     # screenshot: viewport nyata dulu (kartu content-visibility:auto kosong di full-page), lalu full-page dengan override
@@ -333,9 +464,10 @@ def run_vp(browser, name, w, h):
     pg.evaluate('window.scrollTo({top:document.getElementById("grid").getBoundingClientRect().top+scrollY-150,behavior:"instant"})')
     pg.wait_for_timeout(500)
     pg.screenshot(path=str(OUT / ('shot-viewport-explorer-%s.png' % name)))
-    pg.evaluate('window.scrollTo({top:document.getElementById("alur").getBoundingClientRect().top+scrollY-72,behavior:"instant"})')
-    pg.wait_for_timeout(300)
-    pg.screenshot(path=str(OUT / ('shot-viewport-alur-%s.png' % name)))
+    if name == 'mobile':
+        pg.evaluate('scrollTo(0,0)')
+        pg.wait_for_timeout(200)
+        pg.screenshot(path=str(OUT / 'shot-mobile-dark.png'))
     pg.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     pg.add_style_tag(content='.card{content-visibility:visible!important}')
     pg.screenshot(path=str(OUT / ('shot-%s.png' % name)), full_page=True)
@@ -345,8 +477,14 @@ def run_vp(browser, name, w, h):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
-    res['desktop'] = run_vp(browser, 'desktop', 1280, 800)
+    res['desktop'] = run_vp(browser, 'desktop', 1053, 760)
     res['mobile'] = run_vp(browser, 'mobile', 390, 844)
+    ctx = browser.new_context(viewport={'width': 347, 'height': 700})
+    pg = ctx.new_page()
+    pg.goto(URL, wait_until='load')
+    pg.wait_for_timeout(300)
+    res['phone_iframe_overflowX'] = overflow_x(pg)
+    ctx.close()
     browser.close()
 
 cheat_expect = opt('cheat_rows')
@@ -378,6 +516,30 @@ for name in ('desktop', 'mobile'):
         need(i['tools'] == int(opt('tools')), t + 'install tabs %s != %s' % (i['tools'], opt('tools')))
     if opt('scenarios') is not None:
         need(i['scn_count'] == int(opt('scenarios')), t + 'scenarios %s != %s' % (i['scn_count'], opt('scenarios')))
+
+need(res['phone_iframe_overflowX'] == 0, '347px iframe width overflowX %s' % res['phone_iframe_overflowX'])
+for name in ('desktop', 'mobile'):
+    v = res[name]['v2']
+    t = name + ': '
+    need(v['default_theme'] == 'dark', t + 'default theme is %s, expected dark' % v['default_theme'])
+    need(v['default_lang'] == (LANG or v['default_lang']), t + 'default language %s, expected %s' % (v['default_lang'], LANG))
+    need(v['light_theme'] == 'light', t + 'theme toggle did not reach light')
+    need(v['layout']['single'], t + 'skills are not one column (%s columns, %s left edges)' % (v['layout']['cols'], v['layout']['lefts']))
+    fz = v['layout']['font']
+    need(fz['body'] <= 14 and fz['h1'] <= 28 and fz['h2'] <= 18 and fz['pre'] <= 13 and fz['d'] <= 13.5, t + 'type is not compact %s' % fz)
+    need(v['open_rows'] == CARDS and v['grew'], t + 'open all: %s rows open, grew %s' % (v['open_rows'], v['grew']))
+    need(not v['clip'], t + 'open rows clip content: %s' % v['clip'])
+    for th in ('dark', 'light'):
+        c = v['contrast_' + th]
+        need(c['nbad'] == 0, t + '%s contrast below AA on %d elements: %s' % (th, c['nbad'], c['bad'][:4]))
+    for l, lv in v['langs'].items():
+        need(lv['html_lang'] == l and lv['cards'] == CARDS and lv['nav_changed'] and lv['overflowX'] == 0 and lv['row_opens'],
+             t + 'language %s switch failed %s' % (l, lv))
+        need(lv['wrong_language'] is None, t + '%s page text looks like the wrong language %s' % (l, lv['wrong_language']))
+    need(v['back_lang'] == LANG, t + 'switching back to %s failed' % LANG)
+if PAGE_LANGS:
+    need(re.search(r'<html[^>]*data-theme="dark"', html) is not None, '<html> is missing data-theme="dark"')
+need('id="banding"' not in html, 'comparison section #banding is present (pages must not compare with other repos)')
 
 # ---- sourced-flow budgets (single-skill vs multi-skill)
 def field_srcs(blob):
@@ -438,7 +600,11 @@ res['failures'] = fails
 print(json.dumps({'pass': res['pass'], 'failures': fails, 'hex': static['hex_found'], 'copy_lint': res['copy_lint']['count'],
                   'cards': {'desktop': res['desktop']['cards'], 'mobile': res['mobile']['cards']},
                   'frame_median': {'desktop': res['desktop']['frame_median'], 'mobile': res['mobile']['frame_median']},
-                  'overflowX': {'desktop': res['desktop']['overflowX'], 'mobile': res['mobile']['overflowX']},
+                  'overflowX': {'desktop': res['desktop']['overflowX'], 'mobile': res['mobile']['overflowX'], 'phone_iframe_347': res['phone_iframe_overflowX']},
+                  'v2': {k: {'theme': res[k]['v2']['default_theme'], 'lang': res[k]['v2']['default_lang'], 'single_column': res[k]['v2']['layout']['single'],
+                             'font': res[k]['v2']['layout']['font'], 'open_rows': res[k]['v2']['open_rows'], 'clip': res[k]['v2']['clip'],
+                             'contrast_dark_bad': res[k]['v2']['contrast_dark']['nbad'], 'contrast_light_bad': res[k]['v2']['contrast_light']['nbad'],
+                             'checked': res[k]['v2']['contrast_dark']['checked'], 'langs': res[k]['v2']['langs']} for k in ('desktop', 'mobile')},
                   'errors': {'desktop': res['desktop']['errors'] + res['desktop']['interactions']['errors_after'],
                              'mobile': res['mobile']['errors'] + res['mobile']['interactions']['errors_after']},
                   'details': str(OUT / 'verify-out.json')}, ensure_ascii=False, indent=2))

@@ -1,16 +1,15 @@
-</style></head>
-<body>
-<!-- body.html: page skeleton. Replace every {{PLACEHOLDER}}; t:key tokens (double braces) are UI strings that build.py fills from locale.json.
+<!-- body.html: page skeleton, rendered once per language inside its own template element. Replace every {{PLACEHOLDER}}; t:key tokens (double braces) are UI strings that build.py fills from that language's locale.json.
      Element IDs are used by app.js and verify.py: do not change them.
-     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, compare, cheat, footer.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, cheat, footer.
+     No comparison with other repos or owners: the page stands on this repo's own README, docs and SKILL.md files.
      OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
-     One nav <a> per section that exists. -->
+     One nav <a> per section that exists. Indicators: .dot or the rounded bar only. -->
 <a class="sr" href="#main">{{t:skip}}</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">
       <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
-      {{BRAND_NAME}}
+      <span class="bn">{{BRAND_NAME}}</span>
     </a>
     <nav class="navl" aria-label="{{t:nav_aria}}">
       <a href="#pasang">{{t:nav_install}}</a>
@@ -19,9 +18,12 @@
       <a href="#skill">{{t:nav_skills}}</a>
       <a href="#pilih">{{t:nav_pick}}</a>
       <a href="#skenario">{{t:nav_scn}}</a>
-      <a href="#banding">{{t:nav_vs}}</a>
       <a href="#cheat">{{t:nav_table}}</a>
     </nav>
+    <div class="prefs noprint">
+      <div class="seg" role="group" aria-label="{{t:lang_aria}}"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="{{t:theme_aria}}"><button type="button" data-set-theme="dark">{{t:theme_dark}}</button><button type="button" data-set-theme="light">{{t:theme_light}}</button></div>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -36,18 +38,17 @@
       </div>
     </div>
     <div class="panel">
-      <div class="panel-h"><span>{{t:panel_fast}}</span><span class="subtle">{{t:panel_click}}</span></div>
-      <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> {{INSTALL STEP 1}}</b>
+      <div class="panel-h"><span>{{t:panel_fast}}</span><span>{{t:panel_click}}</span></div>
+      <div class="panel-b">
+      <ol class="steps">
+        <li><b><span>1.</span> {{INSTALL STEP 1}}</b>
           <div class="cmd"><div class="row"><pre data-copy-src>{{INSTALL COMMAND FROM README}}</pre><button class="copy" type="button">{{t:copy}}</button></div></div>
         </li>
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> {{INSTALL STEP 2 OR DELETE}}</b>
-          <div class="cmd"><div class="row"><pre data-copy-src>{{INSTALL COMMAND 2}}</pre><button class="copy" type="button">{{t:copy}}</button></div></div>
-        </li>
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> {{FIRST USE STEP}}</b>
+        <li><b><span>2.</span> {{FIRST USE STEP}}</b>
           <div class="cmd"><div class="row"><pre data-copy-src>{{FIRST PROMPT}}</pre><button class="copy" type="button">{{t:copy}}</button></div></div>
         </li>
       </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -55,10 +56,10 @@
 <section>
   <div class="wrap">
     <div class="stats">
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{N_SKILLS}}</b><span class="subtle">{{STAT_1_LABEL}}</span></div>
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{STAT_2}}</b><span class="subtle">{{LABEL_STAT_2}}</span></div>
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{STAT_3}}</b><span class="subtle">{{LABEL_STAT_3}}</span></div>
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">{{STAT_4}}</b><span class="subtle">{{LABEL_STAT_4}}</span></div>
+      <div><b>{{N_SKILLS}}</b><span>{{STAT_1_LABEL}}</span></div>
+      <div><b>{{STAT_2}}</b><span>{{LABEL_STAT_2}}</span></div>
+      <div><b>{{STAT_3}}</b><span>{{LABEL_STAT_3}}</span></div>
+      <div><b>{{STAT_4}}</b><span>{{LABEL_STAT_4}}</span></div>
     </div>
   </div>
 </section>
@@ -83,9 +84,8 @@
   </div>
 </section>
 
-<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs) with a small demo.
-     Only if SKILL.md has concrete values. See optional/quick-reference-demo.css and
-     optional/quick-reference-section.example.html. Add <a href="#nilai"> to the nav. -->
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs). Only if SKILL.md has concrete values.
+     See optional/. Add <a href="#nilai"> to the nav. -->
 
 <section id="alur">
   <div class="wrap">
@@ -93,9 +93,9 @@
       <h2>{{FLOW_TITLE}}: <mark class="m3">{{PHRASE}}</mark></h2>
       <p class="lead">{{FLOW_PARAGRAPH: name the repo's official map; side paths are not required steps; click a node to see its skill}}</p>
     </div>
-    <div class="diagram panel" style="padding:24px 16px 8px">
+    <div class="diagram">
       <svg viewBox="0 0 900 360" role="group" aria-label="{{t:aria_flow}}: {{FLOW_SUMMARY}}" id="lifeSvg">
-        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
       </svg>
       <p class="hint">{{t:hint_scroll}}</p>
     </div>
@@ -108,7 +108,7 @@
     <div class="anat2">
       <div>
         <h3>{{t:invoke_h3}}</h3>
-        <p class="lead" style="font-size:16px">{{INVOKE_PARAGRAPH: plugin prefix, disable-model-invocation frontmatter, who may trigger}}</p>
+        <p class="lead">{{INVOKE_PARAGRAPH: plugin prefix, disable-model-invocation frontmatter, who may trigger}}</p>
         <div class="layers">
           <div class="layer"><span class="k">{{LABEL 1 UPPERCASE}}</span><b>{{TITLE}}</b><span>{{TEXT}}</span></div>
           <div class="layer"><span class="k">{{LABEL 2}}</span><b>{{TITLE}}</b><span>{{TEXT}}</span></div>
@@ -116,10 +116,10 @@
         </div>
       </div>
       <div>
-        <div class="diagram panel" style="padding:24px 16px 8px">
+        <div class="diagram">
           <div class="eyebrow">{{DIAGRAM INTRO SENTENCE}}</div>
           <svg viewBox="-8 -8 916 256" role="group" aria-label="{{t:aria_ship}}" id="shipSvg">
-            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
           </svg>
           <p class="hint">{{t:hint_scroll}}</p>
         </div>
@@ -135,16 +135,13 @@
       <h2>{{t:skills_h2}}</h2>
       <p class="lead">{{COLOR_MAP_PARAGRAPH: name the repo's own groups and which were SPLIT or MERGED to make five; name README vs folder differences; explain the illustrative-example label}}</p>
     </div>
-    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
-      <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
-        <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
-        <label class="sr" for="q">{{t:search_label}}</label>
-        <input id="q" type="search" placeholder="{{t:search_ph}}" autocomplete="off">
-      </div>
+    <div class="search noprint">
+      <label class="sr" for="q">{{t:search_label}}</label>
+      <input id="q" type="search" placeholder="{{t:search_ph}}" autocomplete="off">
     </div>
-    <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
+    <div class="chip-row noprint" id="chips" style="margin-top:10px"></div>
     <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">{{t:toggle_open}}</button></div>
-    <div class="grid" id="grid"></div>
+    <div class="list" id="grid"></div>
   </div>
 </section>
 
@@ -156,7 +153,7 @@
     </div>
     <div class="picker">
       <div>
-        <p class="subtle" style="margin-bottom:8px">{{t:pick_intro}}</p>
+        <p class="eyebrow">{{t:pick_intro}}</p>
         <div class="tasks" id="tasks"></div>
       </div>
       <div class="rec" id="rec" aria-live="polite"></div>
@@ -177,43 +174,23 @@
       </div>
       <div>
         <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
-        <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <div class="scn-ctl">
           <button class="btn sm" type="button" id="scnPrev">{{t:scn_prev}}</button>
           <button class="btn sm pri" type="button" id="scnNext">{{t:scn_next}}</button>
           <span class="subtle" id="scnCnt"></span>
         </div>
-        <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
+        <div class="scn-out" id="scnOut"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="banding">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>{{t:vs_h2}}</h2>
-      <p class="lead">{{PARAGRAPH: the other columns refer to earlier cheatsheets and were NOT rechecked in this run; this column refers to the repo's README and SKILL.md}}</p>
-    </div>
-    <div class="tablewrap vs">
-      <table>
-        <thead><tr><th scope="col">{{t:th_aspect}}</th><th scope="col">{{REPO_SLUG}}</th><th scope="col">{{COMPARE_1}}</th><th scope="col">{{COMPARE_2}}</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">{{t:r_focus}}</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-          <tr><th scope="row">{{t:r_count}}</th><td>{{COUNTS: skills, commands, agents, hooks}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-          <tr><th scope="row">{{t:r_active}}</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-          <tr><th scope="row">{{t:r_install}}</th><td>{{...}}</td><td>{{...}}</td><td>{{...}}</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="cheat" style="padding-bottom:64px">
+<section id="cheat">
   <div class="wrap">
     <div class="sec-head">
       <h2>{{t:cheat_h2}}</h2>
       <p class="lead">{{t:cheat_lead1}} {{CALL_SPELLING_NOTE}} {{t:cheat_lead2}}</p>
-      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">{{t:print_btn}}</button></div>
+      <div class="cta noprint"><button class="btn sm" type="button" id="printBtn">{{t:print_btn}}</button></div>
     </div>
     <div class="tablewrap"><table>
       <thead><tr><th scope="col">{{t:th_need}}</th><th scope="col">{{t:th_skill}}</th><th scope="col">{{t:th_result}}</th></tr></thead>
@@ -231,4 +208,3 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-

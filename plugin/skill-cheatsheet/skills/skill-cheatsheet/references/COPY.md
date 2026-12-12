@@ -11,13 +11,19 @@ The machine check lives in `scripts/copy_lint.py`. `verify.py` always records hi
 
 ## Do
 
-- Write in the one chosen language. Keep commands and quoted repo lines in the repo's language.
+- Write each language in its own folder: English in `src/en/`, Indonesian in `src/id/`. Same facts in both; translate the sense, not word by word. Keep commands and quoted repo lines in the repo's language.
 - Prefer plain verbs: use, add, open, check, write, delete. Say "is" and "has" when that is what you mean.
 - Be specific. Cite a real flag, file, count, or prompt from the docs. If the docs do not have a fact, say the locale's "README does not mention" text. Never invent a number, name, or quote.
 - Address the reader as "you" / "kamu" in instructions. Do not write "the user" / "para pengguna" when you mean the reader.
 - Cut words that do no work. Vary sentence length. End on the last concrete fact, not a wrap-up line.
 - Buttons and CTAs start with a verb that names the action. Link text names the destination, never "click here" / "klik di sini".
 - In errors or warnings, say what failed and what to do next. No "oops", no "successfully".
+
+## Stand alone
+
+- Describe this repo from its own README, docs and SKILL.md files only.
+- Do not compare it with skills, bundles, or cheatsheets from another owner or repo. No "unlike X", "better than Y", "vs others", rankings, or borrowed numbers. Do not name another owner's skill as an alternative.
+- Cross-references stay inside the repo: "See also" points at skills in this repo only.
 
 ## Do not
 
@@ -41,5 +47,7 @@ A single everyday word is not a fail. Flag a hit when the phrase matches the lis
 python3 scripts/copy_lint.py --root <out>
 python3 scripts/verify.py --root <out> --cards N --lang <code> --slop-fail
 ```
+
+`verify.py` also fails when the page has a comparison section (`#banding`).
 
 Existing catalog pages were written before this check. They may still report hits. Do not mass-rewrite them until asked.

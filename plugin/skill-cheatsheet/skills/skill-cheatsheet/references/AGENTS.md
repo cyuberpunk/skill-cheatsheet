@@ -117,7 +117,7 @@ Required, in this order, as used from agent-skills onward:
 5. **Explorer** (`#skill`) — search `#q` (120ms debounce), category chips `#chips`, count `#resCount`, `#toggleAll`, card grid `#grid`.
 6. **Pemilih** (`#pilih`) — situation picker `#tasks` and recommended chain `#rec`. Skill names jump to the open card.
 7. **Skenario** (`#skenario`) — tabs `#scnTabs`, stepper `#scnChain`, detail `#scnDetail` with copyable prompt, `#scnPrev` / `#scnNext` / `#scnCnt`, output sketch `#scnOut`.
-8. **vs lain** (`#banding`) — comparison table with earlier bundles. If a number was not re-checked against that repo in this run, say so on the page and in the report.
+8. No comparison section. The page never compares this repo with other owners or earlier bundles (see COPY.md, Stand alone).
 9. **Tabel** (`#cheat`) — printable cheat table `#cheatBody`, `#legend`, `#printBtn`. Print CSS already hides everything except this section.
 
 Optional, only when the repo has the content:

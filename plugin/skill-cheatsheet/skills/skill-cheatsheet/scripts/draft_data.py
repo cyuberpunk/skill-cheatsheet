@@ -471,7 +471,7 @@ def rx1(text, pattern, repl, label, flags=re.S):
     return new
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--census', required=True)
     ap.add_argument('--repo', help='folder repo (default: root di census)')
@@ -479,7 +479,9 @@ def main():
     ap.add_argument('--slug', help='owner/repo for the page text')
     ap.add_argument('--lang', default='en', help='page language code (en, id, ja, ...); default en')
     ap.add_argument('--locale-file', help='full translated copy of assets/locales/en.json, for a language with no shipped table')
-    a = ap.parse_args()
+    ap.add_argument('--langs', help='comma list of page languages; default en,id (bilingual, en first = default)')
+    ap.add_argument('--src-sub', help=argparse.SUPPRESS)
+    a = ap.parse_args(argv)
     load_locale(a.lang, a.locale_file)
     census = json.loads(Path(a.census).read_text(encoding='utf8'))
     repo = Path(a.repo or census['root'])
@@ -489,7 +491,7 @@ def main():
     if not skills:
         raise SystemExit('census contains no skills')
     out = Path(a.out)
-    src = out / 'src'
+    src = (out / 'src' / a.src_sub) if a.src_sub else (out / 'src')
     if src.exists():
         raise SystemExit('%s already exists; delete it or pick another folder (so manual edits are not overwritten)' % src)
     out.mkdir(parents=True, exist_ok=True)
@@ -599,7 +601,7 @@ def main():
     b = rx1(b, r'<h1>.*?</h1>', '<h1>%s</h1>' % todo('hero title in the page language; marks allowed'), 'h1')
     b = rx1(b, r'<p class="lead"><b>\{\{REPO_SLUG\}\}</b>[^\n]*</p>', '<p class="lead"><b>%s</b> %s</p>' % (esc(slug), todo('lead, 2 to 3 sentences')), 'lead')
     btn = '<button class="copy" type="button">{{t:copy}}</button>'
-    row = ('<li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">%d.</span> %s</b>\n'
+    row = ('<li><b><span>%d.</span> %s</b>\n'
            '          <div class="cmd"><div class="row"><pre data-copy-src>%s</pre>' + btn + '</div></div>\n        </li>')
     steps_html = []
     picks = [c for c, h, i in cmds][:2]
@@ -612,8 +614,7 @@ def main():
     b = re.sub(r'(<ol class="steps"[^>]*>\n).*?(\n      </ol>)', lambda m: m.group(1) + '        ' + '\n        '.join(steps_html) + m.group(2), b, count=1, flags=re.S)
     sd = sorted({str(Path(s['path']).parent.parent) for s in skills})
     skills_dir = (sd[0] + '/') if len(sd) == 1 else T('d_dir_more')
-    big = 'font-size:32px;font-weight:300;letter-spacing:-.04em;display:block'
-    stat = lambda v, lab: '<div><b style="%s">%s</b><span class="subtle">%s</span></div>' % (big, v, lab)
+    stat = lambda v, lab: '<div><b>%s</b><span>%s</span></div>' % (v, lab)
     stats = '\n      '.join([stat(n, T('d_stat_dir', dir=esc(skills_dir))), stat(nc, T('d_stat_cmd')), stat(na, T('d_stat_agent')), stat(nh, T('d_stat_hook'))])
     b = re.sub(r'(<div class="stats">\n      ).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + stats + m.group(2), b, count=1, flags=re.S)
     b = sub1(b, '{{INSTALL_TITLE}}', T('d_install_title', k=len(tools)) if cmds else T('d_no_install'), 'INSTALL_TITLE')
@@ -625,8 +626,8 @@ def main():
     b = rx1(b, r'<p class="lead">\{\{FLOW_PARAGRAPH[^\n]*</p>', '<p class="lead">%s%s</p>' % ((T('d_flow_lead_single') if mode=='single-skill' else T('d_flow_lead_multi')), todo("flow paragraph: click a node to read the cited excerpt")), 'FLOW_PARAGRAPH')
     b = sub1(b, '{{FLOW_SUMMARY}}', ', '.join(plain(c['name']) for c in cats if c['idx']), 'FLOW_SUMMARY')
     cp = T('d_prefix_readme', p=esc(prefix)) if prefix else T('d_prefix_none')
-    b = rx1(b, r'<p class="lead" style="font-size:16px">\{\{INVOKE_PARAGRAPH[^\n]*</p>',
-            '<p class="lead" style="font-size:16px">%s%s</p>' % (cp, T('d_dmi_count', u=n_user, n=n)), 'invoke paragraph')
+    b = rx1(b, r'<p class="lead">\{\{INVOKE_PARAGRAPH[^\n]*</p>',
+            '<p class="lead">%s%s</p>' % (cp, T('d_dmi_count', u=n_user, n=n)), 'invoke paragraph')
     layers = [(T('d_L_prefix'), T('d_spell_t'), (esc(prefix) + T('d_skill_name')) if prefix else T('d_type_name')),
               (T('d_L_user'), T('d_only_you'), T('d_users_list', u=n_user, names=esc(names_list([r for r in rows if r['inv'] == 'user']))) if n_user else T('d_no_limit')),
               (T('d_L_auto'), T('d_you_or_agent'), T('d_auto_n', k=n - n_user))]
@@ -671,14 +672,6 @@ def main():
         b = b.replace('      <a href="#opsi">{{t:nav_opts}}</a>\n', '')
         import re as _re
         b = _re.sub(r'<section id="opsi">.*?</section>\n', '', b, count=1, flags=_re.S)
-    b = rx1(b, r'<p class="lead">\{\{PARAGRAPH: the other columns[^\n]*</p>', '<p class="lead">%s%s</p>' % (T('d_vs_lead'), todo('comparator notes from the earlier cheatsheet')), 'compare lead')
-    vs_rows = [('{{t:r_focus}}', todo('focus of %s' % slug.split('/')[-1]), todo('comparator focus')),
-               ('{{t:r_count}}', T('d_vs_count', n=n, c=nc, a=na, h=nh), todo('comparator count')),
-               ('{{t:r_active}}', T('d_vs_active', u=n_user, a=n - n_user), todo('comparator activation')),
-               ('{{t:r_install}}', esc(tools[0]['mx'][0]) if cmds else T('d_not_in_readme'), todo('comparator install'))]
-    tb = '\n          '.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % r for r in vs_rows)
-    b = re.sub(r'<thead><tr><th scope="col">\{\{t:th_aspect\}\}</th>.*?</thead>\n        <tbody>.*?</tbody>',
-               lambda m: '<thead><tr><th scope="col">{{t:th_aspect}}</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>\n        <tbody>\n          %s\n        </tbody>' % (esc(slug), todo('comparator name'), tb), b, count=1, flags=re.S)
     b = sub1(b, '{{CALL_SPELLING_NOTE}}', T('d_note_spell', p=esc(prefix)) if prefix else T('d_note_nospell'), 'CALL_SPELLING_NOTE')
     foot = '<footer data-commit="%s" data-census="census.json">' % esc(git.get('head') or '')
     b = sub1(b, '<footer>', foot, 'footer tag')
@@ -717,5 +710,37 @@ def main():
     print('next: replace every TODO-TEXT in the page language (grep -rn "TODO-TEXT" %s), then build.py, verify.py' % src)
 
 
+def run():
+    """Default: one bilingual page. Drafts src/en/ and src/id/ (same census, each in its own language), plus src/build.py,
+    src/boot.js and src/langs.json. --langs id,en changes the order (first = default); --lang CODE alone makes a one-language page."""
+    argv = sys.argv[1:]
+    if '-h' in argv or '--help' in argv:
+        return main(argv)
+    p = argparse.ArgumentParser(add_help=False)
+    p.add_argument('--langs'); p.add_argument('--lang'); p.add_argument('--out'); p.add_argument('--locale-file')
+    k, _ = p.parse_known_args(argv)
+    langs = [x.strip() for x in (k.langs or k.lang or 'en,id').split(',') if x.strip()]
+    rest, skip = [], False
+    for x in argv:
+        if skip:
+            skip = False
+            continue
+        if x in ('--langs', '--lang', '--locale-file'):
+            skip = True
+            continue
+        if x.startswith(('--langs=', '--lang=', '--locale-file=')):
+            continue
+        rest.append(x)
+    shipped = {q.stem for q in LOCALES.glob('*.json')}
+    for l in langs:
+        extra = ['--locale-file', k.locale_file] if (k.locale_file and l.split('-')[0] not in shipped) else []
+        main(rest + ['--lang', l, '--src-sub', l] + extra)
+    sd = Path(k.out) / 'src'
+    for f in ('build.py', 'boot.js'):
+        shutil.copy(TEMPLATE / f, sd / f)
+    (sd / 'langs.json').write_text(json.dumps(langs) + '\n', encoding='utf8')
+    print('languages: %s (default %s). Fill TODO-TEXT in every src/<lang>/ folder, each in its own language, then: python3 %s' % (', '.join(langs), langs[0], sd / 'build.py'))
+
+
 if __name__ == '__main__':
-    main()
+    run()

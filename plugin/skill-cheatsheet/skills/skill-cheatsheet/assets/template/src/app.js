@@ -1,11 +1,14 @@
 
 /* ===== Util ===== */
+/* app.js runs once per mount (language switch re-mounts the page). Document listeners go through onDoc so a re-mount drops the old ones. */
+var CLEAN=window.SKC_CLEAN=window.SKC_CLEAN||[];
+function onDoc(t,f){document.addEventListener(t,f);CLEAN.push(function(){document.removeEventListener(t,f);});}
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function md(s,mc){
-  var out=esc(s);
+  var out=esc(s||"");
   out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
          .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
          .replace(/__([^_]+)__/g,"<u>$1</u>")
@@ -14,6 +17,7 @@ function md(s,mc){
 }
 var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
 function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+function dot(id){return '<i class="dot c-'+id+'" aria-hidden="true"></i>';}
 var toastEl=$("#toast"),toastT;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
 function copyText(t){
@@ -23,7 +27,7 @@ function copyText(t){
     try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
   });
 }
-document.addEventListener("click",function(e){
+onDoc("click",function(e){
   var b=e.target.closest(".copy");if(!b)return;
   var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
   var txt=src?src.textContent:"";
@@ -33,7 +37,7 @@ document.addEventListener("click",function(e){
   },function(){toast("{{t:toast_fail}}");});
 });
 function cmdBlock(label,text){
-  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">{{t:copy}}</button></div></div>';
+  return '<div class="cmd">'+(label?'<div class="lab">'+esc(label)+'</div>':'')+'<div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">{{t:copy}}</button></div></div>';
 }
 function srcLine(src){
   if(!src)return "";
@@ -67,9 +71,10 @@ function wireTabs(box,sel,onPick){
     });
   },{rootMargin:"-40% 0px -55% 0px"});
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  CLEAN.push(function(){io.disconnect();});
 })();
 
-/* ===== 01: install and invoke per tool ===== */
+/* ===== install and invoke per tool ===== */
 (function(){
   var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
   chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
@@ -105,14 +110,12 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
   edgeFn(edge);
   var els=[];
   nodes.forEach(function(n){
-    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
-    var r=mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
-    if(n.dash)r.setAttribute("stroke-dasharray","6 4");
-    var big=n.h>=60&&!n.dash;
+    var plain=n.dash||String(n.fill).toLowerCase()==="#ffffff";
+    var g=mk("g",{"class":"svg-node"+(plain?" plain":""),tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:plain?"none":n.fill},g);
     var ty,sy;
     if(n.h<=48){ty=n.y+18;sy=n.y+34;}
-    else if(n.dash){ty=n.y+22;sy=n.y+40;}
-    else if(big){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else if(n.h>=60&&!plain){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
     else{ty=n.y+22;sy=n.y+40;}
     var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
     var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
@@ -121,7 +124,7 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
   function select(id){
     els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
     var n=byId[id];
-    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+esc(n.s):"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
   }
   svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
   svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
@@ -129,20 +132,20 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
 }
 function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
 drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
-  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"sub"},svg);l.textContent=LIFE_META.caption;}
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"cap"},svg);l.textContent=LIFE_META.caption;}
 },LIFE_META.first,"ar1");
 drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
 
-/* ===== 04: penjelajah skill ===== */
+/* ===== skills: one column of accordion rows ===== */
 var state={q:"",cat:"all",open:{}};
 var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
 function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
 function renderChips(){
   var c=counts();
   chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">{{t:all}} <span class="n">'+c.all+'</span></button>'+
-    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'">'+dot(k.id)+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
 }
-function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+(s.o||[]).join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
 function visible(){
   var q=state.q.trim().toLowerCase();
   return SK.filter(function(s){
@@ -152,8 +155,8 @@ function visible(){
 }
 function cardHtml(s){
   var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
-  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
-  var iv=INV[s.inv]||INV.model,invlab='<span class="'+iv.c+'">'+esc(iv.t)+'</span>';
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+esc(n)+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model;
   var extras=(s.ex||[]).map(function(e){
     return '<div class="ex-extra">'+cmdBlock("{{t:more_ex}}",e.i||"")+
       (e.o&&e.o.length?'<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
@@ -162,27 +165,30 @@ function cardHtml(s){
   var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>{{t:opts_in_card}}</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
   var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>{{t:edges_in_card}}</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
   return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
-   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
-   '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<h3><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+esc(s.n)+'">'+
+   '<span class="nm">'+esc(s.n)+'</span>'+
+   '<span class="card-meta"><span class="cat">'+dot(s.c)+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span>'+
    '<span class="d">'+md(s.d,+c.mk)+'</span>'+
    '</button></h3>'+
-   (s.i?'<div class="card-prompt"><div class="lab">{{t:card_prompt}}</div><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">{{t:copy}}</button></div></div></div>'+srcLine(s.src)+'</div>':'')+
    '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("{{t:card_aria}}".replace("{name}",s.n))+'">'+
-    (s.t?'<div class="tr" style="grid-column:1/-1"><b>{{t:use_when}}</b><span>'+md(s.t)+'</span></div>':'')+
-    '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc((s.o||[]).join("\n"))+'</pre></div>'+
-    extras+
-    optHtml+edgeHtml+
-    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">{{t:how_triggered}}</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.t?'<div class="tr"><b>{{t:use_when}}</b><span>'+md(s.t)+'</span></div>':'')+
+    (s.i?'<div class="card-prompt">'+cmdBlock("{{t:card_prompt}}",s.i)+srcLine(s.src)+'</div>':'')+
+    ((s.o&&s.o.length)?'<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>':'')+
+    extras+optHtml+edgeHtml+
+    '<div class="x"><b>{{t:how_triggered}}</b><span class="'+iv.c+'">'+esc(iv.t)+'</span><code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
     (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
-    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">{{t:see_also}}</b>'+also+'</div>':'')+
+    (also?'<div class="x"><b>{{t:see_also}}</b>'+also+'</div>':'')+
    '</div></article>';
+}
+function syncToggle(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"{{t:toggle_close}}":"{{t:toggle_open}}";
 }
 function render(){
   var v=visible();
   grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"{{t:empty}}".replace("{q}",esc(state.q))+'</div>';
   resEl.textContent="{{t:counter}}".replace("{shown}",v.length).replace("{total}",SK.length);
-  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
-  togAll.textContent=allOpen?"{{t:toggle_close}}":"{{t:toggle_open}}";
+  syncToggle();
   renderChips();
 }
 chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
@@ -192,7 +198,7 @@ grid.addEventListener("click",function(e){
   var b=e.target.closest(".card-btn");if(!b)return;
   var n=b.dataset.n;state.open[n]=!state.open[n];
   var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
-  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"{{t:toggle_close}}":"{{t:toggle_open}}";
+  syncToggle();
 });
 grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
 togAll.addEventListener("click",function(){
@@ -206,16 +212,16 @@ function jumpTo(el,offset){
 function openSkill(n){
   state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
   var el=document.getElementById("sk-"+n);if(!el)return;
-  jumpTo(el,Math.max(120,(window.innerHeight-el.offsetHeight)/2));
+  jumpTo(el,96);
   var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
 }
-document.addEventListener("keydown",function(e){
-  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),64);}
+onDoc("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),56);}
   if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
 });
 render();
 
-/* ===== 05: pemilih tugas ===== */
+/* ===== task picker ===== */
 (function(){
   var fs=$("#tasks"),rec=$("#rec");
   fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
@@ -224,7 +230,7 @@ render();
     rec.innerHTML='<div><div class="eyebrow">{{t:rec_eyebrow}}</div><h3>{{t:rec_h3}} '+esc(t.l)+'</h3></div>'+
      '<ol class="seq">'+t.steps.map(function(s,j){
        var c=chipFor(s.n);
-       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk" role="button" tabindex="0" data-go="'+esc(s.n)+'">'+dot(c?c.id:"d")+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
      cmdBlock("{{t:rec_prompt}}",t.p)+
      srcLine(t.src)+
      '<p class="note">'+md(PICKER_NOTE)+'</p>';
@@ -235,7 +241,7 @@ render();
   show(0);
 })();
 
-/* ===== 06: skenario ===== */
+/* ===== scenarios ===== */
 (function(){
   var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
   var cur=0,step=0;
@@ -243,16 +249,16 @@ render();
   function render(){
     var s=SCN[cur],t=s.steps[step];
     $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
-    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
     var c=chipFor(t.sk);
-    det.innerHTML='<div><div class="eyebrow">'+"{{t:step_eyebrow}}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+    det.innerHTML='<div><div class="eyebrow">'+"{{t:step_eyebrow}}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+(c?dot(c.id):'')+esc(t.n)+'</h4></div>'+
      '<p>'+md(t.d)+'</p>'+
      cmdBlock("{{t:scn_prompt}}",t.p)+
      srcLine(t.src||s.src)+
-     '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+     '<div class="blk"><h4><span>{{t:ex_output}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc(t.o)+'</pre></div>';
     cnt.textContent="{{t:step_cnt}}".replace("{i}",step+1).replace("{n}",s.steps.length);
-    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
-    out.innerHTML='<div class="panel-h"><span>{{t:scn_out_head}}</span><span>{{t:illustrative}}</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("{{t:scn_open_prompt}}",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+    $("#scnPrev").disabled=step===0;$("#scnNext").disabled=step===s.steps.length-1;
+    out.innerHTML='<div class="blk"><h4><span>{{t:scn_out_head}}</span><em>{{t:illustrative}}</em></h4><pre class="codebox">'+esc(s.out)+'</pre></div>';
   }
   wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
   chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
@@ -261,21 +267,10 @@ render();
   render();
 })();
 
-/* ===== 07: cheat table and legend ===== */
-$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
-$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+/* ===== cheat table and legend ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row">'+dot(r[0])+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span>'+dot(c.id)+esc(c.name)+'</span>';}).join("");
 $("#printBtn").addEventListener("click",function(){window.print();});
-(function(){
-  var stage=$("#demoStage"),btn=$("#demoPlay");
-  if(!stage||!btn)return;
-  function reset(){stage.classList.remove("demo-on");}
-  btn.addEventListener("click",function(){
-    reset();
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-      stage.classList.add("demo-on");
-    });});
-  });
-})();
 
 /* ===== options and edge cases (single-skill page section) ===== */
 (function(){
@@ -294,6 +289,5 @@ $("#printBtn").addEventListener("click",function(){window.print();});
       :'<p class="subtle">{{t:opts_none_edges}}</p>')+'</div>';
   }
 })();
-</script>
-</body>
-</html>
+/* globals for verify.py and the console */
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;

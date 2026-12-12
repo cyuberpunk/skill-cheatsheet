@@ -1,4 +1,3 @@
-<script>
 "use strict";
 /* ===== data1.js: categories + all skills =====
    Replace EVERY {{PLACEHOLDER}}. All page copy is in the chosen language (see locale.json _lang).
