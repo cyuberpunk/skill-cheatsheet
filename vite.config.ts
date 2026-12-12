@@ -18,6 +18,7 @@ const slugs = [
   "pbakaus-impeccable",
   "miqdadbadjuber-anti-slop",
   "jakubkrehel-skills",
+  "alchaincyf-nuwa-skill",
   "cyuberpunk-skill-cheatsheet",
   "cyuberpunk-inisiasi",
 ];
