@@ -301,8 +301,8 @@ export const en = {
       official: ["GitHub (obra/superpowers)"],
     },
     "emilkowalski-skills": {
-      countLabel: "21 skills",
-      builtFrom: "no release tags, commit f2a50de, 2 Dec 2026, MIT",
+      countLabel: "22 skills",
+      builtFrom: "plugin v1.0.0, no release tags, commit 8191efe, 10 Dec 2026, MIT",
       blurb: "5 of them can only be called by the user, from the public emilkowalski/skills repo.",
       official: ["GitHub (emilkowalski/skills)", "Official homepage (aiforui.dev/skills)"],
     },

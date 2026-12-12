@@ -92,7 +92,7 @@ export const CATALOG: CatalogItem[] = [
     owner: "emilkowalski",
     repo: "skills",
     name: "emilkowalski-skills",
-    count: 21,
+    count: 22,
     tone: "lilac",
     official: [
       { href: "https://github.com/emilkowalski/skills", kind: "github" },

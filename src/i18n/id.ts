@@ -295,8 +295,8 @@ export const id: Dict = {
       official: ["GitHub (obra/superpowers)"],
     },
     "emilkowalski-skills": {
-      countLabel: "21 skill",
-      builtFrom: "tidak ada tag rilis, commit f2a50de, 2 Des 2026, MIT",
+      countLabel: "22 skill",
+      builtFrom: "plugin v1.0.0, tidak ada tag rilis, commit 8191efe, 10 Des 2026, MIT",
       blurb: "5 di antaranya khusus dipanggil pengguna, dari repo publik emilkowalski/skills.",
       official: ["GitHub (emilkowalski/skills)", "Beranda resmi (aiforui.dev/skills)"],
     },
