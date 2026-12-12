@@ -253,6 +253,7 @@ def interactions(pg, first_skill):
     for key, svg, det, node in (('life', '#lifeSvg', '#lifeDetail', opt('life_node')), ('ship', '#shipSvg', '#shipDetail', opt('ship_node'))):
         nodes = pg.evaluate('(s)=>[...document.querySelectorAll(s+" .svg-node")].map(n=>n.dataset.id)', svg)
         i[key + '_nodes'] = len(nodes)
+        i[key + '_diagram'] = pg.evaluate(DIAG_JS, svg)
         target = node or (nodes[0] if nodes else None)
         if target:
             pg.click('%s .svg-node[data-id="%s"]' % (svg, target))
@@ -373,6 +374,29 @@ def english_blobs(texts, base):
             out.append(t[:90])
     return out
 
+
+DIAG_JS = """(sel) => {
+  const svg=document.querySelector(sel); if(!svg) return null;
+  const vb=svg.viewBox.baseVal, sr=svg.getBoundingClientRect(), box=svg.parentElement;
+  const k=sr.width/(vb.width||1);
+  const out={viewBox:svg.getAttribute('viewBox'), scale:+k.toFixed(3), nodes:0, clipped:[], dead:{}};
+  const ink=3; // half of the 2.5px focus stroke, plus a little
+  let top=1e9, bot=-1e9, left=1e9, right=-1e9;
+  svg.querySelectorAll('.svg-node rect, svg text, .edge').forEach(el=>{
+    const b=el.getBBox(); const x1=b.x-ink, y1=b.y-ink, x2=b.x+b.width+ink, y2=b.y+b.height+ink;
+    if(el.matches('.svg-node rect')) out.nodes++;
+    top=Math.min(top,b.y); bot=Math.max(bot,b.y+b.height); left=Math.min(left,b.x); right=Math.max(right,b.x+b.width);
+    if(x1<vb.x-0.5||y1<vb.y-0.5||x2>vb.x+vb.width+0.5||y2>vb.y+vb.height+0.5) out.clipped.push('viewBox:'+(el.dataset.id||el.textContent||el.getAttribute('class')));
+    const r=el.getBoundingClientRect(), br=box.getBoundingClientRect();
+    if(r.top<sr.top-1||r.bottom>sr.bottom+1||r.left<sr.left-1||r.right>sr.right+1) out.clipped.push('svg:'+(el.textContent||el.getAttribute('class')));
+    if(r.top<br.top-1||r.bottom>br.bottom+1) out.clipped.push('container-y');
+    // horizontally the container may scroll; the element must be reachable by scrolling
+    if(r.left-br.left+box.scrollLeft<-1||r.right-br.left+box.scrollLeft>box.scrollWidth+1) out.clipped.push('container-x');
+  });
+  out.dead={above:Math.round(top-vb.y), below:Math.round(vb.y+vb.height-bot), left:Math.round(left-vb.x), right:Math.round(vb.x+vb.width-right)};
+  out.svgH=Math.round(sr.height);
+  return out;
+}"""
 
 CONTRAST_JS = """() => {
   const p=c=>{const m=c.match(/[\\d.]+/g)||[0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1];};
@@ -535,6 +559,12 @@ for name in ('desktop', 'mobile'):
     need(d['cards'] == CARDS, t + 'cards %s != %s' % (d['cards'], CARDS))
     need(d['frame_median'] <= MAX_MEDIAN, t + 'frame median %s > %s' % (d['frame_median'], MAX_MEDIAN))
     need(i.get('life_detail_ok', False) and i.get('ship_detail_ok', False), t + 'empty diagram detail')
+    for key in ('life', 'ship'):
+        dg = i.get(key + '_diagram')
+        if not dg or not dg.get('nodes'):
+            continue
+        need(not dg['clipped'], t + '%s diagram clips nodes, text, edges or strokes: %s (viewBox %s)' % (key, dg['clipped'][:4], dg['viewBox']))
+        need(max(dg['dead'].values()) <= 24, t + '%s diagram has dead space around its content %s (viewBox %s)' % (key, dg['dead'], dg['viewBox']))
     need(i['search_expect_ok'], t + 'search results do not match (%s)' % i['search_count'])
     need(i['chips_match_counts'] and i['chips_sum_equals_total'], t + 'chip counts do not match the cards')
     need(i['card_open'] and i['out_label'] == STR['illustrative'], t + 'card open / label %r' % STR['illustrative'])

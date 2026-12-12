@@ -129,6 +129,18 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
   svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
   svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
   select(first);
+  fitViewBox(svg);
+}
+/* Fit the viewBox to what is drawn: nodes, strokes, focus ring, edges, arrowheads, captions, plus PAD on every side.
+   getBBox leaves out strokes and markers, so INK covers them. Width/height attributes hold the natural size in px;
+   CSS scales the SVG down to its container but never up, so there is no dead space and nothing is clipped. */
+var FIT_PAD=14,FIT_INK=7;
+function fitViewBox(svg){
+  var b;try{b=svg.getBBox();}catch(e){return;}
+  if(!b||!b.width||!b.height)return;
+  var m=FIT_PAD+FIT_INK,x=b.x-m,y=b.y-m,w=b.width+2*m,h=b.height+2*m;
+  svg.setAttribute("viewBox",[x,y,w,h].map(function(v){return Math.round(v*10)/10;}).join(" "));
+  svg.setAttribute("width",Math.ceil(w));svg.setAttribute("height",Math.ceil(h));
 }
 function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
 drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
