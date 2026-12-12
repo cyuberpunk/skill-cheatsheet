@@ -44,7 +44,7 @@ export const en = {
     },
     aliasTitle: "How it works | skill-cheatsheet",
     detailTitle: "{name} cheatsheet | skill-cheatsheet",
-    detailDescription: "Unofficial cheatsheet for {repo}. {count}, built from {from}. The cheatsheet content is in Indonesian.",
+    detailDescription: "Unofficial cheatsheet for {repo}. {count}, built from {from}. The cheatsheet is in English and Indonesian.",
   },
   hero: {
     title: "Turn a skill repo into an <m>interactive cheatsheet</m>",
@@ -226,7 +226,7 @@ export const en = {
     eyebrow: "Catalog",
     title: "Nine cheatsheets from <m3>public repos</m3>",
     lead:
-      "Every page here is a local build from the skill-cheatsheet kit. None is an official site of the repo owner. The owner's GitHub or homepage is linked on each card and on each cheatsheet page. The cheatsheet content itself is in Indonesian.",
+      "Every page here is a local build from the skill-cheatsheet kit. None is an official site of the repo owner. The owner's GitHub or homepage is linked on each card and on each cheatsheet page. Each cheatsheet is in English and Indonesian.",
     metaEyebrow: "Meta",
     metaTitle: "About cyuberpunk's <m>plugins and tools</m>",
     metaLead:
