@@ -223,11 +223,11 @@ Do not
 
 Pre-flight before calling a page done: tokens match this file, five pastels only, no `scrollIntoView` / `backdrop-filter` strings, card count equals the repo, 1280 and 390 pass `scripts/verify.py`, and a viewport screenshot of the explorer and the diagram has been looked at.
 
-## v2: bilingual, dark default, minimal, compact (2026-12-12)
+## v2: bilingual, dark default, minimal, comfortable (2026-12-12)
 This section wins over older notes above where they differ.
 - Themes: `html[data-theme=dark]` (default) and `light`. Tokens: `--paper --surface --line --line-2 --ink --muted --accent`. Dark: paper `#0d0e10`, ink `#f3f3f3`, muted and lines are `#f3f3f3` with alpha. Light: paper `#ffffff`, surface `#f3f3f3`, ink `#0d0d0d`, muted `#646f79`.
 - Indicators: `.dot` (7px round, pastel) or a rounded 3px bar (`.card::before`, `.note`, `.detail`, `.layer`). Active tabs and chips: rounded 2px underline. No pill tags, no chunky icons.
-- Type: 14 / 12.5 / 11.5px, code 12.5px, h1 up to 28px, h2 18px, h3 15px. Width 980px, section gap 36px (28px on phones).
+- Type (comfort pass, 2026-12-12): 16 / 14 / 13px, body line-height 1.65, code 13.5px at 1.55, h1 up to 32px (25px on phones), h2 22px, h3 16px, skill names 15.5px. Width 980px, side padding 24px (16px on phones), section gap 56px (40px on phones), rows 15px 18px, code and prompt blocks 14px 16px, diagrams 20px block margin. The earlier 14 / 12.5px compact scale read too tight.
 - Skills: `#grid.list` is one column. A row: 3px group bar, mono name, dot + group, chevron, one-line purpose (ellipsis while closed, full when open). The detail opens with `display:grid`, never a max-height.
 - Diagrams: pastel nodes without stroke (stroke only on hover or selected), white nodes become dashed outlines, arrows in `--line-2`.
 

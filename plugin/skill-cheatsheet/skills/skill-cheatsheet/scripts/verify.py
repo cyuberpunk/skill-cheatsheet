@@ -35,7 +35,7 @@ Bilingual and theme gate (v2): the page mounts in --lang (default: first of src/
 the EN/ID switch changes <html lang> and the visible text, every language keeps --cards rows, the theme switch
 reaches light, and text contrast is at least 4.5:1 (3:1 for large text) in dark and light. Skills are one column
 of accordion rows; opening every row grows the list and no open row or its children clip content
-(scrollHeight <= clientHeight with overflow hidden). Compact type: body <= 14px, h1 <= 28px, h2 <= 18px, code <= 13px.
+(scrollHeight <= clientHeight with overflow hidden). Comfortable type: body 15.5-16.5px, h1 <= 34px, h2 20-24px, code 13-14.5px, row summary 13.5-14.5px.
 Viewports: 1053x760 (the catalog iframe on desktop), 390x844, and an overflow check at 347px (iframe on a phone).
 Exit 0 on PASS, 1 on FAIL. Requires: pip install --break-system-packages playwright; system Chrome.
 """
@@ -592,7 +592,7 @@ for name in ('desktop', 'mobile'):
     need(v['light_theme'] == 'light', t + 'theme toggle did not reach light')
     need(v['layout']['single'], t + 'skills are not one column (%s columns, %s left edges)' % (v['layout']['cols'], v['layout']['lefts']))
     fz = v['layout']['font']
-    need(fz['body'] <= 14 and fz['h1'] <= 28 and fz['h2'] <= 18 and fz['pre'] <= 13 and fz['d'] <= 13.5, t + 'type is not compact %s' % fz)
+    need(15.5 <= fz['body'] <= 16.5 and fz['h1'] <= 34 and 20 <= fz['h2'] <= 24 and 13 <= fz['pre'] <= 14.5 and 13.5 <= fz['d'] <= 14.5, t + 'type is not the comfortable 16/14 scale %s' % fz)
     need(v['open_rows'] == CARDS and v['grew'], t + 'open all: %s rows open, grew %s' % (v['open_rows'], v['grew']))
     need(not v['clip'], t + 'open rows clip content: %s' % v['clip'])
     for th in ('dark', 'light'):
