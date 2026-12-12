@@ -284,7 +284,7 @@ export const id: Dict = {
     },
     "mattpocock-skills": {
       countLabel: "40 skill",
-      builtFrom: "plugin v1.3.2, commit 58af1d7, MIT",
+      builtFrom: "plugin v1.3.2, commit 8497ce4, 12 Des 2026, MIT",
       blurb: "27 resmi, 9 beta, 4 lain-lain, dari repo publik mattpocock/skills.",
       official: ["GitHub (mattpocock/skills)", "Buletin AI Hero (tautan README)"],
     },

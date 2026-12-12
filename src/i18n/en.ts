@@ -290,7 +290,7 @@ export const en = {
     },
     "mattpocock-skills": {
       countLabel: "40 skills",
-      builtFrom: "plugin v1.3.2, commit 58af1d7, MIT",
+      builtFrom: "plugin v1.3.2, commit 8497ce4, 12 Dec 2026, MIT",
       blurb: "27 official, 9 beta, 4 other, from the public mattpocock/skills repo.",
       official: ["GitHub (mattpocock/skills)", "AI Hero newsletter (README link)"],
     },
