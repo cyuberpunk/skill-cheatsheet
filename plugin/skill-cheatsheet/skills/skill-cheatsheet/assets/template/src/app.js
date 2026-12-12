@@ -290,4 +290,4 @@ $("#printBtn").addEventListener("click",function(){window.print();});
   }
 })();
 /* globals for verify.py and the console */
-window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;

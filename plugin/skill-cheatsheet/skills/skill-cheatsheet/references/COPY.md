@@ -11,7 +11,9 @@ The machine check lives in `scripts/copy_lint.py`. `verify.py` always records hi
 
 ## Do
 
-- Write each language in its own folder: English in `src/en/`, Indonesian in `src/id/`. Same facts in both; translate the sense, not word by word. Keep commands and quoted repo lines in the repo's language.
+- Write each language in its own folder (`src/en/`, `src/id/`, `src/ru/` ...). Same facts in every one; translate the sense, not word by word.
+- Full localization: summaries, when-to-use, prompts, example outputs, scenarios, steps, options and edge cases are all in the folder's language. Only code, CLI commands, flags, paths, skill and product names, and engineering terms stay in English. No quoted SKILL.md sentence in a non-English view.
+- Prompts are copyable instructions a user would type, in the folder's language, naming the skill and a concrete target. Never a pasted doc paragraph. The `src` field still cites the file. verify.py fails a non-English view that still holds English prose.
 - Prefer plain verbs: use, add, open, check, write, delete. Say "is" and "has" when that is what you mean.
 - Be specific. Cite a real flag, file, count, or prompt from the docs. If the docs do not have a fact, say the locale's "README does not mention" text. Never invent a number, name, or quote.
 - Address the reader as "you" / "kamu" in instructions. Do not write "the user" / "para pengguna" when you mean the reader.

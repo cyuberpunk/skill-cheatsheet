@@ -4,12 +4,12 @@
 Usage:  python3 build.py [SRC_DIR] [--out PATH]
 SRC_DIR defaults to the folder of this script. Default output is ../index.html from SRC_DIR.
 
-Bilingual layout (default, written by draft_data.py --langs en,id):
-  src/build.py, src/en/{parts, locale.json}, src/id/{parts, locale.json}
+Multilingual layout (written by draft_data.py; en,id by default, any list with --langs):
+  src/build.py, src/langs.json, src/<lang>/{parts, locale.json} per language
   The first language in src/langs.json (else en, then id, then the rest) is the default.
   Output: one shared <head> (CSS), one <template id="L-xx"> per language holding that language's body,
   one <script> per language defining APP.xx (its data + app.js), then boot.js, which mounts the default
-  language (en) in dark theme and switches language and theme in place.
+  language in dark theme, builds one switch button per language, and switches language and theme in place.
 Single-language layout (src/{parts, locale.json}) still builds, as a one-language page with the same switcher hidden.
 Part order (fixed): head.css.html, extra.css.html, body.html, data1.js, data2.js, data3.js, app.js, then boot.js once.
 In .js parts a token becomes a JS-string-safe value (works inside '...' and "..."); in .html parts it is inserted as HTML.
@@ -19,6 +19,8 @@ import argparse, json, pathlib, re, sys
 HEAD = ['head.css.html', 'extra.css.html']
 JS = ['data1.js', 'data2.js', 'data3.js', 'app.js']
 CLOSE = '<' + '/script'  # kept split so no tool rewrites it
+ONE_EN = {'skills': 'skill', 'ways': 'way', 'commands': 'command', 'agents': 'agent', 'hook files': 'hook file', 'methods': 'method', 'files': 'file'}
+ONE = re.compile(r'(?<![\d.,])\b1 (' + '|'.join(sorted(ONE_EN, key=len, reverse=True)) + r')\b')
 TOKEN = re.compile(r'\{\{t:([A-Za-z0-9_]+)\}\}')
 
 ap = argparse.ArgumentParser()
@@ -46,6 +48,7 @@ def lang_dirs():
 def filler(ld):
     loc = json.loads((ld / 'locale.json').read_text(encoding='utf8'))
     S, P = loc['strings'], loc.get('params', {})
+    lang_code = loc.get('lang') or S.get('_lang') or ld.name
     if loc.get('untranslated'):
         print('WARNING: %s: %d locale keys still in English' % (ld.name, len(loc['untranslated'])), file=sys.stderr)
 
@@ -59,6 +62,8 @@ def filler(ld):
             v = S[k]
             for pk, pv in P.items():
                 v = v.replace('{%s}' % pk, str(pv))
+            if lang_code.split('-')[0] == 'en':
+                v = ONE.sub(lambda m: '1 ' + ONE_EN[m.group(1)], v)
             if js:
                 v = json.dumps(v, ensure_ascii=False)[1:-1].replace("'", "\\'").replace('</', '<\\/')
             return v
@@ -84,7 +89,7 @@ for ld in dirs:
     h = fill('head.css.html', part(ld, 'head.css.html'))
     t = re.search(r'<title>(.*?)</title>', h, re.S)
     m = re.search(r'<meta name="description" content="([^"]*)"', h)
-    meta[code] = {'title': t.group(1).strip() if t else '', 'desc': m.group(1) if m else ''}
+    meta[code] = {'title': t.group(1).strip() if t else '', 'desc': m.group(1) if m else '', 'name': json.loads((ld / 'locale.json').read_text(encoding='utf8'))['strings'].get('_name', code)}
     if head is None:
         head = h + '\n' + fill('extra.css.html', part(ld, 'extra.css.html'))
     body = fill('body.html', part(ld, 'body.html'))

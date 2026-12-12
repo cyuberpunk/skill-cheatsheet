@@ -46,9 +46,14 @@ def load_locale(lang, locale_file=None):
     en = json.loads((LOCALES / 'en.json').read_text(encoding='utf8'))
     f = Path(locale_file) if locale_file else next((LOCALES / (c + '.json') for c in (lang, lang.split('-')[0]) if (LOCALES / (c + '.json')).exists()), None)
     if f is None:
-        shipped = sorted(p.stem for p in LOCALES.glob('*.json'))
-        raise SystemExit("no locale table for '%s' (shipped: %s). Copy %s, translate every value (keep keys, HTML tags and {placeholders}), "
-                         "then pass it with --locale-file." % (lang, ', '.join(shipped), LOCALES / 'en.json'))
+        # no shipped table: start from English, mark every key untranslated. The agent translates src/<lang>/locale.json
+        # (and the English d_* sentences already written into the data) before build; verify.py fails while "untranslated" is not empty.
+        print("note: no locale table for '%s'; drafted from English. Translate src/%s/locale.json, then set \"untranslated\": []" % (lang, lang), file=sys.stderr)
+        S.update(en)
+        S['_lang'] = lang
+        S['_name'] = lang
+        S['_untranslated'] = sorted(k for k in en if not k.startswith('_'))
+        return
     tab = json.loads(f.read_text(encoding='utf8'))
     miss = [k for k in en if k not in tab]
     if miss:
@@ -57,9 +62,19 @@ def load_locale(lang, locale_file=None):
     S['_lang'] = lang
 
 
+ONE_EN = {'skills': 'skill', 'ways': 'way', 'commands': 'command', 'agents': 'agent', 'hook files': 'hook file', 'methods': 'method', 'files': 'file'}
+
+
+def one(text):
+    """English singular after the number 1 ("1 skills" -> "1 skill"). Other languages are left alone."""
+    if not S.get('_lang', 'en').startswith('en'):
+        return text
+    return re.sub(r'(?<![\d.,])\b1 (' + '|'.join(sorted(ONE_EN, key=len, reverse=True)) + r')\b', lambda m: '1 ' + ONE_EN[m.group(1)], text)
+
+
 def T(key, **kw):
     v = S[key]
-    return v.format(**kw) if kw else v
+    return one(v.format(**kw)) if kw else v
 
 
 def todo(label):
@@ -457,6 +472,75 @@ def scn_js(scn):
     return '[\n' + ',\n'.join(out) + '\n]'
 
 
+# ---------- localize sourced text ----------
+CODE_RX = re.compile(r'^(?:/[\w:.-]+|npx|npm|pnpm|yarn|bunx|pipx?|uvx|brew|git|curl|cp|claude|codex|gemini|cline|agent|openskills|\$)\b')
+
+
+def is_code(v):
+    """A command or slash call that is copied as is (not prose)."""
+    t = re.sub(r'^\s*[>$]\s*', '', str(v or '')).strip().strip('`')
+    return bool(CODE_RX.match(t)) and len(t.split()) <= 12 and not re.search(r'[a-z]\. [A-Z]', t)
+
+
+def hint(v, n=90):
+    return cap(re.sub(r'[{}*`_#>]', '', clean(str(v))), n)
+
+
+def localize(rows, life, tasks, scn, opts, edges):
+    """Sourced text is evidence, not page copy. Prompts must be real prompts in the page language, and every
+    explanation must be in the page language. A command stays as is; anything else becomes TODO-TEXT that names
+    the language and the excerpt to work from. English pages keep explanations quoted from the docs, but prompts
+    that are doc paragraphs are still replaced."""
+    lang = S.get('_lang', 'en')
+    en = lang.split('-')[0] == 'en'
+    if not en:
+        for r in rows:
+            r['x'] = ''  # the quoted English description would be English prose in this view
+
+    def prompt(v, where):
+        if not v or str(v).startswith('{{') or is_code(v):
+            return v
+        return todo('copyable prompt in %s that a user would type, for %s; base it on: %s' % (lang, where, hint(v)))
+
+    def prose(v, where):
+        if en or not v or str(v).startswith('{{') or is_code(v):
+            return v
+        return todo('write in %s (%s): %s' % (lang, where, hint(v)))
+    for r in rows:
+        if r.get('i'):
+            r['i'] = prompt(r['i'], r['n'])
+        if not en and r.get('t') and not str(r['t']).startswith('{{'):
+            r['t'] = todo('when to use %s, in %s; base it on: %s' % (r['n'], lang, hint(r['t'])))
+        for e in r.get('ex') or []:
+            e['i'] = prompt(e.get('i'), r['n'] + ' extra example')
+            e['o'] = [prose(x, 'expected output') for x in (e.get('o') or [])]
+        for o in r.get('opts') or []:
+            o['d'] = prose(o.get('d'), 'what ' + str(o.get('n')) + ' does')
+        for e in r.get('edges') or []:
+            e['t'] = prose(e.get('t'), 'edge case title')
+            e['d'] = prose(e.get('d'), 'edge case')
+    for n in life:
+        for k in ('t', 'd'):
+            n[k] = prose(n.get(k), 'flow node')
+    for tk in tasks:
+        tk['l'] = prose(tk.get('l'), 'picker situation')
+        tk['p'] = prompt(tk.get('p'), 'picker situation')
+        for st in tk.get('steps') or []:
+            st['w'] = prose(st.get('w'), 'reason for the step')
+    for sc in scn:
+        sc['t'] = prose(sc.get('t'), 'scenario title')
+        sc['out'] = prose(sc.get('out'), 'scenario output')
+        for st in sc.get('steps') or []:
+            st['p'] = prompt(st.get('p'), 'scenario step')
+            for k in ('a', 'd', 'o'):
+                st[k] = prose(st.get(k), 'scenario step')
+    for o in opts:
+        o['d'] = prose(o.get('d'), 'what ' + str(o.get('n')) + ' does')
+    for e in edges:
+        e['t'] = prose(e.get('t'), 'edge case title')
+        e['d'] = prose(e.get('d'), 'edge case')
+
+
 # ---------- write ----------
 def sub1(text, old, new, label):
     if old not in text:
@@ -479,6 +563,8 @@ def main(argv=None):
     ap.add_argument('--slug', help='owner/repo for the page text')
     ap.add_argument('--lang', default='en', help='page language code (en, id, ja, ...); default en')
     ap.add_argument('--locale-file', help='full translated copy of assets/locales/en.json, for a language with no shipped table')
+    ap.add_argument('--default-lang', help='language the page opens in (default: the first of --langs)')
+    ap.add_argument('--single', action='store_true', help='with --lang: only that language, no English partner')
     ap.add_argument('--langs', help='comma list of page languages; default en,id (bilingual, en first = default)')
     ap.add_argument('--src-sub', help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
@@ -531,6 +617,7 @@ def main(argv=None):
     sourced_tasks, sourced_scn = sourced.get('tasks') or [], sourced.get('scn') or []
     sourced_opts, sourced_edges = sourced.get('opts') or [], sourced.get('edges') or []
     source_list = sourced.get('source_list') or rname[0]
+    localize(rows, life, sourced_tasks, sourced_scn, sourced_opts, sourced_edges)
 
     # --- data1.js
     d1 = (src / 'data1.js').read_text(encoding='utf8')
@@ -614,7 +701,7 @@ def main(argv=None):
     b = re.sub(r'(<ol class="steps"[^>]*>\n).*?(\n      </ol>)', lambda m: m.group(1) + '        ' + '\n        '.join(steps_html) + m.group(2), b, count=1, flags=re.S)
     sd = sorted({str(Path(s['path']).parent.parent) for s in skills})
     skills_dir = (sd[0] + '/') if len(sd) == 1 else T('d_dir_more')
-    stat = lambda v, lab: '<div><b>%s</b><span>%s</span></div>' % (v, lab)
+    stat = lambda v, lab: '<div><b>%s</b><span>%s</span></div>' % (v, one('1 ' + lab)[2:] if v == 1 else lab)
     stats = '\n      '.join([stat(n, T('d_stat_dir', dir=esc(skills_dir))), stat(nc, T('d_stat_cmd')), stat(na, T('d_stat_agent')), stat(nh, T('d_stat_hook'))])
     b = re.sub(r'(<div class="stats">\n      ).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + stats + m.group(2), b, count=1, flags=re.S)
     b = sub1(b, '{{INSTALL_TITLE}}', T('d_install_title', k=len(tools)) if cmds else T('d_no_install'), 'INSTALL_TITLE')
@@ -685,7 +772,10 @@ def main(argv=None):
             f.write_text(f.read_text(encoding='utf8').replace('{{PLACEHOLDER}}', 'TODO-TEXT'), encoding='utf8')
 
     # --- locale.json: the UI strings build.py fills into the {{t:key}} tokens (d_* keys were consumed above)
-    loc = {'lang': a.lang, 'strings': {k: v for k, v in S.items() if not k.startswith('d_') and k != '_params'}, 'params': S.pop('_params')}
+    untr = [k for k in S.pop('_untranslated', []) if not k.startswith('d_')]
+    loc = {'lang': a.lang, 'strings': {k: v for k, v in S.items() if not k.startswith('d_') and k != '_params'}, 'params': S.pop('_params'), 'untranslated': untr}
+    if n == 1 and a.lang.split('-')[0] == 'en':
+        loc['strings']['nav_skills'] = loc['strings']['nav_skills'].replace('{skills} skills', '{skills} skill')
     (src / 'locale.json').write_text(json.dumps(loc, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
     # --- check: no plain placeholders may remain, only TODO-TEXT
@@ -711,24 +801,38 @@ def main(argv=None):
 
 
 def run():
-    """Default: one bilingual page. Drafts src/en/ and src/id/ (same census, each in its own language), plus src/build.py,
-    src/boot.js and src/langs.json. --langs id,en changes the order (first = default); --lang CODE alone makes a one-language page."""
+    """Languages for one page.
+    No language asked: --langs en,id, default en.
+    One language asked (--lang ru): ru first and default, plus en (the switch shows RU and EN). --single keeps only that one.
+    Several asked (--langs id,en,ru,ja,de): all of them, default = --default-lang or the first.
+    Shipped tables: en, id. Any other code is drafted from English and marked untranslated in src/<lang>/locale.json."""
     argv = sys.argv[1:]
     if '-h' in argv or '--help' in argv:
         return main(argv)
     p = argparse.ArgumentParser(add_help=False)
     p.add_argument('--langs'); p.add_argument('--lang'); p.add_argument('--out'); p.add_argument('--locale-file')
+    p.add_argument('--default-lang'); p.add_argument('--single', action='store_true')
     k, _ = p.parse_known_args(argv)
-    langs = [x.strip() for x in (k.langs or k.lang or 'en,id').split(',') if x.strip()]
+    if k.langs:
+        langs = [x.strip() for x in k.langs.split(',') if x.strip()]
+    elif k.lang:
+        langs = [k.lang] if k.single else ([k.lang, 'en'] if k.lang.split('-')[0] != 'en' else ['en', 'id'])
+    else:
+        langs = ['en', 'id']
+    langs = list(dict.fromkeys(langs))
+    if k.default_lang:
+        if k.default_lang not in langs:
+            langs.insert(0, k.default_lang)
+        langs = [k.default_lang] + [x for x in langs if x != k.default_lang]
     rest, skip = [], False
     for x in argv:
         if skip:
             skip = False
             continue
-        if x in ('--langs', '--lang', '--locale-file'):
+        if x in ('--langs', '--lang', '--locale-file', '--default-lang'):
             skip = True
             continue
-        if x.startswith(('--langs=', '--lang=', '--locale-file=')):
+        if x == '--single' or x.startswith(('--langs=', '--lang=', '--locale-file=', '--default-lang=')):
             continue
         rest.append(x)
     shipped = {q.stem for q in LOCALES.glob('*.json')}
@@ -739,7 +843,8 @@ def run():
     for f in ('build.py', 'boot.js'):
         shutil.copy(TEMPLATE / f, sd / f)
     (sd / 'langs.json').write_text(json.dumps(langs) + '\n', encoding='utf8')
-    print('languages: %s (default %s). Fill TODO-TEXT in every src/<lang>/ folder, each in its own language, then: python3 %s' % (', '.join(langs), langs[0], sd / 'build.py'))
+    print('languages: %s (default %s). Fill TODO-TEXT in every src/<lang>/ folder, each fully in its own language '
+          '(prompts too; only code, commands, flags, paths and skill names stay as they are), then: python3 %s' % (', '.join(langs), langs[0], sd / 'build.py'))
 
 
 if __name__ == '__main__':

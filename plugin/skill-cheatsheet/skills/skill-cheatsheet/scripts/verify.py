@@ -21,6 +21,7 @@ Arguments (the CLI overrides the JSON config; config keys use the same names wit
   --allow-placeholders  pass even with {{PLACEHOLDER}} left (to test the template)
   --chrome PATH         default /usr/bin/google-chrome
   --slop-fail           fail when copy_lint.py finds an AI-slop phrase (default: record hits only)
+  --allow-untranslated  smoke tests only: pass a language drafted from English (untranslated locale keys, English prose)
 
 Gate: 0 JS errors at 1280x800 and 390x844 (also after interactions), overflowX 0, hex only from the allow-list,
 no scrollIntoView/backdrop-filter, card count = --cards, frame median <= --max-median, every interaction passes.
@@ -64,6 +65,7 @@ ap.add_argument('--out')
 ap.add_argument('--allow-placeholders', action='store_true')
 ap.add_argument('--chrome')
 ap.add_argument('--slop-fail', action='store_true')
+ap.add_argument('--allow-untranslated', action='store_true')
 args = ap.parse_args()
 cfg = {}
 if args.config:
@@ -341,6 +343,37 @@ def interactions(pg, first_skill):
 
 
 
+TEXTS_JS = """() => {
+  const out=[];const add=v=>{if(Array.isArray(v))v.forEach(add);else if(v&&typeof v==='string')out.push(v);};
+  (window.SK||[]).forEach(s=>{add([s.d,s.t,s.i,s.o]);(s.ex||[]).forEach(e=>add([e.i,e.o]));(s.opts||[]).forEach(o=>add(o.d));(s.edges||[]).forEach(e=>add([e.t,e.d]));});
+  (window.TASKS||[]).forEach(t=>{add([t.l,t.p]);(t.steps||[]).forEach(x=>add(x.w));});
+  (window.SCN||[]).forEach(c=>{add([c.t,c.out]);(c.steps||[]).forEach(x=>add([x.a,x.p,x.d,x.o]));});
+  (window.CHEAT||[]).forEach(r=>add([r[1],r[3]]));(window.LIFE||[]).forEach(n=>add([n.t,n.d]));
+  (window.OPTS||[]).forEach(o=>add(o.d));(window.EDGES||[]).forEach(e=>add([e.t,e.d]));
+  document.querySelectorAll('#app h1,#app .lead,#app .steps li>b,#app .steps pre').forEach(e=>add(e.textContent));
+  return out;
+}"""
+
+EN_STOP = {'the', 'and', 'for', 'with', 'this', 'that', 'you', 'your', 'are', 'from', 'when', 'before', 'after', 'into', 'then',
+           'each', 'is', 'it', 'to', 'of', 'a', 'an', 'in', 'on', 'or', 'not', 'be', 'by', 'as', 'does', 'its', 'which', 'will', 'should'}
+
+
+def english_blobs(texts, base):
+    """Prose in a non-English view that is still English: 4+ English function words and clearly more than native ones.
+    Inline code, paths and flags are ignored; a quoted English sentence still counts (that was the bug)."""
+    if base == 'en':
+        return []
+    out = []
+    for t in texts:
+        s2 = re.sub(r'`[^`]*`|\S+\.(?:md|js|json|py|sh|html|css)\b|--?[\w-]+|/[\w:./-]+', ' ', t)
+        words = re.findall(r"[A-Za-z']+", s2.lower())
+        en_n = sum(1 for w in words if w in EN_STOP)
+        nat = sum(1 for w in words if w in STOP.get(base, set()))
+        if en_n >= 4 and en_n > 1.5 * nat:
+            out.append(t[:90])
+    return out
+
+
 CONTRAST_JS = """() => {
   const p=c=>{const m=c.match(/[\\d.]+/g)||[0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1];};
   const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};
@@ -418,7 +451,9 @@ def v2_checks(pg, name):
     pg.screenshot(path=str(OUT / ('shot-%s-light.png' % name)))
     pg.click('[data-set-theme="dark"]')
     langs = PAGE_LANGS or [LANG]
+    v['switch_buttons'] = count(pg, '[data-lang-switch] button') if PAGE_LANGS else len(langs)
     v['langs'] = {}
+    v['english_blobs'] = {langs[0]: english_blobs(pg.evaluate(TEXTS_JS), langs[0].split('-')[0].lower())}
     nav0 = pg.inner_text('.navl')
     for l in langs[1:]:
         pg.click('[data-set-lang="%s"]' % l)
@@ -429,6 +464,7 @@ def v2_checks(pg, name):
         v['langs'][l] = {'html_lang': pg.evaluate('document.documentElement.lang'), 'cards': count(pg, '#grid .card'),
                          'nav_changed': pg.inner_text('.navl') != nav0, 'theme': pg.evaluate('document.documentElement.dataset.theme'),
                          'overflowX': overflow_x(pg), 'wrong_language': wrong_language(texts, l.split('-')[0].lower())}
+        v['english_blobs'][l] = english_blobs(pg.evaluate(TEXTS_JS), l.split('-')[0].lower())
         pg.screenshot(path=str(OUT / ('shot-%s-%s.png' % (name, l))))
         pg.click('#grid .card:nth-child(1) .card-btn')
         v['langs'][l]['row_opens'] = pg.evaluate('document.querySelector("#grid .card").classList.contains("open")')
@@ -533,10 +569,17 @@ for name in ('desktop', 'mobile'):
         c = v['contrast_' + th]
         need(c['nbad'] == 0, t + '%s contrast below AA on %d elements: %s' % (th, c['nbad'], c['bad'][:4]))
     for l, lv in v['langs'].items():
-        need(lv['html_lang'] == l and lv['cards'] == CARDS and lv['nav_changed'] and lv['overflowX'] == 0 and lv['row_opens'],
+        need(lv['html_lang'] == l and lv['cards'] == CARDS and (lv['nav_changed'] or opt('allow_untranslated')) and lv['overflowX'] == 0 and lv['row_opens'],
              t + 'language %s switch failed %s' % (l, lv))
         need(lv['wrong_language'] is None, t + '%s page text looks like the wrong language %s' % (l, lv['wrong_language']))
     need(v['back_lang'] == LANG, t + 'switching back to %s failed' % LANG)
+    need(v['switch_buttons'] == len(PAGE_LANGS or [LANG]) or len(PAGE_LANGS or [LANG]) < 2, t + 'language switch has %s buttons for %s languages' % (v['switch_buttons'], len(PAGE_LANGS)))
+    if not opt('allow_untranslated'):
+        for l, bl in v['english_blobs'].items():
+            need(not bl, t + '%s view still has English prose (prompts, explanations): %s' % (l, bl[:3]))
+if not opt('allow_untranslated'):
+    for l, lc in LOCS.items():
+        need(not lc.get('untranslated'), '%s locale has %d untranslated keys (translate src/%s/locale.json)' % (l, len(lc.get('untranslated') or []), l))
 if PAGE_LANGS:
     need(re.search(r'<html[^>]*data-theme="dark"', html) is not None, '<html> is missing data-theme="dark"')
 need('id="banding"' not in html, 'comparison section #banding is present (pages must not compare with other repos)')
@@ -604,7 +647,8 @@ print(json.dumps({'pass': res['pass'], 'failures': fails, 'hex': static['hex_fou
                   'v2': {k: {'theme': res[k]['v2']['default_theme'], 'lang': res[k]['v2']['default_lang'], 'single_column': res[k]['v2']['layout']['single'],
                              'font': res[k]['v2']['layout']['font'], 'open_rows': res[k]['v2']['open_rows'], 'clip': res[k]['v2']['clip'],
                              'contrast_dark_bad': res[k]['v2']['contrast_dark']['nbad'], 'contrast_light_bad': res[k]['v2']['contrast_light']['nbad'],
-                             'checked': res[k]['v2']['contrast_dark']['checked'], 'langs': res[k]['v2']['langs']} for k in ('desktop', 'mobile')},
+                             'checked': res[k]['v2']['contrast_dark']['checked'], 'langs': res[k]['v2']['langs'],
+                             'switch_buttons': res[k]['v2']['switch_buttons'], 'english_blobs': {l: len(b) for l, b in res[k]['v2']['english_blobs'].items()}} for k in ('desktop', 'mobile')},
                   'errors': {'desktop': res['desktop']['errors'] + res['desktop']['interactions']['errors_after'],
                              'mobile': res['mobile']['errors'] + res['mobile']['interactions']['errors_after']},
                   'details': str(OUT / 'verify-out.json')}, ensure_ascii=False, indent=2))
