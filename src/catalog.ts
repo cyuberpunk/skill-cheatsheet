@@ -151,7 +151,7 @@ export const CATALOG: CatalogItem[] = [
     owner: "jakubkrehel",
     repo: "skills",
     name: "jakubkrehel-skills",
-    count: 16,
+    count: 17,
     tone: "rose",
     official: [
       { href: "https://github.com/jakubkrehel/skills", kind: "github" },
@@ -178,7 +178,7 @@ export const CATALOG: CatalogItem[] = [
     owner: "cyuberpunk",
     repo: "inisiasi",
     name: "inisiasi",
-    count: 12,
+    count: 2,
     tone: "mint",
     official: [
       { href: "https://github.com/cyuberpunk/inisiasi", kind: "github" },

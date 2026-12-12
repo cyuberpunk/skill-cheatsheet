@@ -5,7 +5,7 @@ import type { FlowId, GateId, InsideId, InstallKey, NavKey } from "@/data";
 // jadi kunci yang kurang atau berlebih gagal saat typecheck.
 // Tag sederhana di dalam string: <m>..</m> stabilo, <m2>..<m5>, <b>, <u>, <c> kode (lihat rich.tsx).
 
-type CatalogText = { countLabel: string; countBadge?: string; builtFrom: string; blurb: string; official: string[] };
+type CatalogText = { countLabel: string; builtFrom: string; blurb: string; official: string[] };
 
 export const en = {
   htmlLang: "en",
@@ -328,10 +328,10 @@ export const en = {
       official: ["GitHub (miqdadbadjuber/anti-slop)"],
     },
     "jakubkrehel-skills": {
-      countLabel: "16 skills",
+      countLabel: "17 skills",
       builtFrom: "plugin v1.23.0, no release tags, commit 672ae44, 19 Nov 2026, MIT",
       blurb:
-        "16 skills for product interfaces, from the public jakubkrehel/skills repo. The five groups on the page are our own grouping.",
+        "17 skills for product interfaces, from the public jakubkrehel/skills repo. The five groups on the page are our own grouping.",
       official: ["GitHub (jakubkrehel/skills)", "Official homepage (interfaces.dev)"],
     },
     "cyuberpunk-skill-cheatsheet": {
@@ -342,12 +342,11 @@ export const en = {
       official: ["GitHub (cyuberpunk/skill-cheatsheet)"],
     },
     "cyuberpunk-inisiasi": {
-      countLabel: "12 cards (2 skills, 10 MCP tools)",
+      countLabel: "2 skills",
       builtFrom:
         "mcp/package.json 0.1.1, no release tags, commit 097d58f, 29 Nov 2026, GPL-3.0-or-later. Published npm package: 0.1.0",
-      countBadge: "12 cards",
       blurb:
-        "A hybrid of 2 skills (inisiasi, selera) and a local MCP server with 10 tools. The 439-skill catalog and 56 SoT files are data the tools read, not skills the repo ships.",
+        "2 skills: inisiasi kicks off a project and selera keeps your preferences. The local MCP server with 10 tools, the 439-skill catalog and 56 SoT files are what the skills use, not skills the repo ships.",
       official: ["GitHub (cyuberpunk/inisiasi)", "inisiasi package on npm"],
     },
   } satisfies Record<CatalogSlug, CatalogText>,

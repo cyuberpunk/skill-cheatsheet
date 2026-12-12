@@ -9,7 +9,6 @@ import { Rich } from "@/i18n/rich";
 function Card({ item }: { item: CatalogItem }) {
   const { t, to } = useT();
   const text = t.catalogItems[item.slug];
-  const badge = "countBadge" in text && text.countBadge ? text.countBadge : text.countLabel;
   return (
     <li className="cv flex h-full flex-col overflow-hidden rounded-md bg-paper shadow-card">
       <a href={to(`/catalog/${item.slug}`)} className="block no-underline">
@@ -27,9 +26,8 @@ function Card({ item }: { item: CatalogItem }) {
         <h3 className="text-[20px] leading-[1.3] font-medium break-words">{item.name}</h3>
         <span
           className={`mt-2 w-fit rounded-4xl px-2.5 py-0.5 text-[14px] leading-[1.45] tabular-nums ${TONE_BG[item.tone]}`}
-          title={"countBadge" in text && text.countBadge ? text.countLabel : undefined}
         >
-          {badge}
+          {text.countLabel}
         </span>
         <p className="mt-3 text-[14px] leading-[1.45] font-medium text-steel">
           {item.owner}/{item.repo}

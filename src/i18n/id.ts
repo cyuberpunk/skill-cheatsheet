@@ -322,10 +322,10 @@ export const id: Dict = {
       official: ["GitHub (miqdadbadjuber/anti-slop)"],
     },
     "jakubkrehel-skills": {
-      countLabel: "16 skill",
+      countLabel: "17 skill",
       builtFrom: "plugin v1.23.0, tidak ada tag rilis, commit 672ae44, 19 Nov 2026, MIT",
       blurb:
-        "16 skill untuk antarmuka produk, dari repo publik jakubkrehel/skills. Lima kelompok di halaman adalah pengelompokan kami sendiri.",
+        "17 skill untuk antarmuka produk, dari repo publik jakubkrehel/skills. Lima kelompok di halaman adalah pengelompokan kami sendiri.",
       official: ["GitHub (jakubkrehel/skills)", "Homepage resmi (interfaces.dev)"],
     },
     "cyuberpunk-skill-cheatsheet": {
@@ -336,12 +336,11 @@ export const id: Dict = {
       official: ["GitHub (cyuberpunk/skill-cheatsheet)"],
     },
     "cyuberpunk-inisiasi": {
-      countLabel: "12 kartu (2 skill, 10 tool MCP)",
+      countLabel: "2 skill",
       builtFrom:
         "berkas mcp/package.json 0.1.1, tidak ada tag rilis, commit 097d58f, 29 Nov 2026, GPL-3.0-or-later. Paket npm yang terbit: 0.1.0",
-      countBadge: "12 kartu",
       blurb:
-        "Hibrida 2 skill (inisiasi, selera) plus MCP server lokal dengan 10 tool. Katalog 439 skill dan 56 file SoT adalah data yang dibaca tool, bukan skill yang dikirim repo.",
+        "2 skill: inisiasi memulai proyek dan selera menyimpan preferensimu. MCP server lokal dengan 10 tool, katalog 439 skill, dan 56 file SoT adalah yang dipakai skill itu, bukan skill yang dikirim repo.",
       official: ["GitHub (cyuberpunk/inisiasi)", "Paket npm inisiasi"],
     },
   },
