@@ -785,7 +785,8 @@ def main(argv=None):
             t = f.read_text(encoding='utf8')
             allph = re.findall(r'\{\{[^}]+\}\}', t)
             allph = [p for p in allph if not p.startswith('{{t:')]
-            bad = [p for p in allph if not p.startswith('{{TODO-TEXT:')]
+            # only template slots ({{UPPER_CASE}}) count; braces quoted from the repo ({{ x: 100 }}) are content
+            bad = [p for p in allph if re.match(r'^\{\{[A-Z][A-Z0-9_ ]*\}\}$', p)]
             if bad:
                 raise SystemExit('draft_data bug: unhandled placeholder in %s: %s' % (f.name, bad[:3]))
             per[f.name] = len(allph)
