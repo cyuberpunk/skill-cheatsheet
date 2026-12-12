@@ -1,0 +1,1890 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Cheatsheet alchaincyf/nuwa-skill: 16 skills, a distiller and 15 thinking skills</title>
+<meta name="description" content="Interactive cheatsheet for alchaincyf/nuwa-skill: install, 16 skills, flow, skill picker, scenarios, and a summary table.">
+<style>
+/* 5 pastels: no grouping in the repo; split evenly by folder order (repo has no groups of its own; group names and boundaries need judgment)
+   Write here which repo groups were split or merged to fit five colors (say it on the page too).
+   Palette: only the 5 pastels and the neutrals #ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79 (dark mode tints #f3f3f3 with alpha).
+   Look: minimal. Indicators are a small round dot (.dot) or a rounded 3px bar (.card::before), never pill badges.
+   Comfortable scale for the catalog iframe (about 1053px wide on desktop, 347px on phones): body 16px/1.65, secondary 14px, code 13.5px, h1 32px max, airy spacing. */
+:root{
+  --p-define:#FFE8A3;   /* slot d: Nuwa */
+  --p-build:#BCDCF7;    /* slot b: AI & engineering */
+  --p-verify:#C3EBD2;   /* slot v: Startups & product */
+  --p-review:#F8CBDC;   /* slot r: Thinking & risk */
+  --p-ship:#DCD1F6;     /* slot s: Influence & careers */
+  --on-pastel:#0d0d0d;
+  --r-xs:4px; --r-md:8px; --r-lg:12px; --r-pill:64px;
+  --t1:120ms ease-in-out; --t2:200ms ease-in-out;
+  --font:"TWK Lausanne","Inclusive Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --fs:16px; --fs-s:14px; --fs-xs:13px; --fs-code:13.5px;
+}
+html[data-theme="light"]{
+  --paper:#ffffff; --surface:#f3f3f3; --line:#f3f3f3; --line-2:#646f79;
+  --ink:#0d0d0d; --muted:#646f79; --accent:#0d0e10; --on-accent:#ffffff;
+  --dot-ring:inset 0 0 0 1px rgba(13,13,13,.28);
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --paper:#0d0e10; --surface:rgba(243,243,243,.06); --line:rgba(243,243,243,.1); --line-2:rgba(243,243,243,.34);
+  --ink:#f3f3f3; --muted:rgba(243,243,243,.74); --accent:#f3f3f3; --on-accent:#0d0d0d;
+  --dot-ring:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs)/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:0}
+h1{font-size:clamp(25px,3.4vw,32px);font-weight:400;line-height:1.2;letter-spacing:-.4px}
+h2{font-size:22px;line-height:1.3}
+h3{font-size:16px;line-height:1.4}
+h4{font-size:var(--fs-s);line-height:1.45}
+p{margin:0}
+code,kbd,pre{font-family:var(--mono)}
+code{font-size:.9em;background:var(--surface);border-radius:var(--r-xs);padding:0 4px;white-space:pre-wrap;word-break:break-word}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+b,strong{font-weight:600}
+mark{background:var(--p-define);color:var(--on-pastel);padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.subtle,.muted{color:var(--muted)}
+
+/* indicators: dot and rounded bar only */
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;vertical-align:1px;box-shadow:var(--dot-ring)}
+.c-d{background:var(--p-define)} .c-b{background:var(--p-build)} .c-v{background:var(--p-verify)} .c-r{background:var(--p-review)} .c-s{background:var(--p-ship)}
+.cat{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-weight:600;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:6px;font-size:var(--fs)}
+.brand i{display:inline-flex;gap:2px}
+.brand i s{display:block;width:3px;height:12px;border-radius:2px}
+.navl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.navl::-webkit-scrollbar{display:none}
+.navl a{white-space:nowrap;text-decoration:none;font-size:var(--fs-s);padding:6px 10px;border-radius:var(--r-xs);color:var(--muted);position:relative}
+.navl a:hover{color:var(--ink)}
+.navl a[aria-current="true"]{color:var(--ink)}
+.navl a[aria-current="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;border-radius:2px;background:var(--ink)}
+.prefs{display:flex;gap:8px;flex:none}
+.seg{display:inline-flex;gap:2px;background:var(--surface);border-radius:var(--r-pill);padding:2px}
+.seg button{font-size:var(--fs-xs);padding:4px 11px;border-radius:var(--r-pill);color:var(--muted);min-height:28px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:600}
+
+section{padding:56px 0 0}
+.lead{font-size:var(--fs);line-height:1.65;color:var(--ink);max-width:68ch;margin-top:12px}
+.sec-head{margin-bottom:24px}
+.eyebrow{font-size:var(--fs-xs);color:var(--muted);margin-bottom:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:8px 16px;min-height:38px;font-size:var(--fs-s);text-decoration:none;background:var(--surface);color:var(--ink);transition:background var(--t1)}
+.btn:hover{background:var(--line)}
+.btn.pri{background:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:6px 14px;min-height:32px}
+.btn:disabled{opacity:.4;cursor:default}
+.copy{font-size:var(--fs-xs);padding:4px 10px;border-radius:var(--r-xs);color:var(--muted);min-height:28px;flex:none}
+.copy:hover{color:var(--ink);background:var(--line)}
+.copy[data-done="1"]{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* hero */
+.hero{padding-top:40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.steps li{display:grid;gap:8px}
+.steps li>b{font-weight:500;font-size:var(--fs-s)}
+.steps li>b span{color:var(--muted);margin-right:4px}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper)}
+.panel-h{display:flex;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:var(--fs-xs);color:var(--muted)}
+.panel-b{padding:18px;display:grid;gap:14px}
+.cmd{display:grid;gap:6px;min-width:0}
+.cmd .lab{font-size:var(--fs-xs);color:var(--muted)}
+.cmd .row{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border-radius:var(--r-md);padding:12px 10px 12px 16px}
+.cmd pre{margin:0;flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:var(--fs-code);line-height:1.55;padding:2px 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{display:flex;align-items:baseline;gap:6px;min-width:0}
+.stats b{font-size:20px;font-weight:500}
+.stats span{font-size:var(--fs-s);color:var(--muted)}
+
+/* install */
+.tool-chips,.cmd-chips,.chip-row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-s);padding:6px 0;color:var(--muted);position:relative;min-height:34px}
+.chip:hover{color:var(--ink)}
+.chip .n{font-size:var(--fs-xs);color:var(--muted)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{color:var(--ink);font-weight:600}
+.chip[aria-pressed="true"]::after,.chip[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--ink)}
+.tool-panel{border-top:1px solid var(--line)}
+.tp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:18px 0 8px}
+.tp-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.tp-row>b{font-weight:500;color:var(--muted);font-size:var(--fs-s)}
+.tp-row .cmd+.cmd{margin-top:12px}
+.tp-src{font:400 var(--fs-xs)/1.5 var(--mono);color:var(--muted);word-break:break-word}
+.lvl{font-size:var(--fs-xs);color:var(--muted)}
+.matrix{margin-top:32px}
+.matrix h3{margin-bottom:12px}
+
+/* tables */
+.tablewrap{overflow-x:auto;min-width:0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-s);min-width:520px}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;color:var(--muted);font-size:var(--fs-xs)}
+tbody th{font-weight:500;width:34%}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-size:var(--fs-s);color:var(--muted)}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+td .dot,th .dot{margin-right:6px}
+
+/* diagrams */
+.diagram{padding:16px;margin:20px 0;overflow-x:auto;min-width:0}
+.diagram svg{display:block;width:auto;max-width:100%;height:auto}
+.diagram .hint{display:none;font-size:var(--fs-xs);color:var(--muted);margin-top:8px}
+.svg-node{cursor:pointer}
+.svg-node rect{stroke:transparent;stroke-width:2}
+.svg-node.plain rect{fill:var(--paper);stroke:var(--line-2);stroke-width:1;stroke-dasharray:5 4}
+.svg-node:hover rect,.svg-node.sel rect{stroke:var(--ink);stroke-dasharray:0}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke:var(--ink);stroke-width:2.5}
+svg text{font-family:var(--font);fill:var(--on-pastel)}
+.svg-node.plain text{fill:var(--ink)}
+svg .sub{font-size:11px}
+svg .ttl{font-size:13px;font-weight:600}
+svg .cap{font-size:11px;fill:var(--muted)}
+svg .edge{fill:none;stroke:var(--line-2);stroke-width:1.25}
+svg marker path{fill:var(--line-2)}
+.detail{margin-top:16px;padding:4px 0 4px 16px;display:grid;gap:6px;position:relative;font-size:var(--fs-s)}
+.detail::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--p-build)}
+.anat2{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.layer{padding:4px 0 4px 16px;display:grid;gap:6px;align-content:start;position:relative;font-size:var(--fs-s);min-width:0}
+.layer::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:var(--p-ship)}
+.layer:nth-child(1)::before{background:var(--p-define)} .layer:nth-child(2)::before{background:var(--p-build)}
+.layer .k{font:600 var(--fs-xs)/1.3 var(--mono);color:var(--muted)}
+
+/* skills: one column of accordion rows */
+.search{position:relative;flex:1;min-width:min(100%,220px)}
+.search input{width:100%;font:inherit;font-size:var(--fs-s);padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);min-height:42px}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--ink)}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 14px;font-size:var(--fs-s);color:var(--muted)}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card{border-bottom:1px solid var(--line);position:relative;content-visibility:auto;contain-intrinsic-size:auto 72px}
+.card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--line-2)}
+.card[data-c="d"]::before{background:var(--p-define)} .card[data-c="b"]::before{background:var(--p-build)} .card[data-c="v"]::before{background:var(--p-verify)} .card[data-c="r"]::before{background:var(--p-review)} .card[data-c="s"]::before{background:var(--p-ship)}
+.card h3{font-size:inherit;font-weight:inherit}
+.card-btn{width:100%;text-align:left;padding:15px 8px 15px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center}
+.card-btn:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.nm{font:600 15.5px/1.45 var(--mono);overflow-wrap:anywhere;min-width:0}
+.card-meta{display:flex;align-items:center;gap:10px;justify-self:end}
+.card .d{grid-column:1/-1;font-size:var(--fs-s);line-height:1.55;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.card.open .d{white-space:normal;color:var(--ink)}
+.chev{width:14px;height:14px;flex:none;transition:transform var(--t2)}
+.chev path{stroke:var(--muted);stroke-width:2;fill:none}
+.card.open .chev{transform:rotate(180deg)}
+.card-body{display:none;padding:4px 8px 20px 18px;font-size:var(--fs-s);line-height:1.6}
+.card.open .card-body{display:grid;gap:14px}
+.card-body>*{min-width:0}
+.tr{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tr b,.x b{font-weight:500;color:var(--muted)}
+.blk h4{font-weight:500;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.blk h4 em{font-style:normal;font-weight:400;font-size:var(--fs-xs)}
+.codebox{margin:0;background:var(--surface);border-radius:var(--r-md);padding:14px 16px;font-size:var(--fs-code);line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.x{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline}
+.x a{font:500 var(--fs-xs)/1.6 var(--mono);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.invu,.invm{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--muted)}
+.invu::before,.invm::before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:var(--dot-ring)}
+.invu::before{background:var(--p-define)} .invm::before{background:var(--p-build)}
+.opts-list ul,.edges-list ul,.opts-block ul,.edges-block ul{margin:6px 0 0;padding:0 0 0 18px;display:grid;gap:6px}
+.opts-block,.edges-block{margin:0 0 24px}
+.opts-block h3,.edges-block h3{margin:0 0 8px}
+.src-line{font-size:var(--fs-xs);color:var(--muted);margin:6px 0 0}
+.empty{padding:28px 4px;color:var(--muted);font-size:var(--fs-s)}
+
+/* picker */
+.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.tasks{display:grid;gap:4px}
+.task{position:relative}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-md);cursor:pointer;font-size:var(--fs-s);color:var(--muted)}
+.task label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:none}
+.task label:hover{color:var(--ink)}
+.task input:checked+label{color:var(--ink);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--p-verify)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:1px}
+.rec{display:grid;gap:16px;min-width:0}
+.rec h3{font-size:17px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.seq li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px}
+.seq .num,.cnode .num{font:600 var(--fs-xs)/24px var(--mono);color:var(--muted);text-align:center}
+.seq .sk{display:inline-flex;align-items:center;gap:6px;font:600 var(--fs-s)/1.5 var(--mono);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.seq p{font-size:var(--fs-s);color:var(--muted)}
+.note{padding:4px 0 4px 16px;position:relative;font-size:var(--fs-s);color:var(--muted)}
+.note::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--p-define)}
+
+/* scenarios */
+.scn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:start}
+.chain{display:grid;gap:4px}
+.cnode{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;text-align:left;padding:10px 12px;border-radius:var(--r-md);width:100%}
+.cnode .bx{display:grid;gap:2px;min-width:0}
+.cnode .bx b{font:600 var(--fs-s)/1.4 var(--mono);overflow-wrap:anywhere}
+.cnode .bx span{font-size:var(--fs-xs);color:var(--muted)}
+.cnode:hover{background:var(--surface)}
+.cnode[aria-current="step"]{background:var(--surface)}
+.cnode[aria-current="step"] .num{color:var(--ink)}
+.cnode.past .num{color:var(--ink)}
+.cmd-box{display:grid;gap:14px;min-width:0;font-size:var(--fs-s);line-height:1.6}
+.cmd-box h4{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scn-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.scn-out{margin-top:24px}
+
+footer{padding:56px 0 64px;color:var(--muted);font-size:var(--fs-xs)}
+footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,12px);background:var(--accent);color:var(--on-accent);padding:6px 12px;border-radius:var(--r-pill);font-size:var(--fs-s);opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .hero-grid,.picker,.scn{grid-template-columns:minmax(0,1fr);gap:24px}
+  .layers{grid-template-columns:minmax(0,1fr)}
+  .tp-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding-top:40px}
+  .top .wrap{gap:8px}
+  .brand .bn{display:none}
+  .diagram{padding:8px 0;margin:16px 0}
+  .diagram svg{max-width:none}
+  .diagram .hint{display:block}
+  .card-meta .cat{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  @page{margin:12mm}
+  html{--paper:#ffffff;--ink:#0d0d0d;--muted:#646f79;--line:#f3f3f3;--surface:#f3f3f3}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px}
+  .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
+  #cheat{padding:0}
+  table{min-width:0;font-size:10.5px}
+  tr{break-inside:avoid}
+}
+
+/* ===== extra CSS slot: optional sections (quick values, rules). Keep the palette and the dot/bar indicator rule. ===== */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.demo-grid,.demo-grid>*{min-width:0;max-width:100%}
+.demo-grid table{min-width:0}
+@media (max-width:720px){.demo-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+
+<body>
+<div id="app"></div>
+<template id="L-en">
+<!-- body.html: page skeleton, rendered once per language inside its own template element. Replace every TODO-TEXT; t:key tokens (double braces) are UI strings that build.py fills from that language's locale.json.
+     Element IDs are used by app.js and verify.py: do not change them.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, cheat, footer.
+     No comparison with other repos or owners: the page stands on this repo's own README, docs and SKILL.md files.
+     OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
+     One nav <a> per section that exists. Indicators: .dot or the rounded bar only. -->
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      <span class="bn">nuwa-skill</span>
+    </a>
+    <nav class="navl" aria-label="Page sections">
+      <a href="#pasang">Install</a>
+      <a href="#alur">Flow</a>
+      <a href="#muat">Invoke</a>
+      <a href="#skill">16 skills</a>
+      <a href="#pilih">Pick</a>
+      <a href="#skenario">Scenarios</a>
+      <a href="#cheat">Table</a>
+    </nav>
+    <div class="prefs noprint">
+      <div class="seg" role="group" aria-label="Page language" data-lang-switch></div>
+      <div class="seg" role="group" aria-label="Color theme"><button type="button" data-set-theme="dark">Dark</button><button type="button" data-set-theme="light">Light</button></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Distill <mark>how anyone thinks</mark> into a skill you can run</h1>
+      <p class="lead"><b>alchaincyf/nuwa-skill</b> ships Nuwa (huashu-nuwa), a skill that researches a person and turns their mental models, decision heuristics and voice into a perspective skill. It also ships the 15 skills Nuwa already built: 14 people and 1 topic, X growth. Each one states what it cannot do.</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Install</a>
+        <a class="btn" href="#skill">See all skills</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>fastest steps</span><span>click Copy</span></div>
+      <div class="panel-b">
+      <ol class="steps">
+        <li><b><span>1.</span> Install from the README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>npx skills add alchaincyf/nuwa-skill</pre><button class="copy" type="button">Copy</button></div></div>
+        </li>
+        <li><b><span>2.</span> Or the second method in the README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>git clone https://github.com/alchaincyf/nuwa-skill &lt;path-above&gt;</pre><button class="copy" type="button">Copy</button></div></div>
+        </li>
+        <li><b><span>3.</span> Then name a person</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>Distill Paul Graham</pre><button class="copy" type="button">Copy</button></div></div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>16</b><span>skills in the skills/ and others folder</span></div>
+      <div><b>0</b><span>commands</span></div>
+      <div><b>0</b><span>agents</span></div>
+      <div><b>0</b><span>hook files</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Install: <mark class="m2">2 ways in the README</mark></h2>
+      <p class="lead">README mentions <b>2 ways</b> to install: npx skills, Manual copy. This repo has 0 commands, 0 agents, and 0 hook files per the census. It is also a DeepSeek Harness plugin: <code>dsh plugin --profile web add github:alchaincyf/nuwa-skill</code>. For Hermes Agent the README only names <code>tools/install_hermes_skill.py</code>.</p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Choose an install method"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    <div class="matrix">
+      <h3>One-screen comparison</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Command</th><th scope="col">Update</th><th scope="col">What you get</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs). Only if SKILL.md has concrete values.
+     See optional/. Add <a href="#nilai"> to the nav. -->
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>From a <mark>name</mark> to a tested skill</h2>
+      <p class="lead">How the skills in this repo chain together, in about four to six steps. Each node is cited from a file in the repo. The five steps from the README's How It Works. Click a node to read the excerpt it cites.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 900 360" role="group" aria-label="Flow diagram: Prior snapshot, Collect and seal, Extract, Shape, Validate" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      </svg>
+      <p class="hint">Scroll the diagram sideways to see all of it.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>How skills are <u>invoked</u></h3>
+        <p class="lead">README does not mention a call prefix. 0 of 16 skills use <code>disable-model-invocation: true</code>, so only you can trigger them.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">PREFIX</span><b>Call spelling</b><span>Type the skill name; README does not mention a prefix.</span></div>
+          <div class="layer"><span class="k">USER</span><b>Only you</b><span>No skill restricts the trigger.</span></div>
+          <div class="layer"><span class="k">AUTO</span><b>You or the agent</b><span>16 skills without disable-model-invocation.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram">
+          <div class="eyebrow">All 16 skills can trigger by themselves; the 15 built skills answer to phrases like Use Munger's perspective.</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="Invocation diagram" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+          </svg>
+          <p class="hint">Scroll the diagram sideways to see all of it.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>All <mark>16</mark> skills, grouped in five colors</h2>
+      <p class="lead">Five-color mapping: <mark>Nuwa</mark> (1), <mark class="m2">AI &amp; engineering</mark> (3), <mark class="m3">Startups &amp; product</mark> (4), <mark class="m4">Thinking &amp; risk</mark> (4), <mark class="m5">Influence &amp; careers</mark> (4). The repo has no groups of its own: Nuwa gets one color, and the 15 built skills are grouped by the domain the README lists for each. The label <u>illustrative example</u> marks examples, not transcripts.</p>
+    </div>
+    <div class="search noprint">
+      <label class="sr" for="q">Search skills</label>
+      <input id="q" type="search" placeholder="Search: huashu-nuwa, andrej-karpathy-perspective, elon-musk-perspective…" autocomplete="off">
+    </div>
+    <div class="chip-row noprint" id="chips" style="margin-top:10px"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Open all</button></div>
+    <div class="list" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Which skill for <mark class="m2">which task</mark>?</h2>
+      <p class="lead">Pick your situation. You get an <b>ordered list of skills</b>, the reason for each step, and a prompt you can copy. Click a skill name to open its card.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="eyebrow">I am …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>3 scenarios from start to finish</h2>
+      <p class="lead">A few end-to-end cases, each with an <b>exact prompt you can type</b>. Quoted text follows the README and docs; the source file is on each scenario.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Choose a scenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="scn-ctl">
+          <button class="btn sm" type="button" id="scnPrev">Previous</button>
+          <button class="btn sm pri" type="button" id="scnNext">Next</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="scn-out" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cheat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One-page summary</h2>
+      <p class="lead">Needs, skills, and results. README does not mention a call prefix. Print-ready: other sections are hidden when printing.</p>
+      <div class="cta noprint"><button class="btn sm" type="button" id="printBtn">Print this table</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Need</th><th scope="col">Skill</th><th scope="col">Result</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer data-commit="f6bd92f972c79cf40b967551170be16c8b2b0e51" data-census="census.json">
+  <div class="wrap">
+    <span>Source: README.md and 16 SKILL.md files in alchaincyf/nuwa-skill (no release tag, commit f6bd92f, 11 Dec 2026 04.48 WIB, MIT, Copyright (c) 2026 Huashu (花叔)). Example input and output are illustrative; quoted descriptions follow the original SKILL.md.</span>
+    <span class="noprint">Press <code>/</code> to search skills.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</template>
+<template id="L-id">
+<!-- body.html: page skeleton, rendered once per language inside its own template element. Replace every TODO-TEXT; t:key tokens (double braces) are UI strings that build.py fills from that language's locale.json.
+     Element IDs are used by app.js and verify.py: do not change them.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, cheat, footer.
+     No comparison with other repos or owners: the page stands on this repo's own README, docs and SKILL.md files.
+     OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
+     One nav <a> per section that exists. Indicators: .dot or the rounded bar only. -->
+<a class="sr" href="#main">Lewati ke isi</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      <span class="bn">nuwa-skill</span>
+    </a>
+    <nav class="navl" aria-label="Bagian halaman">
+      <a href="#pasang">Pasang</a>
+      <a href="#alur">Alur</a>
+      <a href="#muat">Panggil</a>
+      <a href="#skill">16 skill</a>
+      <a href="#pilih">Pilih</a>
+      <a href="#skenario">Skenario</a>
+      <a href="#cheat">Tabel</a>
+    </nav>
+    <div class="prefs noprint">
+      <div class="seg" role="group" aria-label="Bahasa halaman" data-lang-switch></div>
+      <div class="seg" role="group" aria-label="Tema warna"><button type="button" data-set-theme="dark">Gelap</button><button type="button" data-set-theme="light">Terang</button></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Suling <mark>cara berpikir siapa pun</mark> menjadi skill yang bisa dijalankan</h1>
+      <p class="lead"><b>alchaincyf/nuwa-skill</b> berisi Nuwa (huashu-nuwa), skill yang meriset seseorang lalu mengubah model mental, heuristik keputusan, dan gaya bicaranya menjadi skill perspektif. Repo ini juga memuat 15 skill yang sudah dibuat Nuwa: 14 tokoh dan 1 topik, pertumbuhan X. Tiap skill menyebut apa yang tidak bisa ia lakukan.</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Pasang</a>
+        <a class="btn" href="#skill">Lihat semua skill</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>langkah tercepat</span><span>klik Salin</span></div>
+      <div class="panel-b">
+      <ol class="steps">
+        <li><b><span>1.</span> Pasang dari README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>npx skills add alchaincyf/nuwa-skill</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li><b><span>2.</span> Atau cara kedua di README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>git clone https://github.com/alchaincyf/nuwa-skill &lt;path-above&gt;</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+        <li><b><span>3.</span> Lalu sebut nama seseorang</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>Distill Paul Graham</pre><button class="copy" type="button">Salin</button></div></div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>16</b><span>skill di folder skills/ dan lainnya</span></div>
+      <div><b>0</b><span>command</span></div>
+      <div><b>0</b><span>agent</span></div>
+      <div><b>0</b><span>file hook</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pasang: <mark class="m2">2 cara di README</mark></h2>
+      <p class="lead">README menyebut <b>2 cara</b> pasang: npx skills, Salin manual. Repo ini punya 0 command, 0 agent, dan 0 file hook menurut census. Repo ini juga plugin DeepSeek Harness: <code>dsh plugin --profile web add github:alchaincyf/nuwa-skill</code>. Untuk Hermes Agent, README hanya menyebut <code>tools/install_hermes_skill.py</code>.</p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih cara pasang"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    <div class="matrix">
+      <h3>Perbandingan satu layar</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Cara</th><th scope="col">Perintah</th><th scope="col">Pembaruan</th><th scope="col">Yang didapat</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs). Only if SKILL.md has concrete values.
+     See optional/. Add <a href="#nilai"> to the nav. -->
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Dari <mark>sebuah nama</mark> ke skill yang teruji</h2>
+      <p class="lead">Cara skill-skill di repo ini berantai, sekitar empat sampai enam langkah. Tiap simpul dikutip dari berkas di repo. Lima langkah dari bagian cara kerja di README. Klik node untuk membaca kutipan sumbernya.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 900 360" role="group" aria-label="Diagram alur: Snapshot awal, Kumpulkan &amp; segel, Ekstrak, Bentuk, Validasi" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      </svg>
+      <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>Cara skill <u>dipanggil</u></h3>
+        <p class="lead">README tidak menyebut awalan panggil. 0 dari 16 skill memakai <code>disable-model-invocation: true</code>, jadi hanya kamu yang boleh memicunya.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">AWALAN</span><b>Ejaan panggil</b><span>Ketik nama skill; README tidak menyebut awalan.</span></div>
+          <div class="layer"><span class="k">PENGGUNA</span><b>Hanya kamu</b><span>Tidak ada skill yang membatasi pemicu.</span></div>
+          <div class="layer"><span class="k">OTOMATIS</span><b>Kamu atau agen</b><span>16 skill tanpa disable-model-invocation.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram">
+          <div class="eyebrow">Ke-16 skill bisa terpicu sendiri; 15 skill hasil Nuwa merespons frasa seperti pakai perspektif Munger.</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="Diagram cara dipanggil" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+          </svg>
+          <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Semua <mark>16</mark> skill, dikelompokkan lima warna</h2>
+      <p class="lead">Pemetaan lima warna: <mark>Nuwa</mark> (1), <mark class="m2">AI &amp; rekayasa</mark> (3), <mark class="m3">Startup &amp; produk</mark> (4), <mark class="m4">Berpikir &amp; risiko</mark> (4), <mark class="m5">Pengaruh &amp; karier</mark> (4). Repo ini tidak punya grup sendiri: Nuwa mendapat satu warna, dan 15 skill hasilnya dikelompokkan menurut bidang yang dicantumkan README untuk tiap skill. Label <u>contoh ilustrasi</u> menandai contoh, bukan transkrip.</p>
+    </div>
+    <div class="search noprint">
+      <label class="sr" for="q">Cari skill</label>
+      <input id="q" type="search" placeholder="Cari: huashu-nuwa, andrej-karpathy-perspective, elon-musk-perspective…" autocomplete="off">
+    </div>
+    <div class="chip-row noprint" id="chips" style="margin-top:10px"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
+    <div class="list" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skill mana untuk <mark class="m2">tugas apa</mark>?</h2>
+      <p class="lead">Pilih situasimu. Kamu mendapat <b>urutan skill</b>, alasan tiap langkah, dan prompt yang bisa disalin. Klik nama skill untuk membuka kartunya.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="eyebrow">Aku sedang …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>3 skenario dari awal sampai akhir</h2>
+      <p class="lead">Beberapa kasus dari awal sampai akhir, masing-masing dengan <b>prompt yang bisa diketik apa adanya</b>. Kutipan mengikuti README dan docs; berkas sumbernya ada di tiap skenario.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="scn-ctl">
+          <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
+          <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="scn-out" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cheat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ringkasan satu halaman</h2>
+      <p class="lead">Kebutuhan, skill, dan hasilnya. README tidak menyebut awalan panggil. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint"><button class="btn sm" type="button" id="printBtn">Cetak tabel ini</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer data-commit="f6bd92f972c79cf40b967551170be16c8b2b0e51" data-census="census.json">
+  <div class="wrap">
+    <span>Sumber: README.md dan 16 berkas SKILL.md di alchaincyf/nuwa-skill (tidak ada tag rilis, commit f6bd92f, 11 Des 2026 04.48 WIB, MIT, Copyright (c) 2026 Huashu (花叔)). Contoh input dan output adalah ilustrasi; deskripsi yang dikutip mengikuti SKILL.md asli.</span>
+    <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</template>
+<script>var APP={};var META={"en": {"title": "Cheatsheet alchaincyf/nuwa-skill: 16 skills, a distiller and 15 thinking skills", "desc": "Interactive cheatsheet for alchaincyf/nuwa-skill: install, 16 skills, flow, skill picker, scenarios, and a summary table.", "name": "English"}, "id": {"title": "Cheatsheet alchaincyf/nuwa-skill: 16 skill, penyuling dan 15 skill berpikir", "desc": "Cheatsheet interaktif Bahasa Indonesia untuk alchaincyf/nuwa-skill: cara pasang, 16 skill, alur, pemilih skill, skenario, dan tabel ringkas.", "name": "Bahasa Indonesia"}};</script>
+<script id="app-en">
+APP["en"]=function(){
+"use strict";
+/* ===== data1.js: categories + all skills =====
+   Replace EVERY TODO-TEXT. All page copy is in the chosen language (see locale.json _lang).
+   Categories: use the repo's own groups; split or merge to exactly five, then explain it on the page.
+   Category ids stay d b v r s (color slots in the CSS). mk = the mark.mN number for highlights on cards. */
+var CATS=[
+  {id:"d",name:"Nuwa",mk:"1"},
+  {id:"b",name:"AI & engineering",mk:"2"},
+  {id:"v",name:"Startups & product",mk:"3"},
+  {id:"r",name:"Thinking & risk",mk:"4"},
+  {id:"s",name:"Influence & careers",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* How a skill is triggered. Key = the s.inv value. c = CSS class (invu yellow, invm blue).
+   Add other keys if the repo has them (e.g. boot). t = badge text. */
+var INV={
+  user:{t:"only you type it",c:"invu"},
+  model:{t:"can run automatically",c:"invm"}
+};
+/* call prefix, e.g. "/name:" for a Claude plugin, or "" if none */
+var MODE="multi-skill"; /* single-skill when the census finds exactly one skill */
+var CALL_PREFIX="";
+/* note under the order in the Picker (md markup allowed) */
+var PICKER_NOTE="Order and reasons are **illustrative examples**; check each skill's SKILL.md before use.";
+
+/* n skill folder name, c category, g sub-tag, inv INV key, d summary, t when to use, cmd how to call,
+   i example input, o example output (illustrative, array of lines), s see also (names must exist in SK), x note.
+   Markup inside strings: **bold**  `code`  __underline__  ==highlight==
+   SK.length must equal the number of skill folders in the repo (verify --cards). The rows below are only a mold. */
+var SK=[
+{n:"huashu-nuwa",c:"d",g:"distiller",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Give it a name, a topic or a vague need and it ==researches, extracts and validates== a runnable perspective skill for that person.",
+ t:"Say distill <person>, nuwa, create a <person> perspective skill, how does <person> think, or I need a thinking advisor. Also for updating or upgrading an existing person skill.",
+ i:"Distill Paul Graham",
+ o:["Illustrative, following SKILL.md: a prior snapshot first, then collected and sealed sources, extraction, a SKILL.md of at most 350 lines, and a blind-test FIDELITY.md."],
+ s:[],
+ x:"English triggers listed in SKILL.md: distill [person], nuwa, create a [person] perspective skill, how does [person] think, I need a thinking advisor.",
+ src:"README.md"},
+{n:"andrej-karpathy-perspective",c:"b",g:"AI",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Karpathy's thinking as an advisor: ==6 mental models==, 8 decision heuristics, from 20+ blog posts, 16 interviews and 100+ X posts.",
+ t:"When you ask for Karpathy's view on AI reliability, learning, Software 2.0/3.0, vibe coding or LLM limits. Not for ordinary AI questions.",
+ i:"How would Karpathy judge this agent demo? Is it ready for production?",
+ o:["Illustrative: the answer uses his models, such as Software X.0 thinking, and names what the skill cannot know."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"elon-musk-perspective",c:"b",g:"engineering",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Musk's operating system for cost and engineering: ==first principles==, 5 mental models, 8 heuristics.",
+ t:"For cost breakdowns, first principles, the idiot index, the five-step algorithm or vertical integration. Not for general questions about going faster.",
+ i:"Our SaaS customer acquisition cost is too high.",
+ o:["From the README: calculate the physical minimum first, compare your real path with the shortest one, and if it is more than 3x longer, cut steps."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated.",
+ src:"README_ES.md"},
+{n:"feynman-perspective",c:"r",g:"learning",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Feynman's checks against fooling yourself: ==naming is not understanding==, cargo-cult detection, from 40+ primary sources.",
+ t:"When you ask whether this is cargo cult, whether you understand or only know the name, or for the Feynman technique.",
+ i:"How would Feynman explain quantum computing?",
+ o:["Illustrative: tests whether the idea survives without its names, using the models in SKILL.md."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"ilya-sutskever-perspective",c:"b",g:"AI",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Ilya Sutskever's frameworks for AI direction, safety and research taste: ==6 mental models==, 8 heuristics.",
+ t:"When you say use Ilya's perspective, or switch to Ilya.",
+ i:"Switch to Ilya. Is scaling this model the right next step?",
+ o:["Illustrative: answers with models from SKILL.md, such as compression as understanding and scale as an instrument, not a principle."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"mrbeast-perspective",c:"v",g:"content",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"MrBeast's content system: ==titles, thumbnails, hooks and retention==, from a leaked 36-page training manual and 6 podcasts.",
+ t:"For video CTR, titles, thumbnails or retention curves. Not for general content advice.",
+ i:"My video CTR is low. Should I change the thumbnail?",
+ o:["Illustrative: answers in the first person as MrBeast, with the title, thumbnail and hook formulas from SKILL.md."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"munger-perspective",c:"r",g:"investing",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Munger's lens for decisions: ==inversion==, cognitive biases, incentives and the too-hard pile.",
+ t:"When you say use Munger's perspective, invert this, what biases are here, Lollapalooza effect, or what are the incentives. Not for a generic is this decision sound.",
+ i:"Use Munger's perspective to analyze this investment decision",
+ o:["Illustrative: first finds where the plan would die, then maps who gets paid for what."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"naval-perspective",c:"r",g:"wealth",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Naval's thinking on ==leverage, specific knowledge== and desire, answered in the first person.",
+ t:"For leverage, specific knowledge, real wealth, too many desires, or permissionless paths. Not for general choices.",
+ i:"Switch to Naval, I'm torn between three things",
+ o:["From the README: each desire is a contract with unhappiness; pick one first, then the next. Serial compounding, not parallel exhaustion."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated.",
+ src:"README_ES.md"},
+{n:"paul-graham-perspective",c:"v",g:"startups",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Paul Graham's view on startups, writing, product and life choices, distilled from ==200+ essays== and 12 podcasts and interviews.",
+ t:"When you say use PG's perspective, how would Paul Graham see this, or switch to PG.",
+ i:"Use PG's perspective on my startup idea: <idea>",
+ o:["Illustrative: an answer shaped by the scene-to-model table in SKILL.md, with out-of-scope questions flagged."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"steve-jobs-perspective",c:"v",g:"product",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Jobs on product judgment, trade-offs and direct feedback: ==cut the grid to three or four things==, work back from the user.",
+ t:"When you say use Jobs's perspective, how would Jobs see this, or let Jobs review this. It does not trigger on general questions.",
+ i:"Let Jobs review this product page.",
+ o:["Illustrative: says plainly what is not good enough and why, and keeps only a few things on the grid."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"sun-yuchen-perspective",c:"s",g:"marketing",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Justin Sun on marketing, attention, crisis PR and narrative control, played as an ==over-the-top persona==.",
+ t:"When you say use Justin Sun's perspective or switch to him. It ships only in examples/, not as a standalone repo.",
+ i:"How would Justin Sun get attention for this launch?",
+ o:["Illustrative: a loud, number-heavy answer that runs the 4-step answer workflow in SKILL.md."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"taleb-perspective",c:"r",g:"risk",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Taleb on extreme risk: ==antifragility==, tail risk, skin in the game, the barbell. 6 models, 9 heuristics.",
+ t:"When you ask about black swans, tail risk, skin in the game or the barbell strategy. Not for routine risk checks.",
+ i:"Does this plan have tail risk? Use Taleb's perspective.",
+ o:["Illustrative: starts from asymmetric risk, the first model in SKILL.md."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"trump-perspective",c:"s",g:"negotiation",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Trump's logic for negotiation, power and messaging, and for ==predicting his next move==.",
+ t:"When you say trump perspective, how would Trump see this, analyze from Trump's angle, or predict Trump.",
+ i:"Analyze this negotiation from Trump's angle.",
+ o:["Illustrative: uses models such as everything is a deal and truthful hyperbole."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated.",
+ src:"examples/trump-perspective/SKILL.md"},
+{n:"x-mastery-mentor",c:"s",g:"X growth",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"A topic skill for X/Twitter: ==writing, topics and growth==, from six creators plus the open X algorithm.",
+ t:"For writing a tweet or thread, topic ideas, reviewing a draft, growth strategy or account diagnosis.",
+ i:"Write a thread about my Claude Code workflow.",
+ o:["Illustrative: scenario A in SKILL.md answers three questions before it outputs a tweet."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated.",
+ src:"examples/x-mastery-mentor/SKILL.md"},
+{n:"zhang-yiming-perspective",c:"v",g:"product",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"ByteDance founder Zhang Yiming on product, organization, globalization and talent: ==5 mental models==, 7 heuristics.",
+ t:"When you say use Zhang Yiming's perspective, how would ByteDance do it, or switch to Zhang Yiming.",
+ i:"How would ByteDance approach this product decision?",
+ o:["Illustrative: uses models such as delayed gratification as a cognitive limit, and projecting a surface problem onto a simpler one."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."},
+{n:"zhangxuefeng-perspective",c:"s",g:"education",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Zhang Xuefeng on ==education choices==, careers and class mobility: 5 models, 8 heuristics.",
+ t:"When you say use Zhang Xuefeng's perspective or switch to Zhang Xuefeng.",
+ i:"Use Zhang Xuefeng's perspective: which major should I choose?",
+ o:["Illustrative: three checks before answering, then models such as society as a sieve and choice over effort."],
+ s:[],
+ x:"SKILL.md is written in Chinese; the summary and triggers here are translated."}
+];
+
+
+/* ===== data2.js: install methods per tool + two diagrams =====
+   TOOLS: only the ways the README gives. A tool named without steps: write "README does not mention it".
+   inst = [[label, command], ...]. mx = [short command, update, what you get] for the comparison table. */
+var TOOLS=[
+{name:"npx skills",lvl:"2 commands in README",
+ inst:[["Install via npx", "npx skills add alchaincyf/nuwa-skill"], ["Install via npx", "npx skills add alchaincyf/darwin-skill"]],
+ inv:"After install, call a skill by name. 0 of 16 skills only run if you type them.",
+ upd:"README does not mention an update command.",
+ note:"Commands quoted as-is from the README.",
+ src:"README_EN.md · Option 1: One-line (recommended, cross-runtime)",
+ mx:["npx skills add alchaincyf/nuwa-skill", "not mentioned in README", "16 skills"]},
+{name:"Manual copy",lvl:"1 command in README",
+ inst:[["Command 1", "git clone https://github.com/alchaincyf/nuwa-skill <path-above>"]],
+ inv:"After install, call a skill by name. 0 of 16 skills only run if you type them.",
+ upd:"README does not mention an update command.",
+ note:"Commands quoted as-is from the README.",
+ src:"README.md line 147 · 方式二：手动安装",
+ mx:["git clone https://github.com/alchaincyf/nuwa-skill <path-above>", "not mentioned in README", "16 skills"]}
+];
+
+/* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
+   t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
+var LIFE_META={first:"f1",caption:"",captionY:204};
+var LIFE=[
+  {"id": "f1", "x": 17, "y": 68, "w": 156, "h": 70, "fill": "#FFE8A3", "t": "Prior snapshot", "s": "huashu-nuwa", "d": "Before any research, write down what the model already knows. Research then hunts for what overturns it, goes deeper, or is missing.", "to": ["f2"], "src": "README_EN.md"},
+  {"id": "f2", "x": 189, "y": 68, "w": 156, "h": 70, "fill": "#BCDCF7", "t": "Collect and seal", "s": "huashu-nuwa", "d": "Writings, interviews, posts, critics, decisions and timeline are archived. Real decisions and full answers are sealed away as exam questions.", "to": ["f3"], "src": "README_EN.md"},
+  {"id": "f3", "x": 361, "y": 68, "w": 156, "h": 70, "fill": "#C3EBD2", "t": "Extract", "s": "huashu-nuwa", "d": "5 to 8 moves, 3 to 7 mental models, decision heuristics, sourced case cards, 2+ common misreadings, voice, tensions and limits.", "to": ["f4"], "src": "README_EN.md"},
+  {"id": "f4", "x": 533, "y": 68, "w": 156, "h": 70, "fill": "#F8CBDC", "t": "Shape", "s": "huashu-nuwa", "d": "A SKILL.md of at most 350 lines, a casebook in references/casebook.md and a quote bank in references/voice.md.", "to": ["f5"], "src": "README_EN.md"},
+  {"id": "f5", "x": 705, "y": 68, "w": 156, "h": 70, "fill": "#DCD1F6", "t": "Validate", "s": "huashu-nuwa", "d": "Independent agents answer with and without the skill; a blind judge grades them, plus sealed and boundary questions. Results go into FIDELITY.md.", "to": [], "src": "README_EN.md"}
+];
+
+/* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
+var SHIP_META={first:"kamu"};
+var SHIPG=[
+  {id:"kamu",x:16,y:80,w:170,h:70,fill:"#FFE8A3",t:"You type",s:"skill-name",d:"Call spelling: skill-name. Prefix from README: README does not mention a prefix.",to:["otomatis"]},
+  {id:"otomatis",x:260,y:80,w:200,h:70,fill:"#DCD1F6",t:"You or the agent",s:"16 skills",d:"No disable-model-invocation on huashu-nuwa, andrej-karpathy-perspective, elon-musk-perspective, feynman-perspective, ilya-sutskever-perspective, mrbeast-perspective, munger-perspective, naval-perspective, paul-graham-perspective, steve-jobs-perspective and 6 more.",to:[]}
+];
+
+
+/* ===== data3.js: task picker, scenarios, cheat table =====
+   Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
+var TASKS=[
+{"id": "distill", "l": "Distill a person I can name", "p": "Distill Paul Graham", "src": "README_EN.md", "steps": [{"n": "huashu-nuwa", "w": "Runs the five steps: prior snapshot, collect and seal, extract, shape, validate."}]},
+{"id": "vague", "l": "I have a need but no name", "p": "I want to improve my decision quality. Is there a way of thinking that can help?", "src": "SKILL.md", "steps": [{"n": "huashu-nuwa", "w": "A vague need also triggers it: it diagnoses and recommends people, then distills."}]},
+{"id": "invest", "l": "Check an investment decision", "p": "Use Munger's perspective to analyze this investment decision", "src": "README_EN.md", "steps": [{"n": "munger-perspective", "w": "Inversion first: where the plan would die, then who gets paid for what."}]},
+{"id": "torn", "l": "Too many goals at once", "p": "Switch to Naval, I'm torn between three things", "src": "README_EN.md", "steps": [{"n": "naval-perspective", "w": "Treats each desire as a contract and asks which one makes you lose track of time."}]},
+{"id": "tweet", "l": "Write for X", "p": "Write a thread about my Claude Code workflow.", "src": "examples/x-mastery-mentor/SKILL.md", "steps": [{"n": "x-mastery-mentor", "w": "Answers three questions before it outputs the tweet."}]}
+];
+
+/* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
+   p copyable prompt, d explanation, o expected output (illustrative). */
+var SCN=[
+{"t": "Distill someone new, then use the skill", "out": "A perspective skill: SKILL.md, references/casebook.md, references/voice.md and a FIDELITY.md with blind-test results. Then you call it by name.", "src": "README_EN.md", "steps": [{"n": "huashu-nuwa", "sk": "huashu-nuwa", "a": "distill", "p": "Distill Paul Graham", "d": "Writes a prior snapshot, collects and seals sources, then extracts moves, mental models and voice.", "o": "Research files and a shaped skill, validated by blind tests.", "src": "README_EN.md"}, {"n": "paul-graham-perspective", "sk": "paul-graham-perspective", "a": "use it", "p": "Use PG's perspective on my startup idea: <idea>", "d": "After creation, invoke the skill directly.", "o": "An answer from PG's mental models, with the limits the skill states.", "src": "README_EN.md"}]},
+{"t": "Customer acquisition cost is too high", "out": "A physical-minimum calculation, steps to cut, and an incentive check on the funnel.", "src": "README_EN.md", "steps": [{"n": "elon-musk-perspective", "sk": "elon-musk-perspective", "a": "first principles", "p": "Our SaaS customer acquisition cost is too high.", "d": "Asymptotic limit reasoning: calculate the physical minimum first.", "o": "If the real path is more than 3x the shortest one, there are steps to cut.", "src": "README_EN.md"}, {"n": "munger-perspective", "sk": "munger-perspective", "a": "incentives", "p": "Use Munger's perspective: who gets paid for what in this funnel?", "d": "Munger's skill maps who gets paid and why before judging.", "o": "An incentive map and the places this plan could fail.", "src": "examples/munger-perspective/SKILL.md"}]},
+{"t": "Too many goals, not enough energy", "out": "One goal first, then the next: serial compounding, not parallel exhaustion.", "src": "README_EN.md", "steps": [{"n": "naval-perspective", "sk": "naval-perspective", "a": "desire as contract", "p": "I want to do content creation, write a book, and build an indie app, but I never have enough energy.", "d": "Each desire is a contract signed with unhappiness; the problem is too many contracts.", "o": "Pick the one that makes you lose track of time. That is where your specific knowledge lives.", "src": "README_EN.md"}]}
+];
+
+/* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
+var CHEAT=[
+["d", "Turn a person into a runnable thinking skill", "huashu-nuwa", "A researched, blind-tested perspective skill"],
+["b", "Judge AI reliability or a vibe-coding claim", "andrej-karpathy-perspective", "Karpathy's engineering-realist view"],
+["b", "Weigh AI direction, safety or research taste", "ilya-sutskever-perspective", "Ilya's view on scaling and safety"],
+["b", "Break down a cost or question a process", "elon-musk-perspective", "First-principles cost check"],
+["v", "Test a startup idea or an essay", "paul-graham-perspective", "PG's view on startups and writing"],
+["v", "Review a product or make a hard trade-off", "steve-jobs-perspective", "Direct feedback and a shorter grid"],
+["v", "Think through product, org or global choices", "zhang-yiming-perspective", "ByteDance-style reasoning"],
+["v", "Fix video CTR, titles, thumbnails or retention", "mrbeast-perspective", "MrBeast's content formulas"],
+["r", "Check if you really understand something", "feynman-perspective", "Naming versus understanding test"],
+["r", "Review an investment or a big decision", "munger-perspective", "Inversion and incentive check"],
+["r", "Sort leverage, wealth or too many goals", "naval-perspective", "Naval's first-person answer"],
+["r", "Look for tail risk and fragility", "taleb-perspective", "Antifragile and barbell view"],
+["s", "Read a negotiation or predict Trump", "trump-perspective", "Deal logic and next-move forecast"],
+["s", "Get attention for a launch", "sun-yuchen-perspective", "A loud marketing persona"],
+["s", "Choose a major or a career path", "zhangxuefeng-perspective", "Blunt education and career advice"],
+["s", "Write a tweet or grow an X account", "x-mastery-mentor", "Drafts, topics and growth plans"]
+];
+
+/* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
+var OPTS=[];
+var EDGES=[];
+
+
+/* ===== Util ===== */
+/* app.js runs once per mount (language switch re-mounts the page). Document listeners go through onDoc so a re-mount drops the old ones. */
+var CLEAN=window.SKC_CLEAN=window.SKC_CLEAN||[];
+function onDoc(t,f){document.addEventListener(t,f);CLEAN.push(function(){document.removeEventListener(t,f);});}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s||"");
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+function dot(id){return '<i class="dot c-'+id+'" aria-hidden="true"></i>';}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+onDoc("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Copied";toast("Copied to clipboard");
+    setTimeout(function(){b.dataset.done="";b.textContent="Copy";},1400);
+  },function(){toast("Copy failed. Select the text and copy it manually.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd">'+(label?'<div class="lab">'+esc(label)+'</div>':'')+'<div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Copy</button></div></div>';
+}
+function srcLine(src){
+  if(!src)return "";
+  return '<p class="src-line">Source: <code>'+esc(src)+'</code></p>';
+}
+var MODE=typeof MODE==="undefined"?"multi-skill":MODE;
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Active nav: shift the nav with scrollLeft, without triggering page scroll ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  CLEAN.push(function(){io.disconnect();});
+})();
+
+/* ===== install and invoke per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Install</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Update</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>How to call skills</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Notes from the repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Source</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== SVG graphs ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var plain=n.dash||String(n.fill).toLowerCase()==="#ffffff";
+    var g=mk("g",{"class":"svg-node"+(plain?" plain":""),tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:plain?"none":n.fill},g);
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.h>=60&&!plain){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+esc(n.s):"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+  fitViewBox(svg);
+}
+/* Fit the viewBox to what is drawn: nodes, strokes, focus ring, edges, arrowheads, captions, plus PAD on every side.
+   getBBox leaves out strokes and markers, so INK covers them. Width/height attributes hold the natural size in px;
+   CSS scales the SVG down to its container but never up, so there is no dead space and nothing is clipped. */
+var FIT_PAD=14,FIT_INK=7;
+function fitViewBox(svg){
+  var b;try{b=svg.getBBox();}catch(e){return;}
+  if(!b||!b.width||!b.height)return;
+  var m=FIT_PAD+FIT_INK,x=b.x-m,y=b.y-m,w=b.width+2*m,h=b.height+2*m;
+  svg.setAttribute("viewBox",[x,y,w,h].map(function(v){return Math.round(v*10)/10;}).join(" "));
+  svg.setAttribute("width",Math.ceil(w));svg.setAttribute("height",Math.ceil(h));
+}
+function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"cap"},svg);l.textContent=LIFE_META.caption;}
+},LIFE_META.first,"ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
+
+/* ===== skills: one column of accordion rows ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">All <span class="n">'+c.all+'</span></button>'+
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'">'+dot(k.id)+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+(s.o||[]).join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+esc(n)+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model;
+  var extras=(s.ex||[]).map(function(e){
+    return '<div class="ex-extra">'+cmdBlock("More examples",e.i||"")+
+      (e.o&&e.o.length?'<div class="blk"><h4><span>Expected output</span><em>illustrative example</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
+      srcLine(e.src)+'</div>';
+  }).join("");
+  var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>Options and flags</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>Edge cases</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+esc(s.n)+'">'+
+   '<span class="nm">'+esc(s.n)+'</span>'+
+   '<span class="card-meta"><span class="cat">'+dot(s.c)+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("Examples for {name}".replace("{name}",s.n))+'">'+
+    (s.t?'<div class="tr"><b>Use when</b><span>'+md(s.t)+'</span></div>':'')+
+    (s.i?'<div class="card-prompt">'+cmdBlock("Example prompt",s.i)+srcLine(s.src)+'</div>':'')+
+    ((s.o&&s.o.length)?'<div class="blk"><h4><span>Expected output</span><em>illustrative example</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>':'')+
+    extras+optHtml+edgeHtml+
+    '<div class="x"><b>How it is triggered</b><span class="'+iv.c+'">'+esc(iv.t)+'</span><code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b>See also</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function syncToggle(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Close all":"Open all";
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"No skill matches “{q}”. Try another keyword or pick <b>All<\/b>.".replace("{q}",esc(state.q))+'</div>';
+  resEl.textContent="Showing {shown} of {total} skills".replace("{shown}",v.length).replace("{total}",SK.length);
+  syncToggle();
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  syncToggle();
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,96);
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+onDoc("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),56);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== task picker ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Suggested order</div><h3>I am '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk" role="button" tabindex="0" data-go="'+esc(s.n)+'">'+dot(c?c.id:"d")+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Example prompt (copyable)",t.p)+
+     srcLine(t.src)+
+     '<p class="note">'+md(PICKER_NOTE)+'</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== scenarios ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">'+"Step {i} of {n}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+(c?dot(c.id):'')+esc(t.n)+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Example prompt",t.p)+
+     srcLine(t.src||s.src)+
+     '<div class="blk"><h4><span>Expected output</span><em>illustrative example</em></h4><pre class="codebox">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="step {i} of {n}".replace("{i}",step+1).replace("{n}",s.steps.length);
+    $("#scnPrev").disabled=step===0;$("#scnNext").disabled=step===s.steps.length-1;
+    out.innerHTML='<div class="blk"><h4><span>sketch of the expected final output</span><em>illustrative example</em></h4><pre class="codebox">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== cheat table and legend ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row">'+dot(r[0])+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span>'+dot(c.id)+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+
+/* ===== options and edge cases (single-skill page section) ===== */
+(function(){
+  var flags=$("#optsFlags"),edges=$("#optsEdges");
+  if(!flags&&!edges)return;
+  var O=typeof OPTS==="undefined"?[]:OPTS;
+  var E=typeof EDGES==="undefined"?[]:EDGES;
+  if(flags){
+    flags.innerHTML='<div class="opts-block"><h3>Options and flags</h3>'+(O.length
+      ?'<ul>'+O.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README and docs do not mention options or flags.</p>')+'</div>';
+  }
+  if(edges){
+    edges.innerHTML='<div class="edges-block"><h3>Edge cases</h3>'+(E.length
+      ?'<ul>'+E.map(function(o){return '<li>'+esc(o.t||o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README and docs do not mention edge cases.</p>')+'</div>';
+  }
+})();
+/* globals for verify.py and the console */
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;
+
+};
+</script>
+<script id="app-id">
+APP["id"]=function(){
+"use strict";
+/* ===== data1.js: categories + all skills =====
+   Replace EVERY TODO-TEXT. All page copy is in the chosen language (see locale.json _lang).
+   Categories: use the repo's own groups; split or merge to exactly five, then explain it on the page.
+   Category ids stay d b v r s (color slots in the CSS). mk = the mark.mN number for highlights on cards. */
+var CATS=[
+  {id:"d",name:"Nuwa",mk:"1"},
+  {id:"b",name:"AI & rekayasa",mk:"2"},
+  {id:"v",name:"Startup & produk",mk:"3"},
+  {id:"r",name:"Berpikir & risiko",mk:"4"},
+  {id:"s",name:"Pengaruh & karier",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* How a skill is triggered. Key = the s.inv value. c = CSS class (invu yellow, invm blue).
+   Add other keys if the repo has them (e.g. boot). t = badge text. */
+var INV={
+  user:{t:"hanya kamu yang mengetik",c:"invu"},
+  model:{t:"bisa otomatis",c:"invm"}
+};
+/* call prefix, e.g. "/name:" for a Claude plugin, or "" if none */
+var MODE="multi-skill"; /* single-skill when the census finds exactly one skill */
+var CALL_PREFIX="";
+/* note under the order in the Picker (md markup allowed) */
+var PICKER_NOTE="Urutan dan alasan adalah **contoh ilustrasi**; periksa SKILL.md tiap skill sebelum dipakai.";
+
+/* n skill folder name, c category, g sub-tag, inv INV key, d summary, t when to use, cmd how to call,
+   i example input, o example output (illustrative, array of lines), s see also (names must exist in SK), x note.
+   Markup inside strings: **bold**  `code`  __underline__  ==highlight==
+   SK.length must equal the number of skill folders in the repo (verify --cards). The rows below are only a mold. */
+var SK=[
+{n:"huashu-nuwa",c:"d",g:"penyuling",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Beri nama, topik, atau kebutuhan yang masih samar, lalu ia ==meriset, mengekstrak, dan memvalidasi== skill perspektif yang bisa dijalankan untuk orang itu.",
+ t:"Ucapkan `distill <nama>`, `nuwa`, minta skill perspektif seseorang, tanya bagaimana seseorang berpikir, atau bilang butuh penasihat berpikir. Juga untuk memperbarui skill tokoh yang sudah ada.",
+ i:"Distill Paul Graham",
+ o:["Ilustrasi, mengikuti SKILL.md: snapshot awal dulu, lalu sumber dikumpulkan dan disegel, ekstraksi, SKILL.md maksimal 350 baris, dan FIDELITY.md hasil uji buta."],
+ s:[],
+ x:"Pemicu bahasa Inggris di SKILL.md: `distill [person]`, `nuwa`, `create a [person] perspective skill`, `how does [person] think`, `I need a thinking advisor`.",
+ src:"README.md"},
+{n:"andrej-karpathy-perspective",c:"b",g:"AI",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Cara berpikir Karpathy sebagai penasihat: ==6 model mental==, 8 heuristik keputusan, dari 20+ tulisan blog, 16 wawancara, dan 100+ post X.",
+ t:"Saat kamu minta pandangan Karpathy soal keandalan AI, cara belajar, Software 2.0/3.0, vibe coding, atau batas LLM. Bukan untuk pertanyaan AI biasa.",
+ i:"Bagaimana Karpathy menilai demo agent ini? Sudah siap produksi?",
+ o:["Ilustrasi: jawabannya memakai modelnya, seperti cara pikir Software X.0, dan menyebut apa yang tidak bisa diketahui skill ini."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"elon-musk-perspective",c:"b",g:"rekayasa",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Sistem berpikir Musk untuk biaya dan rekayasa: ==prinsip pertama==, 5 model mental, 8 heuristik.",
+ t:"Untuk membedah biaya, prinsip pertama, indeks kebodohan, algoritma lima langkah, atau integrasi vertikal. Bukan untuk pertanyaan umum soal bergerak lebih cepat.",
+ i:"Biaya akuisisi pelanggan SaaS kami terlalu tinggi.",
+ o:["Dari README: hitung batas minimum fisiknya dulu, bandingkan jalur nyata dengan jalur terpendek, dan kalau lebih dari 3x lebih panjang, pangkas langkahnya."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan.",
+ src:"README_ES.md"},
+{n:"feynman-perspective",c:"r",g:"belajar",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Cara Feynman agar tidak menipu diri sendiri: ==tahu nama bukan berarti paham==, deteksi kultus kargo, dari 40+ sumber primer.",
+ t:"Saat kamu bertanya apakah ini kultus kargo, apakah kamu benar paham atau hanya hafal nama, atau soal teknik Feynman.",
+ i:"Bagaimana Feynman menjelaskan komputasi kuantum?",
+ o:["Ilustrasi: menguji apakah gagasannya tetap berdiri tanpa istilah, memakai model di SKILL.md."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"ilya-sutskever-perspective",c:"b",g:"AI",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Kerangka Ilya Sutskever untuk arah AI, keamanan, dan selera riset: ==6 model mental==, 8 heuristik.",
+ t:"Saat kamu bilang pakai perspektif Ilya, atau beralih ke Ilya.",
+ i:"Beralih ke Ilya. Apakah memperbesar model ini langkah berikutnya yang tepat?",
+ o:["Ilustrasi: menjawab dengan model dari SKILL.md, seperti kompresi sebagai pemahaman dan skala sebagai alat, bukan prinsip."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"mrbeast-perspective",c:"v",g:"konten",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Sistem konten MrBeast: ==judul, thumbnail, hook, dan retensi==, dari manual pelatihan internal 36 halaman yang bocor dan 6 podcast.",
+ t:"Untuk CTR video, judul, thumbnail, atau kurva retensi. Bukan untuk saran konten umum.",
+ i:"CTR video saya rendah. Perlu ganti thumbnail?",
+ o:["Ilustrasi: menjawab sebagai MrBeast dengan sudut pandang orang pertama, memakai rumus judul, thumbnail, dan hook dari SKILL.md."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"munger-perspective",c:"r",g:"investasi",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Lensa Munger untuk keputusan: ==berpikir terbalik==, bias kognitif, insentif, dan tumpukan terlalu sulit.",
+ t:"Saat kamu bilang pakai perspektif Munger, balik cara pikirnya, bias apa yang ada, efek Lollapalooza, atau apa insentifnya. Bukan untuk pertanyaan umum apakah keputusan ini masuk akal.",
+ i:"Pakai perspektif Munger untuk menilai keputusan investasi ini",
+ o:["Ilustrasi: pertama mencari di mana rencana ini akan gagal, lalu memetakan siapa dibayar untuk apa."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"naval-perspective",c:"r",g:"kekayaan",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Cara berpikir Naval soal ==leverage, pengetahuan spesifik==, dan keinginan, dijawab dengan sudut pandang orang pertama.",
+ t:"Untuk leverage, pengetahuan spesifik, kekayaan sejati, terlalu banyak keinginan, atau jalur tanpa izin. Bukan untuk pilihan umum.",
+ i:"Beralih ke Naval, saya bingung memilih di antara tiga hal",
+ o:["Dari README: tiap keinginan adalah kontrak dengan rasa tidak bahagia; pilih satu dulu, lalu berikutnya. Bertumbuh berurutan, bukan kelelahan karena paralel."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan.",
+ src:"README_ES.md"},
+{n:"paul-graham-perspective",c:"v",g:"startup",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Pandangan Paul Graham soal startup, menulis, produk, dan pilihan hidup, disuling dari ==200+ esai== serta 12 podcast dan wawancara.",
+ t:"Saat kamu bilang pakai perspektif PG, bagaimana Paul Graham melihat ini, atau beralih ke PG.",
+ i:"Pakai perspektif PG untuk ide startup saya: <ide>",
+ o:["Ilustrasi: jawaban dibentuk oleh tabel situasi ke model di SKILL.md, dan pertanyaan di luar cakupan ditandai."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"steve-jobs-perspective",c:"v",g:"produk",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Jobs soal penilaian produk, pilihan sulit, dan umpan balik langsung: ==sisakan tiga atau empat hal saja==, mulai dari sisi pengguna.",
+ t:"Saat kamu bilang pakai perspektif Jobs, bagaimana Jobs melihat ini, atau minta Jobs menilai. Tidak terpicu oleh pertanyaan umum.",
+ i:"Minta Jobs menilai halaman produk ini.",
+ o:["Ilustrasi: bilang terus terang apa yang belum cukup bagus dan alasannya, dan hanya menyisakan sedikit hal."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"sun-yuchen-perspective",c:"s",g:"pemasaran",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Justin Sun soal pemasaran, perhatian publik, PR krisis, dan kendali narasi, dimainkan sebagai ==persona yang berlebihan==.",
+ t:"Saat kamu bilang pakai perspektif Justin Sun atau beralih ke dia. Hanya ada di examples/, tidak sebagai repo terpisah.",
+ i:"Bagaimana Justin Sun menarik perhatian untuk peluncuran ini?",
+ o:["Ilustrasi: jawaban yang keras dan penuh angka, mengikuti alur jawaban 4 langkah di SKILL.md."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"taleb-perspective",c:"r",g:"risiko",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Taleb soal risiko ekstrem: ==antirapuh==, risiko ekor, ikut menanggung risiko, strategi barbel. 6 model, 9 heuristik.",
+ t:"Saat kamu bertanya soal angsa hitam, risiko ekor, ikut menanggung risiko, atau strategi barbel. Bukan untuk cek risiko rutin.",
+ i:"Apakah rencana ini punya risiko ekor? Pakai perspektif Taleb.",
+ o:["Ilustrasi: berangkat dari risiko asimetris, model pertama di SKILL.md."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"trump-perspective",c:"s",g:"negosiasi",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Logika Trump untuk negosiasi, kekuasaan, dan pesan, serta untuk ==menebak langkah berikutnya==.",
+ t:"Saat kamu minta perspektif Trump, bagaimana Trump melihat ini, analisis dari sudut Trump, atau prediksi Trump.",
+ i:"Analisis negosiasi ini dari sudut pandang Trump.",
+ o:["Ilustrasi: memakai model seperti semuanya adalah transaksi dan hiperbola yang dianggap jujur."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan.",
+ src:"examples/trump-perspective/SKILL.md"},
+{n:"x-mastery-mentor",c:"s",g:"pertumbuhan X",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Skill topik untuk X/Twitter: ==menulis, memilih topik, dan bertumbuh==, dari enam kreator plus algoritma X yang terbuka.",
+ t:"Untuk menulis tweet atau thread, ide topik, meninjau draf, strategi pertumbuhan, atau diagnosis akun.",
+ i:"Tulis thread tentang alur kerja Claude Code saya.",
+ o:["Ilustrasi: skenario A di SKILL.md menjawab tiga pertanyaan sebelum mengeluarkan tweet."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan.",
+ src:"examples/x-mastery-mentor/SKILL.md"},
+{n:"zhang-yiming-perspective",c:"v",g:"produk",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Pendiri ByteDance Zhang Yiming soal produk, organisasi, globalisasi, dan talenta: ==5 model mental==, 7 heuristik.",
+ t:"Saat kamu bilang pakai perspektif Zhang Yiming, bagaimana ByteDance melakukannya, atau beralih ke Zhang Yiming.",
+ i:"Bagaimana ByteDance menyikapi keputusan produk ini?",
+ o:["Ilustrasi: memakai model seperti menunda kepuasan sebagai batas kognitif, dan memetakan masalah di permukaan ke masalah yang lebih sederhana."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."},
+{n:"zhangxuefeng-perspective",c:"s",g:"pendidikan",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Zhang Xuefeng soal ==pilihan pendidikan==, karier, dan mobilitas sosial: 5 model, 8 heuristik.",
+ t:"Saat kamu bilang pakai perspektif Zhang Xuefeng atau beralih ke Zhang Xuefeng.",
+ i:"Pakai perspektif Zhang Xuefeng: jurusan apa yang sebaiknya saya pilih?",
+ o:["Ilustrasi: tiga pertanyaan cek sebelum menjawab, lalu model seperti masyarakat sebagai saringan dan pilihan lebih penting dari usaha."],
+ s:[],
+ x:"SKILL.md ditulis dalam bahasa Mandarin; ringkasan dan pemicu di sini sudah diterjemahkan."}
+];
+
+
+/* ===== data2.js: install methods per tool + two diagrams =====
+   TOOLS: only the ways the README gives. A tool named without steps: write "README does not mention it".
+   inst = [[label, command], ...]. mx = [short command, update, what you get] for the comparison table. */
+var TOOLS=[
+{name:"npx skills",lvl:"2 perintah di README",
+ inst:[["Pasang lewat npx", "npx skills add alchaincyf/nuwa-skill"], ["Pasang lewat npx", "npx skills add alchaincyf/darwin-skill"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 16 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Perintah dikutip apa adanya dari README.",
+ src:"README_EN.md · Option 1: One-line (recommended, cross-runtime)",
+ mx:["npx skills add alchaincyf/nuwa-skill", "tidak disebut README", "16 skill"]},
+{name:"Salin manual",lvl:"1 perintah di README",
+ inst:[["Perintah 1", "git clone https://github.com/alchaincyf/nuwa-skill <path-above>"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 16 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Perintah dikutip apa adanya dari README.",
+ src:"README.md line 147 · 方式二：手动安装",
+ mx:["git clone https://github.com/alchaincyf/nuwa-skill <path-above>", "tidak disebut README", "16 skill"]}
+];
+
+/* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
+   t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
+var LIFE_META={first:"f1",caption:"",captionY:204};
+var LIFE=[
+  {"id": "f1", "x": 17, "y": 68, "w": 156, "h": 70, "fill": "#FFE8A3", "t": "Snapshot awal", "s": "huashu-nuwa", "d": "Sebelum riset, tulis apa yang sudah diketahui model. Riset lalu mencari yang membantahnya, memperdalamnya, atau yang belum ada.", "to": ["f2"], "src": "README_EN.md"},
+  {"id": "f2", "x": 189, "y": 68, "w": 156, "h": 70, "fill": "#BCDCF7", "t": "Kumpulkan & segel", "s": "huashu-nuwa", "d": "Tulisan, wawancara, post, kritik, keputusan, dan linimasa diarsipkan. Keputusan nyata dan jawaban lengkap disegel sebagai soal ujian.", "to": ["f3"], "src": "README_EN.md"},
+  {"id": "f3", "x": 361, "y": 68, "w": 156, "h": 70, "fill": "#C3EBD2", "t": "Ekstrak", "s": "huashu-nuwa", "d": "5 sampai 8 langkah, 3 sampai 7 model mental, heuristik keputusan, kartu kasus bersumber, 2+ salah tafsir umum, gaya bicara, ketegangan, dan batas.", "to": ["f4"], "src": "README_EN.md"},
+  {"id": "f4", "x": 533, "y": 68, "w": 156, "h": 70, "fill": "#F8CBDC", "t": "Bentuk", "s": "huashu-nuwa", "d": "SKILL.md maksimal 350 baris, kumpulan kasus di references/casebook.md, dan bank kutipan di references/voice.md.", "to": ["f5"], "src": "README_EN.md"},
+  {"id": "f5", "x": 705, "y": 68, "w": 156, "h": 70, "fill": "#DCD1F6", "t": "Validasi", "s": "huashu-nuwa", "d": "Agent independen menjawab dengan dan tanpa skill; juri buta menilainya, ditambah soal tersegel dan soal batas. Hasilnya masuk FIDELITY.md.", "to": [], "src": "README_EN.md"}
+];
+
+/* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
+var SHIP_META={first:"kamu"};
+var SHIPG=[
+  {id:"kamu",x:16,y:80,w:170,h:70,fill:"#FFE8A3",t:"Kamu mengetik",s:"nama-skill",d:"Ejaan panggil: nama-skill. Awalan dari README: README tidak menyebut awalan.",to:["otomatis"]},
+  {id:"otomatis",x:260,y:80,w:200,h:70,fill:"#DCD1F6",t:"Kamu atau agen",s:"16 skill",d:"Tidak ada disable-model-invocation pada huashu-nuwa, andrej-karpathy-perspective, elon-musk-perspective, feynman-perspective, ilya-sutskever-perspective, mrbeast-perspective, munger-perspective, naval-perspective, paul-graham-perspective, steve-jobs-perspective dan 6 lainnya.",to:[]}
+];
+
+
+/* ===== data3.js: task picker, scenarios, cheat table =====
+   Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
+var TASKS=[
+{"id": "distill", "l": "Menyuling orang yang bisa saya sebut namanya", "p": "Distill Paul Graham", "src": "README_EN.md", "steps": [{"n": "huashu-nuwa", "w": "Menjalankan lima langkah: snapshot awal, kumpulkan dan segel, ekstrak, bentuk, validasi."}]},
+{"id": "vague", "l": "Saya punya kebutuhan tapi belum punya nama", "p": "Saya ingin meningkatkan kualitas keputusan. Ada cara berpikir yang bisa membantu?", "src": "SKILL.md", "steps": [{"n": "huashu-nuwa", "w": "Kebutuhan yang samar juga memicunya: ia mendiagnosis dan merekomendasikan tokoh, lalu menyuling."}]},
+{"id": "invest", "l": "Mengecek keputusan investasi", "p": "Pakai perspektif Munger untuk menilai keputusan investasi ini", "src": "README_EN.md", "steps": [{"n": "munger-perspective", "w": "Berpikir terbalik dulu: di mana rencana ini akan gagal, lalu siapa dibayar untuk apa."}]},
+{"id": "torn", "l": "Terlalu banyak tujuan sekaligus", "p": "Beralih ke Naval, saya bingung memilih di antara tiga hal", "src": "README_EN.md", "steps": [{"n": "naval-perspective", "w": "Menganggap tiap keinginan sebagai kontrak dan bertanya mana yang membuatmu lupa waktu."}]},
+{"id": "tweet", "l": "Menulis untuk X", "p": "Tulis thread tentang alur kerja Claude Code saya.", "src": "examples/x-mastery-mentor/SKILL.md", "steps": [{"n": "x-mastery-mentor", "w": "Menjawab tiga pertanyaan sebelum mengeluarkan tweet."}]}
+];
+
+/* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
+   p copyable prompt, d explanation, o expected output (illustrative). */
+var SCN=[
+{"t": "Menyuling tokoh baru, lalu memakai skill-nya", "out": "Skill perspektif: SKILL.md, references/casebook.md, references/voice.md, dan FIDELITY.md berisi hasil uji buta. Lalu kamu memanggilnya dengan nama.", "src": "README_EN.md", "steps": [{"n": "huashu-nuwa", "sk": "huashu-nuwa", "a": "suling", "p": "Distill Paul Graham", "d": "Menulis snapshot awal, mengumpulkan dan menyegel sumber, lalu mengekstrak langkah, model mental, dan gaya bicara.", "o": "File riset dan skill yang sudah dibentuk, divalidasi lewat uji buta.", "src": "README_EN.md"}, {"n": "paul-graham-perspective", "sk": "paul-graham-perspective", "a": "pakai", "p": "Pakai perspektif PG untuk ide startup saya: <ide>", "d": "Setelah jadi, panggil skill-nya langsung.", "o": "Jawaban dari model mental PG, beserta batas yang dinyatakan skill.", "src": "README_EN.md"}]},
+{"t": "Biaya akuisisi pelanggan terlalu tinggi", "out": "Perhitungan batas minimum fisik, langkah yang bisa dipangkas, dan cek insentif pada funnel.", "src": "README_EN.md", "steps": [{"n": "elon-musk-perspective", "sk": "elon-musk-perspective", "a": "prinsip pertama", "p": "Biaya akuisisi pelanggan SaaS kami terlalu tinggi.", "d": "Penalaran batas asimtotik: hitung batas minimum fisiknya dulu.", "o": "Kalau jalur nyata lebih dari 3x jalur terpendek, ada langkah yang bisa dipangkas.", "src": "README_EN.md"}, {"n": "munger-perspective", "sk": "munger-perspective", "a": "insentif", "p": "Pakai perspektif Munger: siapa dibayar untuk apa di funnel ini?", "d": "Skill Munger memetakan siapa dibayar dan kenapa sebelum menilai.", "o": "Peta insentif dan titik di mana rencana ini bisa gagal.", "src": "examples/munger-perspective/SKILL.md"}]},
+{"t": "Terlalu banyak tujuan, tenaga tidak cukup", "out": "Satu tujuan dulu, lalu berikutnya: bertumbuh berurutan, bukan kelelahan karena paralel.", "src": "README_EN.md", "steps": [{"n": "naval-perspective", "sk": "naval-perspective", "a": "keinginan sebagai kontrak", "p": "Saya ingin bikin konten, menulis buku, dan membangun aplikasi indie, tapi tenaga saya tidak pernah cukup.", "d": "Tiap keinginan adalah kontrak dengan rasa tidak bahagia; masalahnya terlalu banyak kontrak.", "o": "Pilih yang membuatmu lupa waktu. Di situlah pengetahuan spesifikmu berada.", "src": "README_EN.md"}]}
+];
+
+/* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
+var CHEAT=[
+["d", "Mengubah seseorang menjadi skill berpikir yang bisa dijalankan", "huashu-nuwa", "Skill perspektif yang diriset dan diuji buta"],
+["b", "Menilai keandalan AI atau klaim vibe coding", "andrej-karpathy-perspective", "Pandangan Karpathy yang realistis secara rekayasa"],
+["b", "Menimbang arah AI, keamanan, atau selera riset", "ilya-sutskever-perspective", "Pandangan Ilya soal skala dan keamanan"],
+["b", "Membedah biaya atau mempertanyakan proses", "elon-musk-perspective", "Cek biaya dari prinsip pertama"],
+["v", "Menguji ide startup atau esai", "paul-graham-perspective", "Pandangan PG soal startup dan menulis"],
+["v", "Menilai produk atau memutuskan pilihan sulit", "steve-jobs-perspective", "Umpan balik langsung dan pilihan yang lebih sedikit"],
+["v", "Memikirkan pilihan produk, organisasi, atau global", "zhang-yiming-perspective", "Penalaran ala ByteDance"],
+["v", "Memperbaiki CTR, judul, thumbnail, atau retensi video", "mrbeast-perspective", "Rumus konten MrBeast"],
+["r", "Mengecek apakah kamu benar paham", "feynman-perspective", "Uji nama versus pemahaman"],
+["r", "Menilai investasi atau keputusan besar", "munger-perspective", "Cek berpikir terbalik dan insentif"],
+["r", "Memilah leverage, kekayaan, atau terlalu banyak tujuan", "naval-perspective", "Jawaban Naval dari sudut orang pertama"],
+["r", "Mencari risiko ekor dan kerapuhan", "taleb-perspective", "Pandangan antirapuh dan barbel"],
+["s", "Membaca negosiasi atau menebak Trump", "trump-perspective", "Logika transaksi dan prediksi langkah"],
+["s", "Menarik perhatian untuk peluncuran", "sun-yuchen-perspective", "Persona pemasaran yang keras"],
+["s", "Memilih jurusan atau jalur karier", "zhangxuefeng-perspective", "Saran pendidikan dan karier yang blak-blakan"],
+["s", "Menulis tweet atau menumbuhkan akun X", "x-mastery-mentor", "Draf, topik, dan rencana pertumbuhan"]
+];
+
+/* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
+var OPTS=[];
+var EDGES=[];
+
+
+/* ===== Util ===== */
+/* app.js runs once per mount (language switch re-mounts the page). Document listeners go through onDoc so a re-mount drops the old ones. */
+var CLEAN=window.SKC_CLEAN=window.SKC_CLEAN||[];
+function onDoc(t,f){document.addEventListener(t,f);CLEAN.push(function(){document.removeEventListener(t,f);});}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s||"");
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+function dot(id){return '<i class="dot c-'+id+'" aria-hidden="true"></i>';}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+onDoc("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Tersalin";toast("Tersalin ke papan klip");
+    setTimeout(function(){b.dataset.done="";b.textContent="Salin";},1400);
+  },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd">'+(label?'<div class="lab">'+esc(label)+'</div>':'')+'<div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+}
+function srcLine(src){
+  if(!src)return "";
+  return '<p class="src-line">Sumber: <code>'+esc(src)+'</code></p>';
+}
+var MODE=typeof MODE==="undefined"?"multi-skill":MODE;
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Active nav: shift the nav with scrollLeft, without triggering page scroll ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  CLEAN.push(function(){io.disconnect();});
+})();
+
+/* ===== install and invoke per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Pasang</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Pembaruan</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>Cara memanggil skill</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Catatan dari repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Sumber</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== SVG graphs ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var plain=n.dash||String(n.fill).toLowerCase()==="#ffffff";
+    var g=mk("g",{"class":"svg-node"+(plain?" plain":""),tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:plain?"none":n.fill},g);
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.h>=60&&!plain){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+esc(n.s):"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+  fitViewBox(svg);
+}
+/* Fit the viewBox to what is drawn: nodes, strokes, focus ring, edges, arrowheads, captions, plus PAD on every side.
+   getBBox leaves out strokes and markers, so INK covers them. Width/height attributes hold the natural size in px;
+   CSS scales the SVG down to its container but never up, so there is no dead space and nothing is clipped. */
+var FIT_PAD=14,FIT_INK=7;
+function fitViewBox(svg){
+  var b;try{b=svg.getBBox();}catch(e){return;}
+  if(!b||!b.width||!b.height)return;
+  var m=FIT_PAD+FIT_INK,x=b.x-m,y=b.y-m,w=b.width+2*m,h=b.height+2*m;
+  svg.setAttribute("viewBox",[x,y,w,h].map(function(v){return Math.round(v*10)/10;}).join(" "));
+  svg.setAttribute("width",Math.ceil(w));svg.setAttribute("height",Math.ceil(h));
+}
+function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"cap"},svg);l.textContent=LIFE_META.caption;}
+},LIFE_META.first,"ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
+
+/* ===== skills: one column of accordion rows ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'">'+dot(k.id)+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+(s.o||[]).join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+esc(n)+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model;
+  var extras=(s.ex||[]).map(function(e){
+    return '<div class="ex-extra">'+cmdBlock("Contoh lain",e.i||"")+
+      (e.o&&e.o.length?'<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
+      srcLine(e.src)+'</div>';
+  }).join("");
+  var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>Opsi dan flag</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>Kasus tepi</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+esc(s.n)+'">'+
+   '<span class="nm">'+esc(s.n)+'</span>'+
+   '<span class="card-meta"><span class="cat">'+dot(s.c)+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("Contoh untuk {name}".replace("{name}",s.n))+'">'+
+    (s.t?'<div class="tr"><b>Pakai saat</b><span>'+md(s.t)+'</span></div>':'')+
+    (s.i?'<div class="card-prompt">'+cmdBlock("Contoh prompt",s.i)+srcLine(s.src)+'</div>':'')+
+    ((s.o&&s.o.length)?'<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>':'')+
+    extras+optHtml+edgeHtml+
+    '<div class="x"><b>Cara dipicu</b><span class="'+iv.c+'">'+esc(iv.t)+'</span><code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b>Lihat juga</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function syncToggle(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"Tidak ada skill yang cocok dengan “{q}”. Coba kata kunci lain atau pilih <b>Semua<\/b>.".replace("{q}",esc(state.q))+'</div>';
+  resEl.textContent="Menampilkan {shown} dari {total} skill".replace("{shown}",v.length).replace("{total}",SK.length);
+  syncToggle();
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  syncToggle();
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,96);
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+onDoc("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),56);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== task picker ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk" role="button" tabindex="0" data-go="'+esc(s.n)+'">'+dot(c?c.id:"d")+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Prompt contoh (bisa disalin)",t.p)+
+     srcLine(t.src)+
+     '<p class="note">'+md(PICKER_NOTE)+'</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== scenarios ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">'+"Langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+(c?dot(c.id):'')+esc(t.n)+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Prompt contoh",t.p)+
+     srcLine(t.src||s.src)+
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length);
+    $("#scnPrev").disabled=step===0;$("#scnNext").disabled=step===s.steps.length-1;
+    out.innerHTML='<div class="blk"><h4><span>sketsa output akhir yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== cheat table and legend ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row">'+dot(r[0])+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span>'+dot(c.id)+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+
+/* ===== options and edge cases (single-skill page section) ===== */
+(function(){
+  var flags=$("#optsFlags"),edges=$("#optsEdges");
+  if(!flags&&!edges)return;
+  var O=typeof OPTS==="undefined"?[]:OPTS;
+  var E=typeof EDGES==="undefined"?[]:EDGES;
+  if(flags){
+    flags.innerHTML='<div class="opts-block"><h3>Opsi dan flag</h3>'+(O.length
+      ?'<ul>'+O.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README dan docs tidak menyebut opsi atau flag.</p>')+'</div>';
+  }
+  if(edges){
+    edges.innerHTML='<div class="edges-block"><h3>Kasus tepi</h3>'+(E.length
+      ?'<ul>'+E.map(function(o){return '<li>'+esc(o.t||o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README dan docs tidak menyebut kasus tepi.</p>')+'</div>';
+  }
+})();
+/* globals for verify.py and the console */
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;
+
+};
+</script>
+<script>
+
+/* ===== boot.js: language and theme. Shared by every language; runs after the APP.<lang> scripts. =====
+   Languages = the order build.py wrote (src/langs.json); the first is the default. Theme default = dark.
+   ?lang=xx&theme=light in the URL wins, then the saved choice. The language switch is built here from that list,
+   one button per language with its code in capitals, and hidden when the page has one language. */
+(function(){
+  var root=document.getElementById("app"),de=document.documentElement,LANGS=Object.keys(APP),DEF=LANGS[0];
+  function pick(k,def,ok){
+    try{var q=new URLSearchParams(location.search).get(k);if(ok(q))return q;var s=localStorage.getItem("skc-"+k);if(ok(s))return s;}catch(e){}
+    return def;
+  }
+  var lang=pick("lang",DEF,function(v){return !!v&&!!APP[v];});
+  var theme=pick("theme","dark",function(v){return v==="dark"||v==="light";});
+  function save(k,v){try{localStorage.setItem("skc-"+k,v);}catch(e){}}
+  function switcher(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-switch]"),function(box){
+      box.innerHTML=LANGS.map(function(l){var nm=(META[l]&&META[l].name)||l;return '<button type="button" data-set-lang="'+l+'" lang="'+l+'" title="'+nm.replace(/"/g,"&quot;")+'">'+l.split("-")[0].toUpperCase()+'</button>';}).join("");
+      box.hidden=LANGS.length<2;
+    });
+  }
+  function press(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){b.setAttribute("aria-pressed",b.dataset.setLang===lang);});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-theme]"),function(b){b.setAttribute("aria-pressed",b.dataset.setTheme===theme);});
+  }
+  function setTheme(t){theme=t;de.setAttribute("data-theme",t);press();}
+  function mount(l){
+    var y=window.pageYOffset;
+    var C=window.SKC_CLEAN||[];while(C.length)C.pop()();
+    lang=l;
+    root.innerHTML=document.getElementById("L-"+l).innerHTML;
+    de.lang=l;
+    if(META[l]){document.title=META[l].title;var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",META[l].desc);}
+    switcher();
+    APP[l]();
+    setTheme(theme);
+    if(y)window.scrollTo(0,y);
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-set-lang],[data-set-theme]");if(!b)return;
+    if(b.dataset.setLang&&b.dataset.setLang!==lang){save("lang",b.dataset.setLang);mount(b.dataset.setLang);}
+    else if(b.dataset.setTheme){save("theme",b.dataset.setTheme);setTheme(b.dataset.setTheme);}
+  });
+  window.SKC={mount:mount,setTheme:setTheme,langs:LANGS,lang:function(){return lang;},theme:function(){return theme;}};
+  mount(lang);
+})();
+
+</script>
+</body>
+</html>

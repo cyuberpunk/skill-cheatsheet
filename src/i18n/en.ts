@@ -334,6 +334,13 @@ export const en = {
         "17 skills for product interfaces, from the public jakubkrehel/skills repo. The five groups on the page are our own grouping.",
       official: ["GitHub (jakubkrehel/skills)", "Official homepage (interfaces.dev)"],
     },
+    "alchaincyf-nuwa-skill": {
+      countLabel: "16 skills",
+      builtFrom: "SKILL.md v2.0.2, after tag v2.0.2, commit f6bd92f, 11 Dec 2026, MIT",
+      blurb:
+        "Nuwa distills a person into a perspective skill, and ships the 15 skills it already built (14 people, 1 topic), from the public alchaincyf/nuwa-skill repo. The source is in Chinese; the page is translated.",
+      official: ["GitHub (alchaincyf/nuwa-skill)"],
+    },
     "cyuberpunk-skill-cheatsheet": {
       countLabel: "1 skill",
       builtFrom: "plugin v0.1.0, no release tag, MIT",

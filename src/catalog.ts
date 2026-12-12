@@ -10,6 +10,7 @@ export type CatalogSlug =
   | "pbakaus-impeccable"
   | "miqdadbadjuber-anti-slop"
   | "jakubkrehel-skills"
+  | "alchaincyf-nuwa-skill"
   | "cyuberpunk-skill-cheatsheet"
   | "cyuberpunk-inisiasi";
 
@@ -159,6 +160,18 @@ export const CATALOG: CatalogItem[] = [
     ],
     asset: "/cheatsheets/jakubkrehel-skills/",
     shot: "/shots/jakubkrehel-skills.webp",
+  },
+  {
+    slug: "alchaincyf-nuwa-skill",
+    group: "cheatsheet",
+    owner: "alchaincyf",
+    repo: "nuwa-skill",
+    name: "nuwa-skill",
+    count: 16,
+    tone: "lilac",
+    official: [{ href: "https://github.com/alchaincyf/nuwa-skill", kind: "github" }],
+    asset: "/cheatsheets/alchaincyf-nuwa-skill/",
+    shot: "/shots/nuwa-skill.webp",
   },
   {
     slug: "cyuberpunk-skill-cheatsheet",

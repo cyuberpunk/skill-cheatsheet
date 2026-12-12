@@ -328,6 +328,13 @@ export const id: Dict = {
         "17 skill untuk antarmuka produk, dari repo publik jakubkrehel/skills. Lima kelompok di halaman adalah pengelompokan kami sendiri.",
       official: ["GitHub (jakubkrehel/skills)", "Homepage resmi (interfaces.dev)"],
     },
+    "alchaincyf-nuwa-skill": {
+      countLabel: "16 skill",
+      builtFrom: "SKILL.md v2.0.2, setelah tag v2.0.2, commit f6bd92f, 11 Des 2026, MIT",
+      blurb:
+        "Nuwa menyuling seseorang menjadi skill perspektif, dan memuat 15 skill yang sudah dibuatnya (14 tokoh, 1 topik), dari repo publik alchaincyf/nuwa-skill. Sumbernya berbahasa Mandarin; halaman ini sudah diterjemahkan.",
+      official: ["GitHub (alchaincyf/nuwa-skill)"],
+    },
     "cyuberpunk-skill-cheatsheet": {
       countLabel: "1 skill",
       builtFrom: "plugin v0.1.0, belum ada tag rilis, MIT",
