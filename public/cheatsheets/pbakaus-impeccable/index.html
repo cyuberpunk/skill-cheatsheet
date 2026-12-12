@@ -306,14 +306,14 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
       <a href="#pasang">Install</a>
       <a href="#alur">Flow</a>
       <a href="#muat">Invoke</a>
-      <a href="#skill">1 skills</a>
+      <a href="#skill">1 skill</a>
       <a href="#pilih">Pick</a>
       <a href="#skenario">Scenarios</a>
       <a href="#opsi">Options</a>
       <a href="#cheat">Table</a>
     </nav>
     <div class="prefs noprint">
-      <div class="seg" role="group" aria-label="Page language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="Page language" data-lang-switch></div>
       <div class="seg" role="group" aria-label="Color theme"><button type="button" data-set-theme="dark">Dark</button><button type="button" data-set-theme="light">Light</button></div>
     </div>
   </div>
@@ -351,8 +351,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <section>
   <div class="wrap">
     <div class="stats">
-      <div><b>1</b><span>skills in the plugin/skills/ folder</span></div>
-      <div><b>1</b><span>commands</span></div>
+      <div><b>1</b><span>skill in the plugin/skills/ folder</span></div>
+      <div><b>1</b><span>command</span></div>
       <div><b>35</b><span>agents</span></div>
       <div><b>7</b><span>hook files</span></div>
     </div>
@@ -362,8 +362,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <section id="pasang">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Install: <mark class="m2">1 ways in the README</mark></h2>
-      <p class="lead">README mentions <b>1 ways</b> to install: npx. This repo has 1 commands, 35 agents, and 7 hook files per the census. </p>
+      <h2>Install: <mark class="m2">1 way in the README</mark></h2>
+      <p class="lead">README mentions <b>1 way</b> to install: npx. This repo has 1 command, 35 agents, and 7 hook files per the census. </p>
     </div>
     <div class="tool-chips" id="toolChips" role="tablist" aria-label="Choose an install method"></div>
     <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
@@ -403,11 +403,11 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
     <div class="anat2">
       <div>
         <h3>How skills are <u>invoked</u></h3>
-        <p class="lead">Call prefix from README: <code>impeccable:</code>. 0 of 1 skills use <code>disable-model-invocation: true</code>, so only you can trigger them.</p>
+        <p class="lead">Call prefix from README: <code>impeccable:</code>. 0 of 1 skill use <code>disable-model-invocation: true</code>, so only you can trigger them.</p>
         <div class="layers">
           <div class="layer"><span class="k">PREFIX</span><b>Call spelling</b><span>impeccable:skill-name</span></div>
           <div class="layer"><span class="k">USER</span><b>Only you</b><span>No skill restricts the trigger.</span></div>
-          <div class="layer"><span class="k">AUTO</span><b>You or the agent</b><span>1 skills without disable-model-invocation.</span></div>
+          <div class="layer"><span class="k">AUTO</span><b>You or the agent</b><span>1 skill without disable-model-invocation.</span></div>
         </div>
       </div>
       <div>
@@ -469,7 +469,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <section id="skenario">
   <div class="wrap">
     <div class="sec-head">
-      <h2>10 scenarios from start to finish</h2>
+      <h2>6 scenarios from start to finish</h2>
       <p class="lead">Each scenario has an <b>exact prompt you can type</b> and a sketch of the result. Quoted text follows the README and docs; the source file is on each scenario.</p>
     </div>
     <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Choose a scenario"></div>
@@ -540,7 +540,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
       <a href="#cheat">Tabel</a>
     </nav>
     <div class="prefs noprint">
-      <div class="seg" role="group" aria-label="Bahasa halaman"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="Bahasa halaman" data-lang-switch></div>
       <div class="seg" role="group" aria-label="Tema warna"><button type="button" data-set-theme="dark">Gelap</button><button type="button" data-set-theme="light">Terang</button></div>
     </div>
   </div>
@@ -696,7 +696,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <section id="skenario">
   <div class="wrap">
     <div class="sec-head">
-      <h2>10 skenario dari awal sampai akhir</h2>
+      <h2>6 skenario dari awal sampai akhir</h2>
       <p class="lead">Tiap skenario punya <b>prompt yang bisa diketik apa adanya</b> dan sketsa hasil. Kutipan mengikuti README dan docs; berkas sumbernya ada di tiap skenario.</p>
     </div>
     <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
@@ -742,7 +742,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </template>
-<script>var APP={};var META={"en": {"title": "Cheatsheet pbakaus/impeccable: the impeccable skill, cheatsheet", "desc": "Interactive cheatsheet for pbakaus/impeccable: install, the impeccable skill flow, examples, scenarios, options, and a summary table."}, "id": {"title": "Cheatsheet pbakaus/impeccable: skill impeccable, contekan", "desc": "Cheatsheet interaktif untuk pbakaus/impeccable: pasang, alur skill impeccable, contoh, skenario, opsi, dan tabel ringkas."}};</script>
+<script>var APP={};var META={"en": {"title": "Cheatsheet pbakaus/impeccable: the impeccable skill, cheatsheet", "desc": "Interactive cheatsheet for pbakaus/impeccable: install, the impeccable skill flow, examples, scenarios, options, and a summary table.", "name": "English"}, "id": {"title": "Cheatsheet pbakaus/impeccable: skill impeccable, contekan", "desc": "Cheatsheet interaktif untuk pbakaus/impeccable: pasang, alur skill impeccable, contoh, skenario, opsi, dan tabel ringkas.", "name": "Bahasa Indonesia"}};</script>
 <script id="app-en">
 APP["en"]=function(){
 "use strict";
@@ -779,14 +779,12 @@ var SK=[
 {n:"impeccable",c:"d",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"A frontend design skill: it removes generic looks, fixes what exists, builds what is new, then checks the result with **critique and audit**.",
- t:"SKILL.md quote: \"Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN\"",
- i:"Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+ t:"When you design, redesign, critique, audit, polish, or animate a frontend: sites, landing pages, dashboards, app UI, components, iOS and Android screens, or a design system (DESIGN.md).",
+ i:"Critique the pricing page with impeccable and list the fixes, most important first.",
  o:["A design score based on usability heuristics.", "A list of fixes, most important first."],
  s:[],
  x:"Original description: \"Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).\" File: plugin/skills/impeccable/SKILL.md. Other frontmatter: argument-hint, license, user-invocable, version.",
- ex:[{"i": "**Launcher unavailable:** On the first refusal or failure, do not retry; send a separate message before the next tool call: \"Context loading did not run; I'll read the existing project context directly.\" Read existing PRODUCT.md and DESIGN.md directly, follow steps 2 and 3 (reading `reference/craft-floor.md` before any UI edit), and continue with permitted tools.", "o": [], "src": "plugin/skills/impeccable/SKILL.md"}, {"i": "Choose the mode from the requested surface, not the product, and store it in the surface brief. For deeper Operate and Read guidance, see `reference/operate.md`.", "o": [], "src": "plugin/skills/impeccable/SKILL.md"}, {"i": "Utilities: `\"${CLAUDE_SKILL_DIR}/scripts/impeccable\" pin <pin|unpin> <command>` creates or removes a standalone shortcut (relay stderr on error). For `hooks` or `doctor` (including questions about stale artifacts), load `reference/<name>.md`. Never repair `CONTEXT_STALE` drift as a side effect of design work (items marked `auto` fix on write).", "o": [], "src": "plugin/skills/impeccable/SKILL.md"}],
- src:"plugin/skills/impeccable/SKILL.md",
- opts:[{"n": "--target", "d": "1. Run \"${CLAUDE_SKILL_DIR}/scripts/impeccable\" context once per session, keeping cwd at the user's project, where ${CLAUDE_SKILL_DIR} is the skill folder, not a plugin root (on Windows without sh,...", "src": "plugin/skills/impeccable/SKILL.md"}]}
+ src:"plugin/skills/impeccable/SKILL.md"}
 ];
 
 
@@ -796,150 +794,50 @@ var SK=[
 var TOOLS=[
 {name:"npx",lvl:"9 commands in README",
  inst:[["Install via npx", "npx impeccable install"], ["Install via npx", "npx impeccable detect src/"], ["Install via npx", "npx impeccable detect https://example.com"], ["Install via npx", "npx impeccable detect --json ."], ["Install via npx", "npx impeccable detect --github src/"], ["Install via npx", "npx impeccable detect --sarif src/"], ["Install via npx", "npx impeccable detect --list-rules"], ["Install via npx", "npx impeccable detect --report-unused-ignores src/"], ["Install via npx", "npx impeccable link --source=vendor/impeccable --providers=claude,cursor"]],
- inv:"After install, call a skill by name (prefix impeccable:). 0 of 1 skills only run if you type them.",
+ inv:"After install, call a skill by name (prefix impeccable:). 0 of 1 skill only run if you type them.",
  upd:"README does not mention an update command.",
  note:"Commands quoted as-is from the README.",
  src:"README.md line 8, 83, 84 · Impeccable",
- mx:["npx impeccable install", "not mentioned in README", "1 skills"]}
+ mx:["npx impeccable install", "not mentioned in README", "1 skill"]}
 ];
 
 /* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
    t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
-var LIFE_META={first:"trigger",caption:"",captionY:204};
+var LIFE_META={first:"f1",caption:"",captionY:204};
 var LIFE=[
-  {id:"trigger",x:28,y:68,w:156,h:70,fill:"#FFE8A3",t:"Trigger",s:"impeccable",d:"You type /impeccable with a command, or describe the design task in plain words and the agent loads the skill.",to:["inputs"],src:"README.md"},
-  {id:"inputs",x:200,y:68,w:156,h:70,fill:"#BCDCF7",t:"Inputs",s:"Context",d:"Impeccable is a design skill for AI coding agents. It teaches AI harnesses (Claude Code, Cursor, Gemini CLI, Codex, etc.) how to produce better frontend design. The skill has 24 commands (bolder, quieter, polish, typeset, etc.) that the agent runs on source code. The missing piece: there was no way to visually iterate on a live page. The user could ask the agent to \"make this bolder,\" but they had to read the code...",to:["phases"],src:"docs/adr-live-variant-mode.md"},
-  {id:"phases",x:372,y:68,w:156,h:70,fill:"#C3EBD2",t:"Phases",s:"How it works",d:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context). Then name a command and a target: /...",to:["outputs"],src:"README.md"},
-  {id:"outputs",x:544,y:68,w:156,h:70,fill:"#F8CBDC",t:"Outputs",s:"Output doesn't match expe...",d:"- Check the provider config in `scripts/lib/transformers/providers.js` - Verify source file has correct frontmatter structure - Run `bun run rebuild` to ensure clean build",to:["verify"],src:"docs/DEVELOP.md"},
-  {id:"verify",x:716,y:68,w:156,h:70,fill:"#DCD1F6",t:"Verify",s:"Patterns the validator ca...",d:"The above are the easy wins. The deeper issues require human judgment on every paragraph.",to:[],src:"docs/STYLE.md"}
+  {id:"f1",x:16,y:68,w:200,h:70,fill:"#FFE8A3",t:"Call",s:"/impeccable",d:"Type /impeccable with a command, or describe the design task in plain words.",to:["f2"],src:"README.md"},
+  {id:"f2",x:236,y:68,w:200,h:70,fill:"#BCDCF7",t:"Context",s:"init, document",d:"`/impeccable init` writes PRODUCT.md; `/impeccable document` writes DESIGN.md.",to:["f3"],src:"README.md"},
+  {id:"f3",x:456,y:68,w:200,h:70,fill:"#C3EBD2",t:"Check",s:"critique, audit",d:"`critique` scores UX with usability heuristics; `audit` lists technical findings from P0 to P3.",to:["f4"],src:"README.md"},
+  {id:"f4",x:676,y:68,w:200,h:70,fill:"#F8CBDC",t:"Polish",s:"polish",d:"`/impeccable polish <target>` is the final pass before release.",to:["f5"],src:"README.md"},
+  {id:"f5",x:896,y:68,w:200,h:70,fill:"#DCD1F6",t:"Iterate",s:"live",d:"`/impeccable live` swaps variants in place in the browser and writes the accepted one back.",to:[],src:"docs/adr-live-variant-mode.md"}
 ];
 
 /* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
 var SHIP_META={first:"kamu"};
 var SHIPG=[
   {id:"kamu",x:16,y:80,w:170,h:70,fill:"#FFE8A3",t:"You type",s:"impeccable:skill-name",d:"Call spelling: impeccable:skill-name. Prefix from README: impeccable:.",to:["otomatis"]},
-  {id:"otomatis",x:260,y:80,w:200,h:70,fill:"#DCD1F6",t:"You or the agent",s:"1 skills",d:"No disable-model-invocation on impeccable.",to:[]}
+  {id:"otomatis",x:260,y:80,w:200,h:70,fill:"#DCD1F6",t:"You or the agent",s:"1 skill",d:"No disable-model-invocation on impeccable.",to:[]}
 ];
 
 
 /* ===== data3.js: task picker, scenarios, cheat table =====
    Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
 var TASKS=[
-{id:"case-1",l:"Impeccable",
- p:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`.",
- steps:[
-  {n:"impeccable",w:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`. Fr..."}
- ],src:"README.md"},
-{id:"case-2",l:"Why",
- p:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects.",
- steps:[
-  {n:"impeccable",w:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidan..."}
- ],src:"README.md"},
-{id:"case-3",l:"How it works",
- p:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context).",
- steps:[
-  {n:"impeccable",w:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later comma..."}
- ],src:"README.md"},
-{id:"case-4",l:"Three ways to run the detector",
- p:"**In your browser.** The [Chrome extension](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf) overlays the same findings on any live page, yours or anyone else's. [Review with a visual overlay](https://impeccable.style/tutorials/critique-with-overlay).",
- steps:[
-  {n:"impeccable",w:"**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the..."}
- ],src:"README.md"},
-{id:"case-5",l:"Generate variants",
- p:" → clicks Go\n  ↓\nBrowser POST /events: {type:",
- steps:[
-  {n:"impeccable",w:"User clicks element → picks \"Bolder\" → clicks Go ↓ Browser POST /events: {type:\"generate\", id:\"abc\", action:\"bolder\", count:3, element:{...}} ↓ Server enqueues event ↓ Agent GET /poll returns: {typ..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-6",l:"Accept variant",
- p:", variantId:",
- steps:[
-  {n:"impeccable",w:"User clicks Accept on variant 2 ↓ Browser POST /events: {type:\"accept\", id:\"abc\", variantId:\"2\"} Browser shows \"Applying variant...\" spinner ↓ Agent GET /poll returns: {type:\"accept\", id:\"abc\", var..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-7",l:"Discard",
- p:"}\nBrowser immediately: restores original element in DOM, hides bar, resets to PICKING\n  ↓\nAgent GET /poll returns: {type:",
- steps:[
-  {n:"impeccable",w:"User clicks Discard (or presses Escape) ↓ Browser POST /events: {type:\"discard\", id:\"abc\"} Browser immediately: restores original element in DOM, hides bar, resets to PICKING ↓ Agent GET /poll retu..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-8",l:"Variant wrapper format",
- p:"abc12345",
- steps:[
-  {n:"impeccable",w:"In the source file (HTML example): <!-- impeccable-variants-start abc12345 --> <div data-impeccable-variants=\"abc12345\" data-impeccable-variant-count=\"3\" style=\"display: contents\"> <div data-impecc..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-9",l:"Windows",
- p:"--target=x86_64-pc-windows-msvc -Wno-everything -I$HOME/.xwin/crt/include -I$HOME/.xwin/sdk/include/ucrt -I$HOME/.xwin/sdk/include/um -I$HOME/.xwin/sdk/include/shared",
- steps:[
-  {n:"impeccable",w:"The JS ran on Node, which picks `path.win32` on Windows and `path.posix` elsewhere. `impeccable_common::jsp` does the same: the top-level functions (`join`, `resolve`, `relative`, `dirname`, `basen..."}
- ],src:"docs/PORTING-GUIDE.md"},
-{id:"case-10",l:"Skill (skill/SKILL.src.md)",
- p:"[target]",
- steps:[
-  {n:"impeccable",w:"--- name: skill-name description: What this skill provides argument-hint: \"[target]\" user-invocable: true license: License info (optional) compatibility: Environment requirements (optional) --- You..."}
- ],src:"docs/DEVELOP.md"}
+{id:"new-project",l:"starting a new project",p:"/impeccable init",steps:[{"n": "impeccable", "w": "init writes PRODUCT.md so later commands know the product."}],src:"README.md"},
+{id:"one-component",l:"reviewing one component",p:"/impeccable critique the signup form",steps:[{"n": "impeccable", "w": "critique gives a score and the fixes in order."}],src:"README.md"},
+{id:"release",l:"getting ready to release",p:"/impeccable polish the checkout page",steps:[{"n": "impeccable", "w": "polish is the final pass."}],src:"README.md"},
+{id:"ci",l:"checking code in CI",p:"npx impeccable detect src/",steps:[{"n": "impeccable", "w": "detect runs without an agent."}],src:"README.md"}
 ];
 
 /* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
    p copyable prompt, d explanation, o expected output (illustrative). */
 var SCN=[
-{t:"Impeccable",
- out:"The agent runs the impeccable command on the target and lists what it found or changed.",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`.",d:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`. From your project root:",o:"The agent runs the impeccable command on the target and lists what it found or changed.",src:"README.md"}
- ]},
-{t:"Why",
- out:"The agent runs the impeccable command on the target and lists what it found or changed.",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects.",d:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects. Impeccable is strongest on interfaces that already exist: point it at a page or a component and iterate. It builds new pages too; see...",o:"The agent runs the impeccable command on the target and lists what it found or changed.",src:"README.md"}
- ]},
-{t:"How it works",
- out:"The agent runs the impeccable command on the target and lists what it found or changed.",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context).",d:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context). Then name a com...",o:"The agent runs the impeccable command on the target and lists what it found or changed.",src:"README.md"}
- ]},
-{t:"Three ways to run the detector",
- out:"permissions: contents: read security-events: write steps: - uses: actions/checkout@v4 - run: npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2 - uses: github/codeql-action/upload-sarif@v3 with: sarif_file: impeccable.sarif category: impeccable",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"**In your browser.** The [Chrome extension](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf) overlays the same findings on any live page, yours or anyone else's. [Review with a visual overlay](https://impeccable.style/tutorials/critique-with-overlay).",d:"**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the detector only runs when someone remembers to run it. It's available on Claude Code, Grok Build, Codex, GitHub Copilot, and Hermes Agent, and the installer sets it up. Say yes. [Automatic design checks...",o:"permissions: contents: read security-events: write steps: - uses: actions/checkout@v4 - run: npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2 - uses: github/codeql-action/upload-sarif@v3 with: sarif_file: impeccable.sarif category: impeccable",src:"README.md"}
- ]},
-{t:"Generate variants",
- out:"Variants swap in place in the browser; the one you accept is written back to your source.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:" → clicks Go\n  ↓\nBrowser POST /events: {type:",d:"User clicks element → picks \"Bolder\" → clicks Go ↓ Browser POST /events: {type:\"generate\", id:\"abc\", action:\"bolder\", count:3, element:{...}} ↓ Server enqueues event ↓ Agent GET /poll returns: {type:\"generate\", id:\"abc\", action:\"bolder\", count:3, element:{...}} ↓ Agent runs: node live-wrap.mjs --id abc --count 3 --classes \"hero-left\" → Finds element in source, wraps with data-impeccable-variant...",o:"Variants swap in place in the browser; the one you accept is written back to your source.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Accept variant",
- out:"Variants swap in place in the browser; the one you accept is written back to your source.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:", variantId:",d:"User clicks Accept on variant 2 ↓ Browser POST /events: {type:\"accept\", id:\"abc\", variantId:\"2\"} Browser shows \"Applying variant...\" spinner ↓ Agent GET /poll returns: {type:\"accept\", id:\"abc\", variantId:\"2\"} Agent reads variant 2 HTML from source, presents to user Agent removes variant wrapper, restores clean source Agent POST /poll: {id:\"abc\", type:\"done\"} ↓ Browser receives done via SSE → gr...",o:"Variants swap in place in the browser; the one you accept is written back to your source.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Discard",
- out:"Variants swap in place in the browser; the one you accept is written back to your source.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:"}\nBrowser immediately: restores original element in DOM, hides bar, resets to PICKING\n  ↓\nAgent GET /poll returns: {type:",d:"User clicks Discard (or presses Escape) ↓ Browser POST /events: {type:\"discard\", id:\"abc\"} Browser immediately: restores original element in DOM, hides bar, resets to PICKING ↓ Agent GET /poll returns: {type:\"discard\", id:\"abc\"} Agent removes variant wrapper from source, restores original Agent POST /poll: {id:\"abc\", type:\"done\"}",o:"Variants swap in place in the browser; the one you accept is written back to your source.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Variant wrapper format",
- out:"Variants swap in place in the browser; the one you accept is written back to your source.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:"abc12345",d:"In the source file (HTML example): <!-- impeccable-variants-start abc12345 --> <div data-impeccable-variants=\"abc12345\" data-impeccable-variant-count=\"3\" style=\"display: contents\"> <div data-impeccable-variant=\"original\"> <!-- original element (visible until first variant arrives) --> <\/div> <div data-impeccable-variant=\"1\"> <!-- variant 1 (visible) --> <\/div> <div data-impeccable-variant=\"2\" s...",o:"Variants swap in place in the browser; the one you accept is written back to your source.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Windows",
- out:"The skill files land in the target tool's folder layout.",
- src:"docs/PORTING-GUIDE.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/PORTING-GUIDE.md",p:"--target=x86_64-pc-windows-msvc -Wno-everything -I$HOME/.xwin/crt/include -I$HOME/.xwin/sdk/include/ucrt -I$HOME/.xwin/sdk/include/um -I$HOME/.xwin/sdk/include/shared",d:"The JS ran on Node, which picks `path.win32` on Windows and `path.posix` elsewhere. `impeccable_common::jsp` does the same: the top-level functions (`join`, `resolve`, `relative`, `dirname`, `basename`, `extname`, `normalize`, `is_absolute`, `SEP`) dispatch on `cfg!(windows)`; the two implementations sit under `jsp::posix` and `jsp::win32`, each with tests whose expected values came from `node...",o:"The skill files land in the target tool's folder layout.",src:"docs/PORTING-GUIDE.md"}
- ]},
-{t:"Skill (skill/SKILL.src.md)",
- out:"The build and test steps run as docs/DEVELOP.md describes.",
- src:"docs/DEVELOP.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/DEVELOP.md",p:"[target]",d:"--- name: skill-name description: What this skill provides argument-hint: \"[target]\" user-invocable: true license: License info (optional) compatibility: Environment requirements (optional) --- Your skill instructions here...",o:"The build and test steps run as docs/DEVELOP.md describes.",src:"docs/DEVELOP.md"}
- ]}
+{t:"Install and start",out:"The skill is installed in the detected tools and the design hook is on.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "install", "p": "npx impeccable install", "d": "The installer finds your tools and adds the skill and the design hook.", "o": "impeccable installed for the detected tools.", "src": "README.md"}]},
+{t:"Give project context",out:"PRODUCT.md and DESIGN.md at the project root.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "init", "p": "/impeccable init", "d": "init asks about the product and writes PRODUCT.md; document records the visual system in DESIGN.md.", "o": "PRODUCT.md written at the project root.", "src": "README.md"}]},
+{t:"Critique one component",out:"A design score and an ordered fix list for one component.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "critique", "p": "/impeccable critique the pricing card", "d": "critique scores the component against usability heuristics and ranks the fixes.", "o": "Score, then the fixes, most important first.", "src": "README.md"}]},
+{t:"Final pass before release",out:"A final polish pass on one page.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "polish", "p": "/impeccable polish the checkout page", "d": "polish is the last pass before you ship the page.", "o": "A list of small fixes applied to the page.", "src": "README.md"}]},
+{t:"Iterate in the browser",out:"Accepted variants are written back to your source.",src:"docs/adr-live-variant-mode.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "live", "p": "/impeccable live", "d": "live swaps variants in place in the browser; you accept one and it goes back to the source file.", "o": "Variant accepted and written to the source.", "src": "docs/adr-live-variant-mode.md"}]},
+{t:"Scan in the terminal and CI",out:"Findings in the terminal, plus a SARIF log for GitHub code scanning.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "detect", "p": "npx impeccable detect src/", "d": "detect scans a folder without an agent, so it also runs in CI.", "o": "Findings listed per file.", "src": "README.md"}]}
 ];
 
 /* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
@@ -948,8 +846,8 @@ var CHEAT=[
 ];
 
 /* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
-var OPTS=[{"n": "--json", "d": "npx impeccable detect --json . # machine-readable output", "src": "README.md"}, {"n": "--github", "d": "npx impeccable detect --github src/ # GitHub Actions annotations", "src": "README.md"}, {"n": "--sarif", "d": "npx impeccable detect --sarif src/ # SARIF 2.1.0 for code scanning", "src": "README.md"}, {"n": "--list-rules", "d": "npx impeccable detect --list-rules # every rule with its id and description", "src": "README.md"}, {"n": "--report-unused-ignores", "d": "npx impeccable detect --report-unused-ignores src/ # inline ignores that waive nothing", "src": "README.md"}, {"n": "--reason", "d": "Exit code 2 means findings, 1 means a target couldn't be scanned. To allow your brand font everywhere, run npx impeccable ignores add-value overused-font Inter --reason \"Brand font\". To turn a rule...", "src": "README.md"}, {"n": "uses", "d": "actions/checkout@v4", "src": "README.md"}, {"n": "run", "d": "npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2", "src": "README.md"}, {"n": "-y", "d": "npx impeccable install -y --providers=claude,codex --scope=project", "src": "README.npm.md"}, {"n": "--providers", "d": "npx impeccable install -y --providers=claude,codex --scope=project", "src": "README.npm.md"}, {"n": "--scope", "d": "npx impeccable install -y --providers=claude,codex --scope=project", "src": "README.npm.md"}, {"n": "--no-hooks", "d": "npx impeccable install --no-hooks", "src": "README.npm.md"}, {"n": "--source", "d": "npx impeccable link --source=.impeccable --providers=claude,cursor", "src": "README.npm.md"}, {"n": "--reply", "d": "│ 3. node live-poll.mjs --reply <id> done --file <path> │", "src": "docs/adr-live-variant-mode.md"}, {"n": "--file", "d": "│ 3. node live-poll.mjs --reply <id> done --file <path> │", "src": "docs/adr-live-variant-mode.md"}, {"n": "--id", "d": "Agent runs: node live-wrap.mjs --id abc --count 3 --classes \"hero-left\"", "src": "docs/adr-live-variant-mode.md"}];
-var EDGES=[{"t": "npx impeccable detect https://example.com", "d": "npx impeccable detect https://example.com", "src": "README.npm.md"}, {"t": "**Single generation at a time**: only one generate/cycle session can be activ...", "d": "**Single generation at a time**: only one generate/cycle session can be active. This is by design (the source file can only have one variant wrapper at a time).", "src": "docs/adr-live-variant-mode.md"}, {"t": "**No cancel during generation**: once the agent starts generating, it finishe...", "d": "**No cancel during generation**: once the agent starts generating, it finishes all variants before the user can interact again.", "src": "docs/adr-live-variant-mode.md"}, {"t": "The outing page on Impeccable's site is the trust root of a journey: the exte...", "d": "The outing page on Impeccable's site is the trust root of a journey: the extension asks the person nothing before it starts the journey that page hands over. A script injected into that page could start a journey on the origins it names (up to eight). Revisit this before the Chrome Web Store launch.", "src": "docs/DEVELOP.md"}, {"t": "After the person presses Continue at a sign-in, an empty password field at th...", "d": "After the person presses Continue at a sign-in, an empty password field at that same address no longer pauses the journey.", "src": "docs/DEVELOP.md"}, {"t": "Code the server put in a page before a sign-in pause stays in that page.", "d": "Code the server put in a page before a sign-in pause stays in that page.", "src": "docs/DEVELOP.md"}, {"t": "Password fields in a frame on another origin or in a closed shadow root are n...", "d": "Password fields in a frame on another origin or in a closed shadow root are not seen, so a screenshot can include them (typing into them is still refused).", "src": "docs/DEVELOP.md"}, {"t": "A filled card field blocks typing only: screenshots and page scripts go on.", "d": "A filled card field blocks typing only: screenshots and page scripts go on.", "src": "docs/DEVELOP.md"}, {"t": "A one-time-code box without `autocomplete=\"one-time-code\"` is not seen as one.", "d": "A one-time-code box without `autocomplete=\"one-time-code\"` is not seen as one.", "src": "docs/DEVELOP.md"}, {"t": "GitHub SSH operations that depend on the 1Password SSH agent, such as `gh pr...", "d": "GitHub SSH operations that depend on the 1Password SSH agent, such as `gh pr checkout`, may fail in the sandbox with `sign_and_send_pubkey` or no 1Password approval prompt. Rerun them outside the sandbox instead of falling back to unrelated workarounds.", "src": "AGENTS.md"}, {"t": "`bun run build:release` rewrites committed harness directories such as `.agen...", "d": "`bun run build:release` rewrites committed harness directories such as `.agents/skills/`. In the sandbox, Bun can hit filesystem errors while removing/recreating those trees (for example `EFAULT` on `.agents/skills`). Rerun the release build outside the sandbox before treating it as a real build failure.", "src": "AGENTS.md"}];
+var OPTS=[{"n": "/impeccable init", "d": "Asks about the product and writes PRODUCT.md.", "src": "README.md"}, {"n": "/impeccable document", "d": "Records the visual system in DESIGN.md.", "src": "README.md"}, {"n": "/impeccable critique", "d": "Scores a target with usability heuristics and ranks the fixes.", "src": "README.md"}, {"n": "/impeccable audit", "d": "Technical report with findings from P0 to P3.", "src": "README.md"}, {"n": "/impeccable polish", "d": "Final pass before release.", "src": "README.md"}, {"n": "/impeccable live", "d": "Swaps variants in place in the browser.", "src": "README.md"}, {"n": "/impeccable doctor", "d": "Finds stale context files, unused settings, and broken hooks.", "src": "README.md"}];
+var EDGES=[{"t": "Context loading fails", "d": "If the launcher fails, the agent reads PRODUCT.md and DESIGN.md directly and continues with the tools it may use.", "src": "plugin/skills/impeccable/SKILL.md"}, {"t": "Setup drifted", "d": "/impeccable doctor reports stale context files, unused settings, and broken hooks.", "src": "README.md"}, {"t": "No agent available", "d": "npx impeccable detect <folder> still scans in the terminal or CI.", "src": "README.md"}];
 
 
 /* ===== Util ===== */
@@ -1243,7 +1141,7 @@ $("#printBtn").addEventListener("click",function(){window.print();});
   }
 })();
 /* globals for verify.py and the console */
-window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;
 
 };
 </script>
@@ -1283,14 +1181,12 @@ var SK=[
 {n:"impeccable",c:"d",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Skill desain frontend: menghapus tampilan generik, memperbaiki yang ada, membuat yang baru, lalu memeriksanya dengan **critique dan audit**.",
- t:"Kutipan SKILL.md: \"Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN\"",
- i:"Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+ t:"Saat mendesain, mendesain ulang, mengkritik, mengaudit, memoles, atau menganimasikan frontend: situs, landing page, dashboard, UI aplikasi, komponen, layar iOS dan Android, atau design system (DESIGN.md).",
+ i:"Kritik halaman harga dengan impeccable dan urutkan perbaikannya dari yang paling penting.",
  o:["Skor desain menurut heuristik kegunaan.", "Daftar perbaikan, yang paling penting di atas."],
  s:[],
- x:"Deskripsi asli: \"Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).\" Berkas: plugin/skills/impeccable/SKILL.md. Frontmatter lain: argument-hint, license, user-invocable, version.",
- ex:[{"i": "**Launcher unavailable:** On the first refusal or failure, do not retry; send a separate message before the next tool call: \"Context loading did not run; I'll read the existing project context directly.\" Read existing PRODUCT.md and DESIGN.md directly, follow steps 2 and 3 (reading `reference/craft-floor.md` before any UI edit), and continue with permitted tools.", "o": [], "src": "plugin/skills/impeccable/SKILL.md"}, {"i": "Choose the mode from the requested surface, not the product, and store it in the surface brief. For deeper Operate and Read guidance, see `reference/operate.md`.", "o": [], "src": "plugin/skills/impeccable/SKILL.md"}, {"i": "Utilities: `\"${CLAUDE_SKILL_DIR}/scripts/impeccable\" pin <pin|unpin> <command>` creates or removes a standalone shortcut (relay stderr on error). For `hooks` or `doctor` (including questions about stale artifacts), load `reference/<name>.md`. Never repair `CONTEXT_STALE` drift as a side effect of design work (items marked `auto` fix on write).", "o": [], "src": "plugin/skills/impeccable/SKILL.md"}],
- src:"plugin/skills/impeccable/SKILL.md",
- opts:[{"n": "--target", "d": "1. Run \"${CLAUDE_SKILL_DIR}/scripts/impeccable\" context once per session, keeping cwd at the user's project, where ${CLAUDE_SKILL_DIR} is the skill folder, not a plugin root (on Windows without sh,...", "src": "plugin/skills/impeccable/SKILL.md"}]}
+ x:"",
+ src:"plugin/skills/impeccable/SKILL.md"}
 ];
 
 
@@ -1309,13 +1205,13 @@ var TOOLS=[
 
 /* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
    t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
-var LIFE_META={first:"trigger",caption:"",captionY:204};
+var LIFE_META={first:"f1",caption:"",captionY:204};
 var LIFE=[
-  {id:"trigger",x:28,y:68,w:156,h:70,fill:"#FFE8A3",t:"Pemicu",s:"impeccable",d:"Kamu mengetik /impeccable dengan perintahnya, atau menjelaskan tugas desain dengan kata-kata biasa dan agen memuat skill-nya.",to:["inputs"],src:"README.md"},
-  {id:"inputs",x:200,y:68,w:156,h:70,fill:"#BCDCF7",t:"Input",s:"Context",d:"Impeccable is a design skill for AI coding agents. It teaches AI harnesses (Claude Code, Cursor, Gemini CLI, Codex, etc.) how to produce better frontend design. The skill has 24 commands (bolder, quieter, polish, typeset, etc.) that the agent runs on source code. The missing piece: there was no way to visually iterate on a live page. The user could ask the agent to \"make this bolder,\" but they had to read the code...",to:["phases"],src:"docs/adr-live-variant-mode.md"},
-  {id:"phases",x:372,y:68,w:156,h:70,fill:"#C3EBD2",t:"Tahapan",s:"How it works",d:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context). Then name a command and a target: /...",to:["outputs"],src:"README.md"},
-  {id:"outputs",x:544,y:68,w:156,h:70,fill:"#F8CBDC",t:"Output",s:"Output doesn't match expe...",d:"- Check the provider config in `scripts/lib/transformers/providers.js` - Verify source file has correct frontmatter structure - Run `bun run rebuild` to ensure clean build",to:["verify"],src:"docs/DEVELOP.md"},
-  {id:"verify",x:716,y:68,w:156,h:70,fill:"#DCD1F6",t:"Periksa",s:"Patterns the validator ca...",d:"The above are the easy wins. The deeper issues require human judgment on every paragraph.",to:[],src:"docs/STYLE.md"}
+  {id:"f1",x:16,y:68,w:200,h:70,fill:"#FFE8A3",t:"Panggil",s:"/impeccable",d:"Ketik /impeccable dengan perintahnya, atau jelaskan tugas desainnya dengan kata-kata biasa.",to:["f2"],src:"README.md"},
+  {id:"f2",x:236,y:68,w:200,h:70,fill:"#BCDCF7",t:"Konteks",s:"init, document",d:"`/impeccable init` menulis PRODUCT.md; `/impeccable document` menulis DESIGN.md.",to:["f3"],src:"README.md"},
+  {id:"f3",x:456,y:68,w:200,h:70,fill:"#C3EBD2",t:"Periksa",s:"critique, audit",d:"`critique` memberi skor UX menurut heuristik kegunaan; `audit` mencatat temuan teknis dari P0 sampai P3.",to:["f4"],src:"README.md"},
+  {id:"f4",x:676,y:68,w:200,h:70,fill:"#F8CBDC",t:"Poles",s:"polish",d:"`/impeccable polish <target>` adalah pass terakhir sebelum rilis.",to:["f5"],src:"README.md"},
+  {id:"f5",x:896,y:68,w:200,h:70,fill:"#DCD1F6",t:"Iterasi",s:"live",d:"`/impeccable live` menukar varian di tempat di browser dan menulis varian yang diterima kembali ke sumber.",to:[],src:"docs/adr-live-variant-mode.md"}
 ];
 
 /* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
@@ -1329,121 +1225,21 @@ var SHIPG=[
 /* ===== data3.js: task picker, scenarios, cheat table =====
    Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
 var TASKS=[
-{id:"case-1",l:"Impeccable",
- p:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`.",
- steps:[
-  {n:"impeccable",w:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`. Fr..."}
- ],src:"README.md"},
-{id:"case-2",l:"Why",
- p:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects.",
- steps:[
-  {n:"impeccable",w:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidan..."}
- ],src:"README.md"},
-{id:"case-3",l:"How it works",
- p:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context).",
- steps:[
-  {n:"impeccable",w:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later comma..."}
- ],src:"README.md"},
-{id:"case-4",l:"Three ways to run the detector",
- p:"**In your browser.** The [Chrome extension](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf) overlays the same findings on any live page, yours or anyone else's. [Review with a visual overlay](https://impeccable.style/tutorials/critique-with-overlay).",
- steps:[
-  {n:"impeccable",w:"**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the..."}
- ],src:"README.md"},
-{id:"case-5",l:"Generate variants",
- p:" → clicks Go\n  ↓\nBrowser POST /events: {type:",
- steps:[
-  {n:"impeccable",w:"User clicks element → picks \"Bolder\" → clicks Go ↓ Browser POST /events: {type:\"generate\", id:\"abc\", action:\"bolder\", count:3, element:{...}} ↓ Server enqueues event ↓ Agent GET /poll returns: {typ..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-6",l:"Accept variant",
- p:", variantId:",
- steps:[
-  {n:"impeccable",w:"User clicks Accept on variant 2 ↓ Browser POST /events: {type:\"accept\", id:\"abc\", variantId:\"2\"} Browser shows \"Applying variant...\" spinner ↓ Agent GET /poll returns: {type:\"accept\", id:\"abc\", var..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-7",l:"Discard",
- p:"}\nBrowser immediately: restores original element in DOM, hides bar, resets to PICKING\n  ↓\nAgent GET /poll returns: {type:",
- steps:[
-  {n:"impeccable",w:"User clicks Discard (or presses Escape) ↓ Browser POST /events: {type:\"discard\", id:\"abc\"} Browser immediately: restores original element in DOM, hides bar, resets to PICKING ↓ Agent GET /poll retu..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-8",l:"Variant wrapper format",
- p:"abc12345",
- steps:[
-  {n:"impeccable",w:"In the source file (HTML example): <!-- impeccable-variants-start abc12345 --> <div data-impeccable-variants=\"abc12345\" data-impeccable-variant-count=\"3\" style=\"display: contents\"> <div data-impecc..."}
- ],src:"docs/adr-live-variant-mode.md"},
-{id:"case-9",l:"Windows",
- p:"--target=x86_64-pc-windows-msvc -Wno-everything -I$HOME/.xwin/crt/include -I$HOME/.xwin/sdk/include/ucrt -I$HOME/.xwin/sdk/include/um -I$HOME/.xwin/sdk/include/shared",
- steps:[
-  {n:"impeccable",w:"The JS ran on Node, which picks `path.win32` on Windows and `path.posix` elsewhere. `impeccable_common::jsp` does the same: the top-level functions (`join`, `resolve`, `relative`, `dirname`, `basen..."}
- ],src:"docs/PORTING-GUIDE.md"},
-{id:"case-10",l:"Skill (skill/SKILL.src.md)",
- p:"[target]",
- steps:[
-  {n:"impeccable",w:"--- name: skill-name description: What this skill provides argument-hint: \"[target]\" user-invocable: true license: License info (optional) compatibility: Environment requirements (optional) --- You..."}
- ],src:"docs/DEVELOP.md"}
+{id:"new-project",l:"memulai proyek baru",p:"/impeccable init",steps:[{"n": "impeccable", "w": "init menulis PRODUCT.md supaya perintah berikutnya paham produknya."}],src:"README.md"},
+{id:"one-component",l:"mereview satu komponen",p:"/impeccable critique form daftar",steps:[{"n": "impeccable", "w": "critique memberi skor dan perbaikan berurutan."}],src:"README.md"},
+{id:"release",l:"bersiap rilis",p:"/impeccable polish halaman checkout",steps:[{"n": "impeccable", "w": "polish adalah pass terakhir."}],src:"README.md"},
+{id:"ci",l:"mengecek kode di CI",p:"npx impeccable detect src/",steps:[{"n": "impeccable", "w": "detect jalan tanpa agen."}],src:"README.md"}
 ];
 
 /* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
    p copyable prompt, d explanation, o expected output (illustrative). */
 var SCN=[
-{t:"Impeccable",
- out:"Agen menjalankan perintah impeccable pada target dan mencatat apa yang ditemukan atau diubah.",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`.",d:"The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`. From your project root:",o:"Agen menjalankan perintah impeccable pada target dan mencatat apa yang ditemukan atau diubah.",src:"README.md"}
- ]},
-{t:"Why",
- out:"Agen menjalankan perintah impeccable pada target dan mencatat apa yang ditemukan atau diubah.",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects.",d:"Inter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects. Impeccable is strongest on interfaces that already exist: point it at a page or a component and iterate. It builds new pages too; see...",o:"Agen menjalankan perintah impeccable pada target dan mencatat apa yang ditemukan atau diubah.",src:"README.md"}
- ]},
-{t:"How it works",
- out:"Agen menjalankan perintah impeccable pada target dan mencatat apa yang ditemukan atau diubah.",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context).",d:"Run `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context). Then name a com...",o:"Agen menjalankan perintah impeccable pada target dan mencatat apa yang ditemukan atau diubah.",src:"README.md"}
- ]},
-{t:"Three ways to run the detector",
- out:"permissions: contents: read security-events: write steps: - uses: actions/checkout@v4 - run: npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2 - uses: github/codeql-action/upload-sarif@v3 with: sarif_file: impeccable.sarif category: impeccable",
- src:"README.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"README.md",p:"**In your browser.** The [Chrome extension](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf) overlays the same findings on any live page, yours or anyone else's. [Review with a visual overlay](https://impeccable.style/tutorials/critique-with-overlay).",d:"**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the detector only runs when someone remembers to run it. It's available on Claude Code, Grok Build, Codex, GitHub Copilot, and Hermes Agent, and the installer sets it up. Say yes. [Automatic design checks...",o:"permissions: contents: read security-events: write steps: - uses: actions/checkout@v4 - run: npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2 - uses: github/codeql-action/upload-sarif@v3 with: sarif_file: impeccable.sarif category: impeccable",src:"README.md"}
- ]},
-{t:"Generate variants",
- out:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:" → clicks Go\n  ↓\nBrowser POST /events: {type:",d:"User clicks element → picks \"Bolder\" → clicks Go ↓ Browser POST /events: {type:\"generate\", id:\"abc\", action:\"bolder\", count:3, element:{...}} ↓ Server enqueues event ↓ Agent GET /poll returns: {type:\"generate\", id:\"abc\", action:\"bolder\", count:3, element:{...}} ↓ Agent runs: node live-wrap.mjs --id abc --count 3 --classes \"hero-left\" → Finds element in source, wraps with data-impeccable-variant...",o:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Accept variant",
- out:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:", variantId:",d:"User clicks Accept on variant 2 ↓ Browser POST /events: {type:\"accept\", id:\"abc\", variantId:\"2\"} Browser shows \"Applying variant...\" spinner ↓ Agent GET /poll returns: {type:\"accept\", id:\"abc\", variantId:\"2\"} Agent reads variant 2 HTML from source, presents to user Agent removes variant wrapper, restores clean source Agent POST /poll: {id:\"abc\", type:\"done\"} ↓ Browser receives done via SSE → gr...",o:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Discard",
- out:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:"}\nBrowser immediately: restores original element in DOM, hides bar, resets to PICKING\n  ↓\nAgent GET /poll returns: {type:",d:"User clicks Discard (or presses Escape) ↓ Browser POST /events: {type:\"discard\", id:\"abc\"} Browser immediately: restores original element in DOM, hides bar, resets to PICKING ↓ Agent GET /poll returns: {type:\"discard\", id:\"abc\"} Agent removes variant wrapper from source, restores original Agent POST /poll: {id:\"abc\", type:\"done\"}",o:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Variant wrapper format",
- out:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",
- src:"docs/adr-live-variant-mode.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/adr-live-variant-mode.md",p:"abc12345",d:"In the source file (HTML example): <!-- impeccable-variants-start abc12345 --> <div data-impeccable-variants=\"abc12345\" data-impeccable-variant-count=\"3\" style=\"display: contents\"> <div data-impeccable-variant=\"original\"> <!-- original element (visible until first variant arrives) --> <\/div> <div data-impeccable-variant=\"1\"> <!-- variant 1 (visible) --> <\/div> <div data-impeccable-variant=\"2\" s...",o:"Varian ditukar di tempat di browser; varian yang kamu terima ditulis kembali ke sumbermu.",src:"docs/adr-live-variant-mode.md"}
- ]},
-{t:"Windows",
- out:"Berkas skill masuk ke susunan folder alat tujuan.",
- src:"docs/PORTING-GUIDE.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/PORTING-GUIDE.md",p:"--target=x86_64-pc-windows-msvc -Wno-everything -I$HOME/.xwin/crt/include -I$HOME/.xwin/sdk/include/ucrt -I$HOME/.xwin/sdk/include/um -I$HOME/.xwin/sdk/include/shared",d:"The JS ran on Node, which picks `path.win32` on Windows and `path.posix` elsewhere. `impeccable_common::jsp` does the same: the top-level functions (`join`, `resolve`, `relative`, `dirname`, `basename`, `extname`, `normalize`, `is_absolute`, `SEP`) dispatch on `cfg!(windows)`; the two implementations sit under `jsp::posix` and `jsp::win32`, each with tests whose expected values came from `node...",o:"Berkas skill masuk ke susunan folder alat tujuan.",src:"docs/PORTING-GUIDE.md"}
- ]},
-{t:"Skill (skill/SKILL.src.md)",
- out:"Langkah build dan tes berjalan seperti yang dijelaskan docs/DEVELOP.md.",
- src:"docs/DEVELOP.md",
- steps:[
-  {n:"impeccable",sk:"impeccable",a:"docs/DEVELOP.md",p:"[target]",d:"--- name: skill-name description: What this skill provides argument-hint: \"[target]\" user-invocable: true license: License info (optional) compatibility: Environment requirements (optional) --- Your skill instructions here...",o:"Langkah build dan tes berjalan seperti yang dijelaskan docs/DEVELOP.md.",src:"docs/DEVELOP.md"}
- ]}
+{t:"Pasang dan mulai",out:"Skill terpasang di alat yang terdeteksi, design hook menyala.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "pasang", "p": "npx impeccable install", "d": "Installer mencari alat yang kamu pakai, lalu menambahkan skill dan design hook.", "o": "impeccable terpasang di alat yang terdeteksi.", "src": "README.md"}]},
+{t:"Beri konteks proyek",out:"PRODUCT.md dan DESIGN.md di akar proyek.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "init", "p": "/impeccable init", "d": "init menanyakan soal produk lalu menulis PRODUCT.md; document mencatat sistem visual di DESIGN.md.", "o": "PRODUCT.md tertulis di akar proyek.", "src": "README.md"}]},
+{t:"Kritik satu komponen",out:"Skor desain dan urutan perbaikan untuk satu komponen.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "critique", "p": "/impeccable critique kartu harga", "d": "critique memberi skor komponen menurut heuristik kegunaan lalu mengurutkan perbaikannya.", "o": "Skor, lalu perbaikan dari yang paling penting.", "src": "README.md"}]},
+{t:"Finishing sebelum rilis",out:"Pass terakhir untuk satu halaman.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "polish", "p": "/impeccable polish halaman checkout", "d": "polish adalah pass terakhir sebelum halaman dirilis.", "o": "Daftar perbaikan kecil yang diterapkan ke halaman.", "src": "README.md"}]},
+{t:"Iterasi di browser",out:"Varian yang diterima ditulis kembali ke sumbermu.",src:"docs/adr-live-variant-mode.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "live", "p": "/impeccable live", "d": "live menukar varian di tempat di browser; varian yang kamu terima masuk kembali ke file sumber.", "o": "Varian diterima dan ditulis ke sumber.", "src": "docs/adr-live-variant-mode.md"}]},
+{t:"Pindai di terminal dan CI",out:"Temuan di terminal, plus log SARIF untuk code scanning GitHub.",src:"README.md",steps:[{"n": "impeccable", "sk": "impeccable", "a": "detect", "p": "npx impeccable detect src/", "d": "detect memindai folder tanpa agen, jadi bisa jalan di CI.", "o": "Temuan per file.", "src": "README.md"}]}
 ];
 
 /* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
@@ -1452,8 +1248,8 @@ var CHEAT=[
 ];
 
 /* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
-var OPTS=[{"n": "--json", "d": "npx impeccable detect --json . # machine-readable output", "src": "README.md"}, {"n": "--github", "d": "npx impeccable detect --github src/ # GitHub Actions annotations", "src": "README.md"}, {"n": "--sarif", "d": "npx impeccable detect --sarif src/ # SARIF 2.1.0 for code scanning", "src": "README.md"}, {"n": "--list-rules", "d": "npx impeccable detect --list-rules # every rule with its id and description", "src": "README.md"}, {"n": "--report-unused-ignores", "d": "npx impeccable detect --report-unused-ignores src/ # inline ignores that waive nothing", "src": "README.md"}, {"n": "--reason", "d": "Exit code 2 means findings, 1 means a target couldn't be scanned. To allow your brand font everywhere, run npx impeccable ignores add-value overused-font Inter --reason \"Brand font\". To turn a rule...", "src": "README.md"}, {"n": "uses", "d": "actions/checkout@v4", "src": "README.md"}, {"n": "run", "d": "npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2", "src": "README.md"}, {"n": "-y", "d": "npx impeccable install -y --providers=claude,codex --scope=project", "src": "README.npm.md"}, {"n": "--providers", "d": "npx impeccable install -y --providers=claude,codex --scope=project", "src": "README.npm.md"}, {"n": "--scope", "d": "npx impeccable install -y --providers=claude,codex --scope=project", "src": "README.npm.md"}, {"n": "--no-hooks", "d": "npx impeccable install --no-hooks", "src": "README.npm.md"}, {"n": "--source", "d": "npx impeccable link --source=.impeccable --providers=claude,cursor", "src": "README.npm.md"}, {"n": "--reply", "d": "│ 3. node live-poll.mjs --reply <id> done --file <path> │", "src": "docs/adr-live-variant-mode.md"}, {"n": "--file", "d": "│ 3. node live-poll.mjs --reply <id> done --file <path> │", "src": "docs/adr-live-variant-mode.md"}, {"n": "--id", "d": "Agent runs: node live-wrap.mjs --id abc --count 3 --classes \"hero-left\"", "src": "docs/adr-live-variant-mode.md"}];
-var EDGES=[{"t": "npx impeccable detect https://example.com", "d": "npx impeccable detect https://example.com", "src": "README.npm.md"}, {"t": "**Single generation at a time**: only one generate/cycle session can be activ...", "d": "**Single generation at a time**: only one generate/cycle session can be active. This is by design (the source file can only have one variant wrapper at a time).", "src": "docs/adr-live-variant-mode.md"}, {"t": "**No cancel during generation**: once the agent starts generating, it finishe...", "d": "**No cancel during generation**: once the agent starts generating, it finishes all variants before the user can interact again.", "src": "docs/adr-live-variant-mode.md"}, {"t": "The outing page on Impeccable's site is the trust root of a journey: the exte...", "d": "The outing page on Impeccable's site is the trust root of a journey: the extension asks the person nothing before it starts the journey that page hands over. A script injected into that page could start a journey on the origins it names (up to eight). Revisit this before the Chrome Web Store launch.", "src": "docs/DEVELOP.md"}, {"t": "After the person presses Continue at a sign-in, an empty password field at th...", "d": "After the person presses Continue at a sign-in, an empty password field at that same address no longer pauses the journey.", "src": "docs/DEVELOP.md"}, {"t": "Code the server put in a page before a sign-in pause stays in that page.", "d": "Code the server put in a page before a sign-in pause stays in that page.", "src": "docs/DEVELOP.md"}, {"t": "Password fields in a frame on another origin or in a closed shadow root are n...", "d": "Password fields in a frame on another origin or in a closed shadow root are not seen, so a screenshot can include them (typing into them is still refused).", "src": "docs/DEVELOP.md"}, {"t": "A filled card field blocks typing only: screenshots and page scripts go on.", "d": "A filled card field blocks typing only: screenshots and page scripts go on.", "src": "docs/DEVELOP.md"}, {"t": "A one-time-code box without `autocomplete=\"one-time-code\"` is not seen as one.", "d": "A one-time-code box without `autocomplete=\"one-time-code\"` is not seen as one.", "src": "docs/DEVELOP.md"}, {"t": "GitHub SSH operations that depend on the 1Password SSH agent, such as `gh pr...", "d": "GitHub SSH operations that depend on the 1Password SSH agent, such as `gh pr checkout`, may fail in the sandbox with `sign_and_send_pubkey` or no 1Password approval prompt. Rerun them outside the sandbox instead of falling back to unrelated workarounds.", "src": "AGENTS.md"}, {"t": "`bun run build:release` rewrites committed harness directories such as `.agen...", "d": "`bun run build:release` rewrites committed harness directories such as `.agents/skills/`. In the sandbox, Bun can hit filesystem errors while removing/recreating those trees (for example `EFAULT` on `.agents/skills`). Rerun the release build outside the sandbox before treating it as a real build failure.", "src": "AGENTS.md"}];
+var OPTS=[{"n": "/impeccable init", "d": "Menanyakan soal produk dan menulis PRODUCT.md.", "src": "README.md"}, {"n": "/impeccable document", "d": "Mencatat sistem visual di DESIGN.md.", "src": "README.md"}, {"n": "/impeccable critique", "d": "Memberi skor target menurut heuristik kegunaan dan mengurutkan perbaikannya.", "src": "README.md"}, {"n": "/impeccable audit", "d": "Laporan teknis dengan temuan dari P0 sampai P3.", "src": "README.md"}, {"n": "/impeccable polish", "d": "Pass terakhir sebelum rilis.", "src": "README.md"}, {"n": "/impeccable live", "d": "Menukar varian di tempat di browser.", "src": "README.md"}, {"n": "/impeccable doctor", "d": "Menemukan berkas konteks usang, setelan tak terpakai, dan hook rusak.", "src": "README.md"}];
+var EDGES=[{"t": "Konteks gagal dimuat", "d": "Kalau launcher gagal, agen membaca PRODUCT.md dan DESIGN.md langsung lalu lanjut dengan alat yang boleh dipakai.", "src": "plugin/skills/impeccable/SKILL.md"}, {"t": "Setup bergeser", "d": "/impeccable doctor melaporkan berkas konteks usang, setelan tak terpakai, dan hook rusak.", "src": "README.md"}, {"t": "Tanpa agen", "d": "npx impeccable detect <folder> tetap memindai di terminal atau CI.", "src": "README.md"}];
 
 
 /* ===== Util ===== */
@@ -1747,14 +1543,16 @@ $("#printBtn").addEventListener("click",function(){window.print();});
   }
 })();
 /* globals for verify.py and the console */
-window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;
 
 };
 </script>
 <script>
 
 /* ===== boot.js: language and theme. Shared by every language; runs after the APP.<lang> scripts. =====
-   Default language = the first one built (en), default theme = dark. ?lang=id&theme=light in the URL wins, then the saved choice. */
+   Languages = the order build.py wrote (src/langs.json); the first is the default. Theme default = dark.
+   ?lang=xx&theme=light in the URL wins, then the saved choice. The language switch is built here from that list,
+   one button per language with its code in capitals, and hidden when the page has one language. */
 (function(){
   var root=document.getElementById("app"),de=document.documentElement,LANGS=Object.keys(APP),DEF=LANGS[0];
   function pick(k,def,ok){
@@ -1764,10 +1562,15 @@ window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MO
   var lang=pick("lang",DEF,function(v){return !!v&&!!APP[v];});
   var theme=pick("theme","dark",function(v){return v==="dark"||v==="light";});
   function save(k,v){try{localStorage.setItem("skc-"+k,v);}catch(e){}}
+  function switcher(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-switch]"),function(box){
+      box.innerHTML=LANGS.map(function(l){var nm=(META[l]&&META[l].name)||l;return '<button type="button" data-set-lang="'+l+'" lang="'+l+'" title="'+nm.replace(/"/g,"&quot;")+'">'+l.split("-")[0].toUpperCase()+'</button>';}).join("");
+      box.hidden=LANGS.length<2;
+    });
+  }
   function press(){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){b.setAttribute("aria-pressed",b.dataset.setLang===lang);b.hidden=!APP[b.dataset.setLang];});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){b.setAttribute("aria-pressed",b.dataset.setLang===lang);});
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-theme]"),function(b){b.setAttribute("aria-pressed",b.dataset.setTheme===theme);});
-    var seg=document.querySelector("[data-set-lang]");if(seg&&LANGS.length<2)seg.parentNode.hidden=true;
   }
   function setTheme(t){theme=t;de.setAttribute("data-theme",t);press();}
   function mount(l){
@@ -1777,6 +1580,7 @@ window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MO
     root.innerHTML=document.getElementById("L-"+l).innerHTML;
     de.lang=l;
     if(META[l]){document.title=META[l].title;var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",META[l].desc);}
+    switcher();
     APP[l]();
     setTheme(theme);
     if(y)window.scrollTo(0,y);
@@ -1786,7 +1590,7 @@ window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MO
     if(b.dataset.setLang&&b.dataset.setLang!==lang){save("lang",b.dataset.setLang);mount(b.dataset.setLang);}
     else if(b.dataset.setTheme){save("theme",b.dataset.setTheme);setTheme(b.dataset.setTheme);}
   });
-  window.SKC={mount:mount,setTheme:setTheme,lang:function(){return lang;},theme:function(){return theme;}};
+  window.SKC={mount:mount,setTheme:setTheme,langs:LANGS,lang:function(){return lang;},theme:function(){return theme;}};
   mount(lang);
 })();
 

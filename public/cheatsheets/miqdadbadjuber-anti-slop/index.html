@@ -312,7 +312,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
       <a href="#cheat">Table</a>
     </nav>
     <div class="prefs noprint">
-      <div class="seg" role="group" aria-label="Page language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="Page language" data-lang-switch></div>
       <div class="seg" role="group" aria-label="Color theme"><button type="button" data-set-theme="dark">Dark</button><button type="button" data-set-theme="light">Light</button></div>
     </div>
   </div>
@@ -458,7 +458,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <section id="skenario">
   <div class="wrap">
     <div class="sec-head">
-      <h2>5 scenarios from start to finish</h2>
+      <h2>3 scenarios from start to finish</h2>
       <p class="lead">A few end-to-end cases, each with an <b>exact prompt you can type</b>. Quoted text follows the README and docs; the source file is on each scenario.</p>
     </div>
     <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Choose a scenario"></div>
@@ -528,7 +528,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
       <a href="#cheat">Tabel</a>
     </nav>
     <div class="prefs noprint">
-      <div class="seg" role="group" aria-label="Bahasa halaman"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="Bahasa halaman" data-lang-switch></div>
       <div class="seg" role="group" aria-label="Tema warna"><button type="button" data-set-theme="dark">Gelap</button><button type="button" data-set-theme="light">Terang</button></div>
     </div>
   </div>
@@ -555,7 +555,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
           <div class="cmd"><div class="row"><pre data-copy-src>npx skills add miqdadbadjuber/anti-slop</pre><button class="copy" type="button">Salin</button></div></div>
         </li>
         <li><b><span>3.</span> Minta pekerjaan UI, teks, atau komentar</b>
-          <div class="cmd"><div class="row"><pre data-copy-src>Build the pricing page and follow antislop</pre><button class="copy" type="button">Salin</button></div></div>
+          <div class="cmd"><div class="row"><pre data-copy-src>Bangun halaman harga dan ikuti antislop</pre><button class="copy" type="button">Salin</button></div></div>
         </li>
       </ol>
       </div>
@@ -674,7 +674,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <section id="skenario">
   <div class="wrap">
     <div class="sec-head">
-      <h2>5 skenario dari awal sampai akhir</h2>
+      <h2>3 skenario dari awal sampai akhir</h2>
       <p class="lead">Beberapa kasus dari awal sampai akhir, masing-masing dengan <b>prompt yang bisa diketik apa adanya</b>. Kutipan mengikuti README dan docs; berkas sumbernya ada di tiap skenario.</p>
     </div>
     <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Pilih skenario"></div>
@@ -720,7 +720,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </template>
-<script>var APP={};var META={"en": {"title": "Cheatsheet miqdadbadjuber/anti-slop: 7 skills, cheatsheet", "desc": "Interactive cheatsheet for miqdadbadjuber/anti-slop: install, 7 skills, flow, skill picker, scenarios, and a summary table."}, "id": {"title": "Cheatsheet miqdadbadjuber/anti-slop: 7 skill, contekan", "desc": "Cheatsheet interaktif Bahasa Indonesia untuk miqdadbadjuber/anti-slop: cara pasang, 7 skill, alur, pemilih skill, skenario, dan tabel ringkas."}};</script>
+<script>var APP={};var META={"en": {"title": "Cheatsheet miqdadbadjuber/anti-slop: 7 skills, cheatsheet", "desc": "Interactive cheatsheet for miqdadbadjuber/anti-slop: install, 7 skills, flow, skill picker, scenarios, and a summary table.", "name": "English"}, "id": {"title": "Cheatsheet miqdadbadjuber/anti-slop: 7 skill, contekan", "desc": "Cheatsheet interaktif Bahasa Indonesia untuk miqdadbadjuber/anti-slop: cara pasang, 7 skill, alur, pemilih skill, skenario, dan tabel ringkas.", "name": "Bahasa Indonesia"}};</script>
 <script id="app-en">
 APP["en"]=function(){
 "use strict";
@@ -757,78 +757,65 @@ var SK=[
 {n:"antislop",c:"d",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"The core filter: **40 rules in three tiers**, the Delivery Gate, and the Liveliness Toolkit.",
- t:"SKILL.md quote: \"Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments\"",
- i:"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+ t:"When a task creates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+ i:"Build the signup page and follow antislop.",
  o:["The mode is saved once and applies to every agent and project.", "The during or after question does not come back in a new session."],
  s:["antislop-ui"],
  x:"Original description: \"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.\" File: skills/antislop/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[{"i": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. `npx antislop-ai --update` is the shortest path for the first two routes: it replaces every antislop folder it finds, at project and global scope, prints the release it replaced, and asks nothing.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "On the first antislop activation for UI, web, copy, or code comment work in each session, resolve the mode in this order. For a task with no UI, copy, interface, or comment surface, do not activate antislop, do not ask the mode question, and continue the task.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "`antislop.md` is a **filter**, not a style guide. It stops AI coding agents from producing generic, recognizable \"AI slop\" UI, without falling into the opposite failure: a sterile, lifeless default.", "o": [], "src": "skills/antislop/SKILL.md"}],
- src:"skills/antislop/SKILL.md",
- opts:[{"n": "--update", "d": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. npx antislop-ai --updat...", "src": "skills/antislop/SKILL.md"}, {"n": "-p", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "-g", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "--force", "d": "- **Cline**: cline plugin install https://github.com/miqdadbadjuber/anti-slop.git --force", "src": "skills/antislop/SKILL.md"}, {"n": "--extensions", "d": "- **The Pi package** (pi install git:github.com/miqdadbadjuber/anti-slop): run pi update --extensions. The declaration lives in Pi's settings file rather than in a folder, so --update cannot see it.", "src": "skills/antislop/SKILL.md"}, {"n": "Antigravity", "d": "`agy plugin install https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Codex", "d": "`codex plugin marketplace upgrade anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Cursor", "d": "`agent plugin marketplace update https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}],
- edges:[{"t": "These are the most common patterns found in AI-generated designs. Use this ta...", "d": "These are the most common patterns found in AI-generated designs. Use this table to **audit** your output: scan for clusters, then ask each one \"what does this serve?\" A single pattern from this list is fine if it serves a purpose, unless a **Hard Gate** rule in Part 2 forbids it (R-02, R-03, R-17, R-18, R-23 to R-2...", "src": "skills/antislop/SKILL.md"}, {"t": "**FORBIDDEN**: FAQ containing template questions that are not specific to the...", "d": "**FORBIDDEN**: FAQ containing template questions that are not specific to the product", "src": "skills/antislop/SKILL.md"}, {"t": "Every question in the FAQ must address a real concern of that product's users", "d": "Every question in the FAQ must address a real concern of that product's users", "src": "skills/antislop/SKILL.md"}, {"t": "If you do not know what questions are actually asked, do not create an FAQ se...", "d": "If you do not know what questions are actually asked, do not create an FAQ section", "src": "skills/antislop/SKILL.md"}, {"t": "A generic FAQ does more damage to trust than having no FAQ at all", "d": "A generic FAQ does more damage to trust than having no FAQ at all", "src": "skills/antislop/SKILL.md"}]},
+ src:"skills/antislop/SKILL.md"},
 {n:"antislop-code",c:"v",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"Code comments: remove the generic AI ones, keep the ones that carry information.",
  t:"Load it with the core when the task touches code comments.",
- i:"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+ i:"Clean up the comments in src/api with antislop-code. Do not change the code.",
  o:["Decorative comments, comments that restate the obvious, and line-by-line narration are removed.", "The code itself is never touched."],
  s:["antislop"],
  x:"Original description: \"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.\" File: skills/antislop-code/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill filters comments that read as generically AI (decorative, restating the obvious, stiff, loud) while preserving the comments that carry real information. It references core rules by number and never duplicates or renumbers them. Load it when the task writes or edits code comments.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "// Stripe may retry webhook deliveries for up to three days.\n// Ignore duplicate events using the event ID.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "Run these alongside the core Delivery Gate when the task touches comments. All answers must be **yes**:", "o": [], "src": "skills/antislop-code/SKILL.md"}],
  src:"skills/antislop-code/SKILL.md"},
 {n:"antislop-copywriting",c:"v",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"Headlines, CTAs, tone, and AI writing patterns, each with a Before and After example.",
- t:"SKILL.md quote: \"Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns\"",
- i:"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.",
+ t:"When you write or edit prose: headlines, tone, CTAs.",
+ i:"Rewrite the hero headline and CTA with antislop-copywriting. Keep every fact from the source.",
  o:["Empty hype and made-up numbers are gone.", "The rewrite adds no fact, name, number, or quote that is not in the source."],
  s:["antislop"],
  x:"Original description: \"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.\" File: skills/antislop-copywriting/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[],
- src:"skills/antislop-copywriting/SKILL.md",
- opts:[{"n": "Before", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "After", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "Rule", "d": "** R-16, R-36.", "src": "skills/antislop-copywriting/SKILL.md"}],
- edges:[{"t": "**The pattern:** model caveats left inside a deliverable: \"As of my last upda...", "d": "**The pattern:** model caveats left inside a deliverable: \"As of my last update\", \"As of my knowledge cutoff\", \"I don't have access to real-time data\", \"I cannot browse the internet, but\".", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Why it reads as AI:** only a language model talks about its training cutoff...", "d": "**Why it reads as AI:** only a language model talks about its training cutoff. In copy, the disclaimer is a leftover from a chat, and it marks a fact nobody verified.", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Before:**", "d": "**Before:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**After:**", "d": "**After:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Rule:** R-02, R-17 (no number without a real source).", "d": "**Rule:** R-02, R-17 (no number without a real source).", "src": "skills/antislop-copywriting/SKILL.md"}]},
+ src:"skills/antislop-copywriting/SKILL.md"},
 {n:"antislop-human",c:"r",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"Contrast, keyboard, focus, states, and interaction affordances, plus a contrast checker.",
  t:"Load it with the core when the result must work for everyone: contrast, keyboard, focus, states.",
- i:"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+ i:"Check this form with antislop-human: contrast, keyboard, focus, and error states.",
  o:["Findings for contrast, focus, and missing states.", "The contrast checker (a Python script) handles color pairs you cannot judge by eye."],
  s:["antislop", "antislop-layoutmobile"],
  x:"Original description: \"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.\" File: skills/antislop-human/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the human concern: the UI must stay usable by people with different eyes, hands, and setups. Contrast, keyboard, focus, states, and the mobile details that exclude people.", "o": [], "src": "skills/antislop-human/SKILL.md"}, {"i": "If the `${CLAUDE_SKILL_DIR}` variable is not available in this agent, point the script path at this skill's folder directly. The script exists so agents stop hallucinating AA. It takes two hex colors and prints the ratio and the verdict for both text sizes. If the file is missing, the formula and table below are complete on their own. Never block on the script.", "o": [], "src": "skills/antislop-human/SKILL.md"}],
- src:"skills/antislop-human/SKILL.md",
- opts:[{"n": "Tell", "d": "** a `<button>`, a `<summary>`, a `<label>` for a checkbox, a custom `[role=\"button\"]`, a clickable card, or a styled `<select>` that keeps the arrow cursor. Common after a CSS reset (Tailwind pref...", "src": "skills/antislop-human/SKILL.md"}, {"n": "Why", "d": "** the cursor is the first affordance a mouse user reads. An arrow over a control says \"this is text\", so people hesitate or never click. It reads as a template that was styled but never used.", "src": "skills/antislop-human/SKILL.md"}, {"n": "Fix", "d": "** every enabled interactive element gets `cursor: pointer`, set once in the base layer, not per component; disabled controls get `cursor: not-allowed`. Never put `cursor: pointer` on something tha...", "src": "skills/antislop-human/SKILL.md"}]},
+ src:"skills/antislop-human/SKILL.md"},
 {n:"antislop-layoutmobile",c:"b",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"Reflow at every width: breakpoints, grids, overflow, tap targets, and mobile navigation.",
- t:"SKILL.md quote: \"Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets\"",
- i:"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.",
+ t:"Load it with the core when the page must work on phones and desktops.",
+ i:"Make this pricing page reflow from 360px to desktop with antislop-layoutmobile.",
  o:["The layout is rearranged on purpose for each width.", "Not a shrunken desktop."],
  s:["antislop", "antislop-human"],
  x:"Original description: \"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.\" File: skills/antislop-layoutmobile/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[{"i": "Run these alongside the core Delivery Gate when the task is mobile or responsive layout work. All answers must be **yes**:", "o": [], "src": "skills/antislop-layoutmobile/SKILL.md"}],
- src:"skills/antislop-layoutmobile/SKILL.md",
- opts:[{"n": "Tell", "d": "** `overflow: hidden` on a container that clips content at narrow widths, hiding text or controls instead of letting them fit.", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Why", "d": "** clipping is hiding a failure. When a container cuts off its content because the layout cannot fit it, the user loses information and interaction (R-03). The zoom and text-resize angle on this is...", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Fix", "d": "** let the content reflow instead of clipping: allow the container to grow, wrap its content, or collapse it at the breakpoint. Clip only where cropping is the design intent (like a thumbnail), nev...", "src": "skills/antislop-layoutmobile/SKILL.md"}]},
+ src:"skills/antislop-layoutmobile/SKILL.md"},
 {n:"antislop-pixel",c:"s",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"Rebuild a web UI 1:1, or extract a measured design.md, from a screenshot, link, or screen recording.",
  t:"Load it when you have a screenshot, link, or recording to rebuild or measure.",
- i:"<skill_dir>/scripts/shots.py",
+ i:"Rebuild this screenshot 1:1 as index.html and styles.css with antislop-pixel.",
  o:["One output per run: index.html and styles.css, or design.md.", "Debug files are kept in .antislop-pixel/."],
  s:["antislop", "antislop-ui"],
  x:"Original description: \"Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates.\" File: skills/antislop-pixel/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[{"i": "<skill_dir>/scripts/record.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/capture.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/spec.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}],
  src:"skills/antislop-pixel/SKILL.md"},
 {n:"antislop-ui",c:"b",g:"",inv:"model",
  cmd:"Can trigger automatically (no disable-model-invocation).",
  d:"Color, layout, components, decoration, motion, and page performance: UI slop patterns and their fixes.",
- t:"SKILL.md quote: \"Use when building or editing any interface: color, layout, components, motion, and page performance\"",
- i:"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.",
+ t:"Load it with the core when you build or arrange UI.",
+ i:"Redesign this dashboard with antislop-ui. Use DESIGN.md as the direction.",
  o:["UI slop is removed, and antislop asks once for a DESIGN.md or a reference.", "Without a direction, the result is labeled as an undirected draft."],
  s:["antislop", "antislop-pixel"],
  x:"Original description: \"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.\" File: skills/antislop-ui/SKILL.md. Other frontmatter: allowed-tools.",
- ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the UI/visual concern: color, layout, components, decoration, structural flow, and motion. It references core rules by number and never duplicates or renumbers them. Load it when the task builds or edits a website, web app, or any interface.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "Direction is not optional for shippable UI. Check for `DESIGN.md` or `design.md`, or an explicit reference, before building. Linux and macOS are case-sensitive, so check both names. When both exist, `DESIGN.md` wins.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "The patterns above are landing-page shapes. These are the app-side equivalents: the defaults an agent reaches for when the screen is a dashboard, an admin panel, or any signed-in view. The rules they break are the same ones; only the shape is new.", "o": [], "src": "skills/antislop-ui/SKILL.md"}],
  src:"skills/antislop-ui/SKILL.md"}
 ];
 
@@ -844,7 +831,7 @@ var TOOLS=[
  note:"Commands quoted as-is from the README.",
  src:"README.md line 101, 245, 255 · The installer (recommended)",
  mx:["npx antislop-ai", "npx antislop-ai --update", "7 skills"]},
-{name:"npx skills",lvl:"1 commands in README",
+{name:"npx skills",lvl:"1 command in README",
  inst:[["Install via npx", "npx skills add miqdadbadjuber/anti-slop"]],
  inv:"After install, call a skill by name. 0 of 7 skills only run if you type them.",
  upd:"README does not mention an update command.",
@@ -895,66 +882,17 @@ var SHIPG=[
 /* ===== data3.js: task picker, scenarios, cheat table =====
    Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
 var TASKS=[
-{id:"case-1",l:"The skills directory",
- p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",
- steps:[
-  {n:"antislop",w:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloa..."}
- ],src:"README.md"},
-{id:"case-2",l:"Cursor - Plugin",
- p:"Then open **Customize**, find **antislop**, and select **Install**.",
- steps:[
-  {n:"antislop",w:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**."}
- ],src:"README.md"},
-{id:"case-3",l:"Kimi Code - Plugin",
- p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",
- steps:[
-  {n:"antislop",w:"/plugins install https://github.com/miqdadbadjuber/anti-slop"}
- ],src:"README.md"},
-{id:"case-4",l:"DeepSeek Harness - Plugin",
- p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",
- steps:[
-  {n:"antislop",w:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai"}
- ],src:"README.md"},
-{id:"case-5",l:"Cline - Plugin",
- p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",
- steps:[
-  {n:"antislop",w:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer."}
- ],src:"README.md"}
+{id:"build-ui",l:"building or redesigning a page",p:"Build the landing page with antislop and antislop-ui, then check it with antislop-human.",steps:[{"n": "antislop", "w": "Loads the 40 core rules and the Delivery Gate."}, {"n": "antislop-ui", "w": "Removes UI slop patterns from color, layout, and components."}, {"n": "antislop-human", "w": "Checks contrast, keyboard, focus, and states."}],src:"README.md"},
+{id:"write-copy",l:"writing copy for a page",p:"Rewrite the pricing page copy with antislop-copywriting. Do not add numbers or quotes.",steps:[{"n": "antislop-copywriting", "w": "Finds AI writing patterns and rewrites them with Before and After."}],src:"skills/antislop-copywriting/SKILL.md"},
+{id:"clean-comments",l:"cleaning up code comments",p:"Remove the generic comments in this file with antislop-code.",steps:[{"n": "antislop-code", "w": "Removes decorative and obvious comments and never touches the code."}],src:"skills/antislop-code/SKILL.md"}
 ];
 
 /* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
    p copyable prompt, d explanation, o expected output (illustrative). */
 var SCN=[
-{t:"The skills directory",
- out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",d:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone. npx skills add miqdadbadjuber/anti-slop",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
- ]},
-{t:"Cursor - Plugin",
- out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"Then open **Customize**, find **antislop**, and select **Install**.",d:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**.",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
- ]},
-{t:"Kimi Code - Plugin",
- out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",d:"/plugins install https://github.com/miqdadbadjuber/anti-slop",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
- ]},
-{t:"DeepSeek Harness - Plugin",
- out:"dsh plugin --profile desktop add antislop-ai",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",d:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai",o:"dsh plugin --profile desktop add antislop-ai",src:"README.md"}
- ]},
-{t:"Cline - Plugin",
- out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",d:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
- ]}
+{t:"New landing page",out:"A landing page without UI slop, plus a Delivery Gate report.",src:"README.md",steps:[{"n": "antislop", "sk": "antislop", "a": "core", "p": "Build the landing page for our note app and follow antislop.", "d": "The core loads with any UI task and asks once for the mode.", "o": "Mode chosen; the 40 rules apply.", "src": "skills/antislop/SKILL.md"}, {"n": "antislop-ui", "sk": "antislop-ui", "a": "UI patterns", "p": "Apply antislop-ui to the hero and the feature grid.", "d": "Color, layout, and component patterns are checked and fixed.", "o": "List of UI slop found and fixed.", "src": "skills/antislop-ui/SKILL.md"}]},
+{t:"Copy review",out:"Headline, body, and CTA rewritten without the AI tone.",src:"skills/antislop-copywriting/SKILL.md",steps:[{"n": "antislop-copywriting", "sk": "antislop-copywriting", "a": "copy", "p": "Review the homepage copy with antislop-copywriting and show Before and After.", "d": "Each pattern comes with a Before and After example; no new facts are added.", "o": "Three rewrites with Before and After.", "src": "skills/antislop-copywriting/SKILL.md"}]},
+{t:"Rebuild from a screenshot",out:"index.html and styles.css that match the reference.",src:"skills/antislop-pixel/SKILL.md",steps:[{"n": "antislop-pixel", "sk": "antislop-pixel", "a": "reference", "p": "Rebuild this screenshot 1:1 with antislop-pixel.", "d": "One output per run; debug files go to .antislop-pixel/.", "o": "index.html and styles.css.", "src": "skills/antislop-pixel/SKILL.md"}, {"n": "antislop-layoutmobile", "sk": "antislop-layoutmobile", "a": "reflow", "p": "Now make it reflow on phones with antislop-layoutmobile.", "d": "The layout is rearranged per width, not shrunk.", "o": "Breakpoints and tap targets fixed.", "src": "skills/antislop-layoutmobile/SKILL.md"}]}
 ];
 
 /* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
@@ -1264,7 +1202,7 @@ $("#printBtn").addEventListener("click",function(){window.print();});
   }
 })();
 /* globals for verify.py and the console */
-window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;
 
 };
 </script>
@@ -1304,78 +1242,65 @@ var SK=[
 {n:"antislop",c:"d",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Inti filter: **40 aturan dalam tiga tingkat**, Delivery Gate, dan Liveliness Toolkit.",
- t:"Kutipan SKILL.md: \"Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments\"",
- i:"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+ t:"Saat tugas membuat, mengubah, atau meninjau UI, halaman web, teks untuk pengguna, atau komentar kode. Bukan untuk backend, data, infrastruktur, atau tugas yang hanya tes.",
+ i:"Buat halaman daftar dan ikuti antislop.",
  o:["Mode disimpan sekali dan berlaku untuk semua agen dan proyek.", "Pertanyaan during atau after tidak muncul lagi di sesi baru."],
  s:["antislop-ui"],
- x:"Deskripsi asli: \"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.\" Berkas: skills/antislop/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[{"i": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. `npx antislop-ai --update` is the shortest path for the first two routes: it replaces every antislop folder it finds, at project and global scope, prints the release it replaced, and asks nothing.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "On the first antislop activation for UI, web, copy, or code comment work in each session, resolve the mode in this order. For a task with no UI, copy, interface, or comment surface, do not activate antislop, do not ask the mode question, and continue the task.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "`antislop.md` is a **filter**, not a style guide. It stops AI coding agents from producing generic, recognizable \"AI slop\" UI, without falling into the opposite failure: a sterile, lifeless default.", "o": [], "src": "skills/antislop/SKILL.md"}],
- src:"skills/antislop/SKILL.md",
- opts:[{"n": "--update", "d": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. npx antislop-ai --updat...", "src": "skills/antislop/SKILL.md"}, {"n": "-p", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "-g", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "--force", "d": "- **Cline**: cline plugin install https://github.com/miqdadbadjuber/anti-slop.git --force", "src": "skills/antislop/SKILL.md"}, {"n": "--extensions", "d": "- **The Pi package** (pi install git:github.com/miqdadbadjuber/anti-slop): run pi update --extensions. The declaration lives in Pi's settings file rather than in a folder, so --update cannot see it.", "src": "skills/antislop/SKILL.md"}, {"n": "Antigravity", "d": "`agy plugin install https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Codex", "d": "`codex plugin marketplace upgrade anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Cursor", "d": "`agent plugin marketplace update https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}],
- edges:[{"t": "These are the most common patterns found in AI-generated designs. Use this ta...", "d": "These are the most common patterns found in AI-generated designs. Use this table to **audit** your output: scan for clusters, then ask each one \"what does this serve?\" A single pattern from this list is fine if it serves a purpose, unless a **Hard Gate** rule in Part 2 forbids it (R-02, R-03, R-17, R-18, R-23 to R-2...", "src": "skills/antislop/SKILL.md"}, {"t": "**FORBIDDEN**: FAQ containing template questions that are not specific to the...", "d": "**FORBIDDEN**: FAQ containing template questions that are not specific to the product", "src": "skills/antislop/SKILL.md"}, {"t": "Every question in the FAQ must address a real concern of that product's users", "d": "Every question in the FAQ must address a real concern of that product's users", "src": "skills/antislop/SKILL.md"}, {"t": "If you do not know what questions are actually asked, do not create an FAQ se...", "d": "If you do not know what questions are actually asked, do not create an FAQ section", "src": "skills/antislop/SKILL.md"}, {"t": "A generic FAQ does more damage to trust than having no FAQ at all", "d": "A generic FAQ does more damage to trust than having no FAQ at all", "src": "skills/antislop/SKILL.md"}]},
+ x:"",
+ src:"skills/antislop/SKILL.md"},
 {n:"antislop-code",c:"v",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Komentar kode: hapus yang generik khas AI, pertahankan yang membawa informasi.",
  t:"Muat bersama inti saat tugas menyentuh komentar kode.",
- i:"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+ i:"Rapikan komentar di src/api dengan antislop-code. Jangan ubah kodenya.",
  o:["Komentar dekoratif, yang mengulang yang jelas, dan narasi baris demi baris dihapus.", "Kode tidak pernah disentuh."],
  s:["antislop"],
- x:"Deskripsi asli: \"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.\" Berkas: skills/antislop-code/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill filters comments that read as generically AI (decorative, restating the obvious, stiff, loud) while preserving the comments that carry real information. It references core rules by number and never duplicates or renumbers them. Load it when the task writes or edits code comments.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "// Stripe may retry webhook deliveries for up to three days.\n// Ignore duplicate events using the event ID.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "Run these alongside the core Delivery Gate when the task touches comments. All answers must be **yes**:", "o": [], "src": "skills/antislop-code/SKILL.md"}],
+ x:"",
  src:"skills/antislop-code/SKILL.md"},
 {n:"antislop-copywriting",c:"v",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Judul, CTA, nada, dan pola tulisan khas AI, tiap pola dengan contoh Before dan After.",
- t:"Kutipan SKILL.md: \"Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns\"",
- i:"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.",
+ t:"Saat kamu menulis atau menyunting teks: judul, nada, CTA.",
+ i:"Tulis ulang judul hero dan CTA dengan antislop-copywriting. Pertahankan semua fakta dari sumber.",
  o:["Nada bersemangat yang kosong dan angka karangan hilang.", "Rewrite tidak menambah fakta, nama, angka, atau kutipan yang tidak ada di sumber."],
  s:["antislop"],
- x:"Deskripsi asli: \"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.\" Berkas: skills/antislop-copywriting/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[],
- src:"skills/antislop-copywriting/SKILL.md",
- opts:[{"n": "Before", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "After", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "Rule", "d": "** R-16, R-36.", "src": "skills/antislop-copywriting/SKILL.md"}],
- edges:[{"t": "**The pattern:** model caveats left inside a deliverable: \"As of my last upda...", "d": "**The pattern:** model caveats left inside a deliverable: \"As of my last update\", \"As of my knowledge cutoff\", \"I don't have access to real-time data\", \"I cannot browse the internet, but\".", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Why it reads as AI:** only a language model talks about its training cutoff...", "d": "**Why it reads as AI:** only a language model talks about its training cutoff. In copy, the disclaimer is a leftover from a chat, and it marks a fact nobody verified.", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Before:**", "d": "**Before:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**After:**", "d": "**After:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Rule:** R-02, R-17 (no number without a real source).", "d": "**Rule:** R-02, R-17 (no number without a real source).", "src": "skills/antislop-copywriting/SKILL.md"}]},
+ x:"",
+ src:"skills/antislop-copywriting/SKILL.md"},
 {n:"antislop-human",c:"r",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Kontras, keyboard, fokus, state, dan affordance interaksi, plus pemeriksa kontras.",
  t:"Muat bersama inti saat hasil harus bisa dipakai semua orang: kontras, keyboard, fokus, state.",
- i:"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+ i:"Cek form ini dengan antislop-human: kontras, keyboard, fokus, dan state error.",
  o:["Temuan kontras, fokus, dan state yang hilang.", "Pemeriksa kontras (skrip Python) dipakai untuk pasangan warna yang tidak bisa dipastikan dengan mata."],
  s:["antislop", "antislop-layoutmobile"],
- x:"Deskripsi asli: \"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.\" Berkas: skills/antislop-human/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the human concern: the UI must stay usable by people with different eyes, hands, and setups. Contrast, keyboard, focus, states, and the mobile details that exclude people.", "o": [], "src": "skills/antislop-human/SKILL.md"}, {"i": "If the `${CLAUDE_SKILL_DIR}` variable is not available in this agent, point the script path at this skill's folder directly. The script exists so agents stop hallucinating AA. It takes two hex colors and prints the ratio and the verdict for both text sizes. If the file is missing, the formula and table below are complete on their own. Never block on the script.", "o": [], "src": "skills/antislop-human/SKILL.md"}],
- src:"skills/antislop-human/SKILL.md",
- opts:[{"n": "Tell", "d": "** a `<button>`, a `<summary>`, a `<label>` for a checkbox, a custom `[role=\"button\"]`, a clickable card, or a styled `<select>` that keeps the arrow cursor. Common after a CSS reset (Tailwind pref...", "src": "skills/antislop-human/SKILL.md"}, {"n": "Why", "d": "** the cursor is the first affordance a mouse user reads. An arrow over a control says \"this is text\", so people hesitate or never click. It reads as a template that was styled but never used.", "src": "skills/antislop-human/SKILL.md"}, {"n": "Fix", "d": "** every enabled interactive element gets `cursor: pointer`, set once in the base layer, not per component; disabled controls get `cursor: not-allowed`. Never put `cursor: pointer` on something tha...", "src": "skills/antislop-human/SKILL.md"}]},
+ x:"",
+ src:"skills/antislop-human/SKILL.md"},
 {n:"antislop-layoutmobile",c:"b",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Reflow di semua lebar layar: breakpoint, grid, overflow, target ketuk, dan navigasi mobile.",
- t:"Kutipan SKILL.md: \"Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets\"",
- i:"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.",
+ t:"Muat bersama inti saat halaman harus jalan di ponsel dan desktop.",
+ i:"Buat halaman harga ini reflow dari 360px sampai desktop dengan antislop-layoutmobile.",
  o:["Layout disusun ulang dengan sengaja per lebar layar.", "Bukan desktop yang dikecilkan."],
  s:["antislop", "antislop-human"],
- x:"Deskripsi asli: \"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.\" Berkas: skills/antislop-layoutmobile/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[{"i": "Run these alongside the core Delivery Gate when the task is mobile or responsive layout work. All answers must be **yes**:", "o": [], "src": "skills/antislop-layoutmobile/SKILL.md"}],
- src:"skills/antislop-layoutmobile/SKILL.md",
- opts:[{"n": "Tell", "d": "** `overflow: hidden` on a container that clips content at narrow widths, hiding text or controls instead of letting them fit.", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Why", "d": "** clipping is hiding a failure. When a container cuts off its content because the layout cannot fit it, the user loses information and interaction (R-03). The zoom and text-resize angle on this is...", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Fix", "d": "** let the content reflow instead of clipping: allow the container to grow, wrap its content, or collapse it at the breakpoint. Clip only where cropping is the design intent (like a thumbnail), nev...", "src": "skills/antislop-layoutmobile/SKILL.md"}]},
+ x:"",
+ src:"skills/antislop-layoutmobile/SKILL.md"},
 {n:"antislop-pixel",c:"s",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Mereproduksi UI web 1:1, atau mengekstrak design.md terukur, dari screenshot, tautan, atau rekaman layar.",
  t:"Muat saat kamu punya screenshot, tautan, atau rekaman untuk ditiru atau diukur.",
- i:"<skill_dir>/scripts/shots.py",
+ i:"Tiru screenshot ini 1:1 jadi index.html dan styles.css dengan antislop-pixel.",
  o:["Satu keluaran per run: index.html dan styles.css, atau design.md.", "Berkas debug disimpan di .antislop-pixel/."],
  s:["antislop", "antislop-ui"],
- x:"Deskripsi asli: \"Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates.\" Berkas: skills/antislop-pixel/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[{"i": "<skill_dir>/scripts/record.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/capture.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/spec.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}],
+ x:"",
  src:"skills/antislop-pixel/SKILL.md"},
 {n:"antislop-ui",c:"b",g:"",inv:"model",
  cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
  d:"Warna, layout, komponen, dekorasi, gerak, dan performa halaman: pola slop UI beserta perbaikannya.",
- t:"Kutipan SKILL.md: \"Use when building or editing any interface: color, layout, components, motion, and page performance\"",
- i:"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.",
+ t:"Muat bersama inti saat kamu membangun atau menata UI.",
+ i:"Rancang ulang dashboard ini dengan antislop-ui. Pakai DESIGN.md sebagai arah.",
  o:["Slop UI dihapus, dan antislop meminta DESIGN.md atau referensi sekali.", "Tanpa arah, hasil berlabel draft tanpa arah."],
  s:["antislop", "antislop-pixel"],
- x:"Deskripsi asli: \"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.\" Berkas: skills/antislop-ui/SKILL.md. Frontmatter lain: allowed-tools.",
- ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the UI/visual concern: color, layout, components, decoration, structural flow, and motion. It references core rules by number and never duplicates or renumbers them. Load it when the task builds or edits a website, web app, or any interface.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "Direction is not optional for shippable UI. Check for `DESIGN.md` or `design.md`, or an explicit reference, before building. Linux and macOS are case-sensitive, so check both names. When both exist, `DESIGN.md` wins.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "The patterns above are landing-page shapes. These are the app-side equivalents: the defaults an agent reaches for when the screen is a dashboard, an admin panel, or any signed-in view. The rules they break are the same ones; only the shape is new.", "o": [], "src": "skills/antislop-ui/SKILL.md"}],
+ x:"",
  src:"skills/antislop-ui/SKILL.md"}
 ];
 
@@ -1442,66 +1367,17 @@ var SHIPG=[
 /* ===== data3.js: task picker, scenarios, cheat table =====
    Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
 var TASKS=[
-{id:"case-1",l:"The skills directory",
- p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",
- steps:[
-  {n:"antislop",w:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloa..."}
- ],src:"README.md"},
-{id:"case-2",l:"Cursor - Plugin",
- p:"Then open **Customize**, find **antislop**, and select **Install**.",
- steps:[
-  {n:"antislop",w:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**."}
- ],src:"README.md"},
-{id:"case-3",l:"Kimi Code - Plugin",
- p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",
- steps:[
-  {n:"antislop",w:"/plugins install https://github.com/miqdadbadjuber/anti-slop"}
- ],src:"README.md"},
-{id:"case-4",l:"DeepSeek Harness - Plugin",
- p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",
- steps:[
-  {n:"antislop",w:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai"}
- ],src:"README.md"},
-{id:"case-5",l:"Cline - Plugin",
- p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",
- steps:[
-  {n:"antislop",w:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer."}
- ],src:"README.md"}
+{id:"build-ui",l:"membangun atau merombak halaman",p:"Bangun landing page dengan antislop dan antislop-ui, lalu cek dengan antislop-human.",steps:[{"n": "antislop", "w": "Memuat 40 aturan inti dan Delivery Gate."}, {"n": "antislop-ui", "w": "Menghapus pola slop UI di warna, layout, dan komponen."}, {"n": "antislop-human", "w": "Mengecek kontras, keyboard, fokus, dan state."}],src:"README.md"},
+{id:"write-copy",l:"menulis teks untuk halaman",p:"Tulis ulang teks halaman harga dengan antislop-copywriting. Jangan tambah angka atau kutipan.",steps:[{"n": "antislop-copywriting", "w": "Menemukan pola tulisan khas AI dan menulis ulang dengan Before dan After."}],src:"skills/antislop-copywriting/SKILL.md"},
+{id:"clean-comments",l:"merapikan komentar kode",p:"Hapus komentar generik di file ini dengan antislop-code.",steps:[{"n": "antislop-code", "w": "Menghapus komentar dekoratif dan yang mengulang hal jelas, tanpa menyentuh kode."}],src:"skills/antislop-code/SKILL.md"}
 ];
 
 /* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
    p copyable prompt, d explanation, o expected output (illustrative). */
 var SCN=[
-{t:"The skills directory",
- out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",d:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone. npx skills add miqdadbadjuber/anti-slop",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
- ]},
-{t:"Cursor - Plugin",
- out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"Then open **Customize**, find **antislop**, and select **Install**.",d:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**.",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
- ]},
-{t:"Kimi Code - Plugin",
- out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",d:"/plugins install https://github.com/miqdadbadjuber/anti-slop",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
- ]},
-{t:"DeepSeek Harness - Plugin",
- out:"dsh plugin --profile desktop add antislop-ai",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",d:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai",o:"dsh plugin --profile desktop add antislop-ai",src:"README.md"}
- ]},
-{t:"Cline - Plugin",
- out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
- src:"README.md",
- steps:[
-  {n:"antislop",sk:"antislop",a:"README.md",p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",d:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
- ]}
+{t:"Landing page baru",out:"Landing page tanpa slop UI, plus laporan Delivery Gate.",src:"README.md",steps:[{"n": "antislop", "sk": "antislop", "a": "inti", "p": "Bangun landing page untuk aplikasi catatan kami dan ikuti antislop.", "d": "Inti dimuat di setiap tugas UI dan menanyakan mode sekali.", "o": "Mode dipilih; 40 aturan berlaku.", "src": "skills/antislop/SKILL.md"}, {"n": "antislop-ui", "sk": "antislop-ui", "a": "pola UI", "p": "Terapkan antislop-ui ke hero dan grid fitur.", "d": "Pola warna, layout, dan komponen dicek dan diperbaiki.", "o": "Daftar slop UI yang ditemukan dan diperbaiki.", "src": "skills/antislop-ui/SKILL.md"}]},
+{t:"Review teks",out:"Judul, isi, dan CTA ditulis ulang tanpa nada AI.",src:"skills/antislop-copywriting/SKILL.md",steps:[{"n": "antislop-copywriting", "sk": "antislop-copywriting", "a": "teks", "p": "Review teks homepage dengan antislop-copywriting dan tunjukkan Before dan After.", "d": "Tiap pola dapat contoh Before dan After; tidak ada fakta baru yang ditambah.", "o": "Tiga rewrite dengan Before dan After.", "src": "skills/antislop-copywriting/SKILL.md"}]},
+{t:"Tiru dari screenshot",out:"index.html dan styles.css yang sesuai referensi.",src:"skills/antislop-pixel/SKILL.md",steps:[{"n": "antislop-pixel", "sk": "antislop-pixel", "a": "referensi", "p": "Tiru screenshot ini 1:1 dengan antislop-pixel.", "d": "Satu keluaran per run; berkas debug masuk ke .antislop-pixel/.", "o": "index.html dan styles.css.", "src": "skills/antislop-pixel/SKILL.md"}, {"n": "antislop-layoutmobile", "sk": "antislop-layoutmobile", "a": "reflow", "p": "Sekarang buat reflow di ponsel dengan antislop-layoutmobile.", "d": "Layout disusun ulang per lebar layar, bukan dikecilkan.", "o": "Breakpoint dan target ketuk diperbaiki.", "src": "skills/antislop-layoutmobile/SKILL.md"}]}
 ];
 
 /* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
@@ -1811,14 +1687,16 @@ $("#printBtn").addEventListener("click",function(){window.print();});
   }
 })();
 /* globals for verify.py and the console */
-window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;window.LIFE=LIFE;window.OPTS=typeof OPTS==="undefined"?[]:OPTS;window.EDGES=typeof EDGES==="undefined"?[]:EDGES;
 
 };
 </script>
 <script>
 
 /* ===== boot.js: language and theme. Shared by every language; runs after the APP.<lang> scripts. =====
-   Default language = the first one built (en), default theme = dark. ?lang=id&theme=light in the URL wins, then the saved choice. */
+   Languages = the order build.py wrote (src/langs.json); the first is the default. Theme default = dark.
+   ?lang=xx&theme=light in the URL wins, then the saved choice. The language switch is built here from that list,
+   one button per language with its code in capitals, and hidden when the page has one language. */
 (function(){
   var root=document.getElementById("app"),de=document.documentElement,LANGS=Object.keys(APP),DEF=LANGS[0];
   function pick(k,def,ok){
@@ -1828,10 +1706,15 @@ window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MO
   var lang=pick("lang",DEF,function(v){return !!v&&!!APP[v];});
   var theme=pick("theme","dark",function(v){return v==="dark"||v==="light";});
   function save(k,v){try{localStorage.setItem("skc-"+k,v);}catch(e){}}
+  function switcher(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-switch]"),function(box){
+      box.innerHTML=LANGS.map(function(l){var nm=(META[l]&&META[l].name)||l;return '<button type="button" data-set-lang="'+l+'" lang="'+l+'" title="'+nm.replace(/"/g,"&quot;")+'">'+l.split("-")[0].toUpperCase()+'</button>';}).join("");
+      box.hidden=LANGS.length<2;
+    });
+  }
   function press(){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){b.setAttribute("aria-pressed",b.dataset.setLang===lang);b.hidden=!APP[b.dataset.setLang];});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){b.setAttribute("aria-pressed",b.dataset.setLang===lang);});
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-theme]"),function(b){b.setAttribute("aria-pressed",b.dataset.setTheme===theme);});
-    var seg=document.querySelector("[data-set-lang]");if(seg&&LANGS.length<2)seg.parentNode.hidden=true;
   }
   function setTheme(t){theme=t;de.setAttribute("data-theme",t);press();}
   function mount(l){
@@ -1841,6 +1724,7 @@ window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MO
     root.innerHTML=document.getElementById("L-"+l).innerHTML;
     de.lang=l;
     if(META[l]){document.title=META[l].title;var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",META[l].desc);}
+    switcher();
     APP[l]();
     setTheme(theme);
     if(y)window.scrollTo(0,y);
@@ -1850,7 +1734,7 @@ window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MO
     if(b.dataset.setLang&&b.dataset.setLang!==lang){save("lang",b.dataset.setLang);mount(b.dataset.setLang);}
     else if(b.dataset.setTheme){save("theme",b.dataset.setTheme);setTheme(b.dataset.setTheme);}
   });
-  window.SKC={mount:mount,setTheme:setTheme,lang:function(){return lang;},theme:function(){return theme;}};
+  window.SKC={mount:mount,setTheme:setTheme,langs:LANGS,lang:function(){return lang;},theme:function(){return theme;}};
   mount(lang);
 })();
 
