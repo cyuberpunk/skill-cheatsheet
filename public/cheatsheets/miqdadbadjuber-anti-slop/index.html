@@ -1,440 +1,522 @@
 <!doctype html>
-<html lang="id">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cheatsheet miqdadbadjuber/anti-slop: 7 skill, aturan agar keluaran AI tidak terasa generik</title>
-<meta name="description" content="Cheatsheet interaktif Bahasa Indonesia untuk miqdadbadjuber/anti-slop: cara pasang, 7 skill, alur, pemilih skill, skenario, dan tabel ringkas.">
+<meta name="color-scheme" content="dark light">
+<title>Cheatsheet miqdadbadjuber/anti-slop: 7 skills, cheatsheet</title>
+<meta name="description" content="Interactive cheatsheet for miqdadbadjuber/anti-slop: install, 7 skills, flow, skill picker, scenarios, and a summary table.">
 <style>
-/* 5 pastel: judul bagian di README (repo punya 3 grup; slot warna sisanya kosong)
+/* 5 pastels: section headings in the README (repo has 3 groups; the remaining color slots are empty)
    Write here which repo groups were split or merged to fit five colors (say it on the page too).
-   Netral = token Asana: surface dan border #f3f3f3, teks tubuh #0d0d0d, aksen #0d0e10, primary #646f79.
-   Radius: tombol/chip/pill = 64px; kartu dan diagram = 8px; panel besar = 20px; kode/tag kecil = 4px. */
+   Palette: only the 5 pastels and the neutrals #ffffff #f3f3f3 #0d0d0d #0d0e10 #646f79 (dark mode tints #f3f3f3 with alpha).
+   Look: minimal. Indicators are a small round dot (.dot) or a rounded 3px bar (.card::before), never pill badges.
+   Compact scale for the catalog iframe (about 1053px wide on desktop, 347px on phones): body 14px, h1 28px max. */
 :root{
-  --p-define:#FFE8A3;   /* slot d */
-  --p-build:#BCDCF7;    /* slot b */
-  --p-verify:#C3EBD2;   /* slot v */
-  --p-review:#F8CBDC;   /* slot r */
-  --p-ship:#DCD1F6;     /* slot s */
-
-  --paper:#ffffff;
-  --surface:#f3f3f3;
-  --line:#f3f3f3;
-  --ink:#0d0d0d;
-  --accent:#0d0e10;
-  --primary:#646f79;
-  --on-primary:#ffffff;
-  --ink-2:#0d0e10;
-  --ink-3:#646f79;
-  --line-2:#646f79;
-
-  --r-xs:4px; --r-md:8px; --r-lg:20px; --r-pill:64px;
-  --shadow-card:rgba(0, 0, 0, 0.15) 0px 2px 8px 0px;
-  --t1:100ms ease-in-out; --t2:200ms ease-in-out; --t3:300ms ease-in-out;
-  --font:"TWK Lausanne","Helvetica Neue",Helvetica,sans-serif;
+  --p-define:#FFE8A3;   /* slot d: Qwen Code - Skills */
+  --p-build:#BCDCF7;    /* slot b: Skills */
+  --p-verify:#C3EBD2;   /* slot v: Other */
+  --p-review:#F8CBDC;   /* slot r: name for empty group 4 */
+  --p-ship:#DCD1F6;     /* slot s: name for empty group 5 */
+  --on-pastel:#0d0d0d;
+  --r-xs:4px; --r-md:8px; --r-lg:12px; --r-pill:64px;
+  --t1:120ms ease-in-out; --t2:200ms ease-in-out;
+  --font:"TWK Lausanne","Inclusive Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --fs:14px; --fs-s:12.5px; --fs-xs:11.5px; --fs-code:12.5px;
+}
+html[data-theme="light"]{
+  --paper:#ffffff; --surface:#f3f3f3; --line:#f3f3f3; --line-2:#646f79;
+  --ink:#0d0d0d; --muted:#646f79; --accent:#0d0e10; --on-accent:#ffffff;
+  --dot-ring:inset 0 0 0 1px rgba(13,13,13,.28);
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --paper:#0d0e10; --surface:rgba(243,243,243,.06); --line:rgba(243,243,243,.1); --line-2:rgba(243,243,243,.34);
+  --ink:#f3f3f3; --muted:rgba(243,243,243,.74); --accent:#f3f3f3; --on-accent:#0d0d0d;
+  --dot-ring:none;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:52px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs)/1.55 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:0}
-h1{font-size:clamp(32px,6vw,54px);font-weight:300;line-height:1.1;letter-spacing:-1.08px;padding-bottom:4px}
-h2{font-size:clamp(24px,3vw,30px);font-weight:400;line-height:1.2}
-h3{font-size:24px;font-weight:500;line-height:1.2}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:0}
+h1{font-size:clamp(21px,3.2vw,28px);font-weight:400;line-height:1.2;letter-spacing:-.4px}
+h2{font-size:18px;line-height:1.3}
+h3{font-size:15px;line-height:1.35}
+h4{font-size:var(--fs-s);line-height:1.4}
 p{margin:0}
 code,kbd,pre{font-family:var(--mono)}
-code{font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+code{font-size:.9em;background:var(--surface);border-radius:var(--r-xs);padding:0 4px;white-space:pre-wrap;word-break:break-word}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px;min-width:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
-button{font:inherit;color:inherit;cursor:pointer}
-
-/* penekanan: highlight, tebal, garis bawah */
-mark{background:var(--p-define);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r-xs)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 b,strong{font-weight:600}
-u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--ink)}
+mark{background:var(--p-define);color:var(--on-pastel);padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.m2{background:var(--p-build)} mark.m3{background:var(--p-verify)} mark.m4{background:var(--p-review)} mark.m5{background:var(--p-ship)}
+u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.subtle,.muted{color:var(--muted)}
+
+/* indicators: dot and rounded bar only */
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;vertical-align:1px;box-shadow:var(--dot-ring)}
+.c-d{background:var(--p-define)} .c-b{background:var(--p-build)} .c-v{background:var(--p-verify)} .c-r{background:var(--p-review)} .c-s{background:var(--p-ship)}
+.cat{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
-.brand{font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.top .wrap{display:flex;align-items:center;gap:12px;height:48px}
+.brand{font-weight:600;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:6px;font-size:var(--fs)}
 .brand i{display:inline-flex;gap:2px}
-.brand i s{display:block;width:6px;height:16px;border-radius:2px;border:1px solid var(--ink)}
-.navl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.brand i s{display:block;width:3px;height:12px;border-radius:2px}
+.navl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 .navl::-webkit-scrollbar{display:none}
-.navl a{white-space:nowrap;text-decoration:none;font-size:16px;padding:8px 12px;border-radius:var(--r-pill);color:var(--ink);transition:background var(--t1)}
-.navl a:hover{background:var(--surface)}
-.navl a[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+.navl a{white-space:nowrap;text-decoration:none;font-size:var(--fs-s);padding:4px 8px;border-radius:var(--r-xs);color:var(--muted);position:relative}
+.navl a:hover{color:var(--ink)}
+.navl a[aria-current="true"]{color:var(--ink)}
+.navl a[aria-current="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:-2px;height:2px;border-radius:2px;background:var(--ink)}
+.prefs{display:flex;gap:8px;flex:none}
+.seg{display:inline-flex;gap:2px;background:var(--surface);border-radius:var(--r-pill);padding:2px}
+.seg button{font-size:var(--fs-xs);padding:3px 9px;border-radius:var(--r-pill);color:var(--muted);min-height:24px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:600}
 
-section{padding:64px 0 0}
-.eyebrow{font:400 16px/1.5 var(--font);color:var(--primary);display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.lead{font-size:16px;line-height:1.5;color:var(--ink);max-width:65ch;margin-top:16px}
-.sec-head{margin-bottom:32px}
+section{padding:36px 0 0}
+.lead{font-size:var(--fs);line-height:1.6;color:var(--ink);max-width:68ch;margin-top:8px}
+.sec-head{margin-bottom:16px}
+.eyebrow{font-size:var(--fs-xs);color:var(--muted);margin-bottom:6px}
 
-/* tombol */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--paper);border-radius:var(--r-pill);padding:12px 24px;min-height:48px;font-size:16px;font-weight:400;text-decoration:none;transition:background var(--t1),box-shadow var(--t2),color var(--t1),border-color var(--t1)}
-.btn:hover{background:var(--surface)}
-.btn.pri{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.btn.pri:hover{background:var(--accent);border-color:var(--accent)}
-.btn.sm{padding:8px 16px;min-height:48px;font-size:16px}
-.copy{border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1)}
-.copy:hover{background:var(--surface)}
-.copy[data-done="1"]{background:var(--p-verify);border-color:var(--ink)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:6px 14px;min-height:32px;font-size:var(--fs-s);text-decoration:none;background:var(--surface);color:var(--ink);transition:background var(--t1)}
+.btn:hover{background:var(--line)}
+.btn.pri{background:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:4px 12px;min-height:28px}
+.btn:disabled{opacity:.4;cursor:default}
+.copy{font-size:var(--fs-xs);padding:2px 8px;border-radius:var(--r-xs);color:var(--muted);min-height:24px;flex:none}
+.copy:hover{color:var(--ink);background:var(--line)}
+.copy[data-done="1"]{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 
 /* hero */
-.hero{padding-top:64px}
-.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
-.hero h1 mark{padding:0 8px}
-.hero .lead{font-size:16px;color:var(--ink)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
-.fact b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-1.08px}
-.fact span{font-size:16px;color:var(--primary)}
-.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow-card);overflow:hidden}
-.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);font:400 16px/1.5 var(--font);color:var(--primary)}
-.panel-b{padding:20px;display:grid;gap:16px}
-.cmd{display:grid;gap:8px}
-.cmd .lab{font-size:16px;color:var(--primary)}
-.cmd .row{display:flex;gap:8px;align-items:flex-start}
-.cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
-.cmd .row .copy{flex:none;margin-top:4px}
+.hero{padding-top:28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;gap:6px}
+.steps li>b{font-weight:500;font-size:var(--fs-s)}
+.steps li>b span{color:var(--muted);margin-right:4px}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper)}
+.panel-h{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:var(--fs-xs);color:var(--muted)}
+.panel-b{padding:14px}
+.cmd{display:grid;gap:4px;min-width:0}
+.cmd .lab{font-size:var(--fs-xs);color:var(--muted)}
+.cmd .row{display:flex;gap:6px;align-items:flex-start;background:var(--surface);border-radius:var(--r-md);padding:6px 6px 6px 10px}
+.cmd pre{margin:0;flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:var(--fs-code);line-height:1.5;padding:2px 0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 24px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{display:flex;align-items:baseline;gap:6px;min-width:0}
+.stats b{font-size:18px;font-weight:500}
+.stats span{font-size:var(--fs-s);color:var(--muted)}
 
-/* cara memanggil */
-.ways{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
-.tabs{display:flex;flex-direction:column;gap:8px}
-.tab{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;transition:background var(--t1),border-color var(--t1)}
-.tab:hover{box-shadow:var(--shadow-card)}
-.tab[aria-selected="true"]{border-color:var(--ink);background:var(--surface)}
-.tab .k{font:600 12px/1 var(--mono);display:flex;gap:8px;align-items:center}
-.tab .k s{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;text-decoration:none;font-size:11px}
-.tab[aria-selected="true"] .k s{background:var(--ink);color:var(--paper)}
-.tab .t{font-weight:600}
-.tab .d{font-size:16px;color:var(--ink)}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px;position:relative}
-.node{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r-md);padding:12px 8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:background var(--t2),opacity var(--t2);margin-right:24px}
-.node:last-child{margin-right:0}
-.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:24px;height:0;border-top:1.5px solid var(--ink)}
-.node:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 4px);width:0;height:0;border-left:7px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;z-index:1;transform:translateX(0)}
-.node small{font:400 12px/1.2 var(--mono);color:var(--primary)}
-.node.on{background:var(--p-define);box-shadow:var(--shadow-card)}
-.node.done{background:var(--surface)}
-.node.dim{opacity:.55}
-.step-box{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;min-height:176px;display:grid;gap:12px;align-content:start}
-.step-box h4{font-size:24px;font-weight:500}
-.step-box p{color:var(--ink)}
-.stepper-ctl{display:flex;gap:8px;align-items:center;margin-top:16px}
-.stepper-ctl .cnt{margin-left:auto;font:400 16px/1.5 var(--font);color:var(--primary)}
-.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;font-size:16px;color:var(--ink);border-radius:0 var(--r-md) var(--r-md) 0}
+/* install */
+.tool-chips,.cmd-chips,.chip-row{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-s);padding:4px 0;color:var(--muted);position:relative;min-height:28px}
+.chip:hover{color:var(--ink)}
+.chip .n{font-size:var(--fs-xs);color:var(--muted)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{color:var(--ink);font-weight:600}
+.chip[aria-pressed="true"]::after,.chip[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--ink)}
+.tool-panel{border-top:1px solid var(--line)}
+.tp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 0 4px}
+.tp-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.tp-row>b{font-weight:500;color:var(--muted);font-size:var(--fs-s)}
+.tp-row .cmd+.cmd{margin-top:8px}
+.tp-src{font:400 var(--fs-xs)/1.5 var(--mono);color:var(--muted);word-break:break-word}
+.lvl{font-size:var(--fs-xs);color:var(--muted)}
+.matrix{margin-top:20px}
+.matrix h3{margin-bottom:8px}
 
-/* anatomi prompt */
-.anat{margin-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
-.anat ol{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.anat li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}
-.anat li:last-child{border-bottom:0}
-.anat li i{font:600 12px/1 var(--mono);font-style:normal;color:var(--ink-3)}
-.anat li span{color:var(--ink-2)}
-.ex-prompt{margin-top:16px}
-
-/* diagram routing */
-.diagram{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--paper);overflow-x:auto}
-.diagram svg{display:block;min-width:720px;width:100%;height:auto}
-.diagram .hint{display:none;font-size:16px;color:var(--primary);margin-top:8px}
-
-.svg-node{cursor:pointer}
-.svg-node:hover rect,.svg-node:focus-visible rect{stroke-width:2.5}
-.svg-node.sel rect{stroke-width:3.5}
-.svg-node:focus-visible{outline:none}
-.svg-node:focus-visible rect{stroke-width:3;stroke-dasharray:0}
-svg text{font-family:var(--font);fill:var(--ink)}
-svg .sub{font-size:11.5px;fill:var(--ink-3)}
-svg .ttl{font-size:13.5px;font-weight:600}
-svg .edge{fill:none;stroke:var(--ink);stroke-width:1.25}
-svg .edge.soft{stroke:var(--line-2)}
-.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:grid;gap:4px;background:var(--surface)}
-.detail b{font-size:16px}
-
-/* explorer */
-.toolbar{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:16px 24px;align-items:center;position:sticky;top:64px;z-index:10;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--line)}
-.search{position:relative}
-.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 48px;border:1px solid var(--primary);border-radius:var(--r-pill);background:var(--paper);color:var(--ink);transition:border-color var(--t2),box-shadow var(--t2);min-height:48px}
-.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
-.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2}
-.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;border:1px solid var(--line-2);border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-3);background:var(--surface)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;min-height:32px;font-size:16px;font-weight:400;transition:background var(--t1),border-color var(--t1),color var(--t1)}
-.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
-.chip .n{font:400 16px/1 var(--font);color:var(--primary)}
-.chip:hover{background:var(--surface)}
-.chip[aria-pressed="true"],.chip[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
-.chip[aria-pressed="true"] .n,.chip[aria-selected="true"] .n{color:var(--paper)}
-.chip[aria-pressed="true"] i,.chip[aria-selected="true"] i{border-color:var(--paper)}
-.c-d{background:var(--p-define)!important} .c-b{background:var(--p-build)!important} .c-v{background:var(--p-verify)!important} .c-r{background:var(--p-review)!important} .c-s{background:var(--p-ship)!important}
-.meta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0;font-size:16px;color:var(--primary)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
-.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);overflow:hidden}
-.card:hover{box-shadow:var(--shadow-card)}
-.card.open{border-color:var(--ink);grid-column:1/-1}
-.card-btn{width:100%;text-align:left;background:none;border:0;padding:16px 16px 16px 20px;display:grid;gap:8px;position:relative}
-.card-btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-right:1px solid var(--ink)}
-.card[data-c="d"] .card-btn::before{background:var(--p-define)} .card[data-c="b"] .card-btn::before{background:var(--p-build)} .card[data-c="v"] .card-btn::before{background:var(--p-verify)} .card[data-c="r"] .card-btn::before{background:var(--p-review)} .card[data-c="s"] .card-btn::before{background:var(--p-ship)}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.nm{font:600 16px/1.2 var(--mono);word-break:break-word}
-.tag{font-size:16px;font-weight:400;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
-.card .d{font-size:16px;color:var(--ink)}
-.card .tr{font-size:16px;color:var(--primary);display:flex;gap:8px;align-items:baseline}
-.card-prompt{margin:12px 20px 16px;padding:0}
-.card-prompt .lab{font:500 12px/1.4 var(--font);color:var(--primary);margin:0 0 6px}
-.card-prompt pre{font-size:14px;line-height:1.5;margin:0;white-space:pre-wrap;word-break:break-word;max-height:4.5em;overflow:hidden}
-.card-body .ex-extra,.card-body .opts-list,.card-body .edges-list{grid-column:1/-1}
-.card-body .opts-list li,.card-body .edges-list li{margin:0 0 8px}
-.opts-block,.edges-block{margin:0 0 24px}
-.opts-block h3,.edges-block h3{font:500 18px/1.3 var(--font);margin:0 0 8px}
-.opts-block ul,.edges-block ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.opts-block li,.edges-block li{font-size:16px}
-.src-line{font-size:14px;color:var(--primary);margin:8px 0 0}
-
-.card .tr b{font:500 16px/1.5 var(--font);color:var(--primary)}
-.chev{width:20px;height:20px;flex:none;transition:transform var(--t2)}
-.card.open .chev{transform:rotate(180deg)}
-.chev path{stroke:var(--ink);stroke-width:2;fill:none}
-.card-body{display:none;border-top:1px solid var(--line);background:var(--surface);padding:20px;gap:20px;grid-template-columns:1fr 1fr}
-.card.open .card-body{display:grid}
-.blk h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.blk h4 em{font-style:normal;border:1px solid var(--primary);border-radius:var(--r-pill);padding:2px 8px;font:400 16px/1.5 var(--font);color:var(--ink);letter-spacing:0}
-.codebox{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.card-body .x{grid-column:1/-1;font-size:16px;color:var(--ink);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.card-body .x a{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r-pill);padding:2px 10px;font:500 12px/1.6 var(--mono);text-decoration:none;cursor:pointer}
-.card-body .x a:hover{background:var(--surface)}
-.empty{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:32px;text-align:center;color:var(--ink-3)}
-
-/* pemilih tugas */
-.helper{display:grid;grid-template-columns:4fr 8fr;gap:32px;align-items:start}
-.tasks{display:grid;gap:8px;border:0;margin:0;padding:0}
-.tasks legend{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:12px;padding:0}
-.task input{position:absolute;opacity:0;pointer-events:none}
-.task label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px;transition:background var(--t1),border-color var(--t1)}
-.task label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);flex:none;transition:background var(--t1)}
-.task label:hover{background:var(--surface)}
-.task input:checked+label{border-color:var(--accent);background:var(--surface);font-weight:500}
-.task input:checked+label::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
-.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
-.rec{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px;position:sticky;top:112px;background:var(--paper);box-shadow:var(--shadow-card)}
-.rec h3{font-size:24px}
-.seq{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
-.seq li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:16px;position:relative}
-.seq li:last-child{padding-bottom:0}
-.seq li::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
-.seq li:last-child::before{display:none}
-.seq .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1}
-.seq .sk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font:600 13px/1.6 var(--mono);background:var(--paper);cursor:pointer;text-decoration:none}
-.seq .sk.plain{cursor:default;background:var(--surface);border-style:dashed}
-.seq .sk:not(.plain):hover{box-shadow:var(--shadow-card)}
-.seq p{font-size:16px;color:var(--ink);margin-top:4px}
-
-/* skenario */
-.scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.scn-tabs .chip{padding:8px 16px}
-.scn{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
-.chain{display:grid;gap:0}
-.cnode{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;border:0;background:none;padding:0 0 16px;position:relative}
-.cnode:last-child{padding-bottom:0}
-.cnode::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:1.5px solid var(--ink)}
-.cnode:last-child::before{display:none}
-.cnode .num{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--mono);background:var(--paper);position:relative;z-index:1;transition:background var(--t2)}
-.cnode .bx{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;display:grid;gap:2px;transition:background var(--t1),border-color var(--t1)}
-.cnode .bx b{font:600 16px/1.3 var(--mono)}
-.cnode .bx span{font-size:16px;color:var(--primary)}
-.cnode:hover .bx{box-shadow:var(--shadow-card)}
-.cnode[aria-current="step"] .bx{border-color:var(--ink);background:var(--surface)}
-.cnode[aria-current="step"] .num{background:var(--ink);color:var(--paper)}
-.cnode.past .num{background:var(--p-verify)}
-.scn-detail{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
-.scn-detail>div:first-child>h4{font-size:24px}
-.out-sketch{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-.out-sketch .panel-h{border-radius:0}
-.out-sketch pre{margin:0;padding:20px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-
-/* setup */
-.setup{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding-bottom:32px;position:relative}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:1.5px solid var(--ink)}
-.tl li:last-child::before{display:none}
-.tl .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 16px/1 var(--mono);background:var(--p-define)}
-.tl li.opt .num{background:var(--paper);border-style:dashed}
-.tl h3{margin-bottom:4px}
-.tl p{color:var(--ink);font-size:16px}
-.tl .cmd{margin-top:12px}
-.pit{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
-.pit h3{margin-bottom:16px}
-.pit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.pit li{font-size:16px;color:var(--ink);display:grid;grid-template-columns:20px 1fr;gap:8px}
-.pit li::before{content:"";width:8px;height:8px;margin-top:8px;border:1.5px solid var(--ink);border-radius:2px}
-
-/* tabel cheat */
-.tablewrap{border:1px solid var(--ink);border-radius:var(--r-md);overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:16px;min-width:640px}
-th,td{padding:8px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-thead th{background:var(--accent);color:var(--on-primary);font:500 16px/1.5 var(--font);position:sticky;top:0}
-tbody tr:last-child td{border-bottom:0}
+/* tables */
+.tablewrap{overflow-x:auto;min-width:0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-s);min-width:520px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;color:var(--muted);font-size:var(--fs-xs)}
 tbody th{font-weight:500;width:34%}
-td code{white-space:normal;word-break:break-word}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:8px;vertical-align:-1px}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:16px;color:var(--ink)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:var(--fs-s);color:var(--muted)}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+td .dot,th .dot{margin-right:6px}
 
-footer{padding:64px 0 112px;color:var(--primary);font-size:16px}
-footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-.card{content-visibility:auto;contain-intrinsic-size:auto 120px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--accent);color:var(--on-primary);padding:8px 16px;border-radius:var(--r-pill);font-size:16px;opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
+/* diagrams */
+.diagram{padding:12px;overflow-x:auto;min-width:0}
+.diagram svg{display:block;min-width:640px;width:100%;height:auto}
+.diagram .hint{display:none;font-size:var(--fs-xs);color:var(--muted);margin-top:6px}
+.svg-node{cursor:pointer}
+.svg-node rect{stroke:transparent;stroke-width:2}
+.svg-node.plain rect{fill:var(--paper);stroke:var(--line-2);stroke-width:1;stroke-dasharray:5 4}
+.svg-node:hover rect,.svg-node.sel rect{stroke:var(--ink);stroke-dasharray:0}
+.svg-node:focus-visible{outline:none}
+.svg-node:focus-visible rect{stroke:var(--ink);stroke-width:2.5}
+svg text{font-family:var(--font);fill:var(--on-pastel)}
+.svg-node.plain text{fill:var(--ink)}
+svg .sub{font-size:11px}
+svg .ttl{font-size:13px;font-weight:600}
+svg .cap{font-size:11px;fill:var(--muted)}
+svg .edge{fill:none;stroke:var(--line-2);stroke-width:1.25}
+svg marker path{fill:var(--line-2)}
+.detail{margin-top:10px;padding:2px 0 2px 12px;display:grid;gap:2px;position:relative;font-size:var(--fs-s)}
+.detail::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--p-build)}
+.anat2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.layer{padding:2px 0 2px 12px;display:grid;gap:2px;align-content:start;position:relative;font-size:var(--fs-s);min-width:0}
+.layer::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:var(--p-ship)}
+.layer:nth-child(1)::before{background:var(--p-define)} .layer:nth-child(2)::before{background:var(--p-build)}
+.layer .k{font:600 var(--fs-xs)/1.3 var(--mono);color:var(--muted)}
+
+/* skills: one column of accordion rows */
+.search{position:relative;flex:1;min-width:min(100%,220px)}
+.search input{width:100%;font:inherit;font-size:var(--fs-s);padding:7px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);min-height:34px}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--ink)}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 8px;font-size:var(--fs-s);color:var(--muted)}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card{border-bottom:1px solid var(--line);position:relative;content-visibility:auto;contain-intrinsic-size:auto 52px}
+.card::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--line-2)}
+.card[data-c="d"]::before{background:var(--p-define)} .card[data-c="b"]::before{background:var(--p-build)} .card[data-c="v"]::before{background:var(--p-verify)} .card[data-c="r"]::before{background:var(--p-review)} .card[data-c="s"]::before{background:var(--p-ship)}
+.card h3{font-size:inherit;font-weight:inherit}
+.card-btn{width:100%;text-align:left;padding:9px 4px 9px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.card-btn:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.nm{font:600 var(--fs-s)/1.4 var(--mono);overflow-wrap:anywhere;min-width:0}
+.card-meta{display:flex;align-items:center;gap:10px;justify-self:end}
+.card .d{grid-column:1/-1;font-size:var(--fs-s);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.card.open .d{white-space:normal;color:var(--ink)}
+.chev{width:14px;height:14px;flex:none;transition:transform var(--t2)}
+.chev path{stroke:var(--muted);stroke-width:2;fill:none}
+.card.open .chev{transform:rotate(180deg)}
+.card-body{display:none;padding:2px 4px 14px 14px;font-size:var(--fs-s)}
+.card.open .card-body{display:grid;gap:10px}
+.card-body>*{min-width:0}
+.tr{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tr b,.x b{font-weight:500;color:var(--muted)}
+.blk h4{font-weight:500;color:var(--muted);margin-bottom:4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.blk h4 em{font-style:normal;font-weight:400;font-size:var(--fs-xs)}
+.codebox{margin:0;background:var(--surface);border-radius:var(--r-md);padding:8px 10px;font-size:var(--fs-code);line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.x{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline}
+.x a{font:500 var(--fs-xs)/1.6 var(--mono);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.invu,.invm{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--muted)}
+.invu::before,.invm::before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:var(--dot-ring)}
+.invu::before{background:var(--p-define)} .invm::before{background:var(--p-build)}
+.opts-list ul,.edges-list ul,.opts-block ul,.edges-block ul{margin:4px 0 0;padding:0 0 0 16px;display:grid;gap:4px}
+.opts-block,.edges-block{margin:0 0 16px}
+.opts-block h3,.edges-block h3{margin:0 0 4px}
+.src-line{font-size:var(--fs-xs);color:var(--muted);margin:4px 0 0}
+.empty{padding:20px 4px;color:var(--muted);font-size:var(--fs-s)}
+
+/* picker */
+.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.tasks{display:grid;gap:2px}
+.task{position:relative}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task label{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:var(--r-md);cursor:pointer;font-size:var(--fs-s);color:var(--muted)}
+.task label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:none}
+.task label:hover{color:var(--ink)}
+.task input:checked+label{color:var(--ink);background:var(--surface);font-weight:500}
+.task input:checked+label::before{background:var(--p-verify)}
+.task input:focus-visible+label{outline:2px solid var(--ink);outline-offset:1px}
+.rec{display:grid;gap:12px;min-width:0}
+.rec h3{font-size:15px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.seq li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.seq .num,.cnode .num{font:600 var(--fs-xs)/20px var(--mono);color:var(--muted);text-align:center}
+.seq .sk{display:inline-flex;align-items:center;gap:6px;font:600 var(--fs-s)/1.5 var(--mono);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.seq p{font-size:var(--fs-s);color:var(--muted)}
+.note{padding:2px 0 2px 12px;position:relative;font-size:var(--fs-s);color:var(--muted)}
+.note::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--p-define)}
+
+/* scenarios */
+.scn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.chain{display:grid;gap:2px}
+.cnode{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;text-align:left;padding:6px 8px;border-radius:var(--r-md);width:100%}
+.cnode .bx{display:grid;gap:0;min-width:0}
+.cnode .bx b{font:600 var(--fs-s)/1.4 var(--mono);overflow-wrap:anywhere}
+.cnode .bx span{font-size:var(--fs-xs);color:var(--muted)}
+.cnode:hover{background:var(--surface)}
+.cnode[aria-current="step"]{background:var(--surface)}
+.cnode[aria-current="step"] .num{color:var(--ink)}
+.cnode.past .num{color:var(--ink)}
+.cmd-box{display:grid;gap:10px;min-width:0;font-size:var(--fs-s)}
+.cmd-box h4{font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scn-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.scn-out{margin-top:16px}
+
+footer{padding:36px 0 48px;color:var(--muted);font-size:var(--fs-xs)}
+footer .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,12px);background:var(--accent);color:var(--on-accent);padding:6px 12px;border-radius:var(--r-pill);font-size:var(--fs-s);opacity:0;pointer-events:none;transition:opacity var(--t2),transform var(--t2);z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:960px){
-  .hero-grid,.ways,.anat,.helper,.scn,.setup{grid-template-columns:1fr;gap:32px}
-  .rec{position:static}
-  .toolbar{grid-template-columns:1fr;position:static}
-  .facts{grid-template-columns:repeat(2,1fr);gap:24px 48px}
+@media (max-width:760px){
+  .hero-grid,.picker,.scn{grid-template-columns:minmax(0,1fr);gap:20px}
+  .layers{grid-template-columns:minmax(0,1fr)}
+  .tp-row{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:640px){
-  .wrap{padding:0 16px}
-  section{padding-top:48px}
-  .hero{padding-top:48px}
-  .hero .lead{font-size:17px}
-  .grid{grid-template-columns:1fr}
-  .card-body{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr;gap:0}
-  .node{margin-right:0;margin-bottom:24px;min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px}
-  .node:last-child{margin-bottom:0}
-  .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:0;height:24px;border-top:0;border-left:1.5px solid var(--ink)}
-  .node:not(:last-child)::before{right:auto;left:calc(50% - 4px);top:auto;bottom:-24px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
-  .anat li{grid-template-columns:24px 1fr}
-  .anat li span{grid-column:2}
-  .diagram{padding:16px}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  section{padding-top:28px}
+  .top .wrap{gap:8px}
+  .brand .bn{display:none}
+  .diagram{padding:8px 0}
   .diagram .hint{display:block}
-  .brand span{display:none}
-  .search kbd{display:none}
-  .fact b{font-size:32px}
-  .card.open{grid-column:auto}
+  .card-meta .cat{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
-  html{scroll-behavior:auto}
 }
 @media print{
   @page{margin:12mm}
+  html{--paper:#ffffff;--ink:#0d0d0d;--muted:#646f79;--line:#f3f3f3;--surface:#f3f3f3}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:11px}
   .top,.hero,section:not(#cheat),footer .noprint,.toast,.noprint{display:none!important}
   #cheat{padding:0}
-  .tablewrap{border-radius:0;overflow:visible}
   table{min-width:0;font-size:10.5px}
-  thead th{position:static}
   tr{break-inside:avoid}
-  h2{font-size:22px}
-  footer{padding:12px 0 0}
 }
 
-/* ===== CSS tambahan (tool panel, kotak perintah, diagram cara panggil, pemilih, statistik) ===== */
-.tool-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.tool-panel{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card)}
-.tp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
-.tp-h h3{font-size:24px}
-.tp-row{display:grid;grid-template-columns:168px 1fr;gap:8px 24px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:start}
-.tp-row:last-child{border-bottom:0}
-.tp-row>b{font-weight:500;color:var(--primary)}
-.tp-row p{margin:0}
-.tp-row p+p,.tp-row .cmd+p,.tp-row p+.cmd{margin-top:12px}
-.tp-row .cmd+.cmd{margin-top:12px}
-.tp-row .cmd .lab{font-size:16px}
-.tp-src{font:400 12px/1.5 var(--mono);color:var(--ink-3)}
-.lvl{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:2px 12px;font-size:16px}
-.subtle{color:var(--ink-3);font-size:16px}
-.invu,.invm{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
-.invu{background:var(--p-define)}
-.invm{background:var(--p-build)}
-.hint{font-size:16px;color:var(--primary);margin:8px 0 0}
-.diagram{overflow-x:auto;min-width:0}
-.svg-node.sel rect{stroke-width:3.5}
-.card .tag{max-width:min(100%,16rem);overflow:hidden;text-overflow:ellipsis}
-.matrix{margin-top:48px}
-.matrix h3{margin-bottom:16px}
-.yes,.no,.part{display:inline-block;border:1px solid var(--ink);border-radius:var(--r-pill);padding:0 8px;font-size:16px;white-space:nowrap}
-.yes{background:var(--p-verify)}
-.no{background:var(--paper);color:var(--ink-3);border-style:dashed}
-.part{background:var(--p-define)}
-.cmd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.cmd-chips .chip{font:600 16px/1.2 var(--mono)}
-.card-top{flex-wrap:wrap;row-gap:8px}
-.card-top .nm{flex:0 1 auto;word-break:normal;overflow-wrap:anywhere}
-.cmd-box{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;padding:20px 24px;display:grid;gap:16px}
-.cmd-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
-.cmd-top h3{font:600 24px/1.2 var(--mono)}
-.cmd-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px}
-.cmd-body h4{font:400 16px/1.5 var(--font);color:var(--primary);margin-bottom:8px}
-.cmd-body ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
-.cmd-body li{display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:s}
-.cmd-body li::before{content:counter(s);width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono)}
-.cmd-body .full{grid-column:1/-1}
-.avail{display:grid;gap:8px}
-.avail div{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
-.avail div:last-child{border-bottom:0;padding-bottom:0}
-.avail b{font-weight:500}
-.anat2{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
-.anat2>div,.cmd-body>*,.tp-row>*{min-width:0}
-.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.layer{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:grid;gap:4px;align-content:start}
-.layer b{font-size:16px}
-.layer .k{font:600 12px/1 var(--mono);color:var(--ink-3)}
-.layer code{white-space:normal;word-break:break-word}
-.vs td:first-child,.vs th:first-child{width:22%}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
-.picker>*,.scn>*,.stats>*{min-width:0}
-@media (max-width:960px){
-  .picker,.stats{grid-template-columns:1fr}
-
-  .cmd-body{grid-template-columns:1fr}
-  .layers{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  .tp-row{grid-template-columns:1fr}
-  .avail div{grid-template-columns:1fr;gap:2px}
-  .cmd-top{padding:16px}
-  .cmd-body{padding:16px}
-}
-
-.tablewrap{min-width:0;max-width:100%;width:100%}
-.wrap{min-width:0}
-
-p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail code,td code,th code,.lvl{white-space:pre-wrap;word-break:break-word}
-
-.card .tr b{white-space:nowrap;flex:0 0 auto}
-.card .tr>span{min-width:0}
-.navl a{padding:8px 10px}
-
-/* Two-column layout for the rules / quick values section (no motion demo). */
-.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+/* ===== extra CSS slot: optional sections (quick values, rules). Keep the palette and the dot/bar indicator rule. ===== */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .demo-grid,.demo-grid>*{min-width:0;max-width:100%}
 .demo-grid table{min-width:0}
-@media (max-width:720px){
-  .demo-grid{grid-template-columns:minmax(0,1fr)}
-}
-
+@media (max-width:720px){.demo-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head>
+
 <body>
-<!-- body.html: page skeleton. Fill every marker; t:key tokens (double braces) are UI strings that build.py fills from locale.json.
+<div id="app"></div>
+<template id="L-en">
+<!-- body.html: page skeleton, rendered once per language inside its own template element. Replace every TODO-TEXT; t:key tokens (double braces) are UI strings that build.py fills from that language's locale.json.
      Element IDs are used by app.js and verify.py: do not change them.
-     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, compare, cheat, footer.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, cheat, footer.
+     No comparison with other repos or owners: the page stands on this repo's own README, docs and SKILL.md files.
      OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
-     One nav <a> per section that exists. -->
+     One nav <a> per section that exists. Indicators: .dot or the rounded bar only. -->
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
+      <span class="bn">anti-slop</span>
+    </a>
+    <nav class="navl" aria-label="Page sections">
+      <a href="#pasang">Install</a>
+      <a href="#alur">Flow</a>
+      <a href="#muat">Invoke</a>
+      <a href="#skill">7 skills</a>
+      <a href="#pilih">Pick</a>
+      <a href="#skenario">Scenarios</a>
+      <a href="#cheat">Table</a>
+    </nav>
+    <div class="prefs noprint">
+      <div class="seg" role="group" aria-label="Page language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="Color theme"><button type="button" data-set-theme="dark">Dark</button><button type="button" data-set-theme="light">Light</button></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Rules that keep AI UI, copy, and comments from <mark>feeling</mark> <mark class="m2">generic</mark></h1>
+      <p class="lead"><b>miqdadbadjuber/anti-slop</b> is a rulebook a coding agent reads when its task creates, edits, or reviews UI, web pages, user-facing copy, or code comments. It is a filter, not a style guide: it does not pick colors, fonts, or layout. It holds 40 rules in three tiers and seven skills that load only when needed.</p>
+      <div class="cta">
+        <a class="btn pri" href="#pasang">Install</a>
+        <a class="btn" href="#skill">See all skills</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>fastest steps</span><span>click Copy</span></div>
+      <div class="panel-b">
+      <ol class="steps">
+        <li><b><span>1.</span> Install from the README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>npx antislop-ai</pre><button class="copy" type="button">Copy</button></div></div>
+        </li>
+        <li><b><span>2.</span> Or the second method in the README</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>npx skills add miqdadbadjuber/anti-slop</pre><button class="copy" type="button">Copy</button></div></div>
+        </li>
+        <li><b><span>3.</span> Ask for UI, copy, or comment work</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>Build the pricing page and follow antislop</pre><button class="copy" type="button">Copy</button></div></div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>7</b><span>skills in the skills/ folder</span></div>
+      <div><b>0</b><span>commands</span></div>
+      <div><b>0</b><span>agents</span></div>
+      <div><b>0</b><span>hook files</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Install: <mark class="m2">5 ways in the README</mark></h2>
+      <p class="lead">README mentions <b>5 ways</b> to install: npx, npx skills, Claude Code (plugin), Other, Manual copy. This repo has 0 commands, 0 agents, and 0 hook files per the census. </p>
+    </div>
+    <div class="tool-chips" id="toolChips" role="tablist" aria-label="Choose an install method"></div>
+    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    <div class="matrix">
+      <h3>One-screen comparison</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Command</th><th scope="col">Update</th><th scope="col">What you get</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs). Only if SKILL.md has concrete values.
+     See optional/. Add <a href="#nilai"> to the nav. -->
+
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>From install to the <mark class="m3">Delivery Gate</mark></h2>
+      <p class="lead">How the skills in this repo chain together, in about four to six steps. Each node is cited from a file in the repo. Four steps from the README and the core SKILL.md. Click a node to read the step and its source.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 900 360" role="group" aria-label="Flow diagram: Qwen Code - Skills, Skills, Other" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      </svg>
+      <p class="hint">Scroll the diagram sideways to see all of it.</p>
+    </div>
+    <div class="detail" id="lifeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="muat">
+  <div class="wrap">
+    <div class="anat2">
+      <div>
+        <h3>How skills are <u>invoked</u></h3>
+        <p class="lead">README does not mention a call prefix. 0 of 7 skills use <code>disable-model-invocation: true</code>, so only you can trigger them.</p>
+        <div class="layers">
+          <div class="layer"><span class="k">PREFIX</span><b>Call spelling</b><span>Type the skill name; README does not mention a prefix.</span></div>
+          <div class="layer"><span class="k">USER</span><b>Only you</b><span>No skill restricts the trigger.</span></div>
+          <div class="layer"><span class="k">AUTO</span><b>You or the agent</b><span>7 skills without disable-model-invocation.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="diagram">
+          <div class="eyebrow">Who can start a skill.</div>
+          <svg viewBox="-8 -8 916 256" role="group" aria-label="Invocation diagram" id="shipSvg">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+          </svg>
+          <p class="hint">Scroll the diagram sideways to see all of it.</p>
+        </div>
+        <div class="detail" id="shipDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>All <mark>7</mark> skills, grouped in five colors</h2>
+      <p class="lead">Five groups by surface: <mark>Core</mark> (1), <mark class="m2">UI and layout</mark> (2), <mark class="m3">Text and comments</mark> (2), <mark class="m4">Accessibility</mark> (1), <mark class="m5">Reference</mark> (1). The README lists the core and six add-ons; the grouping into five colors is ours. The label <u>illustrative example</u> marks examples, not transcripts.</p>
+    </div>
+    <div class="search noprint">
+      <label class="sr" for="q">Search skills</label>
+      <input id="q" type="search" placeholder="Search: antislop, antislop-code, antislop-copywriting…" autocomplete="off">
+    </div>
+    <div class="chip-row noprint" id="chips" style="margin-top:10px"></div>
+    <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Open all</button></div>
+    <div class="list" id="grid"></div>
+  </div>
+</section>
+
+<section id="pilih">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Which skill for <mark class="m2">which task</mark>?</h2>
+      <p class="lead">Pick your situation. You get an <b>ordered list of skills</b>, the reason for each step, and a prompt you can copy. Click a skill name to open its card.</p>
+    </div>
+    <div class="picker">
+      <div>
+        <p class="eyebrow">I am …</p>
+        <div class="tasks" id="tasks"></div>
+      </div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skenario">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>5 scenarios from start to finish</h2>
+      <p class="lead">A few end-to-end cases, each with an <b>exact prompt you can type</b>. Quoted text follows the README and docs; the source file is on each scenario.</p>
+    </div>
+    <div class="cmd-chips" id="scnTabs" role="tablist" aria-label="Choose a scenario"></div>
+    <div class="scn">
+      <div>
+        <div class="chain" id="scnChain"></div>
+      </div>
+      <div>
+        <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
+        <div class="scn-ctl">
+          <button class="btn sm" type="button" id="scnPrev">Previous</button>
+          <button class="btn sm pri" type="button" id="scnNext">Next</button>
+          <span class="subtle" id="scnCnt"></span>
+        </div>
+        <div class="scn-out" id="scnOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cheat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One-page summary</h2>
+      <p class="lead">Needs, skills, and results. README does not mention a call prefix. Print-ready: other sections are hidden when printing.</p>
+      <div class="cta noprint"><button class="btn sm" type="button" id="printBtn">Print this table</button></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Need</th><th scope="col">Skill</th><th scope="col">Result</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+</main>
+
+<footer data-commit="aff9f88931fd0b168d4d350e6a94c17cd9682c7e" data-census="census.json">
+  <div class="wrap">
+    <span>Source: README.md and 7 SKILL.md files in miqdadbadjuber/anti-slop (v4.1.0, commit aff9f88, 6 Dec 2026 17.37 WIB, MIT, Copyright (c) 2026 Miqdad Badjuber (antislop)). Example input and output are illustrative; quoted descriptions follow the original SKILL.md.</span>
+    <span class="noprint">Press <code>/</code> to search skills.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</template>
+<template id="L-id">
+<!-- body.html: page skeleton, rendered once per language inside its own template element. Replace every TODO-TEXT; t:key tokens (double braces) are UI strings that build.py fills from that language's locale.json.
+     Element IDs are used by app.js and verify.py: do not change them.
+     Required order: hero, stats, install, flow, invoke, skill, pick, scenarios, cheat, footer.
+     No comparison with other repos or owners: the page stands on this repo's own README, docs and SKILL.md files.
+     OPTIONAL sections (only if the repo has the content): quick values, library, rules, commands. See references/AGENTS.md.
+     One nav <a> per section that exists. Indicators: .dot or the rounded bar only. -->
 <a class="sr" href="#main">Lewati ke isi</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">
       <i aria-hidden="true"><s class="c-d"></s><s class="c-b"></s><s class="c-v"></s><s class="c-r"></s><s class="c-s"></s></i>
-      anti-slop
+      <span class="bn">anti-slop</span>
     </a>
     <nav class="navl" aria-label="Bagian halaman">
       <a href="#pasang">Pasang</a>
@@ -443,16 +525,19 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
       <a href="#skill">7 skill</a>
       <a href="#pilih">Pilih</a>
       <a href="#skenario">Skenario</a>
-      <a href="#banding">vs lain</a>
       <a href="#cheat">Tabel</a>
     </nav>
+    <div class="prefs noprint">
+      <div class="seg" role="group" aria-label="Bahasa halaman"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="id">ID</button></div>
+      <div class="seg" role="group" aria-label="Tema warna"><button type="button" data-set-theme="dark">Gelap</button><button type="button" data-set-theme="light">Terang</button></div>
+    </div>
   </div>
 </header>
 <main id="main">
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>Aturan agar UI, teks, dan komentar dari AI <mark>tidak terasa</mark> <mark class="m2">generik</mark>.</h1>
+      <h1>Aturan agar UI, teks, dan komentar dari AI <mark>tidak terasa</mark> <mark class="m2">generik</mark></h1>
       <p class="lead"><b>miqdadbadjuber/anti-slop</b> adalah buku aturan yang dibaca agen pengodean saat tugasnya membuat, mengubah, atau meninjau UI, halaman web, teks untuk pengguna, atau komentar kode. Ia filter, bukan panduan gaya: tidak menentukan warna, font, atau layout. Isinya 40 aturan dalam tiga tingkat dan tujuh skill yang dimuat hanya saat dibutuhkan.</p>
       <div class="cta">
         <a class="btn pri" href="#pasang">Pasang</a>
@@ -460,18 +545,20 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
       </div>
     </div>
     <div class="panel">
-      <div class="panel-h"><span>langkah tercepat</span><span class="subtle">klik Salin</span></div>
-      <ol class="steps" style="padding:16px 20px 20px;margin:0;display:grid;gap:16px;list-style:none">
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">1.</span> Pasang dari README</b>
+      <div class="panel-h"><span>langkah tercepat</span><span>klik Salin</span></div>
+      <div class="panel-b">
+      <ol class="steps">
+        <li><b><span>1.</span> Pasang dari README</b>
           <div class="cmd"><div class="row"><pre data-copy-src>npx antislop-ai</pre><button class="copy" type="button">Salin</button></div></div>
         </li>
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">2.</span> Atau cara kedua di README</b>
+        <li><b><span>2.</span> Atau cara kedua di README</b>
           <div class="cmd"><div class="row"><pre data-copy-src>npx skills add miqdadbadjuber/anti-slop</pre><button class="copy" type="button">Salin</button></div></div>
         </li>
-        <li style="display:grid;gap:8px"><b style="font-weight:500"><span style="font-weight:600">3.</span> Pakai di UI pertamamu</b>
-          <div class="cmd"><div class="row"><pre data-copy-src>/antislop-ui</pre><button class="copy" type="button">Salin</button></div></div>
+        <li><b><span>3.</span> Minta pekerjaan UI, teks, atau komentar</b>
+          <div class="cmd"><div class="row"><pre data-copy-src>Build the pricing page and follow antislop</pre><button class="copy" type="button">Salin</button></div></div>
         </li>
       </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -479,10 +566,10 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
 <section>
   <div class="wrap">
     <div class="stats">
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">7</b><span class="subtle">skill di folder skills/</span></div>
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">0</b><span class="subtle">command</span></div>
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">0</b><span class="subtle">agent</span></div>
-      <div><b style="font-size:32px;font-weight:300;letter-spacing:-.04em;display:block">0</b><span class="subtle">file hook</span></div>
+      <div><b>7</b><span>skill di folder skills/</span></div>
+      <div><b>0</b><span>command</span></div>
+      <div><b>0</b><span>agent</span></div>
+      <div><b>0</b><span>file hook</span></div>
     </div>
   </div>
 </section>
@@ -490,8 +577,8 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
 <section id="pasang">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Pasang: <mark class="m2">banyak cara di README</mark></h2>
-      <p class="lead">README menyebut <b>5 cara</b> pasang yang dibahas di sini: installer, npx skills, plugin Claude Code, plugin Codex, dan satu berkas. Ada pintu plugin lain untuk agen lain, ditulis lengkap di README. Tidak ada command, agent, atau file hook di repo ini menurut census.</p>
+      <h2>Pasang: <mark class="m2">5 cara di README</mark></h2>
+      <p class="lead">README menyebut <b>5 cara</b> pasang: npx, npx skills, Claude Code (plugin), Lainnya, Salin manual. Repo ini punya 0 command, 0 agent, dan 0 file hook menurut census. </p>
     </div>
     <div class="tool-chips" id="toolChips" role="tablist" aria-label="Pilih cara pasang"></div>
     <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
@@ -507,19 +594,18 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
   </div>
 </section>
 
-<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs) with a small demo.
-     Only if SKILL.md has concrete values. See optional/quick-reference-demo.css and
-     optional/quick-reference-section.example.html. Add <a href="#nilai"> to the nav. -->
+<!-- OPTIONAL <section id="nilai">: quick values (curves, durations, springs). Only if SKILL.md has concrete values.
+     See optional/. Add <a href="#nilai"> to the nav. -->
 
 <section id="alur">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Dari pasang sampai <mark class="m3">laporan Delivery Gate</mark></h2>
-      <p class="lead">Cara skill-skill di repo ini berantai, sekitar empat sampai enam langkah. Tiap simpul dikutip dari berkas di repo. Klik simpul untuk membaca kutipan yang dirujuk.</p>
+      <h2>Dari pasang sampai <mark class="m3">Delivery Gate</mark></h2>
+      <p class="lead">Cara skill-skill di repo ini berantai, sekitar empat sampai enam langkah. Tiap simpul dikutip dari berkas di repo. Empat langkah dari README dan SKILL.md inti. Klik node untuk membaca langkah dan sumbernya.</p>
     </div>
-    <div class="diagram panel" style="padding:24px 16px 8px">
-      <svg viewBox="0 0 900 180" role="group" aria-label="Diagram alur: Pasang, Pilih mode, Beri arah, Kerjakan, Delivery Gate" id="lifeSvg">
-        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+    <div class="diagram">
+      <svg viewBox="0 0 900 360" role="group" aria-label="Diagram alur: Qwen Code - Skills, Skills, Lainnya" id="lifeSvg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
       </svg>
       <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
     </div>
@@ -532,18 +618,18 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
     <div class="anat2">
       <div>
         <h3>Cara skill <u>dipanggil</u></h3>
-        <p class="lead" style="font-size:16px">Skill ini dimuat otomatis kalau tugasnya cocok, dan bisa dipanggil dengan nama. README menuliskannya seperti <code>/antislop-ui</code>.</p>
+        <p class="lead">README tidak menyebut awalan panggil. 0 dari 7 skill memakai <code>disable-model-invocation: true</code>, jadi hanya kamu yang boleh memicunya.</p>
         <div class="layers">
-          <div class="layer"><span class="k">AWALAN</span><b>Ejaan panggil</b><span>/antislop-ui, /antislop-copywriting, /antislop-human, dan seterusnya.</span></div>
-          <div class="layer"><span class="k">PENGGUNA</span><b>Hanya kamu</b><span>Tidak ada skill yang membatasi pemicunya.</span></div>
-          <div class="layer"><span class="k">OTOMATIS</span><b>Otomatis</b><span>Semua 7 skill tanpa disable-model-invocation.</span></div>
+          <div class="layer"><span class="k">AWALAN</span><b>Ejaan panggil</b><span>Ketik nama skill; README tidak menyebut awalan.</span></div>
+          <div class="layer"><span class="k">PENGGUNA</span><b>Hanya kamu</b><span>Tidak ada skill yang membatasi pemicu.</span></div>
+          <div class="layer"><span class="k">OTOMATIS</span><b>Kamu atau agen</b><span>7 skill tanpa disable-model-invocation.</span></div>
         </div>
       </div>
       <div>
-        <div class="diagram panel" style="padding:24px 16px 8px">
-          <div class="eyebrow">dua cara skill ini mulai</div>
+        <div class="diagram">
+          <div class="eyebrow">Siapa yang bisa memulai skill.</div>
           <svg viewBox="-8 -8 916 256" role="group" aria-label="Diagram cara dipanggil" id="shipSvg">
-            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d0d0d"/></marker></defs>
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
           </svg>
           <p class="hint">Geser diagram ke samping untuk melihat seluruhnya.</p>
         </div>
@@ -557,18 +643,15 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
   <div class="wrap">
     <div class="sec-head">
       <h2>Semua <mark>7</mark> skill, dikelompokkan lima warna</h2>
-      <p class="lead">Pemetaan lima warna, pilihan saya karena README hanya punya satu tabel Skills: <mark>Inti</mark> (1), <mark class="m2">UI dan layout</mark> (2), <mark class="m3">Teks dan komentar</mark> (2), <mark class="m4">Aksesibilitas</mark> (1), <mark class="m5">Referensi</mark> (1). Tiap kartu menampilkan satu contoh. Contoh tambahan ada di dalam kartu. Label <u>contoh ilustrasi</u> menandai contoh, bukan transkrip.</p>
+      <p class="lead">Lima grup menurut permukaan: <mark>Inti</mark> (1), <mark class="m2">UI dan layout</mark> (2), <mark class="m3">Teks dan komentar</mark> (2), <mark class="m4">Aksesibilitas</mark> (1), <mark class="m5">Referensi</mark> (1). README mencantumkan inti dan enam tambahan; pembagian ke lima warna dibuat di halaman ini. Label <u>contoh ilustrasi</u> menandai contoh, bukan transkrip.</p>
     </div>
-    <div class="filters noprint" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:8px">
-      <div class="search" style="flex:1;min-width:min(100%,240px);position:relative">
-        <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--primary)" aria-hidden="true">⌕</span>
-        <label class="sr" for="q">Cari skill</label>
-        <input id="q" type="search" placeholder="Cari: antislop, antislop-code, antislop-copywriting…" autocomplete="off">
-      </div>
+    <div class="search noprint">
+      <label class="sr" for="q">Cari skill</label>
+      <input id="q" type="search" placeholder="Cari: antislop, antislop-code, antislop-copywriting…" autocomplete="off">
     </div>
-    <div class="chip-row noprint" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div>
+    <div class="chip-row noprint" id="chips" style="margin-top:10px"></div>
     <div class="meta-row"><span id="resCount"></span><button class="btn sm noprint" type="button" id="toggleAll">Buka semua</button></div>
-    <div class="grid" id="grid"></div>
+    <div class="list" id="grid"></div>
   </div>
 </section>
 
@@ -580,7 +663,7 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
     </div>
     <div class="picker">
       <div>
-        <p class="subtle" style="margin-bottom:8px">Aku sedang …</p>
+        <p class="eyebrow">Aku sedang …</p>
         <div class="tasks" id="tasks"></div>
       </div>
       <div class="rec" id="rec" aria-live="polite"></div>
@@ -601,43 +684,23 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
       </div>
       <div>
         <div class="cmd-box" id="scnDetail" aria-live="polite"></div>
-        <div class="cta" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <div class="scn-ctl">
           <button class="btn sm" type="button" id="scnPrev">Sebelumnya</button>
           <button class="btn sm pri" type="button" id="scnNext">Berikutnya</button>
           <span class="subtle" id="scnCnt"></span>
         </div>
-        <div class="panel" style="margin-top:24px;padding:16px 20px" id="scnOut"></div>
+        <div class="scn-out" id="scnOut"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="banding">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Beda singkat dengan <mark class="m4">bundle sebelumnya</mark></h2>
-      <p class="lead">Pembanding: jakubkrehel/skills, koleksi skill antarmuka lain di katalog ini.</p>
-    </div>
-    <div class="tablewrap vs">
-      <table>
-        <thead><tr><th scope="col">Hal</th><th scope="col">miqdadbadjuber/anti-slop</th><th scope="col">jakubkrehel/skills</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Fokus</th><td>Filter: 40 aturan yang menolak UI, teks, dan komentar generik. Tidak menentukan warna, font, atau layout; arah datang dari DESIGN.md.</td><td>Koleksi 16 skill untuk membangun antarmuka bagus: tinjau, poles, aksesibilitas, layout, tulisan, dan alat bantu.</td></tr>
-          <tr><th scope="row">Jumlah</th><td>7 skill, 0 command, 0 agent, 0 hook.</td><td>16 skill, 0 command, 0 agent, 0 hook.</td></tr>
-          <tr><th scope="row">Cara aktif</th><td>0 skill hanya pengguna, 7 otomatis.</td><td>7 skill khusus dipanggil pengguna, 9 otomatis.</td></tr>
-          <tr><th scope="row">Pasang</th><td>npx antislop-ai</td><td>npx skills add jakubkrehel/skills</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="cheat" style="padding-bottom:64px">
+<section id="cheat">
   <div class="wrap">
     <div class="sec-head">
       <h2>Ringkasan satu halaman</h2>
-      <p class="lead">Kebutuhan, skill, dan hasilnya. Tujuh skill dalam satu tabel. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
-      <div class="cta noprint" style="margin-top:16px"><button class="btn" type="button" id="printBtn">Cetak tabel ini</button></div>
+      <p class="lead">Kebutuhan, skill, dan hasilnya. README tidak menyebut awalan panggil. Siap dicetak: bagian lain halaman disembunyikan saat mencetak.</p>
+      <div class="cta noprint"><button class="btn sm" type="button" id="printBtn">Cetak tabel ini</button></div>
     </div>
     <div class="tablewrap"><table>
       <thead><tr><th scope="col">Kebutuhan</th><th scope="col">Skill</th><th scope="col">Hasil</th></tr></thead>
@@ -648,27 +711,576 @@ p code,.lead code,li code,.tp-row code,.note code,.x code,.subtle code,.detail c
 </section>
 </main>
 
-<footer data-commit="80ff9f6b59470c45bc1766d00e32c941449c97b8" data-census="census.json">
+<footer data-commit="aff9f88931fd0b168d4d350e6a94c17cd9682c7e" data-census="census.json">
   <div class="wrap">
-    <span>Sumber: README.md dan 7 berkas SKILL.md di miqdadbadjuber/anti-slop (v4.0.2, commit 80ff9f6, 4 Des 2026 21.32 WIB, MIT, Copyright (c) 2026 Miqdad Badjuber (antislop)). Contoh input dan output adalah ilustrasi; deskripsi yang dikutip mengikuti SKILL.md asli.</span>
+    <span>Sumber: README.md dan 7 berkas SKILL.md di miqdadbadjuber/anti-slop (v4.1.0, commit aff9f88, 6 Des 2026 17.37 WIB, MIT, Copyright (c) 2026 Miqdad Badjuber (antislop)). Contoh input dan output adalah ilustrasi; deskripsi yang dikutip mengikuti SKILL.md asli.</span>
     <span class="noprint">Tekan <code>/</code> untuk mencari skill.</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-<script>
+</template>
+<script>var APP={};var META={"en": {"title": "Cheatsheet miqdadbadjuber/anti-slop: 7 skills, cheatsheet", "desc": "Interactive cheatsheet for miqdadbadjuber/anti-slop: install, 7 skills, flow, skill picker, scenarios, and a summary table."}, "id": {"title": "Cheatsheet miqdadbadjuber/anti-slop: 7 skill, contekan", "desc": "Cheatsheet interaktif Bahasa Indonesia untuk miqdadbadjuber/anti-slop: cara pasang, 7 skill, alur, pemilih skill, skenario, dan tabel ringkas."}};</script>
+<script id="app-en">
+APP["en"]=function(){
 "use strict";
 /* ===== data1.js: categories + all skills =====
-   Fill every marker. All page copy is in the chosen language (see locale.json _lang).
+   Replace EVERY TODO-TEXT. All page copy is in the chosen language (see locale.json _lang).
    Categories: use the repo's own groups; split or merge to exactly five, then explain it on the page.
    Category ids stay d b v r s (color slots in the CSS). mk = the mark.mN number for highlights on cards. */
 var CATS=[
-  {"id": "d", "name": "Inti", "mk": "1"},
-  {"id": "b", "name": "UI dan layout", "mk": "2"},
-  {"id": "v", "name": "Teks dan komentar", "mk": "3"},
-  {"id": "r", "name": "Aksesibilitas", "mk": "4"},
-  {"id": "s", "name": "Referensi", "mk": "5"}
+  {id:"d",name:"Core",mk:"1"},
+  {id:"b",name:"UI and layout",mk:"2"},
+  {id:"v",name:"Text and comments",mk:"3"},
+  {id:"r",name:"Accessibility",mk:"4"},
+  {id:"s",name:"Reference",mk:"5"}
+];
+var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+/* How a skill is triggered. Key = the s.inv value. c = CSS class (invu yellow, invm blue).
+   Add other keys if the repo has them (e.g. boot). t = badge text. */
+var INV={
+  user:{t:"only you type it",c:"invu"},
+  model:{t:"can run automatically",c:"invm"}
+};
+/* call prefix, e.g. "/name:" for a Claude plugin, or "" if none */
+var MODE="multi-skill"; /* single-skill when the census finds exactly one skill */
+var CALL_PREFIX="";
+/* note under the order in the Picker (md markup allowed) */
+var PICKER_NOTE="Order and reasons are **illustrative examples**; check each skill's SKILL.md before use.";
+
+/* n skill folder name, c category, g sub-tag, inv INV key, d summary, t when to use, cmd how to call,
+   i example input, o example output (illustrative, array of lines), s see also (names must exist in SK), x note.
+   Markup inside strings: **bold**  `code`  __underline__  ==highlight==
+   SK.length must equal the number of skill folders in the repo (verify --cards). The rows below are only a mold. */
+var SK=[
+{n:"antislop",c:"d",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"The core filter: **40 rules in three tiers**, the Delivery Gate, and the Liveliness Toolkit.",
+ t:"SKILL.md quote: \"Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments\"",
+ i:"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+ o:["The mode is saved once and applies to every agent and project.", "The during or after question does not come back in a new session."],
+ s:["antislop-ui"],
+ x:"Original description: \"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.\" File: skills/antislop/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[{"i": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. `npx antislop-ai --update` is the shortest path for the first two routes: it replaces every antislop folder it finds, at project and global scope, prints the release it replaced, and asks nothing.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "On the first antislop activation for UI, web, copy, or code comment work in each session, resolve the mode in this order. For a task with no UI, copy, interface, or comment surface, do not activate antislop, do not ask the mode question, and continue the task.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "`antislop.md` is a **filter**, not a style guide. It stops AI coding agents from producing generic, recognizable \"AI slop\" UI, without falling into the opposite failure: a sterile, lifeless default.", "o": [], "src": "skills/antislop/SKILL.md"}],
+ src:"skills/antislop/SKILL.md",
+ opts:[{"n": "--update", "d": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. npx antislop-ai --updat...", "src": "skills/antislop/SKILL.md"}, {"n": "-p", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "-g", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "--force", "d": "- **Cline**: cline plugin install https://github.com/miqdadbadjuber/anti-slop.git --force", "src": "skills/antislop/SKILL.md"}, {"n": "--extensions", "d": "- **The Pi package** (pi install git:github.com/miqdadbadjuber/anti-slop): run pi update --extensions. The declaration lives in Pi's settings file rather than in a folder, so --update cannot see it.", "src": "skills/antislop/SKILL.md"}, {"n": "Antigravity", "d": "`agy plugin install https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Codex", "d": "`codex plugin marketplace upgrade anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Cursor", "d": "`agent plugin marketplace update https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}],
+ edges:[{"t": "These are the most common patterns found in AI-generated designs. Use this ta...", "d": "These are the most common patterns found in AI-generated designs. Use this table to **audit** your output: scan for clusters, then ask each one \"what does this serve?\" A single pattern from this list is fine if it serves a purpose, unless a **Hard Gate** rule in Part 2 forbids it (R-02, R-03, R-17, R-18, R-23 to R-2...", "src": "skills/antislop/SKILL.md"}, {"t": "**FORBIDDEN**: FAQ containing template questions that are not specific to the...", "d": "**FORBIDDEN**: FAQ containing template questions that are not specific to the product", "src": "skills/antislop/SKILL.md"}, {"t": "Every question in the FAQ must address a real concern of that product's users", "d": "Every question in the FAQ must address a real concern of that product's users", "src": "skills/antislop/SKILL.md"}, {"t": "If you do not know what questions are actually asked, do not create an FAQ se...", "d": "If you do not know what questions are actually asked, do not create an FAQ section", "src": "skills/antislop/SKILL.md"}, {"t": "A generic FAQ does more damage to trust than having no FAQ at all", "d": "A generic FAQ does more damage to trust than having no FAQ at all", "src": "skills/antislop/SKILL.md"}]},
+{n:"antislop-code",c:"v",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Code comments: remove the generic AI ones, keep the ones that carry information.",
+ t:"Load it with the core when the task touches code comments.",
+ i:"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+ o:["Decorative comments, comments that restate the obvious, and line-by-line narration are removed.", "The code itself is never touched."],
+ s:["antislop"],
+ x:"Original description: \"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.\" File: skills/antislop-code/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill filters comments that read as generically AI (decorative, restating the obvious, stiff, loud) while preserving the comments that carry real information. It references core rules by number and never duplicates or renumbers them. Load it when the task writes or edits code comments.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "// Stripe may retry webhook deliveries for up to three days.\n// Ignore duplicate events using the event ID.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "Run these alongside the core Delivery Gate when the task touches comments. All answers must be **yes**:", "o": [], "src": "skills/antislop-code/SKILL.md"}],
+ src:"skills/antislop-code/SKILL.md"},
+{n:"antislop-copywriting",c:"v",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Headlines, CTAs, tone, and AI writing patterns, each with a Before and After example.",
+ t:"SKILL.md quote: \"Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns\"",
+ i:"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.",
+ o:["Empty hype and made-up numbers are gone.", "The rewrite adds no fact, name, number, or quote that is not in the source."],
+ s:["antislop"],
+ x:"Original description: \"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.\" File: skills/antislop-copywriting/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[],
+ src:"skills/antislop-copywriting/SKILL.md",
+ opts:[{"n": "Before", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "After", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "Rule", "d": "** R-16, R-36.", "src": "skills/antislop-copywriting/SKILL.md"}],
+ edges:[{"t": "**The pattern:** model caveats left inside a deliverable: \"As of my last upda...", "d": "**The pattern:** model caveats left inside a deliverable: \"As of my last update\", \"As of my knowledge cutoff\", \"I don't have access to real-time data\", \"I cannot browse the internet, but\".", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Why it reads as AI:** only a language model talks about its training cutoff...", "d": "**Why it reads as AI:** only a language model talks about its training cutoff. In copy, the disclaimer is a leftover from a chat, and it marks a fact nobody verified.", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Before:**", "d": "**Before:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**After:**", "d": "**After:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Rule:** R-02, R-17 (no number without a real source).", "d": "**Rule:** R-02, R-17 (no number without a real source).", "src": "skills/antislop-copywriting/SKILL.md"}]},
+{n:"antislop-human",c:"r",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Contrast, keyboard, focus, states, and interaction affordances, plus a contrast checker.",
+ t:"Load it with the core when the result must work for everyone: contrast, keyboard, focus, states.",
+ i:"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+ o:["Findings for contrast, focus, and missing states.", "The contrast checker (a Python script) handles color pairs you cannot judge by eye."],
+ s:["antislop", "antislop-layoutmobile"],
+ x:"Original description: \"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.\" File: skills/antislop-human/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the human concern: the UI must stay usable by people with different eyes, hands, and setups. Contrast, keyboard, focus, states, and the mobile details that exclude people.", "o": [], "src": "skills/antislop-human/SKILL.md"}, {"i": "If the `${CLAUDE_SKILL_DIR}` variable is not available in this agent, point the script path at this skill's folder directly. The script exists so agents stop hallucinating AA. It takes two hex colors and prints the ratio and the verdict for both text sizes. If the file is missing, the formula and table below are complete on their own. Never block on the script.", "o": [], "src": "skills/antislop-human/SKILL.md"}],
+ src:"skills/antislop-human/SKILL.md",
+ opts:[{"n": "Tell", "d": "** a `<button>`, a `<summary>`, a `<label>` for a checkbox, a custom `[role=\"button\"]`, a clickable card, or a styled `<select>` that keeps the arrow cursor. Common after a CSS reset (Tailwind pref...", "src": "skills/antislop-human/SKILL.md"}, {"n": "Why", "d": "** the cursor is the first affordance a mouse user reads. An arrow over a control says \"this is text\", so people hesitate or never click. It reads as a template that was styled but never used.", "src": "skills/antislop-human/SKILL.md"}, {"n": "Fix", "d": "** every enabled interactive element gets `cursor: pointer`, set once in the base layer, not per component; disabled controls get `cursor: not-allowed`. Never put `cursor: pointer` on something tha...", "src": "skills/antislop-human/SKILL.md"}]},
+{n:"antislop-layoutmobile",c:"b",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Reflow at every width: breakpoints, grids, overflow, tap targets, and mobile navigation.",
+ t:"SKILL.md quote: \"Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets\"",
+ i:"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.",
+ o:["The layout is rearranged on purpose for each width.", "Not a shrunken desktop."],
+ s:["antislop", "antislop-human"],
+ x:"Original description: \"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.\" File: skills/antislop-layoutmobile/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[{"i": "Run these alongside the core Delivery Gate when the task is mobile or responsive layout work. All answers must be **yes**:", "o": [], "src": "skills/antislop-layoutmobile/SKILL.md"}],
+ src:"skills/antislop-layoutmobile/SKILL.md",
+ opts:[{"n": "Tell", "d": "** `overflow: hidden` on a container that clips content at narrow widths, hiding text or controls instead of letting them fit.", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Why", "d": "** clipping is hiding a failure. When a container cuts off its content because the layout cannot fit it, the user loses information and interaction (R-03). The zoom and text-resize angle on this is...", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Fix", "d": "** let the content reflow instead of clipping: allow the container to grow, wrap its content, or collapse it at the breakpoint. Clip only where cropping is the design intent (like a thumbnail), nev...", "src": "skills/antislop-layoutmobile/SKILL.md"}]},
+{n:"antislop-pixel",c:"s",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Rebuild a web UI 1:1, or extract a measured design.md, from a screenshot, link, or screen recording.",
+ t:"Load it when you have a screenshot, link, or recording to rebuild or measure.",
+ i:"<skill_dir>/scripts/shots.py",
+ o:["One output per run: index.html and styles.css, or design.md.", "Debug files are kept in .antislop-pixel/."],
+ s:["antislop", "antislop-ui"],
+ x:"Original description: \"Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates.\" File: skills/antislop-pixel/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[{"i": "<skill_dir>/scripts/record.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/capture.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/spec.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}],
+ src:"skills/antislop-pixel/SKILL.md"},
+{n:"antislop-ui",c:"b",g:"",inv:"model",
+ cmd:"Can trigger automatically (no disable-model-invocation).",
+ d:"Color, layout, components, decoration, motion, and page performance: UI slop patterns and their fixes.",
+ t:"SKILL.md quote: \"Use when building or editing any interface: color, layout, components, motion, and page performance\"",
+ i:"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.",
+ o:["UI slop is removed, and antislop asks once for a DESIGN.md or a reference.", "Without a direction, the result is labeled as an undirected draft."],
+ s:["antislop", "antislop-pixel"],
+ x:"Original description: \"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.\" File: skills/antislop-ui/SKILL.md. Other frontmatter: allowed-tools.",
+ ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the UI/visual concern: color, layout, components, decoration, structural flow, and motion. It references core rules by number and never duplicates or renumbers them. Load it when the task builds or edits a website, web app, or any interface.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "Direction is not optional for shippable UI. Check for `DESIGN.md` or `design.md`, or an explicit reference, before building. Linux and macOS are case-sensitive, so check both names. When both exist, `DESIGN.md` wins.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "The patterns above are landing-page shapes. These are the app-side equivalents: the defaults an agent reaches for when the screen is a dashboard, an admin panel, or any signed-in view. The rules they break are the same ones; only the shape is new.", "o": [], "src": "skills/antislop-ui/SKILL.md"}],
+ src:"skills/antislop-ui/SKILL.md"}
+];
+
+
+/* ===== data2.js: install methods per tool + two diagrams =====
+   TOOLS: only the ways the README gives. A tool named without steps: write "README does not mention it".
+   inst = [[label, command], ...]. mx = [short command, update, what you get] for the comparison table. */
+var TOOLS=[
+{name:"npx",lvl:"3 commands in README",
+ inst:[["Install via npx", "npx antislop-ai"], ["Install via npx", "npx antislop-ai --mode during"], ["Install via npx", "npx antislop-ai --update"]],
+ inv:"After install, call a skill by name. 0 of 7 skills only run if you type them.",
+ upd:"README says: npx antislop-ai --update",
+ note:"Commands quoted as-is from the README.",
+ src:"README.md line 101, 245, 255 · The installer (recommended)",
+ mx:["npx antislop-ai", "npx antislop-ai --update", "7 skills"]},
+{name:"npx skills",lvl:"1 commands in README",
+ inst:[["Install via npx", "npx skills add miqdadbadjuber/anti-slop"]],
+ inv:"After install, call a skill by name. 0 of 7 skills only run if you type them.",
+ upd:"README does not mention an update command.",
+ note:"Commands quoted as-is from the README.",
+ src:"README.md line 109 · The skills directory",
+ mx:["npx skills add miqdadbadjuber/anti-slop", "not mentioned in README", "7 skills"]},
+{name:"Claude Code (plugin)",lvl:"2 commands in README",
+ inst:[["Register marketplace", "/plugin marketplace add https://github.com/miqdadbadjuber/anti-slop"], ["Install plugin", "/plugin install antislop@anti-slop"]],
+ inv:"After install, call a skill by name. 0 of 7 skills only run if you type them.",
+ upd:"README does not mention an update command.",
+ note:"The .claude-plugin manifest uses the name: antislop, anti-slop, antislop, antislop, antislop, antislop. Commands quoted from the README.",
+ src:"README.md line 115, 116 · Claude Code - Plugin",
+ mx:["/plugin marketplace add https://github.com/miqdadbadjuber/anti-slop", "not mentioned in README", "7 skills"]},
+{name:"Other",lvl:"2 commands in README",
+ inst:[["Command 1", "codex plugin marketplace add miqdadbadjuber/anti-slop"], ["Command 2", "codex plugin add antislop@anti-slop"]],
+ inv:"After install, call a skill by name. 0 of 7 skills only run if you type them.",
+ upd:"README does not mention an update command.",
+ note:"Commands quoted as-is from the README.",
+ src:"README.md line 128, 129 · Codex - Plugin",
+ mx:["codex plugin marketplace add miqdadbadjuber/anti-slop", "not mentioned in README", "7 skills"]},
+{name:"Manual copy",lvl:"2 commands in README",
+ inst:[["Command 1", "git clone https://github.com/miqdadbadjuber/anti-slop.git"], ["Command 2", "curl -o antislop.md https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main/antislop.md"]],
+ inv:"After install, call a skill by name. 0 of 7 skills only run if you type them.",
+ upd:"README does not mention an update command.",
+ note:"Commands quoted as-is from the README.",
+ src:"README.md line 187, 218 · Qoder - Plugin",
+ mx:["git clone https://github.com/miqdadbadjuber/anti-slop.git", "not mentioned in README", "7 skills"]}
+];
+
+/* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
+   t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
+var LIFE_META={first:"f1",caption:"",captionY:204};
+var LIFE=[
+  {id:"f1",x:16,y:68,w:200,h:70,fill:"#FFE8A3",t:"Install",s:"npx antislop-ai",d:"Install with `npx antislop-ai` or one of the plugin routes in the README.",to:["f2"],src:"README.md"},
+  {id:"f2",x:236,y:68,w:200,h:70,fill:"#BCDCF7",t:"Core loads",s:"antislop",d:"On UI, web, copy, or comment work the agent loads the core: 40 rules in three tiers.",to:["f3"],src:"skills/antislop/SKILL.md"},
+  {id:"f3",x:456,y:68,w:200,h:70,fill:"#C3EBD2",t:"Add-on",s:"6 add-on skills",d:"The core is read together with the add-on for the surface: UI, copy, accessibility, layout, comments, or a pixel rebuild.",to:["f4"],src:"README.md"},
+  {id:"f4",x:676,y:68,w:200,h:70,fill:"#F8CBDC",t:"Delivery Gate",s:"antislop",d:"Before delivery the core runs the Delivery Gate on the result.",to:[],src:"skills/antislop/SKILL.md"}
+];
+
+/* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
+var SHIP_META={first:"kamu"};
+var SHIPG=[
+  {id:"kamu",x:16,y:80,w:170,h:70,fill:"#FFE8A3",t:"You type",s:"skill-name",d:"Call spelling: skill-name. Prefix from README: README does not mention a prefix.",to:["otomatis"]},
+  {id:"otomatis",x:260,y:80,w:200,h:70,fill:"#DCD1F6",t:"You or the agent",s:"7 skills",d:"No disable-model-invocation on antislop, antislop-code, antislop-copywriting, antislop-human, antislop-layoutmobile, antislop-pixel, antislop-ui.",to:[]}
+];
+
+
+/* ===== data3.js: task picker, scenarios, cheat table =====
+   Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
+var TASKS=[
+{id:"case-1",l:"The skills directory",
+ p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",
+ steps:[
+  {n:"antislop",w:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloa..."}
+ ],src:"README.md"},
+{id:"case-2",l:"Cursor - Plugin",
+ p:"Then open **Customize**, find **antislop**, and select **Install**.",
+ steps:[
+  {n:"antislop",w:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**."}
+ ],src:"README.md"},
+{id:"case-3",l:"Kimi Code - Plugin",
+ p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",
+ steps:[
+  {n:"antislop",w:"/plugins install https://github.com/miqdadbadjuber/anti-slop"}
+ ],src:"README.md"},
+{id:"case-4",l:"DeepSeek Harness - Plugin",
+ p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",
+ steps:[
+  {n:"antislop",w:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai"}
+ ],src:"README.md"},
+{id:"case-5",l:"Cline - Plugin",
+ p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",
+ steps:[
+  {n:"antislop",w:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer."}
+ ],src:"README.md"}
+];
+
+/* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
+   p copyable prompt, d explanation, o expected output (illustrative). */
+var SCN=[
+{t:"The skills directory",
+ out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",d:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone. npx skills add miqdadbadjuber/anti-slop",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
+ ]},
+{t:"Cursor - Plugin",
+ out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"Then open **Customize**, find **antislop**, and select **Install**.",d:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**.",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
+ ]},
+{t:"Kimi Code - Plugin",
+ out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",d:"/plugins install https://github.com/miqdadbadjuber/anti-slop",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
+ ]},
+{t:"DeepSeek Harness - Plugin",
+ out:"dsh plugin --profile desktop add antislop-ai",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",d:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai",o:"dsh plugin --profile desktop add antislop-ai",src:"README.md"}
+ ]},
+{t:"Cline - Plugin",
+ out:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",d:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",o:"The antislop folders are copied into the agent's skills folder; the agent loads each one by its description.",src:"README.md"}
+ ]}
+];
+
+/* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
+var CHEAT=[
+["d", "Any UI, copy, or comment task", "antislop", "The 40 core rules and the Delivery Gate."],
+["v", "Clean up code comments", "antislop-code", "Generic comments removed."],
+["v", "Write or edit copy", "antislop-copywriting", "Copy without the AI tone."],
+["r", "The result must work for everyone", "antislop-human", "Findings for contrast, focus, and states."],
+["b", "The page must work on phone and desktop", "antislop-layoutmobile", "A layout that reflows."],
+["s", "Build from a reference or extract design.md", "antislop-pixel", "index.html and styles.css, or design.md."],
+["b", "Build or arrange UI", "antislop-ui", "UI slop patterns removed."]
+];
+
+/* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
+var OPTS=[];
+var EDGES=[];
+
+
+/* ===== Util ===== */
+/* app.js runs once per mount (language switch re-mounts the page). Document listeners go through onDoc so a re-mount drops the old ones. */
+var CLEAN=window.SKC_CLEAN=window.SKC_CLEAN||[];
+function onDoc(t,f){document.addEventListener(t,f);CLEAN.push(function(){document.removeEventListener(t,f);});}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(s,mc){
+  var out=esc(s||"");
+  out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
+         .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+         .replace(/__([^_]+)__/g,"<u>$1</u>")
+         .replace(/==([^=]+)==/g,'<mark class="m'+(mc||1)+'">$1</mark>');
+  return out;
+}
+var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
+function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+function dot(id){return '<i class="dot c-'+id+'" aria-hidden="true"></i>';}
+var toastEl=$("#toast"),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+  return new Promise(function(res,rej){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
+  });
+}
+onDoc("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
+  var txt=src?src.textContent:"";
+  copyText(txt).then(function(){
+    b.dataset.done="1";b.textContent="Copied";toast("Copied to clipboard");
+    setTimeout(function(){b.dataset.done="";b.textContent="Copy";},1400);
+  },function(){toast("Copy failed. Select the text and copy it manually.");});
+});
+function cmdBlock(label,text){
+  return '<div class="cmd">'+(label?'<div class="lab">'+esc(label)+'</div>':'')+'<div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Copy</button></div></div>';
+}
+function srcLine(src){
+  if(!src)return "";
+  return '<p class="src-line">Source: <code>'+esc(src)+'</code></p>';
+}
+var MODE=typeof MODE==="undefined"?"multi-skill":MODE;
+function wireTabs(box,sel,onPick){
+  box.addEventListener("click",function(e){var t=e.target.closest(sel);if(!t||!box.contains(t))return;onPick(+t.dataset.i,false);});
+  box.addEventListener("keydown",function(e){
+    var k=e.key,d=0,tabs=$$(sel,box),n=tabs.length;
+    if(k==="ArrowRight"||k==="ArrowDown")d=1;else if(k==="ArrowLeft"||k==="ArrowUp")d=-1;else if(k==="Home"){d=-999;}else if(k==="End"){d=999;}else return;
+    var cur=tabs.indexOf(document.activeElement);if(cur<0)return;
+    e.preventDefault();
+    var nx=d===-999?0:d===999?n-1:(cur+d+n)%n;
+    onPick(nx,true);
+  });
+}
+
+/* ===== Active nav: shift the nav with scrollLeft, without triggering page scroll ===== */
+(function(){
+  var links=$$(".navl a"),map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.removeAttribute("aria-current");});
+        var a=map[en.target.id];
+        if(a){a.setAttribute("aria-current","true");var nv=a.parentNode;nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;}
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  CLEAN.push(function(){io.disconnect();});
+})();
+
+/* ===== install and invoke per tool ===== */
+(function(){
+  var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
+  chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  function render(){
+    var t=TOOLS[cur];
+    $$(".chip",chips).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    var rows='<div class="tp-row"><b>Install</b><div>'+t.inst.map(function(x){return cmdBlock(x[0],x[1]);}).join("")+'</div></div>'+
+      '<div class="tp-row"><b>Update</b><p>'+md(t.upd,3)+'</p></div>'+
+      '<div class="tp-row"><b>How to call skills</b><p>'+md(t.inv,2)+'</p></div>'+
+      (t.note?'<div class="tp-row"><b>Notes from the repo</b><p>'+md(t.note,5)+'</p></div>':'');
+    panel.innerHTML='<div class="tp-h"><h3>'+esc(t.name)+'</h3><span class="lvl">'+esc(t.lvl)+'</span></div>'+rows+'<div class="tp-row"><b>Source</b><span class="tp-src">'+esc(t.src)+'</span></div>';
+  }
+  wireTabs(chips,".chip",function(i,focus){cur=i;render();if(focus)$$(".chip",chips)[i].focus();});
+  cur=0;render();
+  $("#matrixBody").innerHTML=TOOLS.map(function(t){
+    return '<tr><th scope="row">'+esc(t.name)+'</th><td><code>'+esc(t.mx[0])+'</code></td><td>'+esc(t.mx[1])+'</td><td>'+esc(t.mx[2])+'</td></tr>';
+  }).join("");
+})();
+
+/* ===== SVG graphs ===== */
+var SVGNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
+  var byId={};nodes.forEach(function(n){byId[n.id]=n;});
+  var edges=mk("g",{},svg);
+  function cy(n){return n.y+n.h/2;}
+  function edge(a,b){
+    a=byId[a];b=byId[b];
+    var x1=a.x+a.w,y1=cy(a),x2=b.x,y2=cy(b),mx=(x1+x2)/2;
+    mk("path",{d:"M"+x1+" "+y1+" C"+mx+" "+y1+" "+mx+" "+y2+" "+(x2-2)+" "+y2,"class":"edge","marker-end":"url(#"+marker+")"},edges);
+  }
+  if(decoFn)decoFn(svg,byId,mk);
+  edgeFn(edge);
+  var els=[];
+  nodes.forEach(function(n){
+    var plain=n.dash||String(n.fill).toLowerCase()==="#ffffff";
+    var g=mk("g",{"class":"svg-node"+(plain?" plain":""),tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:plain?"none":n.fill},g);
+    var ty,sy;
+    if(n.h<=48){ty=n.y+18;sy=n.y+34;}
+    else if(n.h>=60&&!plain){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else{ty=n.y+22;sy=n.y+40;}
+    var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
+    var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
+    els.push(g);
+  });
+  function select(id){
+    els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
+    var n=byId[id];
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+esc(n.s):"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
+  }
+  svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
+  svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
+  select(first);
+}
+function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
+drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"cap"},svg);l.textContent=LIFE_META.caption;}
+},LIFE_META.first,"ar1");
+drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
+
+/* ===== skills: one column of accordion rows ===== */
+var state={q:"",cat:"all",open:{}};
+var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
+function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
+function renderChips(){
+  var c=counts();
+  chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">All <span class="n">'+c.all+'</span></button>'+
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'">'+dot(k.id)+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+(s.o||[]).join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return SK.filter(function(s){
+    if(state.cat!=="all"&&s.c!==state.cat)return false;
+    return !q||hay(s).indexOf(q)!==-1;
+  });
+}
+function cardHtml(s){
+  var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+esc(n)+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model;
+  var extras=(s.ex||[]).map(function(e){
+    return '<div class="ex-extra">'+cmdBlock("More examples",e.i||"")+
+      (e.o&&e.o.length?'<div class="blk"><h4><span>Expected output</span><em>illustrative example</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
+      srcLine(e.src)+'</div>';
+  }).join("");
+  var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>Options and flags</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>Edge cases</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
+  return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
+   '<h3><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+esc(s.n)+'">'+
+   '<span class="nm">'+esc(s.n)+'</span>'+
+   '<span class="card-meta"><span class="cat">'+dot(s.c)+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span>'+
+   '<span class="d">'+md(s.d,+c.mk)+'</span>'+
+   '</button></h3>'+
+   '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("Examples for {name}".replace("{name}",s.n))+'">'+
+    (s.t?'<div class="tr"><b>Use when</b><span>'+md(s.t)+'</span></div>':'')+
+    (s.i?'<div class="card-prompt">'+cmdBlock("Example prompt",s.i)+srcLine(s.src)+'</div>':'')+
+    ((s.o&&s.o.length)?'<div class="blk"><h4><span>Expected output</span><em>illustrative example</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>':'')+
+    extras+optHtml+edgeHtml+
+    '<div class="x"><b>How it is triggered</b><span class="'+iv.c+'">'+esc(iv.t)+'</span><code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
+    (also?'<div class="x"><b>See also</b>'+also+'</div>':'')+
+   '</div></article>';
+}
+function syncToggle(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Close all":"Open all";
+}
+function render(){
+  var v=visible();
+  grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"No skill matches “{q}”. Try another keyword or pick <b>All<\/b>.".replace("{q}",esc(state.q))+'</div>';
+  resEl.textContent="Showing {shown} of {total} skills".replace("{shown}",v.length).replace("{total}",SK.length);
+  syncToggle();
+  renderChips();
+}
+chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
+var qT;qEl.addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){state.q=qEl.value;render();},120);});
+grid.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");if(go){openSkill(go.dataset.go);return;}
+  var b=e.target.closest(".card-btn");if(!b)return;
+  var n=b.dataset.n;state.open[n]=!state.open[n];
+  var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
+  syncToggle();
+});
+grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
+togAll.addEventListener("click",function(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  v.forEach(function(s){state.open[s.n]=!allOpen;});render();
+});
+function jumpTo(el,offset){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-(offset||0);
+  window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+}
+function openSkill(n){
+  state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
+  var el=document.getElementById("sk-"+n);if(!el)return;
+  jumpTo(el,96);
+  var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
+}
+onDoc("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),56);}
+  if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
+});
+render();
+
+/* ===== task picker ===== */
+(function(){
+  var fs=$("#tasks"),rec=$("#rec");
+  fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
+  function show(i){
+    var t=TASKS[i];
+    rec.innerHTML='<div><div class="eyebrow">Suggested order</div><h3>I am '+esc(t.l)+'</h3></div>'+
+     '<ol class="seq">'+t.steps.map(function(s,j){
+       var c=chipFor(s.n);
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk" role="button" tabindex="0" data-go="'+esc(s.n)+'">'+dot(c?c.id:"d")+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+     cmdBlock("Example prompt (copyable)",t.p)+
+     srcLine(t.src)+
+     '<p class="note">'+md(PICKER_NOTE)+'</p>';
+  }
+  fs.addEventListener("change",function(e){if(e.target.name==="task")show(+e.target.value);});
+  rec.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)openSkill(g.dataset.go);});
+  rec.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(g.dataset.go);}});
+  show(0);
+})();
+
+/* ===== scenarios ===== */
+(function(){
+  var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
+  var cur=0,step=0;
+  tabs.innerHTML=SCN.map(function(s,i){return '<button type="button" role="tab" class="chip" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc((i+1)+". "+s.t)+'</button>';}).join("");
+  function render(){
+    var s=SCN[cur],t=s.steps[step];
+    $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    var c=chipFor(t.sk);
+    det.innerHTML='<div><div class="eyebrow">'+"Step {i} of {n}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+(c?dot(c.id):'')+esc(t.n)+'</h4></div>'+
+     '<p>'+md(t.d)+'</p>'+
+     cmdBlock("Example prompt",t.p)+
+     srcLine(t.src||s.src)+
+     '<div class="blk"><h4><span>Expected output</span><em>illustrative example</em></h4><pre class="codebox">'+esc(t.o)+'</pre></div>';
+    cnt.textContent="step {i} of {n}".replace("{i}",step+1).replace("{n}",s.steps.length);
+    $("#scnPrev").disabled=step===0;$("#scnNext").disabled=step===s.steps.length-1;
+    out.innerHTML='<div class="blk"><h4><span>sketch of the expected final output</span><em>illustrative example</em></h4><pre class="codebox">'+esc(s.out)+'</pre></div>';
+  }
+  wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
+  chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
+  $("#scnPrev").addEventListener("click",function(){if(step>0){step--;render();}});
+  $("#scnNext").addEventListener("click",function(){if(step<SCN[cur].steps.length-1){step++;render();}});
+  render();
+})();
+
+/* ===== cheat table and legend ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row">'+dot(r[0])+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span>'+dot(c.id)+esc(c.name)+'</span>';}).join("");
+$("#printBtn").addEventListener("click",function(){window.print();});
+
+/* ===== options and edge cases (single-skill page section) ===== */
+(function(){
+  var flags=$("#optsFlags"),edges=$("#optsEdges");
+  if(!flags&&!edges)return;
+  var O=typeof OPTS==="undefined"?[]:OPTS;
+  var E=typeof EDGES==="undefined"?[]:EDGES;
+  if(flags){
+    flags.innerHTML='<div class="opts-block"><h3>Options and flags</h3>'+(O.length
+      ?'<ul>'+O.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README and docs do not mention options or flags.</p>')+'</div>';
+  }
+  if(edges){
+    edges.innerHTML='<div class="edges-block"><h3>Edge cases</h3>'+(E.length
+      ?'<ul>'+E.map(function(o){return '<li>'+esc(o.t||o.d||"")+srcLine(o.src)+'</li>';}).join("")+'</ul>'
+      :'<p class="subtle">README and docs do not mention edge cases.</p>')+'</div>';
+  }
+})();
+/* globals for verify.py and the console */
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+
+};
+</script>
+<script id="app-id">
+APP["id"]=function(){
+"use strict";
+/* ===== data1.js: categories + all skills =====
+   Replace EVERY TODO-TEXT. All page copy is in the chosen language (see locale.json _lang).
+   Categories: use the repo's own groups; split or merge to exactly five, then explain it on the page.
+   Category ids stay d b v r s (color slots in the CSS). mk = the mark.mN number for highlights on cards. */
+var CATS=[
+  {id:"d",name:"Inti",mk:"1"},
+  {id:"b",name:"UI dan layout",mk:"2"},
+  {id:"v",name:"Teks dan komentar",mk:"3"},
+  {id:"r",name:"Aksesibilitas",mk:"4"},
+  {id:"s",name:"Referensi",mk:"5"}
 ];
 var CAT={}; CATS.forEach(function(c){CAT[c.id]=c;});
 
@@ -680,7 +1292,7 @@ var INV={
 };
 /* call prefix, e.g. "/name:" for a Claude plugin, or "" if none */
 var MODE="multi-skill"; /* single-skill when the census finds exactly one skill */
-var CALL_PREFIX="/";
+var CALL_PREFIX="";
 /* note under the order in the Picker (md markup allowed) */
 var PICKER_NOTE="Urutan dan alasan adalah **contoh ilustrasi**; periksa SKILL.md tiap skill sebelum dipakai.";
 
@@ -689,13 +1301,82 @@ var PICKER_NOTE="Urutan dan alasan adalah **contoh ilustrasi**; periksa SKILL.md
    Markup inside strings: **bold**  `code`  __underline__  ==highlight==
    SK.length must equal the number of skill folders in the repo (verify --cards). The rows below are only a mold. */
 var SK=[
-{"n": "antislop", "c": "d", "g": "inti", "inv": "model", "cmd": "Dimuat otomatis untuk tugas UI, teks, atau komentar kode.", "d": "Inti filter: 40 aturan dalam tiga tingkat, Delivery Gate, dan Liveliness Toolkit.", "t": "Tiap tugas yang membuat, mengubah, atau meninjau UI, halaman web, teks untuk pengguna, atau komentar kode. Bukan untuk backend, data, infrastruktur, atau tes.", "i": "npx antislop-ai --mode during", "o": ["Mode disimpan sekali dan berlaku untuk semua agen dan proyek.", "Pertanyaan during atau after tidak muncul lagi di sesi baru."], "s": ["antislop-ui", "antislop-copywriting"], "x": "Deskripsi asli: \"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments.\" Berkas: skills/antislop/SKILL.md. Inti ini dimuat untuk semua tugas yang cocok; skill lain menambah kedalaman dan merujuk aturan inti dengan nomor.", "ex": [{"i": "npx antislop-ai --mode after", "o": ["Mode after disimpan: agen mengaudit pekerjaan yang sudah ada dengan daftar temuan bernomor."], "src": "README.md"}, {"i": "which antislop version is installed?", "o": ["Agen membaca berkas VERSION di folder antislop yang terpasang."], "src": "GUIDE.md"}], "src": "skills/antislop/SKILL.md"},
-{"n": "antislop-ui", "c": "b", "g": "UI", "inv": "model", "cmd": "`/antislop-ui`. Dimuat otomatis kalau tugasnya cocok.", "d": "Warna, layout, komponen, dekorasi, gerak, dan performa halaman: pola slop UI beserta perbaikannya.", "t": "Tiap kali agen membangun atau menata ulang apa pun yang terlihat.", "i": "/antislop-ui", "o": ["Slop UI dihapus, dan antislop meminta DESIGN.md atau referensi sekali.", "Tanpa arah, hasil berlabel draft tanpa arah."], "s": ["antislop-human", "antislop-layoutmobile", "antislop-pixel"], "x": "Deskripsi asli: \"UI and visual skill for antislop. Use when building or editing any interface.\" Berkas: skills/antislop-ui/SKILL.md. Tiap entri berbentuk Tell, Why, Fix, dan menyebut aturan inti (R-XX).", "ex": [{"i": "DESIGN.md", "o": ["Berkas arah visual di proyekmu. antislop menghapus slop; arah datang dari DESIGN.md. Wajib untuk UI yang akan dirilis."], "src": "README.md"}], "src": "skills/antislop-ui/SKILL.md"},
-{"n": "antislop-copywriting", "c": "v", "g": "teks", "inv": "model", "cmd": "`/antislop-copywriting`. Dimuat otomatis kalau tugasnya cocok.", "d": "Judul, CTA, nada, dan pola tulisan khas AI, tiap pola dengan contoh Before dan After.", "t": "Saat agen menulis atau menyunting teks: headline, tombol, email, atau satu halaman prosa.", "i": "/antislop-copywriting", "o": ["Nada bersemangat yang kosong dan angka karangan hilang.", "Rewrite tidak menambah fakta, nama, angka, atau kutipan yang tidak ada di sumber."], "s": ["antislop", "antislop-code"], "x": "Deskripsi asli: \"Copy and text skill for antislop. Use when writing or editing prose.\" Berkas: skills/antislop-copywriting/SKILL.md. Dua aturan berlaku di semua pola: jangan mengarang fakta, dan jangan terlalu steril, karena teks tanpa suara juga terlihat buatan mesin.", "ex": [], "src": "skills/antislop-copywriting/SKILL.md"},
-{"n": "antislop-human", "c": "r", "g": "aksesibilitas", "inv": "model", "cmd": "`/antislop-human`. Dimuat otomatis kalau tugasnya cocok.", "d": "Kontras, keyboard, fokus, state, dan affordance interaksi, plus pemeriksa kontras.", "t": "Saat orang sungguhan harus memakai hasilnya.", "i": "/antislop-human", "o": ["Temuan kontras, fokus, dan state yang hilang.", "Pemeriksa kontras (skrip Python) dipakai untuk pasangan warna yang tidak bisa dipastikan dengan mata."], "s": ["antislop-ui", "antislop-layoutmobile"], "x": "Deskripsi asli: \"Human and accessibility skill for antislop.\" Berkas: skills/antislop-human/SKILL.md. Mengizinkan Bash(python *) untuk skrip pemeriksa kontras.", "ex": [], "src": "skills/antislop-human/SKILL.md"},
-{"n": "antislop-layoutmobile", "c": "b", "g": "responsif", "inv": "model", "cmd": "`/antislop-layoutmobile`. Dimuat otomatis kalau tugasnya cocok.", "d": "Reflow di semua lebar layar: breakpoint, grid, overflow, target ketuk, dan navigasi mobile.", "t": "Saat halaman yang sama harus jalan di ponsel dan desktop.", "i": "/antislop-layoutmobile", "o": ["Layout disusun ulang dengan sengaja per lebar layar.", "Bukan desktop yang dikecilkan."], "s": ["antislop-ui", "antislop-human"], "x": "Deskripsi asli: \"Mobile layout skill for antislop.\" Berkas: skills/antislop-layoutmobile/SKILL.md. Prinsipnya: layout mobile adalah layout yang berbeda, bukan layout desktop dalam ukuran lebih kecil.", "ex": [], "src": "skills/antislop-layoutmobile/SKILL.md"},
-{"n": "antislop-code", "c": "v", "g": "komentar", "inv": "model", "cmd": "`/antislop-code`. Dimuat otomatis kalau tugasnya cocok.", "d": "Komentar kode: hapus yang generik khas AI, pertahankan yang membawa informasi.", "t": "Saat agen menulis atau meninjau komentar kode.", "i": "/antislop-code", "o": ["Komentar dekoratif, yang mengulang yang jelas, dan narasi baris demi baris dihapus.", "Kode tidak pernah disentuh."], "s": ["antislop-copywriting"], "x": "Deskripsi asli: \"Code comment hygiene for AI coding agents.\" Berkas: skills/antislop-code/SKILL.md. Batas keras: hanya komentar yang diubah, tidak ada kode, identifier, impor, atau format.", "ex": [], "src": "skills/antislop-code/SKILL.md"},
-{"n": "antislop-pixel", "c": "s", "g": "referensi", "inv": "model", "cmd": "`/antislop-pixel`. Skill ini tidak punya contoh sendiri di README.", "d": "Mereproduksi UI web 1:1, atau mengekstrak design.md terukur, dari screenshot, tautan, atau rekaman layar.", "t": "Saat kamu ingin halaman dibangun dari referensi, atau spesifikasi desain terukur dari sebuah referensi.", "i": "/antislop-pixel", "o": ["Satu keluaran per run: index.html dan styles.css, atau design.md.", "Berkas debug disimpan di .antislop-pixel/."], "s": ["antislop-ui"], "x": "Deskripsi asli: \"Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md)\". Berkas: skills/antislop-pixel/SKILL.md. Rekaman layar dan tautan langsung memakan waktu dan kuota, jadi agen memberi peringatan dan menunggu persetujuan dulu. Tanpa referensi dan tanpa DESIGN.md, ia berhenti dan tidak mengarang referensi.", "ex": [{"i": "design.md", "o": ["Rute redesign: arahkan ke referensi yang sama, minta design.md, konfirmasi arah terukur, lalu bangun ulang halaman yang ada."], "src": "skills/antislop-pixel/SKILL.md"}], "src": "skills/antislop-pixel/SKILL.md"}
+{n:"antislop",c:"d",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Inti filter: **40 aturan dalam tiga tingkat**, Delivery Gate, dan Liveliness Toolkit.",
+ t:"Kutipan SKILL.md: \"Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments\"",
+ i:"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+ o:["Mode disimpan sekali dan berlaku untuk semua agen dan proyek.", "Pertanyaan during atau after tidak muncul lagi di sesi baru."],
+ s:["antislop-ui"],
+ x:"Deskripsi asli: \"Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.\" Berkas: skills/antislop/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[{"i": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. `npx antislop-ai --update` is the shortest path for the first two routes: it replaces every antislop folder it finds, at project and global scope, prints the release it replaced, and asks nothing.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "On the first antislop activation for UI, web, copy, or code comment work in each session, resolve the mode in this order. For a task with no UI, copy, interface, or comment surface, do not activate antislop, do not ask the mode question, and continue the task.", "o": [], "src": "skills/antislop/SKILL.md"}, {"i": "`antislop.md` is a **filter**, not a style guide. It stops AI coding agents from producing generic, recognizable \"AI slop\" UI, without falling into the opposite failure: a sterile, lifeless default.", "o": [], "src": "skills/antislop/SKILL.md"}],
+ src:"skills/antislop/SKILL.md",
+ opts:[{"n": "--update", "d": "antislop never updates itself, and nothing announces a new release. Answer from the route the user installed with, and say which route you are assuming when you cannot tell. npx antislop-ai --updat...", "src": "skills/antislop/SKILL.md"}, {"n": "-p", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "-g", "d": "- **The skills directory** (npx skills add miqdadbadjuber/anti-slop): run npx skills update, which asks which scope to update unless you pass -p or -g. An installer folder and a skills-directory fo...", "src": "skills/antislop/SKILL.md"}, {"n": "--force", "d": "- **Cline**: cline plugin install https://github.com/miqdadbadjuber/anti-slop.git --force", "src": "skills/antislop/SKILL.md"}, {"n": "--extensions", "d": "- **The Pi package** (pi install git:github.com/miqdadbadjuber/anti-slop): run pi update --extensions. The declaration lives in Pi's settings file rather than in a folder, so --update cannot see it.", "src": "skills/antislop/SKILL.md"}, {"n": "Antigravity", "d": "`agy plugin install https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Codex", "d": "`codex plugin marketplace upgrade anti-slop`", "src": "skills/antislop/SKILL.md"}, {"n": "Cursor", "d": "`agent plugin marketplace update https://github.com/miqdadbadjuber/anti-slop`", "src": "skills/antislop/SKILL.md"}],
+ edges:[{"t": "These are the most common patterns found in AI-generated designs. Use this ta...", "d": "These are the most common patterns found in AI-generated designs. Use this table to **audit** your output: scan for clusters, then ask each one \"what does this serve?\" A single pattern from this list is fine if it serves a purpose, unless a **Hard Gate** rule in Part 2 forbids it (R-02, R-03, R-17, R-18, R-23 to R-2...", "src": "skills/antislop/SKILL.md"}, {"t": "**FORBIDDEN**: FAQ containing template questions that are not specific to the...", "d": "**FORBIDDEN**: FAQ containing template questions that are not specific to the product", "src": "skills/antislop/SKILL.md"}, {"t": "Every question in the FAQ must address a real concern of that product's users", "d": "Every question in the FAQ must address a real concern of that product's users", "src": "skills/antislop/SKILL.md"}, {"t": "If you do not know what questions are actually asked, do not create an FAQ se...", "d": "If you do not know what questions are actually asked, do not create an FAQ section", "src": "skills/antislop/SKILL.md"}, {"t": "A generic FAQ does more damage to trust than having no FAQ at all", "d": "A generic FAQ does more damage to trust than having no FAQ at all", "src": "skills/antislop/SKILL.md"}]},
+{n:"antislop-code",c:"v",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Komentar kode: hapus yang generik khas AI, pertahankan yang membawa informasi.",
+ t:"Muat bersama inti saat tugas menyentuh komentar kode.",
+ i:"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+ o:["Komentar dekoratif, yang mengulang yang jelas, dan narasi baris demi baris dihapus.", "Kode tidak pernah disentuh."],
+ s:["antislop"],
+ x:"Deskripsi asli: \"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.\" Berkas: skills/antislop-code/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill filters comments that read as generically AI (decorative, restating the obvious, stiff, loud) while preserving the comments that carry real information. It references core rules by number and never duplicates or renumbers them. Load it when the task writes or edits code comments.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "// Stripe may retry webhook deliveries for up to three days.\n// Ignore duplicate events using the event ID.", "o": [], "src": "skills/antislop-code/SKILL.md"}, {"i": "Run these alongside the core Delivery Gate when the task touches comments. All answers must be **yes**:", "o": [], "src": "skills/antislop-code/SKILL.md"}],
+ src:"skills/antislop-code/SKILL.md"},
+{n:"antislop-copywriting",c:"v",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Judul, CTA, nada, dan pola tulisan khas AI, tiap pola dengan contoh Before dan After.",
+ t:"Kutipan SKILL.md: \"Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns\"",
+ i:"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.",
+ o:["Nada bersemangat yang kosong dan angka karangan hilang.", "Rewrite tidak menambah fakta, nama, angka, atau kutipan yang tidak ada di sumber."],
+ s:["antislop"],
+ x:"Deskripsi asli: \"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.\" Berkas: skills/antislop-copywriting/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[],
+ src:"skills/antislop-copywriting/SKILL.md",
+ opts:[{"n": "Before", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "After", "d": "**", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "Rule", "d": "** R-16, R-36.", "src": "skills/antislop-copywriting/SKILL.md"}],
+ edges:[{"t": "**The pattern:** model caveats left inside a deliverable: \"As of my last upda...", "d": "**The pattern:** model caveats left inside a deliverable: \"As of my last update\", \"As of my knowledge cutoff\", \"I don't have access to real-time data\", \"I cannot browse the internet, but\".", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Why it reads as AI:** only a language model talks about its training cutoff...", "d": "**Why it reads as AI:** only a language model talks about its training cutoff. In copy, the disclaimer is a leftover from a chat, and it marks a fact nobody verified.", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Before:**", "d": "**Before:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**After:**", "d": "**After:**", "src": "skills/antislop-copywriting/SKILL.md"}, {"t": "**Rule:** R-02, R-17 (no number without a real source).", "d": "**Rule:** R-02, R-17 (no number without a real source).", "src": "skills/antislop-copywriting/SKILL.md"}]},
+{n:"antislop-human",c:"r",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Kontras, keyboard, fokus, state, dan affordance interaksi, plus pemeriksa kontras.",
+ t:"Muat bersama inti saat hasil harus bisa dipakai semua orang: kontras, keyboard, fokus, state.",
+ i:"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+ o:["Temuan kontras, fokus, dan state yang hilang.", "Pemeriksa kontras (skrip Python) dipakai untuk pasangan warna yang tidak bisa dipastikan dengan mata."],
+ s:["antislop", "antislop-layoutmobile"],
+ x:"Deskripsi asli: \"Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.\" Berkas: skills/antislop-human/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the human concern: the UI must stay usable by people with different eyes, hands, and setups. Contrast, keyboard, focus, states, and the mobile details that exclude people.", "o": [], "src": "skills/antislop-human/SKILL.md"}, {"i": "If the `${CLAUDE_SKILL_DIR}` variable is not available in this agent, point the script path at this skill's folder directly. The script exists so agents stop hallucinating AA. It takes two hex colors and prints the ratio and the verdict for both text sizes. If the file is missing, the formula and table below are complete on their own. Never block on the script.", "o": [], "src": "skills/antislop-human/SKILL.md"}],
+ src:"skills/antislop-human/SKILL.md",
+ opts:[{"n": "Tell", "d": "** a `<button>`, a `<summary>`, a `<label>` for a checkbox, a custom `[role=\"button\"]`, a clickable card, or a styled `<select>` that keeps the arrow cursor. Common after a CSS reset (Tailwind pref...", "src": "skills/antislop-human/SKILL.md"}, {"n": "Why", "d": "** the cursor is the first affordance a mouse user reads. An arrow over a control says \"this is text\", so people hesitate or never click. It reads as a template that was styled but never used.", "src": "skills/antislop-human/SKILL.md"}, {"n": "Fix", "d": "** every enabled interactive element gets `cursor: pointer`, set once in the base layer, not per component; disabled controls get `cursor: not-allowed`. Never put `cursor: pointer` on something tha...", "src": "skills/antislop-human/SKILL.md"}]},
+{n:"antislop-layoutmobile",c:"b",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Reflow di semua lebar layar: breakpoint, grid, overflow, target ketuk, dan navigasi mobile.",
+ t:"Kutipan SKILL.md: \"Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets\"",
+ i:"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.",
+ o:["Layout disusun ulang dengan sengaja per lebar layar.", "Bukan desktop yang dikecilkan."],
+ s:["antislop", "antislop-human"],
+ x:"Deskripsi asli: \"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.\" Berkas: skills/antislop-layoutmobile/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[{"i": "Run these alongside the core Delivery Gate when the task is mobile or responsive layout work. All answers must be **yes**:", "o": [], "src": "skills/antislop-layoutmobile/SKILL.md"}],
+ src:"skills/antislop-layoutmobile/SKILL.md",
+ opts:[{"n": "Tell", "d": "** `overflow: hidden` on a container that clips content at narrow widths, hiding text or controls instead of letting them fit.", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Why", "d": "** clipping is hiding a failure. When a container cuts off its content because the layout cannot fit it, the user loses information and interaction (R-03). The zoom and text-resize angle on this is...", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Fix", "d": "** let the content reflow instead of clipping: allow the container to grow, wrap its content, or collapse it at the breakpoint. Clip only where cropping is the design intent (like a thumbnail), nev...", "src": "skills/antislop-layoutmobile/SKILL.md"}]},
+{n:"antislop-pixel",c:"s",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Mereproduksi UI web 1:1, atau mengekstrak design.md terukur, dari screenshot, tautan, atau rekaman layar.",
+ t:"Muat saat kamu punya screenshot, tautan, atau rekaman untuk ditiru atau diukur.",
+ i:"<skill_dir>/scripts/shots.py",
+ o:["Satu keluaran per run: index.html dan styles.css, atau design.md.", "Berkas debug disimpan di .antislop-pixel/."],
+ s:["antislop", "antislop-ui"],
+ x:"Deskripsi asli: \"Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates.\" Berkas: skills/antislop-pixel/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[{"i": "<skill_dir>/scripts/record.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/capture.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}, {"i": "<skill_dir>/scripts/spec.py", "o": [], "src": "skills/antislop-pixel/SKILL.md"}],
+ src:"skills/antislop-pixel/SKILL.md"},
+{n:"antislop-ui",c:"b",g:"",inv:"model",
+ cmd:"Bisa terpicu otomatis (tidak ada disable-model-invocation).",
+ d:"Warna, layout, komponen, dekorasi, gerak, dan performa halaman: pola slop UI beserta perbaikannya.",
+ t:"Kutipan SKILL.md: \"Use when building or editing any interface: color, layout, components, motion, and page performance\"",
+ i:"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.",
+ o:["Slop UI dihapus, dan antislop meminta DESIGN.md atau referensi sekali.", "Tanpa arah, hasil berlabel draft tanpa arah."],
+ s:["antislop", "antislop-pixel"],
+ x:"Deskripsi asli: \"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.\" Berkas: skills/antislop-ui/SKILL.md. Frontmatter lain: allowed-tools.",
+ ex:[{"i": "> Part of the antislop system. Read together with `antislop.md` (the core). This skill deep-dives the UI/visual concern: color, layout, components, decoration, structural flow, and motion. It references core rules by number and never duplicates or renumbers them. Load it when the task builds or edits a website, web app, or any interface.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "Direction is not optional for shippable UI. Check for `DESIGN.md` or `design.md`, or an explicit reference, before building. Linux and macOS are case-sensitive, so check both names. When both exist, `DESIGN.md` wins.", "o": [], "src": "skills/antislop-ui/SKILL.md"}, {"i": "The patterns above are landing-page shapes. These are the app-side equivalents: the defaults an agent reaches for when the screen is a dashboard, an admin panel, or any signed-in view. The rules they break are the same ones; only the shape is new.", "o": [], "src": "skills/antislop-ui/SKILL.md"}],
+ src:"skills/antislop-ui/SKILL.md"}
 ];
 
 
@@ -703,62 +1384,135 @@ var SK=[
    TOOLS: only the ways the README gives. A tool named without steps: write "README does not mention it".
    inst = [[label, command], ...]. mx = [short command, update, what you get] for the comparison table. */
 var TOOLS=[
-{"name": "Installer", "lvl": "3 perintah di README", "inst": [["Pasang", "npx antislop-ai"], ["Simpan mode", "npx antislop-ai --mode during"], ["Perbarui", "npx antislop-ai --update"]], "inv": "Dimuat otomatis untuk tugas UI, teks, dan komentar kode. Mulai sesi baru setelah memasang.", "upd": "npx antislop-ai --update", "note": "Rute yang direkomendasikan README. Installer mendeteksi agenmu dan menulis penunjuk sesi. Perlu Node 20.12 atau lebih baru (lencana README).", "src": "README.md · The installer, Usage modes, Update", "mx": ["npx antislop-ai", "npx antislop-ai --update", "7 skill, pilih sendiri"]},
-{"name": "npx skills", "lvl": "1 perintah di README", "inst": [["Pasang dari direktori skills", "npx skills add miqdadbadjuber/anti-slop"]], "inv": "Menyalin folder yang sama dengan installer, jadi antislop dimuat lewat deskripsi saja.", "upd": "npx skills update (GUIDE.md)", "note": "Tidak menulis penunjuk sesi.", "src": "README.md · The skills directory", "mx": ["npx skills add miqdadbadjuber/anti-slop", "npx skills update", "7 skill"]},
-{"name": "Claude Code", "lvl": "2 perintah di README", "inst": [["Daftarkan marketplace", "/plugin marketplace add https://github.com/miqdadbadjuber/anti-slop"], ["Pasang plugin", "/plugin install antislop@anti-slop"]], "inv": "Skill dimuat tanpa langkah tambahan.", "upd": "claude plugin update antislop@anti-slop (SKILL.md)", "note": "Plugin menyimpan salinannya sendiri, jadi tidak ikut `--update`.", "src": "README.md · Claude Code - Plugin", "mx": ["/plugin install antislop@anti-slop", "claude plugin update antislop@anti-slop", "7 skill"]},
-{"name": "Codex", "lvl": "2 perintah di README", "inst": [["Daftarkan marketplace", "codex plugin marketplace add miqdadbadjuber/anti-slop"], ["Pasang plugin", "codex plugin add antislop@anti-slop"]], "inv": "Skill dimuat tanpa langkah tambahan.", "upd": "codex plugin marketplace upgrade anti-slop (SKILL.md)", "note": "README juga punya pintu plugin untuk Antigravity, Cursor, Kimi Code, DeepSeek Harness, Cline, Muse Code, Qoder, Oh My Pi, dan paket Pi.", "src": "README.md · Codex - Plugin", "mx": ["codex plugin add antislop@anti-slop", "codex plugin marketplace upgrade anti-slop", "7 skill"]},
-{"name": "Satu berkas", "lvl": "1 perintah di README", "inst": [["Unduh antislop.md", "curl -o antislop.md https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main/antislop.md"]], "inv": "Filter lengkap yang bisa ditempel ke jendela chat mana pun, tanpa paket atau folder.", "upd": "Unduh lagi dan ganti salinanmu (GUIDE.md).", "note": "Tanpa folder skill, jadi tidak ada skill terpisah.", "src": "README.md · The single file", "mx": ["curl -o antislop.md ...", "unduh ulang", "inti saja"]}
+{name:"npx",lvl:"3 perintah di README",
+ inst:[["Pasang lewat npx", "npx antislop-ai"], ["Pasang lewat npx", "npx antislop-ai --mode during"], ["Pasang lewat npx", "npx antislop-ai --update"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 7 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README menyebut: npx antislop-ai --update",
+ note:"Perintah dikutip apa adanya dari README.",
+ src:"README.md line 101, 245, 255 · The installer (recommended)",
+ mx:["npx antislop-ai", "npx antislop-ai --update", "7 skill"]},
+{name:"npx skills",lvl:"1 perintah di README",
+ inst:[["Pasang lewat npx", "npx skills add miqdadbadjuber/anti-slop"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 7 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Perintah dikutip apa adanya dari README.",
+ src:"README.md line 109 · The skills directory",
+ mx:["npx skills add miqdadbadjuber/anti-slop", "tidak disebut README", "7 skill"]},
+{name:"Claude Code (plugin)",lvl:"2 perintah di README",
+ inst:[["Daftarkan marketplace", "/plugin marketplace add https://github.com/miqdadbadjuber/anti-slop"], ["Pasang plugin", "/plugin install antislop@anti-slop"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 7 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Manifest .claude-plugin memakai nama: antislop, anti-slop, antislop, antislop, antislop, antislop. Perintah dikutip dari README.",
+ src:"README.md line 115, 116 · Claude Code - Plugin",
+ mx:["/plugin marketplace add https://github.com/miqdadbadjuber/anti-slop", "tidak disebut README", "7 skill"]},
+{name:"Lainnya",lvl:"2 perintah di README",
+ inst:[["Perintah 1", "codex plugin marketplace add miqdadbadjuber/anti-slop"], ["Perintah 2", "codex plugin add antislop@anti-slop"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 7 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Perintah dikutip apa adanya dari README.",
+ src:"README.md line 128, 129 · Codex - Plugin",
+ mx:["codex plugin marketplace add miqdadbadjuber/anti-slop", "tidak disebut README", "7 skill"]},
+{name:"Salin manual",lvl:"2 perintah di README",
+ inst:[["Perintah 1", "git clone https://github.com/miqdadbadjuber/anti-slop.git"], ["Perintah 2", "curl -o antislop.md https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/main/antislop.md"]],
+ inv:"Setelah terpasang, panggil dengan nama skill. 0 dari 7 skill hanya jalan jika kamu yang mengetik.",
+ upd:"README tidak menyebut perintah pembaruan.",
+ note:"Perintah dikutip apa adanya dari README.",
+ src:"README.md line 187, 218 · Qoder - Plugin",
+ mx:["git clone https://github.com/miqdadbadjuber/anti-slop.git", "tidak disebut README", "7 skill"]}
 ];
 
 /* Flow diagram (#lifeSvg, viewBox 0 0 900 360). Node: id x y w h fill (pastel or #ffffff) dash (optional, 1 = dashed)
    t title, s subtitle, d explanation (click a node), to = target node ids (arrows). A bottom row that is not a sequence: give it a caption. */
 var LIFE_META={first:"f1",caption:"",captionY:204};
 var LIFE=[
-  {"id": "f1", "x": 17, "y": 55, "w": 160, "h": 70, "fill": "#FFE8A3", "t": "Pasang", "s": "npx antislop-ai", "d": "npx antislop-ai bertanya skill mana yang kamu mau, di mana dipasang (proyek ini atau semua), dan agen mana yang kamu pakai. Ia menyalin folder skill dan menulis penunjuk yang memuat ulang antislop tiap sesi. Rute lain: npx skills add miqdadbadjuber/anti-slop atau plugin per agen.", "to": ["f2"], "src": "README.md"},
-  {"id": "f2", "x": 193, "y": 55, "w": 160, "h": 70, "fill": "#BCDCF7", "t": "Pilih mode", "s": "during atau after", "d": "Di tugas UI, web, atau teks pertama tiap sesi, agen menanyakan mode: during (aturan dipakai saat menulis) atau after (mengaudit yang sudah ada). Simpan pilihan sekali dengan npx antislop-ai --mode during. Pilihan yang kamu sebut di chat selalu menang atas yang tersimpan.", "to": ["f3"], "src": "skills/antislop/SKILL.md"},
-  {"id": "f3", "x": 369, "y": 55, "w": 160, "h": 70, "fill": "#C3EBD2", "t": "Beri arah", "s": "DESIGN.md", "d": "antislop hanya menghapus slop. Arah visual datang dari DESIGN.md, yang wajib untuk UI yang akan dirilis. antislop-ui memintanya sekali. Kalau kamu punya referensi dan setuju, antislop-pixel membangun halaman atau mengekstrak design.md. Tanpa arah, hasilnya berlabel draft tanpa arah.", "to": ["f4"], "src": "README.md"},
-  {"id": "f4", "x": 545, "y": 55, "w": 160, "h": 70, "fill": "#F8CBDC", "t": "Kerjakan", "s": "Skill dimuat sesuai tugas", "d": "Inti dimuat untuk setiap tugas yang cocok. Enam skill lain hanya dimuat saat tugasnya perlu: UI, teks, aksesibilitas, layout responsif, komentar kode, atau referensi. Skill merujuk aturan inti dengan nomor dan tidak menduplikasinya.", "to": ["f5"], "src": "GUIDE.md"},
-  {"id": "f5", "x": 721, "y": 55, "w": 160, "h": 70, "fill": "#DCD1F6", "t": "Delivery Gate", "s": "Laporan PASS atau FAIL", "d": "Sebelum menyerahkan hasil, agen wajib menjalankan Delivery Gate dan menampilkan laporan PASS atau FAIL satu baris per butir, tiap PASS dengan bukti. Satu FAIL berarti belum boleh dikirim. Di mode after, hasilnya daftar temuan bernomor; kamu memilih nomor yang diperbaiki, lalu ada laporan lanjutan.", "to": [], "src": "skills/antislop/SKILL.md"}
+  {id:"f1",x:16,y:68,w:200,h:70,fill:"#FFE8A3",t:"Pasang",s:"npx antislop-ai",d:"Pasang dengan `npx antislop-ai` atau salah satu jalur plugin di README.",to:["f2"],src:"README.md"},
+  {id:"f2",x:236,y:68,w:200,h:70,fill:"#BCDCF7",t:"Inti dimuat",s:"antislop",d:"Saat tugas UI, web, teks, atau komentar, agen memuat inti: 40 aturan dalam tiga tingkat.",to:["f3"],src:"skills/antislop/SKILL.md"},
+  {id:"f3",x:456,y:68,w:200,h:70,fill:"#C3EBD2",t:"Tambahan",s:"6 skill tambahan",d:"Inti dibaca bersama skill tambahan untuk permukaannya: UI, teks, aksesibilitas, layout, komentar, atau tiruan piksel.",to:["f4"],src:"README.md"},
+  {id:"f4",x:676,y:68,w:200,h:70,fill:"#F8CBDC",t:"Delivery Gate",s:"antislop",d:"Sebelum diserahkan, inti menjalankan Delivery Gate pada hasil.",to:[],src:"skills/antislop/SKILL.md"}
 ];
 
 /* Invocation diagram (#shipSvg, viewBox -8 -8 916 256). Arrows always point right (target x > source x). */
 var SHIP_META={first:"kamu"};
 var SHIPG=[
-  {"id": "kamu", "x": 16, "y": 80, "w": 190, "h": 70, "fill": "#FFE8A3", "t": "Kamu mengetik", "s": "/antislop-ui", "d": "README menulis pemanggilan sebagai /antislop-ui, /antislop-copywriting, /antislop-human, /antislop-layoutmobile, dan /antislop-code. antislop-pixel memakai pola nama yang sama.", "to": ["jalan"]},
-  {"id": "jalan", "x": 280, "y": 80, "w": 220, "h": 70, "fill": "#DCD1F6", "t": "Agen memuat sendiri", "s": "inti + skill yang cocok", "d": "Tidak ada skill yang memakai disable-model-invocation. Inti dimuat untuk tugas UI, teks, atau komentar kode, dan skill lain dimuat lewat deskripsinya.", "to": []}
+  {id:"kamu",x:16,y:80,w:170,h:70,fill:"#FFE8A3",t:"Kamu mengetik",s:"nama-skill",d:"Ejaan panggil: nama-skill. Awalan dari README: README tidak menyebut awalan.",to:["otomatis"]},
+  {id:"otomatis",x:260,y:80,w:200,h:70,fill:"#DCD1F6",t:"Kamu atau agen",s:"7 skill",d:"Tidak ada disable-model-invocation pada antislop, antislop-code, antislop-copywriting, antislop-human, antislop-layoutmobile, antislop-pixel, antislop-ui.",to:[]}
 ];
 
 
 /* ===== data3.js: task picker, scenarios, cheat table =====
    Every steps[].n and SCN steps[].sk MUST be a real skill name in SK. */
 var TASKS=[
-{"id": "t-ui", "l": "Membangun atau menata UI", "steps": [{"n": "antislop-ui", "w": "Hapus pola slop UI; minta DESIGN.md."}, {"n": "antislop-layoutmobile", "w": "Pastikan reflow di semua lebar."}], "p": "/antislop-ui", "src": "README.md"},
-{"id": "t-copy", "l": "Menulis atau menyunting teks", "steps": [{"n": "antislop-copywriting", "w": "Buang nada AI tanpa menambah fakta."}], "p": "/antislop-copywriting", "src": "README.md"},
-{"id": "t-a11y", "l": "Hasil harus bisa dipakai semua orang", "steps": [{"n": "antislop-human", "w": "Kontras, keyboard, fokus, state."}], "p": "/antislop-human", "src": "README.md"},
-{"id": "t-code", "l": "Komentar kode terasa generik", "steps": [{"n": "antislop-code", "w": "Hapus yang generik, simpan yang bermakna."}], "p": "/antislop-code", "src": "README.md"},
-{"id": "t-ref", "l": "Punya referensi untuk ditiru", "steps": [{"n": "antislop-ui", "w": "Minta arah dulu."}, {"n": "antislop-pixel", "w": "Bangun halaman atau ekstrak design.md."}], "p": "/antislop-pixel", "src": "README.md"},
-{"id": "t-audit", "l": "Audit pekerjaan yang sudah ada", "steps": [{"n": "antislop", "w": "Mode after: temuan bernomor, kamu pilih yang diperbaiki."}], "p": "npx antislop-ai --mode after", "src": "README.md"}
+{id:"case-1",l:"The skills directory",
+ p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",
+ steps:[
+  {n:"antislop",w:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloa..."}
+ ],src:"README.md"},
+{id:"case-2",l:"Cursor - Plugin",
+ p:"Then open **Customize**, find **antislop**, and select **Install**.",
+ steps:[
+  {n:"antislop",w:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**."}
+ ],src:"README.md"},
+{id:"case-3",l:"Kimi Code - Plugin",
+ p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",
+ steps:[
+  {n:"antislop",w:"/plugins install https://github.com/miqdadbadjuber/anti-slop"}
+ ],src:"README.md"},
+{id:"case-4",l:"DeepSeek Harness - Plugin",
+ p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",
+ steps:[
+  {n:"antislop",w:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai"}
+ ],src:"README.md"},
+{id:"case-5",l:"Cline - Plugin",
+ p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",
+ steps:[
+  {n:"antislop",w:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer."}
+ ],src:"README.md"}
 ];
 
 /* SCN: t title, out = sketch of the final output (illustrative). Step: n label, sk skill name, a short note,
    p copyable prompt, d explanation, o expected output (illustrative). */
 var SCN=[
-{"t": "UI yang akan dirilis", "out": "Halaman dengan slop UI dihapus, tahan di semua lebar layar, bisa dipakai keyboard, dan lolos Delivery Gate.", "src": "README.md", "steps": [{"n": "Bangun UI", "sk": "antislop-ui", "a": "antislop-ui", "p": "/antislop-ui", "d": "Skill ini meminta DESIGN.md atau referensi sekali. Tanpa itu hasilnya berlabel draft tanpa arah.", "o": "UI tanpa pola slop; laporan Delivery Gate.", "src": "skills/antislop-ui/SKILL.md"}, {"n": "Cek responsif", "sk": "antislop-layoutmobile", "a": "antislop-layoutmobile", "p": "/antislop-layoutmobile", "d": "Layout mobile harus reflow: susun ulang, skalakan ulang, urut ulang dengan sengaja.", "o": "Temuan overflow, target ketuk, dan breakpoint.", "src": "skills/antislop-layoutmobile/SKILL.md"}, {"n": "Cek manusia", "sk": "antislop-human", "a": "antislop-human", "p": "/antislop-human", "d": "Kontras, keyboard, fokus, dan state. Pasangan warna yang tak bisa dipastikan dengan mata diperiksa dengan skrip pemeriksa kontras.", "o": "Temuan aksesibilitas dengan perbaikan.", "src": "skills/antislop-human/SKILL.md"}]},
-{"t": "Teks dan komentar", "out": "Teks tanpa nada AI dan komentar kode yang hanya membawa informasi.", "src": "README.md", "steps": [{"n": "Rapikan teks", "sk": "antislop-copywriting", "a": "antislop-copywriting", "p": "/antislop-copywriting", "d": "Tiap pola punya Before dan After. Rewrite tidak boleh menambah fakta yang tidak ada di sumber.", "o": "Headline, tombol, dan prosa yang jelas.", "src": "skills/antislop-copywriting/SKILL.md"}, {"n": "Bersihkan komentar", "sk": "antislop-code", "a": "antislop-code", "p": "/antislop-code", "d": "Hanya komentar yang diubah: kode, identifier, impor, dan format tidak disentuh.", "o": "Kode yang sama dengan komentar yang lebih bersih.", "src": "skills/antislop-code/SKILL.md"}]},
-{"t": "Audit pekerjaan yang sudah jadi", "out": "Daftar temuan bernomor di anti-slop/audit-001-<tanggal>.md.", "src": "skills/antislop/SKILL.md", "steps": [{"n": "Simpan mode after", "sk": "antislop", "a": "antislop", "p": "npx antislop-ai --mode after", "d": "Mode after mengaudit, tidak mengubah apa pun sampai kamu menyetujui nomor yang diperbaiki.", "o": "Mode tersimpan di ~/.config/antislop/settings.json (Linux dan macOS).", "src": "README.md"}, {"n": "Jalankan audit", "sk": "antislop-ui", "a": "antislop-ui", "p": "/antislop-ui", "d": "Tiap temuan menyebut aturan yang dilanggar (R-XX) dan alasan satu baris. Prioritas mengikuti tingkat aturan: Hard Gate tinggi, Purpose-Gate sedang, Quality Locks rendah.", "o": "Daftar temuan bernomor, lalu kamu memilih mana yang diperbaiki.", "src": "skills/antislop/SKILL.md"}]},
-{"t": "Bangun dari referensi", "out": "Halaman yang dibangun dari referensi, dengan arah terukur.", "src": "README.md", "steps": [{"n": "Minta arah", "sk": "antislop-ui", "a": "antislop-ui", "p": "/antislop-ui", "d": "Ia meminta DESIGN.md atau referensi sekali. Kalau kamu menyerahkan referensi dan setuju, antislop-pixel mengambil alih.", "o": "Referensi diterima atau ditolak.", "src": "README.md"}, {"n": "Bangun atau ekstrak", "sk": "antislop-pixel", "a": "antislop-pixel", "p": "/antislop-pixel", "d": "Pilih Output A (index.html dan styles.css) atau Output B (design.md), tidak keduanya. Input: screenshot, tautan langsung, atau rekaman layar.", "o": "Halaman referensi, atau design.md terukur.", "src": "skills/antislop-pixel/SKILL.md"}]},
-{"t": "Pasang lalu satu kali setel", "out": "antislop terpasang dan mode tersimpan, tanpa pertanyaan tiap sesi.", "src": "README.md", "steps": [{"n": "Pasang", "sk": "antislop", "a": "antislop", "p": "npx antislop-ai", "d": "Installer bertanya skill, lokasi, dan agen, lalu menyalin folder dan menulis penunjuk sesi.", "o": "Folder skill dan penunjuk sesi terpasang.", "src": "README.md"}, {"n": "Setel mode", "sk": "antislop", "a": "antislop", "p": "npx antislop-ai --mode during", "d": "`after` menyimpan mode lain, `ask` mengembalikan pertanyaan, `--mode` sendirian menampilkan setelan.", "o": "Setelan tersimpan.", "src": "GUIDE.md"}]}
+{t:"The skills directory",
+ out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone.",d:"antislop is listed on [skills.sh](https://skills.sh/miqdadbadjuber/anti-slop), the open directory for agent skills. This copies the same folders as the installer and nothing else, so antislop reloads by description alone. npx skills add miqdadbadjuber/anti-slop",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
+ ]},
+{t:"Cursor - Plugin",
+ out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"Then open **Customize**, find **antislop**, and select **Install**.",d:"agent plugin marketplace add https://github.com/miqdadbadjuber/anti-slop Then open **Customize**, find **antislop**, and select **Install**.",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
+ ]},
+{t:"Kimi Code - Plugin",
+ out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"/plugins install https://github.com/miqdadbadjuber/anti-slop",d:"/plugins install https://github.com/miqdadbadjuber/anti-slop",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
+ ]},
+{t:"DeepSeek Harness - Plugin",
+ out:"dsh plugin --profile desktop add antislop-ai",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:",d:"Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**: antislop-ai",o:"dsh plugin --profile desktop add antislop-ai",src:"README.md"}
+ ]},
+{t:"Cline - Plugin",
+ out:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",
+ src:"README.md",
+ steps:[
+  {n:"antislop",sk:"antislop",a:"README.md",p:"This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",d:"cline plugin install https://github.com/miqdadbadjuber/anti-slop.git This door covers the Cline CLI. For the VS Code or JetBrains extension, use the installer.",o:"Folder antislop tersalin ke folder skill agen; agen memuat tiap skill lewat deskripsinya.",src:"README.md"}
+ ]}
 ];
 
 /* CHEAT: [category, need, command/skill, result]. One row per skill is recommended, same order as SK. */
 var CHEAT=[
 ["d", "Semua tugas UI, teks, atau komentar", "antislop", "Inti 40 aturan dan Delivery Gate."],
-["b", "Bangun atau tata UI", "/antislop-ui", "Pola slop UI dihapus."],
-["v", "Tulis atau sunting teks", "/antislop-copywriting", "Teks tanpa nada AI."],
-["r", "Hasil harus bisa dipakai semua orang", "/antislop-human", "Temuan kontras, fokus, state."],
-["b", "Halaman harus jalan di ponsel dan desktop", "/antislop-layoutmobile", "Layout yang reflow."],
-["v", "Rapikan komentar kode", "/antislop-code", "Komentar generik dihapus."],
-["s", "Bangun dari referensi atau ekstrak design.md", "/antislop-pixel", "index.html dan styles.css, atau design.md."]
+["v", "Rapikan komentar kode", "antislop-code", "Komentar generik dihapus."],
+["v", "Tulis atau sunting teks", "antislop-copywriting", "Teks tanpa nada AI."],
+["r", "Hasil harus bisa dipakai semua orang", "antislop-human", "Temuan kontras, fokus, state."],
+["b", "Halaman harus jalan di ponsel dan desktop", "antislop-layoutmobile", "Layout yang reflow."],
+["s", "Bangun dari referensi atau ekstrak design.md", "antislop-pixel", "index.html dan styles.css, atau design.md."],
+["b", "Bangun atau tata UI", "antislop-ui", "Pola slop UI dihapus."]
 ];
 
 /* OPTS / EDGES: used in single-skill mode (page section) and per-card in multi-skill. Each item has src. */
@@ -767,12 +1521,15 @@ var EDGES=[];
 
 
 /* ===== Util ===== */
+/* app.js runs once per mount (language switch re-mounts the page). Document listeners go through onDoc so a re-mount drops the old ones. */
+var CLEAN=window.SKC_CLEAN=window.SKC_CLEAN||[];
+function onDoc(t,f){document.addEventListener(t,f);CLEAN.push(function(){document.removeEventListener(t,f);});}
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function md(s,mc){
-  var out=esc(s);
+  var out=esc(s||"");
   out=out.replace(/`([^`]+)`/g,"<code>$1</code>")
          .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
          .replace(/__([^_]+)__/g,"<u>$1</u>")
@@ -781,6 +1538,7 @@ function md(s,mc){
 }
 var SKMAP={}; SK.forEach(function(s){SKMAP[s.n]=s;});
 function chipFor(n){var s=SKMAP[n];return s?CAT[s.c]:null;}
+function dot(id){return '<i class="dot c-'+id+'" aria-hidden="true"></i>';}
 var toastEl=$("#toast"),toastT;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},1600);}
 function copyText(t){
@@ -790,7 +1548,7 @@ function copyText(t){
     try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);
   });
 }
-document.addEventListener("click",function(e){
+onDoc("click",function(e){
   var b=e.target.closest(".copy");if(!b)return;
   var src=b.parentNode.querySelector("[data-copy-src]")||b.previousElementSibling;
   var txt=src?src.textContent:"";
@@ -800,7 +1558,7 @@ document.addEventListener("click",function(e){
   },function(){toast("Gagal menyalin. Pilih teks lalu salin manual.");});
 });
 function cmdBlock(label,text){
-  return '<div class="cmd"><div class="lab">'+esc(label)+'</div><div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
+  return '<div class="cmd">'+(label?'<div class="lab">'+esc(label)+'</div>':'')+'<div class="row"><pre data-copy-src>'+esc(text)+'</pre><button class="copy" type="button">Salin</button></div></div>';
 }
 function srcLine(src){
   if(!src)return "";
@@ -834,9 +1592,10 @@ function wireTabs(box,sel,onPick){
     });
   },{rootMargin:"-40% 0px -55% 0px"});
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  CLEAN.push(function(){io.disconnect();});
 })();
 
-/* ===== 01: install and invoke per tool ===== */
+/* ===== install and invoke per tool ===== */
 (function(){
   var chips=$("#toolChips"),panel=$("#toolPanel"),cur=0;
   chips.innerHTML=TOOLS.map(function(t,i){return '<button type="button" role="tab" class="chip" id="tc'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
@@ -872,14 +1631,12 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
   edgeFn(edge);
   var els=[];
   nodes.forEach(function(n){
-    var g=mk("g",{"class":"svg-node",tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
-    var r=mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:n.fill,stroke:"#0d0d0d","stroke-width":1.5},g);
-    if(n.dash)r.setAttribute("stroke-dasharray","6 4");
-    var big=n.h>=60&&!n.dash;
+    var plain=n.dash||String(n.fill).toLowerCase()==="#ffffff";
+    var g=mk("g",{"class":"svg-node"+(plain?" plain":""),tabindex:0,role:"button","aria-label":n.t+". "+n.s,"data-id":n.id},svg);
+    mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:plain?"none":n.fill},g);
     var ty,sy;
     if(n.h<=48){ty=n.y+18;sy=n.y+34;}
-    else if(n.dash){ty=n.y+22;sy=n.y+40;}
-    else if(big){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
+    else if(n.h>=60&&!plain){ty=n.y+n.h/2-2;sy=n.y+n.h/2+16;}
     else{ty=n.y+22;sy=n.y+40;}
     var t=mk("text",{x:n.x+14,y:ty,"class":"ttl"},g);t.textContent=n.t;
     var s=mk("text",{x:n.x+14,y:sy,"class":"sub"},g);s.textContent=n.s;
@@ -888,7 +1645,7 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
   function select(id){
     els.forEach(function(g){g.classList.toggle("sel",g.dataset.id===id);});
     var n=byId[id];
-    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+n.s:"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
+    det.innerHTML="<b>"+esc(n.t)+(n.s?": "+esc(n.s):"")+"</b><span>"+esc(n.d)+"</span>"+srcLine(n.src);
   }
   svg.addEventListener("click",function(e){var g=e.target.closest(".svg-node");if(g)select(g.dataset.id);});
   svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("svg-node")){e.preventDefault();select(e.target.dataset.id);}});
@@ -896,20 +1653,20 @@ function drawGraph(svg,det,nodes,edgeFn,decoFn,first,marker){
 }
 function edgesFrom(nodes){return function(edge){nodes.forEach(function(n){(n.to||[]).forEach(function(id){edge(n.id,id);});});};}
 drawGraph($("#lifeSvg"),$("#lifeDetail"),LIFE,edgesFrom(LIFE),function(svg){
-  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"sub"},svg);l.textContent=LIFE_META.caption;}
+  if(LIFE_META.caption){var l=mk("text",{x:16,y:LIFE_META.captionY||204,"class":"cap"},svg);l.textContent=LIFE_META.caption;}
 },LIFE_META.first,"ar1");
 drawGraph($("#shipSvg"),$("#shipDetail"),SHIPG,edgesFrom(SHIPG),null,SHIP_META.first,"ar2");
 
-/* ===== 04: penjelajah skill ===== */
+/* ===== skills: one column of accordion rows ===== */
 var state={q:"",cat:"all",open:{}};
 var qEl=$("#q"),chipsEl=$("#chips"),grid=$("#grid"),resEl=$("#resCount"),togAll=$("#toggleAll");
 function counts(){var c={all:SK.length};CATS.forEach(function(k){c[k.id]=SK.filter(function(s){return s.c===k.id;}).length;});return c;}
 function renderChips(){
   var c=counts();
   chipsEl.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(state.cat==="all")+'">Semua <span class="n">'+c.all+'</span></button>'+
-    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'"><i class="c-'+k.id+'"></i>'+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
+    CATS.filter(function(k){return c[k.id]>0;}).map(function(k){return '<button type="button" class="chip" data-c="'+k.id+'" aria-pressed="'+(state.cat===k.id)+'">'+dot(k.id)+esc(k.name)+' <span class="n">'+c[k.id]+'</span></button>';}).join("");
 }
-function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+s.o.join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
+function hay(s){var ex=(s.ex||[]).map(function(e){return (e.i||"")+" "+((e.o||[]).join(" "));}).join(" ");return (s.n+" "+s.d+" "+s.t+" "+s.i+" "+(s.o||[]).join(" ")+" "+ex+" "+(s.g||"")+" "+(s.cmd||"")+" "+(s.x||"")+" "+CAT[s.c].name).toLowerCase();}
 function visible(){
   var q=state.q.trim().toLowerCase();
   return SK.filter(function(s){
@@ -919,8 +1676,8 @@ function visible(){
 }
 function cardHtml(s){
   var c=CAT[s.c],open=!!state.open[s.n],id="sk-"+s.n;
-  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+n+'">'+esc(n)+'</a>';}).join("");
-  var iv=INV[s.inv]||INV.model,invlab='<span class="'+iv.c+'">'+esc(iv.t)+'</span>';
+  var also=(s.s||[]).filter(function(n){return SKMAP[n];}).map(function(n){return '<a role="button" tabindex="0" data-go="'+esc(n)+'">'+esc(n)+'</a>';}).join("");
+  var iv=INV[s.inv]||INV.model;
   var extras=(s.ex||[]).map(function(e){
     return '<div class="ex-extra">'+cmdBlock("Contoh lain",e.i||"")+
       (e.o&&e.o.length?'<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc((e.o||[]).join("\n"))+'</pre></div>':'')+
@@ -929,27 +1686,30 @@ function cardHtml(s){
   var optHtml=(s.opts&&s.opts.length)?'<div class="opts-list"><h4>Opsi dan flag</h4><ul>'+s.opts.map(function(o){return '<li><code>'+esc(o.n)+'</code> '+esc(o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
   var edgeHtml=(s.edges&&s.edges.length)?'<div class="edges-list"><h4>Kasus tepi</h4><ul>'+s.edges.map(function(o){return '<li>'+esc(o.t||o.d)+srcLine(o.src)+'</li>';}).join("")+'</ul></div>':'';
   return '<article class="card'+(open?" open":"")+'" data-c="'+s.c+'" id="'+id+'">'+
-   '<h3 style="font-size:inherit;font-weight:inherit;letter-spacing:0"><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+s.n+'">'+
-   '<span class="card-top"><span class="nm">'+esc(s.n)+'</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(s.g?'<span class="subtle" style="font-size:14px">'+esc(s.g)+'</span>':'')+'<span class="tag c-'+s.c+'">'+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span></span>'+
+   '<h3><button class="card-btn" type="button" aria-expanded="'+open+'" aria-controls="'+id+'-b" data-n="'+esc(s.n)+'">'+
+   '<span class="nm">'+esc(s.n)+'</span>'+
+   '<span class="card-meta"><span class="cat">'+dot(s.c)+esc(c.name)+'</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></span>'+
    '<span class="d">'+md(s.d,+c.mk)+'</span>'+
    '</button></h3>'+
-   (s.i?'<div class="card-prompt"><div class="lab">Contoh prompt</div><div class="cmd" style="gap:0"><div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><pre class="codebox" data-copy-src>'+esc(s.i)+'</pre><div><button class="copy" type="button">Salin</button></div></div></div>'+srcLine(s.src)+'</div>':'')+
    '<div class="card-body" id="'+id+'-b" role="region" aria-label="'+esc("Contoh untuk {name}".replace("{name}",s.n))+'">'+
-    (s.t?'<div class="tr" style="grid-column:1/-1"><b>Pakai saat</b><span>'+md(s.t)+'</span></div>':'')+
-    '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc((s.o||[]).join("\n"))+'</pre></div>'+
-    extras+
-    optHtml+edgeHtml+
-    '<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Cara dipicu</b>'+invlab+'<code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
+    (s.t?'<div class="tr"><b>Pakai saat</b><span>'+md(s.t)+'</span></div>':'')+
+    (s.i?'<div class="card-prompt">'+cmdBlock("Contoh prompt",s.i)+srcLine(s.src)+'</div>':'')+
+    ((s.o&&s.o.length)?'<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.o.join("\n"))+'</pre></div>':'')+
+    extras+optHtml+edgeHtml+
+    '<div class="x"><b>Cara dipicu</b><span class="'+iv.c+'">'+esc(iv.t)+'</span><code>'+esc(CALL_PREFIX+s.n)+'</code><span class="subtle">'+md(s.cmd)+'</span></div>'+
     (s.x?'<div class="x"><span>'+md(s.x)+'</span></div>':'')+
-    (also?'<div class="x"><b style="font:400 16px var(--font);color:var(--primary)">Lihat juga</b>'+also+'</div>':'')+
+    (also?'<div class="x"><b>Lihat juga</b>'+also+'</div>':'')+
    '</div></article>';
+}
+function syncToggle(){
+  var v=visible(),allOpen=v.length&&v.every(function(s){return state.open[s.n];});
+  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
 }
 function render(){
   var v=visible();
   grid.innerHTML=v.length?v.map(cardHtml).join(""):'<div class="empty">'+"Tidak ada skill yang cocok dengan “{q}”. Coba kata kunci lain atau pilih <b>Semua<\/b>.".replace("{q}",esc(state.q))+'</div>';
   resEl.textContent="Menampilkan {shown} dari {total} skill".replace("{shown}",v.length).replace("{total}",SK.length);
-  var allOpen=v.length&&v.every(function(s){return state.open[s.n];});
-  togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  syncToggle();
   renderChips();
 }
 chipsEl.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.c;render();});
@@ -959,7 +1719,7 @@ grid.addEventListener("click",function(e){
   var b=e.target.closest(".card-btn");if(!b)return;
   var n=b.dataset.n;state.open[n]=!state.open[n];
   var card=b.closest(".card");card.classList.toggle("open",state.open[n]);b.setAttribute("aria-expanded",state.open[n]);
-  var v=visible(),allOpen=v.every(function(s){return state.open[s.n];});togAll.textContent=allOpen?"Tutup semua":"Buka semua";
+  syncToggle();
 });
 grid.addEventListener("keydown",function(e){var go=e.target.closest&&e.target.closest("[data-go]");if(go&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSkill(go.dataset.go);}});
 togAll.addEventListener("click",function(){
@@ -973,16 +1733,16 @@ function jumpTo(el,offset){
 function openSkill(n){
   state.q="";qEl.value="";state.cat="all";state.open[n]=true;render();
   var el=document.getElementById("sk-"+n);if(!el)return;
-  jumpTo(el,Math.max(120,(window.innerHeight-el.offsetHeight)/2));
+  jumpTo(el,96);
   var b=$(".card-btn",el);if(b)b.focus({preventScroll:true});
 }
-document.addEventListener("keydown",function(e){
-  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),64);}
+onDoc("keydown",function(e){
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus({preventScroll:true});qEl.select();jumpTo(document.getElementById("skill"),56);}
   if(e.key==="Escape"&&document.activeElement===qEl&&qEl.value){qEl.value="";state.q="";render();}
 });
 render();
 
-/* ===== 05: pemilih tugas ===== */
+/* ===== task picker ===== */
 (function(){
   var fs=$("#tasks"),rec=$("#rec");
   fs.insertAdjacentHTML("beforeend",TASKS.map(function(t,i){return '<div class="task"><input type="radio" name="task" id="t-'+t.id+'" value="'+i+'"'+(i===0?" checked":"")+'><label for="t-'+t.id+'">'+esc(t.l)+'</label></div>';}).join(""));
@@ -991,7 +1751,7 @@ render();
     rec.innerHTML='<div><div class="eyebrow">Urutan yang disarankan</div><h3>Aku sedang '+esc(t.l)+'</h3></div>'+
      '<ol class="seq">'+t.steps.map(function(s,j){
        var c=chipFor(s.n);
-       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk c-'+(c?c.id:"d")+'" role="button" tabindex="0" data-go="'+s.n+'">'+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
+       return '<li><span class="num">'+(j+1)+'</span><div><a class="sk" role="button" tabindex="0" data-go="'+esc(s.n)+'">'+dot(c?c.id:"d")+esc(s.n)+'</a><p>'+esc(s.w)+'</p></div></li>';}).join("")+'</ol>'+
      cmdBlock("Prompt contoh (bisa disalin)",t.p)+
      srcLine(t.src)+
      '<p class="note">'+md(PICKER_NOTE)+'</p>';
@@ -1002,7 +1762,7 @@ render();
   show(0);
 })();
 
-/* ===== 06: skenario ===== */
+/* ===== scenarios ===== */
 (function(){
   var tabs=$("#scnTabs"),chain=$("#scnChain"),det=$("#scnDetail"),cnt=$("#scnCnt"),out=$("#scnOut");
   var cur=0,step=0;
@@ -1010,16 +1770,16 @@ render();
   function render(){
     var s=SCN[cur],t=s.steps[step];
     $$(".chip",tabs).forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
-    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" role="listitem" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
+    chain.innerHTML=s.steps.map(function(x,i){return '<button type="button" class="cnode'+(i<step?" past":"")+'" data-s="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span><span class="bx"><b>'+esc(x.n)+'</b><span>'+esc(x.a)+'</span></span></button>';}).join("");
     var c=chipFor(t.sk);
-    det.innerHTML='<div><div class="eyebrow">'+"Langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+esc(t.n)+(c?' <span class="tag c-'+c.id+'" style="font-size:12px;vertical-align:middle">'+esc(t.sk)+'</span>':'')+'</h4></div>'+
+    det.innerHTML='<div><div class="eyebrow">'+"Langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length)+'</div><h4>'+(c?dot(c.id):'')+esc(t.n)+'</h4></div>'+
      '<p>'+md(t.d)+'</p>'+
      cmdBlock("Prompt contoh",t.p)+
      srcLine(t.src||s.src)+
-     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox" style="background:var(--surface)">'+esc(t.o)+'</pre></div>';
+     '<div class="blk"><h4><span>Output yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(t.o)+'</pre></div>';
     cnt.textContent="langkah {i} dari {n}".replace("{i}",step+1).replace("{n}",s.steps.length);
-    var p=$("#scnPrev"),n=$("#scnNext");p.disabled=step===0;n.disabled=step===s.steps.length-1;p.style.opacity=step===0?.4:1;n.style.opacity=step===s.steps.length-1?.4:1;
-    out.innerHTML='<div class="panel-h"><span>sketsa output akhir yang diharapkan</span><span>contoh ilustrasi</span></div><div style="padding:20px;display:grid;gap:12px">'+cmdBlock("Prompt pembuka skenario ini",s.steps[0].p)+'<pre class="codebox" style="background:var(--surface)">'+esc(s.out)+'</pre></div>';
+    $("#scnPrev").disabled=step===0;$("#scnNext").disabled=step===s.steps.length-1;
+    out.innerHTML='<div class="blk"><h4><span>sketsa output akhir yang diharapkan</span><em>contoh ilustrasi</em></h4><pre class="codebox">'+esc(s.out)+'</pre></div>';
   }
   wireTabs(tabs,".chip",function(i,focus){cur=i;step=0;render();if(focus)$$(".chip",tabs)[i].focus();});
   chain.addEventListener("click",function(e){var b=e.target.closest(".cnode");if(!b)return;step=+b.dataset.s;render();});
@@ -1028,21 +1788,10 @@ render();
   render();
 })();
 
-/* ===== 07: cheat table and legend ===== */
-$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row"><span class="dot c-'+r[0]+'"></span>'+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
-$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span><span class="dot c-'+c.id+'"></span>'+esc(c.name)+'</span>';}).join("");
+/* ===== cheat table and legend ===== */
+$("#cheatBody").innerHTML=CHEAT.map(function(r){return '<tr><th scope="row">'+dot(r[0])+esc(r[1])+'</th><td><code>'+esc(r[2])+'</code></td><td>'+esc(r[3])+'</td></tr>';}).join("");
+$("#legend").innerHTML=CATS.filter(function(c){return SK.some(function(s){return s.c===c.id;});}).map(function(c){return '<span>'+dot(c.id)+esc(c.name)+'</span>';}).join("");
 $("#printBtn").addEventListener("click",function(){window.print();});
-(function(){
-  var stage=$("#demoStage"),btn=$("#demoPlay");
-  if(!stage||!btn)return;
-  function reset(){stage.classList.remove("demo-on");}
-  btn.addEventListener("click",function(){
-    reset();
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-      stage.classList.add("demo-on");
-    });});
-  });
-})();
 
 /* ===== options and edge cases (single-skill page section) ===== */
 (function(){
@@ -1061,6 +1810,50 @@ $("#printBtn").addEventListener("click",function(){window.print();});
       :'<p class="subtle">README dan docs tidak menyebut kasus tepi.</p>')+'</div>';
   }
 })();
+/* globals for verify.py and the console */
+window.SK=SK;window.TASKS=TASKS;window.CHEAT=CHEAT;window.SCN=SCN;window.MODE=MODE;
+
+};
+</script>
+<script>
+
+/* ===== boot.js: language and theme. Shared by every language; runs after the APP.<lang> scripts. =====
+   Default language = the first one built (en), default theme = dark. ?lang=id&theme=light in the URL wins, then the saved choice. */
+(function(){
+  var root=document.getElementById("app"),de=document.documentElement,LANGS=Object.keys(APP),DEF=LANGS[0];
+  function pick(k,def,ok){
+    try{var q=new URLSearchParams(location.search).get(k);if(ok(q))return q;var s=localStorage.getItem("skc-"+k);if(ok(s))return s;}catch(e){}
+    return def;
+  }
+  var lang=pick("lang",DEF,function(v){return !!v&&!!APP[v];});
+  var theme=pick("theme","dark",function(v){return v==="dark"||v==="light";});
+  function save(k,v){try{localStorage.setItem("skc-"+k,v);}catch(e){}}
+  function press(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"),function(b){b.setAttribute("aria-pressed",b.dataset.setLang===lang);b.hidden=!APP[b.dataset.setLang];});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-theme]"),function(b){b.setAttribute("aria-pressed",b.dataset.setTheme===theme);});
+    var seg=document.querySelector("[data-set-lang]");if(seg&&LANGS.length<2)seg.parentNode.hidden=true;
+  }
+  function setTheme(t){theme=t;de.setAttribute("data-theme",t);press();}
+  function mount(l){
+    var y=window.pageYOffset;
+    var C=window.SKC_CLEAN||[];while(C.length)C.pop()();
+    lang=l;
+    root.innerHTML=document.getElementById("L-"+l).innerHTML;
+    de.lang=l;
+    if(META[l]){document.title=META[l].title;var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",META[l].desc);}
+    APP[l]();
+    setTheme(theme);
+    if(y)window.scrollTo(0,y);
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-set-lang],[data-set-theme]");if(!b)return;
+    if(b.dataset.setLang&&b.dataset.setLang!==lang){save("lang",b.dataset.setLang);mount(b.dataset.setLang);}
+    else if(b.dataset.setTheme){save("theme",b.dataset.setTheme);setTheme(b.dataset.setTheme);}
+  });
+  window.SKC={mount:mount,setTheme:setTheme,lang:function(){return lang;},theme:function(){return theme;}};
+  mount(lang);
+})();
+
 </script>
 </body>
 </html>
